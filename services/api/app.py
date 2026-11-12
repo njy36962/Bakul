@@ -18,7 +18,15 @@ from bakul_core.database import make_engine
 from bakul_core.logging_config import configure_logging
 from bakul_core.price_service import PriceService, ReadError
 from bakul_core.repository import PriceRepository
-from services.api.schemas import ErrorResponse, HistoryResponse, PricesResponse, StatusResponse
+from services.api.schemas import (
+    CatalogueResponse,
+    ErrorResponse,
+    HistoryResponse,
+    ItemDetailsResponse,
+    LocationsResponse,
+    PricesResponse,
+    StatusResponse,
+)
 
 LOG = logging.getLogger("bakul.api")
 
@@ -115,8 +123,52 @@ def create_app(settings=None, *, engine=None, today=malaysia_today):
     }
 
     @app.get("/api/v1/data-status", response_model=StatusResponse, responses=errors)
-    def data_status(service: Service):
-        return service.status()
+    def data_status(service: Service, release_id: UUID | None = None):
+        return service.status(str(release_id) if release_id else None)
+
+    @app.get("/api/v1/locations", response_model=LocationsResponse, responses=errors)
+    def locations(
+        service: Service,
+        state: Annotated[str | None, Query(min_length=1, max_length=100)] = None,
+        release_id: UUID | None = None,
+    ):
+        return service.locations(state=state, release_id=str(release_id) if release_id else None)
+
+    @app.get("/api/v1/items", response_model=CatalogueResponse, responses=errors)
+    def item_search(
+        district: DistrictQuery,
+        service: Service,
+        q: Annotated[str, Query(max_length=120)] = "",
+        category: Annotated[str | None, Query(min_length=1, max_length=100)] = None,
+        as_of: date | None = None,
+        limit: Annotated[int, Query(ge=1, le=100)] = 25,
+        cursor: Annotated[str | None, Query(min_length=1, max_length=1024)] = None,
+        release_id: UUID | None = None,
+    ):
+        return service.catalogue(
+            district,
+            q=q,
+            category=category,
+            as_of=as_of,
+            limit=limit,
+            cursor=cursor,
+            release_id=str(release_id) if release_id else None,
+        )
+
+    @app.get("/api/v1/items/{item_code}", response_model=ItemDetailsResponse, responses=errors)
+    def item_details(
+        item_code: ItemCode,
+        district: DistrictQuery,
+        service: Service,
+        as_of: date | None = None,
+        release_id: UUID | None = None,
+    ):
+        return service.item_details(
+            item_code,
+            district,
+            as_of=as_of,
+            release_id=str(release_id) if release_id else None,
+        )
 
     @app.get("/api/v1/items/{item_code}/history", response_model=HistoryResponse, responses=errors)
     def item_history(

@@ -1,0 +1,327 @@
+{
+  "release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+  "as_of": "2026-11-12",
+  "rules_version": "pilot-prices-v1",
+  "district": {
+    "district_id": "pilot-district-1",
+    "state": "Johor",
+    "district": "Johor Bahru"
+  },
+  "max_age_days": 3,
+  "q": "",
+  "category": null,
+  "total": 25,
+  "limit": 25,
+  "next_cursor": null,
+  "categories": [
+    {
+      "category": "AYAM",
+      "total": 1
+    },
+    {
+      "category": "BAHAN LAUT",
+      "total": 3
+    },
+    {
+      "category": "BAWANG",
+      "total": 2
+    },
+    {
+      "category": "BUAH-BUAHAN",
+      "total": 2
+    },
+    {
+      "category": "IKAN DARAT",
+      "total": 1
+    },
+    {
+      "category": "SAYUR-SAYURAN",
+      "total": 14
+    },
+    {
+      "category": "TELUR",
+      "total": 1
+    },
+    {
+      "category": "UBI KENTANG",
+      "total": 1
+    }
+  ],
+  "items": [
+    {
+      "item_code": 1,
+      "item": "AYAM BERSIH - STANDARD",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "AYAM",
+      "lowest_price": "6.79",
+      "fresh_premise_count": 39,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 47,
+      "item": "IKAN CENCARU (ANTARA 4 HINGGA 6 EKOR SEKILOGRAM)",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "BAHAN LAUT",
+      "lowest_price": "4.99",
+      "fresh_premise_count": 38,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 88,
+      "item": "IKAN KELI (ANTARA 2 HINGGA 5 EKOR SEKILOGRAM)",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "IKAN DARAT",
+      "lowest_price": "7.99",
+      "fresh_premise_count": 29,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 92,
+      "item": "CILI HIJAU",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "SAYUR-SAYURAN",
+      "lowest_price": "7.99",
+      "fresh_premise_count": 41,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 94,
+      "item": "CILI MERAH - MINYAK",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "SAYUR-SAYURAN",
+      "lowest_price": "6.99",
+      "fresh_premise_count": 39,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 95,
+      "item": "HALIA BASAH (TUA)",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "SAYUR-SAYURAN",
+      "lowest_price": "4.99",
+      "fresh_premise_count": 41,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 96,
+      "item": "KACANG BENDI",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "SAYUR-SAYURAN",
+      "lowest_price": "6.99",
+      "fresh_premise_count": 37,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 97,
+      "item": "KACANG BUNCIS",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "SAYUR-SAYURAN",
+      "lowest_price": "7.96",
+      "fresh_premise_count": 38,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 108,
+      "item": "KUNYIT HIDUP",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "SAYUR-SAYURAN",
+      "lowest_price": "5.99",
+      "fresh_premise_count": 41,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 109,
+      "item": "LOBAK MERAH",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "SAYUR-SAYURAN",
+      "lowest_price": "1.65",
+      "fresh_premise_count": 41,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 113,
+      "item": "TIMUN",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "SAYUR-SAYURAN",
+      "lowest_price": "2.99",
+      "fresh_premise_count": 40,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 114,
+      "item": "TOMATO",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "SAYUR-SAYURAN",
+      "lowest_price": "4.89",
+      "fresh_premise_count": 41,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 129,
+      "item": "BAWANG BESAR KUNING/HOLLAND",
+      "unit": "1kg",
+      "item_group": "BARANGAN KERING",
+      "item_category": "BAWANG",
+      "lowest_price": "1.99",
+      "fresh_premise_count": 36,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 1110,
+      "item": "TELUR AYAM GRED B",
+      "unit": "30 biji",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "TELUR",
+      "lowest_price": "11.99",
+      "fresh_premise_count": 37,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 1131,
+      "item": "UBI KENTANG IMPORT (CHINA)",
+      "unit": "1kg",
+      "item_group": "BARANGAN KERING",
+      "item_category": "UBI KENTANG",
+      "lowest_price": "1.79",
+      "fresh_premise_count": 37,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 1132,
+      "item": "LIMAU NIPIS",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "BUAH-BUAHAN",
+      "lowest_price": "3.99",
+      "fresh_premise_count": 40,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 1458,
+      "item": "KUBIS BULAT IMPORT (BEIJING)",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "SAYUR-SAYURAN",
+      "lowest_price": "1.99",
+      "fresh_premise_count": 40,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 1481,
+      "item": "KUBIS BUNGA (CAULIFLOWER)",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "SAYUR-SAYURAN",
+      "lowest_price": "3.95",
+      "fresh_premise_count": 41,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 1555,
+      "item": "UDANG PUTIH/VANNAMEI (TERNAK) (ANTARA 41 HINGGA 60 EKOR SEKILOGRAM)",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "BAHAN LAUT",
+      "lowest_price": "23.90",
+      "fresh_premise_count": 37,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 1558,
+      "item": "SAWI HIJAU",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "SAYUR-SAYURAN",
+      "lowest_price": "3.89",
+      "fresh_premise_count": 38,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 1564,
+      "item": "BAWANG PUTIH IMPORT (CHINA)",
+      "unit": "1kg",
+      "item_group": "BARANGAN KERING",
+      "item_category": "BAWANG",
+      "lowest_price": "6.99",
+      "fresh_premise_count": 40,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 1819,
+      "item": "LENGKUAS",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "SAYUR-SAYURAN",
+      "lowest_price": "6.50",
+      "fresh_premise_count": 41,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 1928,
+      "item": "LIMAU KASTURI",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "BUAH-BUAHAN",
+      "lowest_price": "4.99",
+      "fresh_premise_count": 38,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 2047,
+      "item": "IKAN TONGKOL/AYA/KAYU HITAM/PUTIH (ANTARA 1 HINGGA 2 EKOR SEKILOGRAM)",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "BAHAN LAUT",
+      "lowest_price": "5.99",
+      "fresh_premise_count": 39,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    },
+    {
+      "item_code": 2087,
+      "item": "LOBAK PUTIH (1KG)",
+      "unit": "1kg",
+      "item_group": "BARANGAN SEGAR",
+      "item_category": "SAYUR-SAYURAN",
+      "lowest_price": "3.49",
+      "fresh_premise_count": 33,
+      "last_observed_on": "2026-11-11",
+      "status": "available"
+    }
+  ]
+}

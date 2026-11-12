@@ -197,3 +197,223 @@ def test_request_connection_is_read_only(api):
             with c.begin():
                 c.execute(text("SET TRANSACTION READ ONLY"))
                 c.execute(text("DELETE FROM data_releases"))
+
+
+@pytest.fixture
+def discovery(api):
+    """Add varied identities only inside the disposable integration-test schema."""
+    from sqlalchemy import insert, select
+
+    from bakul_core.database import items, observations, premises
+
+    client, path, _, engine = api
+    with engine.begin() as c:
+        snapshot = c.execute(select(observations.c.snapshot_id).limit(1)).scalar_one()
+        c.execute(
+            insert(items),
+            [
+                {
+                    "release_id": path.name,
+                    "item_code": code,
+                    "item": name,
+                    "unit": unit,
+                    "item_group": "Fresh",
+                    "item_category": category,
+                }
+                for code, name, unit, category in [
+                    (2, "TOMATO", "1kg", "SAYUR-SAYURAN"),
+                    (3, "TELUR AYAM GRED B", "30 biji", "TELUR"),
+                    (4, "100%_literal", "1kg", "SAYUR-SAYURAN"),
+                ]
+            ],
+        )
+        c.execute(
+            insert(premises),
+            {
+                "release_id": path.name,
+                "premise_code": 3,
+                "premise": "C",
+                "district_id": "pilot-district-1",
+            },
+        )
+        c.execute(
+            insert(observations),
+            [
+                {
+                    "release_id": path.name,
+                    "date": date.fromisoformat(day),
+                    "premise_code": premise,
+                    "item_code": code,
+                    "price": price,
+                    "snapshot_id": snapshot,
+                }
+                for day, premise, code, price in [
+                    ("2026-10-10", 1, 2, "1.00"),
+                    ("2026-10-11", 1, 2, "5.00"),
+                    ("2026-10-09", 3, 2, "4.00"),
+                    ("2026-10-13", 3, 2, "0.50"),
+                    ("2026-10-08", 2, 2, "2.00"),
+                    ("2026-10-11", 2, 3, "12.00"),
+                ]
+            ],
+        )
+    return client, path
+
+
+def test_locations_use_published_native_labels_and_optional_state_filter(discovery):
+    client, path = discovery
+    result = client.get("/api/v1/locations").json()
+    assert result["release_id"] == path.name
+    assert result["states"] == ["Johor", "Perak"]
+    filtered = client.get("/api/v1/locations", params={"state": "Perak"}).json()
+    assert [d["district"] for d in filtered["districts"]] == ["Kinta"]
+    assert client.get("/api/v1/locations", params={"state": "Other"}).json()["districts"] == []
+
+
+def test_discovery_uses_latest_fresh_per_store_and_retains_items_without_prices(discovery):
+    client, path = discovery
+    result = client.get("/api/v1/items", params={"district": "pilot-district-1"}).json()
+    assert result["release_id"] == path.name and result["as_of"] == "2026-10-12"
+    assert result["total"] == 4 and len(result["categories"]) == 3
+    chicken, tomato, eggs, never_observed = result["items"]
+    assert tomato["lowest_price"] == "4.00"  # not old promo 1.00 or future 0.50
+    assert tomato["fresh_premise_count"] == 2 and tomato["last_observed_on"] == "2026-10-11"
+    assert chicken["status"] == "unavailable" and chicken["lowest_price"] is None
+    assert chicken["last_observed_on"] == "2026-10-08"
+    assert eggs["unit"] == "30 biji" and eggs["fresh_premise_count"] == 0
+    assert never_observed["last_observed_on"] is None
+    stores = client.get("/api/v1/items/2/prices", params={"district": "pilot-district-1"}).json()
+    assert stores["prices"][0]["price"] == tomato["lowest_price"]
+    assert stores["total"] == tomato["fresh_premise_count"]
+
+
+@pytest.mark.parametrize(
+    "query,codes",
+    [
+        ({"q": " ToMaTo "}, [2]),
+        ({"q": "3"}, [3]),
+        ({"q": "%_"}, [4]),
+        ({"q": "' OR 1=1 --"}, []),
+        ({"category": "TELUR"}, [3]),
+        ({"category": "TELUR", "q": "tomato"}, []),
+        ({"q": "no match"}, []),
+        ({"q": "STRAẞE"}, []),
+    ],
+)
+def test_discovery_search_is_literal_case_insensitive_and_filterable(discovery, query, codes):
+    client, _ = discovery
+    response = client.get("/api/v1/items", params={"district": "pilot-district-2", **query})
+    assert response.status_code == 200
+    assert [i["item_code"] for i in response.json()["items"]] == codes
+    assert len(response.json()["categories"]) == 3
+    assert response.json()["q"] == query.get("q", "").strip().lower()
+
+
+def test_earliest_supported_date_is_empty_instead_of_overflowing(discovery):
+    client, _ = discovery
+    params = {"district": "pilot-district-1", "as_of": "0001-01-01"}
+    result = client.get("/api/v1/items", params=params)
+    assert result.status_code == 200
+    assert all(i["lowest_price"] is None for i in result.json()["items"])
+    assert client.get("/api/v1/items/2/prices", params=params).json()["total"] == 0
+
+
+def test_discovery_pagination_is_stable_and_binds_filter_date_district_and_release(discovery):
+    import base64
+    import json
+
+    client, path = discovery
+    params = {"district": "pilot-district-1", "limit": 2, "release_id": path.name}
+    first = client.get("/api/v1/items", params=params).json()
+    assert [i["item_code"] for i in first["items"]] == [1, 2]
+    second = client.get("/api/v1/items", params={**params, "cursor": first["next_cursor"]}).json()
+    assert [i["item_code"] for i in second["items"]] == [3, 4]
+    assert first["total"] == second["total"] == 4 and second["next_cursor"] is None
+    for changed in [
+        {"q": "tomato"},
+        {"category": "TELUR"},
+        {"as_of": "2026-10-11"},
+        {"district": "pilot-district-2"},
+    ]:
+        assert (
+            client.get(
+                "/api/v1/items", params={**params, "cursor": first["next_cursor"], **changed}
+            ).status_code
+            == 422
+        )
+    for malformed in [
+        "not-a-cursor",
+        base64.urlsafe_b64encode(json.dumps([]).encode()).decode(),
+        base64.urlsafe_b64encode(b'{"v":1,"after":true}').decode(),
+    ]:
+        assert (
+            client.get("/api/v1/items", params={**params, "cursor": malformed}).status_code == 422
+        )
+
+
+def test_exact_metadata_distinguishes_units_and_district_coverage(discovery):
+    client, _ = discovery
+    result = client.get("/api/v1/items/3", params={"district": "pilot-district-2"}).json()
+    assert result["item"]["unit"] == "30 biji"
+    assert result["item"]["lowest_price"] == "12.00"
+    assert result["available_series"] == ["observed_median"]
+    assert (
+        client.get("/api/v1/items/999", params={"district": "pilot-district-1"}).status_code == 404
+    )
+
+
+@pytest.mark.parametrize(
+    "params,status",
+    [
+        ({"district": "unknown"}, 404),
+        ({"as_of": "2026-10-13"}, 422),
+        ({"limit": 0}, 422),
+        ({"limit": 101}, 422),
+        ({"q": "x" * 121}, 422),
+        ({"category": "x" * 101}, 422),
+        ({"cursor": "x" * 1025}, 422),
+        ({"release_id": "00000000-0000-0000-0000-000000000000"}, 404),
+    ],
+)
+def test_discovery_rejects_invalid_requests(discovery, params, status):
+    client, _ = discovery
+    result = client.get("/api/v1/items", params={"district": "pilot-district-1", **params})
+    assert result.status_code == status and set(result.json()["error"]) == {"code", "message"}
+
+
+def test_discovery_cursor_can_pin_original_after_active_release_changes(api, release_fixture):
+    from sqlalchemy import insert
+
+    from bakul_core.database import items
+
+    client, original, settings, engine = api
+    with engine.begin() as connection:
+        connection.execute(
+            insert(items),
+            {
+                "release_id": original.name,
+                "item_code": 2,
+                "item": "Unobserved tomato",
+                "unit": "1kg",
+                "item_group": "Fresh",
+                "item_category": "SAYUR-SAYURAN",
+            },
+        )
+    _, bundle = release_fixture
+    params = {"district": "pilot-district-1", "limit": 1}
+    first = client.get("/api/v1/items", params=params).json()
+    revised = build_release([bundle(revised_price=12)], settings, as_of=date(2026, 11, 12))
+    publish_release(engine, revised, settings)
+    assert (
+        client.get("/api/v1/items", params={**params, "cursor": first["next_cursor"]}).status_code
+        == 422
+    )
+    pinned = client.get(
+        "/api/v1/items",
+        params={**params, "cursor": first["next_cursor"], "release_id": original.name},
+    ).json()
+    assert [i["item_code"] for i in pinned["items"]] == [2]
+    assert (
+        client.get("/api/v1/data-status", params={"release_id": original.name}).json()["release_id"]
+        == original.name
+    )

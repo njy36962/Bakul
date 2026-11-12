@@ -28,6 +28,42 @@ class Context(BaseModel):
     rules_version: str
 
 
+class LocationsResponse(Context):
+    states: list[str]
+    districts: list[District]
+
+
+class CatalogueItem(Item):
+    lowest_price: Decimal | None = Field(gt=0, max_digits=12, decimal_places=2)
+    fresh_premise_count: int = Field(ge=0)
+    last_observed_on: date | None
+    status: Literal["available", "unavailable"]
+
+
+class Category(BaseModel):
+    category: str
+    total: int = Field(ge=0)
+
+
+class CatalogueResponse(Context):
+    district: District
+    max_age_days: int
+    q: str
+    category: str | None
+    total: int
+    limit: int
+    next_cursor: str | None
+    categories: list[Category]
+    items: list[CatalogueItem]
+
+
+class ItemDetailsResponse(Context):
+    district: District
+    max_age_days: int
+    item: CatalogueItem
+    available_series: list[Literal["observed_median"]]
+
+
 class ItemContext(Context):
     item: Item
     district: District

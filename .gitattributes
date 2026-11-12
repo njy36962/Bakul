@@ -9,6 +9,10 @@ uv.lock text eol=lf
 .gitattributes text eol=lf
 .gitignore text eol=lf
 .python-version text eol=lf
+.node-version text eol=lf
+*.ts text eol=lf
+*.svelte text eol=lf
+*.css text eol=lf
 
 # Preserve the configuration bytes used to identify price releases.
 configs/pilot.yaml -text

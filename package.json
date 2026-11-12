@@ -1,0 +1,13 @@
+{
+  "name": "bakul-workspace",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "engines": { "node": ">=24.11.1 <25" },
+  "scripts": {
+    "dev": "pnpm --filter @bakul/web dev",
+    "check": "pnpm --filter @bakul/web check",
+    "build": "pnpm --filter @bakul/web build",
+    "test": "pnpm --filter @bakul/web test",
+    "test:e2e": "pnpm --filter @bakul/web test:e2e"
+  }
+}

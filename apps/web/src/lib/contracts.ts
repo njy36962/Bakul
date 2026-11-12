@@ -1,0 +1,144 @@
+import { z } from 'zod';
+
+export const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((value) => {
+  const parsed = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}, 'Expected a real calendar date');
+
+const money = (places: number) => z.string()
+  .regex(new RegExp(`^\\d+(?:\\.\\d{1,${places}})?$`))
+  .refine((value) => Number.isFinite(Number(value)) && Number(value) > 0);
+
+const context = z.object({
+  release_id: z.uuid(), as_of: isoDate, rules_version: z.string().min(1),
+});
+
+export const itemSchema = z.object({
+  item_code: z.number().int().positive(), item: z.string().min(1), unit: z.string().min(1),
+  item_group: z.string(), item_category: z.string(),
+});
+export const districtSchema = z.object({
+  district_id: z.string().min(1), state: z.string().min(1), district: z.string().min(1),
+});
+
+const itemContext = context.extend({
+  item: itemSchema, district: districtSchema,
+  status: z.enum(['available', 'unavailable']), reason: z.string().nullable(),
+});
+
+export const storePriceSchema = z.object({
+  premise_code: z.number().int().positive(), premise: z.string().min(1),
+  address: z.string().nullable(), premise_type: z.string().nullable(),
+  price: money(2), observed_on: isoDate, age_days: z.number().int().min(0).max(3),
+});
+
+export const pricesSchema = itemContext.extend({
+  max_age_days: z.number().int().min(0).max(3), total: z.number().int().min(0),
+  limit: z.number().int().min(1).max(100), offset: z.number().int().min(0),
+  prices: z.array(storePriceSchema),
+}).superRefine((value, ctx) => {
+  if (value.total < value.prices.length || (value.status === 'available') !== (value.total > 0)) {
+    ctx.addIssue({ code: 'custom', message: 'Inconsistent store coverage' });
+  }
+  for (const price of value.prices) {
+    const age = Math.round((Date.parse(value.as_of) - Date.parse(price.observed_on)) / 86_400_000);
+    if (age !== price.age_days || age < 0 || age > value.max_age_days) {
+      ctx.addIssue({ code: 'custom', message: 'Invalid observation freshness' });
+    }
+  }
+});
+
+export const historyPointSchema = z.object({
+  date: isoDate, median_price: money(3).nullable(), premise_count: z.number().int().min(0),
+}).refine((point) => (point.median_price === null) === (point.premise_count === 0),
+  'Missing prices must have zero contributing premises');
+
+export const historySchema = itemContext.extend({
+  series_kind: z.literal('observed_median'), start: isoDate, end: isoDate,
+  observed_days: z.number().int().min(0), missing_days: z.number().int().min(0),
+  points: z.array(historyPointSchema),
+}).superRefine((value, ctx) => {
+  const expected = Math.round((Date.parse(value.end) - Date.parse(value.start)) / 86_400_000) + 1;
+  const observed = value.points.filter((point) => point.median_price !== null).length;
+  if (expected < 1 || value.points.length !== expected || value.observed_days !== observed ||
+      value.missing_days !== expected - observed) {
+    ctx.addIssue({ code: 'custom', message: 'Inconsistent history coverage' });
+  }
+  value.points.forEach((point, index) => {
+    if (Date.parse(point.date) !== Date.parse(value.start) + index * 86_400_000) {
+      ctx.addIssue({ code: 'custom', message: 'History must preserve every calendar day in order' });
+    }
+  });
+});
+
+export const dataStatusSchema = context.extend({
+  status: z.enum(['available', 'stale']), min_observed_on: isoDate, max_observed_on: isoDate,
+  source_age_days: z.number().int().min(0), max_age_days: z.number().int().min(0).max(3),
+  published_at: z.string(), row_count: z.number().int().positive(),
+  pilot_quarantined: z.number().int().min(0), unresolved_item_rows: z.number().int().min(0),
+  forecast_enabled: z.literal(false), districts: z.array(districtSchema).min(1),
+});
+
+export type Item = z.infer<typeof itemSchema>;
+export type District = z.infer<typeof districtSchema>;
+export type StorePrice = z.infer<typeof storePriceSchema>;
+export type Prices = z.infer<typeof pricesSchema>;
+export type History = z.infer<typeof historySchema>;
+export type HistoryPoint = z.infer<typeof historyPointSchema>;
+export type DataStatus = z.infer<typeof dataStatusSchema>;
+
+export type ItemScreenData = {
+  catalogueUrl?: string;
+  releaseId?: string | null;
+  itemCode: number;
+  districtId: string;
+  districts: District[];
+  days: 7 | 30;
+  asOf: string;
+  today: string;
+  status: DataStatus | null;
+  prices: Prices | null;
+  history: History | null;
+  problems: { status: string | null; prices: string | null; history: string | null };
+  invalidQuery: string | null;
+};
+
+export const locationsSchema = context.extend({
+  states: z.array(z.string()), districts: z.array(districtSchema).min(1),
+});
+export const catalogueItemSchema = itemSchema.extend({
+  lowest_price: money(2).nullable(), fresh_premise_count: z.number().int().nonnegative(),
+  last_observed_on: isoDate.nullable(), status: z.enum(['available', 'unavailable']),
+}).refine((item) => (item.fresh_premise_count > 0) === (item.lowest_price !== null) &&
+  (item.status === 'available') === (item.fresh_premise_count > 0), 'Inconsistent item availability');
+export const catalogueSchema = context.extend({
+  district: districtSchema, max_age_days: z.number().int().min(0).max(3),
+  q: z.string().max(120), category: z.string().nullable(),
+  total: z.number().int().nonnegative(), limit: z.number().int().min(1).max(100),
+  next_cursor: z.string().max(1024).nullable(),
+  categories: z.array(z.object({ category: z.string(), total: z.number().int().nonnegative() })),
+  items: z.array(catalogueItemSchema),
+}).superRefine((value, ctx) => {
+  const codes = value.items.map((item) => item.item_code);
+  if (value.items.length > value.limit || value.items.length > value.total ||
+      codes.some((code, index) => index > 0 && code <= codes[index - 1])) {
+    ctx.addIssue({ code: 'custom', message: 'Inconsistent catalogue pagination' });
+  }
+  for (const item of value.items) {
+    const age = item.last_observed_on === null ? null :
+      Math.round((Date.parse(value.as_of) - Date.parse(item.last_observed_on)) / 86_400_000);
+    if ((age !== null && age < 0) ||
+        (item.status === 'available' && (age === null || age > value.max_age_days))) {
+      ctx.addIssue({ code: 'custom', message: 'Invalid catalogue freshness' });
+    }
+  }
+});
+export type Locations = z.infer<typeof locationsSchema>;
+export type CatalogueItem = z.infer<typeof catalogueItemSchema>;
+export type Catalogue = z.infer<typeof catalogueSchema>;
+export type CatalogueScreenData = {
+  districtId: string; asOf: string; today: string; q: string; category: string;
+  cursor: string | null; status: DataStatus | null; locations: Locations | null;
+  catalogue: Catalogue | null; problem: string | null; invalidQuery: string | null;
+  backUrl: string | null;
+};

@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import base64
+import hashlib
+import json
 from datetime import date, timedelta
 
 from bakul_core.config import Settings, malaysia_today
@@ -42,6 +45,145 @@ class PriceService:
             "release_id": release["id"],
             "as_of": as_of,
             "rules_version": release["rules_version"],
+        }
+
+    def locations(self, *, state=None, release_id=None):
+        release = self.release(release_id)
+        districts = self.repository.district_list(release["id"])
+        return {
+            **self.common(release, self.current_day),
+            "states": sorted({d["state"] for d in districts}),
+            "districts": [dict(d) for d in districts if state is None or d["state"] == state],
+        }
+
+    def catalogue(
+        self,
+        district_id,
+        *,
+        q="",
+        category=None,
+        as_of=None,
+        limit=25,
+        cursor=None,
+        release_id=None,
+    ):
+        release = self.release(release_id)
+        district = self.repository.district(release["id"], district_id)
+        if district is None:
+            raise ReadError("unknown_district", "Unknown pilot district", 404)
+        as_of = as_of or self.current_day
+        if as_of > self.current_day:
+            raise ReadError(
+                "future_comparison_date", "Comparison date cannot be in the future", 422
+            )
+        q = q.strip().lower()
+        category = category.strip() if category else None
+        # Bind pagination to the exact filters, date and immutable data release.
+        binding = hashlib.sha256(
+            json.dumps(
+                [str(release["id"]), as_of.isoformat(), district_id, q, category],
+                ensure_ascii=False,
+                separators=(",", ":"),
+            ).encode()
+        ).hexdigest()
+        after = 0
+        if cursor:
+            try:
+                decoded = json.loads(
+                    base64.b64decode(
+                        cursor + "=" * (-len(cursor) % 4),
+                        altchars=b"-_",
+                        validate=True,
+                    )
+                )
+                if (
+                    set(decoded) != {"v", "binding", "after"}
+                    or decoded["v"] != 1
+                    or decoded["binding"] != binding
+                    or type(decoded["after"]) is not int
+                    or not 0 < decoded["after"] <= 2**63 - 1
+                ):
+                    raise ValueError
+                after = decoded["after"]
+            except (ValueError, TypeError, KeyError):
+                raise ReadError(
+                    "invalid_cursor",
+                    "Restart the search after changing its filters or release",
+                    422,
+                ) from None
+        rows, total, categories = self.repository.catalogue(
+            release["id"],
+            district_id,
+            as_of,
+            self.settings.freshness_days,
+            q,
+            category,
+            after,
+            limit,
+        )
+        next_cursor = None
+        if len(rows) > limit:
+            next_cursor = (
+                base64.urlsafe_b64encode(
+                    json.dumps(
+                        {
+                            "v": 1,
+                            "binding": binding,
+                            "after": rows[limit - 1]["item_code"],
+                        },
+                        separators=(",", ":"),
+                    ).encode()
+                )
+                .decode()
+                .rstrip("=")
+            )
+        return {
+            **self.common(release, as_of),
+            "district": dict(district),
+            "max_age_days": self.settings.freshness_days,
+            "q": q,
+            "category": category,
+            "total": total,
+            "limit": limit,
+            "next_cursor": next_cursor,
+            "categories": [dict(c) for c in categories],
+            "items": [
+                {
+                    **dict(row),
+                    "status": "available" if row["fresh_premise_count"] else "unavailable",
+                }
+                for row in rows[:limit]
+            ],
+        }
+
+    def item_details(self, item_code, district_id, *, as_of=None, release_id=None):
+        release, _, district = self.context(item_code, district_id, release_id)
+        as_of = as_of or self.current_day
+        if as_of > self.current_day:
+            raise ReadError(
+                "future_comparison_date", "Comparison date cannot be in the future", 422
+            )
+        rows, _, _ = self.repository.catalogue(
+            release["id"],
+            district_id,
+            as_of,
+            self.settings.freshness_days,
+            "",
+            None,
+            0,
+            1,
+            item_code=item_code,
+        )
+        row = rows[0]
+        return {
+            **self.common(release, as_of),
+            "district": dict(district),
+            "max_age_days": self.settings.freshness_days,
+            "item": {
+                **dict(row),
+                "status": "available" if row["fresh_premise_count"] else "unavailable",
+            },
+            "available_series": ["observed_median"],
         }
 
     def prices(
@@ -142,8 +284,8 @@ class PriceService:
             "missing_days": len(points) - len(records),
         }
 
-    def status(self):
-        release = self.release()
+    def status(self, release_id=None):
+        release = self.release(release_id)
         today = self.current_day
         manifest = release["manifest"]
         coverage_start = date.fromisoformat(

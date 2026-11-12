@@ -1,0 +1,21 @@
+{
+  "release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+  "as_of": "2026-11-12",
+  "rules_version": "pilot-prices-v1",
+  "states": [
+    "Johor",
+    "Perak"
+  ],
+  "districts": [
+    {
+      "district_id": "pilot-district-1",
+      "state": "Johor",
+      "district": "Johor Bahru"
+    },
+    {
+      "district_id": "pilot-district-2",
+      "state": "Perak",
+      "district": "Kinta"
+    }
+  ]
+}
