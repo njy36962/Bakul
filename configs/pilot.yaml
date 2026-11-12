@@ -1,0 +1,139 @@
+version: 1
+status: provisional_comparison_pilot
+audit_month: 2026-10
+decision_date: '2026-11-12'
+methodology: docs/DATA_COVERAGE_REPORT.md
+sources:
+  pricecatcher: 3e9927f4e558ff8ed35ee68c73e1c07041e3b4b853ce0354412e692c6ad904f3
+  lookup_item: b2d17377ac6b19bbc72020e472784e1401120f395f22a87fcd6bcc75ccede7b7
+  lookup_premise: fb01ad4f28d934f7e0f4b5d4ce59dd0d24961a4408e9a7c63e2176dcf6b9cd8c
+geography_ids: Project-managed IDs; state/district labels are exact lookup values.
+district_selection: Top two by candidate items, then stable store/item pairs, then
+  labels
+item_selection: Common candidates ranked by weakest-district stable premise count,
+  then item_code; best item per source category first, then fill to 25 in ranking
+  order
+rules:
+  freshness_max_age_calendar_days_inclusive: 3
+  minimum_comparable_premises: 3
+  minimum_source_day_store_coverage: 0.8
+  minimum_source_days_with_three_same_day_premises: 0.8
+  calendar_coverage_required_for_forecast_panel: 0.8
+  forecast_panel_history_days: 90
+  forecast_enabled: false
+  flagged_positive_price_action: Require review before publishing rankings
+  unknown_identity_action: quarantine
+  conflicting_key_action: quarantine_entire_key
+limitations:
+- One source month only; no historical forecast eligibility established.
+- 9 missing national calendar dates; do not fill gaps.
+- Selection uses this entire snapshot and is descriptive; not a backtest panel.
+- Price flags need review; no production publication is authorized by this config.
+districts:
+- id: pilot-district-1
+  state: Johor
+  district: Johor Bahru
+- id: pilot-district-2
+  state: Perak
+  district: Kinta
+items:
+- item_code: 1
+  item: AYAM BERSIH - STANDARD
+  unit: 1kg
+  item_category: AYAM
+- item_code: 47
+  item: IKAN CENCARU (ANTARA 4 HINGGA 6 EKOR SEKILOGRAM)
+  unit: 1kg
+  item_category: BAHAN LAUT
+- item_code: 88
+  item: IKAN KELI (ANTARA 2 HINGGA 5 EKOR SEKILOGRAM)
+  unit: 1kg
+  item_category: IKAN DARAT
+- item_code: 92
+  item: CILI HIJAU
+  unit: 1kg
+  item_category: SAYUR-SAYURAN
+- item_code: 94
+  item: CILI MERAH - MINYAK
+  unit: 1kg
+  item_category: SAYUR-SAYURAN
+- item_code: 95
+  item: HALIA BASAH (TUA)
+  unit: 1kg
+  item_category: SAYUR-SAYURAN
+- item_code: 96
+  item: KACANG BENDI
+  unit: 1kg
+  item_category: SAYUR-SAYURAN
+- item_code: 97
+  item: KACANG BUNCIS
+  unit: 1kg
+  item_category: SAYUR-SAYURAN
+- item_code: 108
+  item: KUNYIT HIDUP
+  unit: 1kg
+  item_category: SAYUR-SAYURAN
+- item_code: 109
+  item: LOBAK MERAH
+  unit: 1kg
+  item_category: SAYUR-SAYURAN
+- item_code: 113
+  item: TIMUN
+  unit: 1kg
+  item_category: SAYUR-SAYURAN
+- item_code: 114
+  item: TOMATO
+  unit: 1kg
+  item_category: SAYUR-SAYURAN
+- item_code: 129
+  item: BAWANG BESAR KUNING/HOLLAND
+  unit: 1kg
+  item_category: BAWANG
+- item_code: 1110
+  item: TELUR AYAM GRED B
+  unit: 30 biji
+  item_category: TELUR
+- item_code: 1131
+  item: UBI KENTANG IMPORT (CHINA)
+  unit: 1kg
+  item_category: UBI KENTANG
+- item_code: 1132
+  item: LIMAU NIPIS
+  unit: 1kg
+  item_category: BUAH-BUAHAN
+- item_code: 1458
+  item: KUBIS BULAT IMPORT (BEIJING)
+  unit: 1kg
+  item_category: SAYUR-SAYURAN
+- item_code: 1481
+  item: KUBIS BUNGA (CAULIFLOWER)
+  unit: 1kg
+  item_category: SAYUR-SAYURAN
+- item_code: 1555
+  item: UDANG PUTIH/VANNAMEI (TERNAK) (ANTARA 41 HINGGA 60 EKOR SEKILOGRAM)
+  unit: 1kg
+  item_category: BAHAN LAUT
+- item_code: 1558
+  item: SAWI HIJAU
+  unit: 1kg
+  item_category: SAYUR-SAYURAN
+- item_code: 1564
+  item: BAWANG PUTIH IMPORT (CHINA)
+  unit: 1kg
+  item_category: BAWANG
+- item_code: 1819
+  item: LENGKUAS
+  unit: 1kg
+  item_category: SAYUR-SAYURAN
+- item_code: 1928
+  item: LIMAU KASTURI
+  unit: 1kg
+  item_category: BUAH-BUAHAN
+- item_code: 2047
+  item: IKAN TONGKOL/AYA/KAYU HITAM/PUTIH (ANTARA 1 HINGGA 2 EKOR SEKILOGRAM)
+  unit: 1kg
+  item_category: BAHAN LAUT
+- item_code: 2087
+  item: LOBAK PUTIH (1KG)
+  unit: 1kg
+  item_category: SAYUR-SAYURAN
