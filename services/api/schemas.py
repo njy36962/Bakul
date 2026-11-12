@@ -1,0 +1,124 @@
+"""Public HTTP contract; Decimal money serializes as strings."""
+
+from datetime import date, datetime
+from decimal import Decimal
+from typing import Literal
+from uuid import UUID
+
+from pydantic import BaseModel, Field
+
+
+class Item(BaseModel):
+    item_code: int
+    item: str
+    unit: str
+    item_group: str
+    item_category: str
+
+
+class District(BaseModel):
+    district_id: str
+    state: str
+    district: str
+
+
+class Context(BaseModel):
+    release_id: UUID
+    as_of: date
+    rules_version: str
+
+
+class ItemContext(Context):
+    item: Item
+    district: District
+    status: Literal["available", "unavailable"]
+    reason: str | None
+
+
+class StorePrice(BaseModel):
+    premise_code: int
+    premise: str
+    address: str | None
+    premise_type: str | None
+    price: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
+    observed_on: date
+    age_days: int = Field(ge=0, le=3)
+
+
+class PricesResponse(ItemContext):
+    max_age_days: int
+    total: int
+    limit: int
+    offset: int
+    prices: list[StorePrice]
+
+
+class HistoryPoint(BaseModel):
+    date: date
+    median_price: Decimal | None = Field(default=None, gt=0, max_digits=14, decimal_places=3)
+    premise_count: int = Field(ge=0)
+
+
+class HistoryResponse(ItemContext):
+    series_kind: Literal["observed_median"]
+    start: date
+    end: date
+    observed_days: int
+    missing_days: int
+    points: list[HistoryPoint]
+
+
+class DailyCoverage(BaseModel):
+    date: date
+    items: int
+    observations: int
+
+
+class DistrictCoverage(District):
+    observed_days: int
+    missing_dates: list[date]
+    daily_coverage: list[DailyCoverage]
+
+
+class JobAttempt(BaseModel):
+    status: Literal["running", "succeeded", "failed"]
+    job_type: str
+    started_at: datetime
+    finished_at: datetime | None
+
+
+class Source(BaseModel):
+    dataset: str
+    month: str
+    sha256: str
+    retrieved_at_utc: datetime
+    url: str
+
+
+class StatusResponse(Context):
+    status: Literal["available", "stale"]
+    min_observed_on: date
+    max_observed_on: date
+    source_age_days: int
+    max_age_days: int
+    published_at: datetime
+    coverage_start: date
+    coverage_end: date
+    row_count: int
+    pilot_quarantined: int
+    unresolved_item_rows: int
+    missing_observation_dates: list[date]
+    forecast_enabled: Literal[False]
+    districts: list[DistrictCoverage]
+    last_successful_job_at: datetime | None
+    last_attempt: JobAttempt | None
+    sources: list[Source]
+
+
+class ErrorBody(BaseModel):
+    code: str
+    message: str
+
+
+class ErrorResponse(BaseModel):
+    error: ErrorBody

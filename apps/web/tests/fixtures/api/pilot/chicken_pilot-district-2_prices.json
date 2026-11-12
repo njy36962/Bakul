@@ -1,0 +1,205 @@
+{
+  "release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+  "as_of": "2026-11-12",
+  "rules_version": "pilot-prices-v1",
+  "item": {
+    "item_code": 1,
+    "item": "AYAM BERSIH - STANDARD",
+    "unit": "1kg",
+    "item_group": "BARANGAN SEGAR",
+    "item_category": "AYAM"
+  },
+  "district": {
+    "district_id": "pilot-district-2",
+    "state": "Perak",
+    "district": "Kinta"
+  },
+  "status": "available",
+  "reason": null,
+  "max_age_days": 3,
+  "total": 20,
+  "limit": 100,
+  "offset": 0,
+  "prices": [
+    {
+      "premise_code": 6039,
+      "premise": "LOTUSS STORE STATION 18",
+      "address": "TESCO STATION 18NO 1,MEDAN STESEN 19/9, STATION 18,31650 PENGKALAN, IPOHPERAK DARUL RIDZUAN",
+      "premise_type": "Hypermarket",
+      "price": "6.59",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 12352,
+      "premise": "LOTUSS STORE BERCHAM",
+      "address": "NO. 2, LALUAN TASEK TIMUR 6,TAMAN TASEKINDRA,OFF JALAN KG BERCHAM, 34100 IPOH, PERAK.",
+      "premise_type": "Hypermarket",
+      "price": "6.59",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 15903,
+      "premise": "MYDIN MERU RAYA",
+      "address": "PT 229142, JALAN MERU BESTARI B2,BANDAR MERU RAYA,30020 IPOH PERAK.",
+      "premise_type": "Hypermarket",
+      "price": "7.39",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 17036,
+      "premise": "ECONSAVE KLEBANG",
+      "address": "NO, 6 LENGKOK KLEBANG PUTRA,PUSAT PERDAGANGAN KLEBANG,CHEMOR",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.39",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 20705,
+      "premise": "MYDIN RTC GOPENG",
+      "address": "Kampung Kepayang,Gopeng,",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.39",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 18095,
+      "premise": "AEON BIG FALIM",
+      "address": "NO 1, HALA FALIM 1,TAMAN MAS JAYA FALIM,30200 IPOH, PERAK",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.59",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 18094,
+      "premise": "ECONSAVE AMPANG",
+      "address": "NO. 2, JALAN PERNIAGAAN AMPANG 4,PUSAT PERNIAGAAN AMPANG,31350 IPOH, PERAK",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.69",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 20704,
+      "premise": "ECONSAVE BOTANI VILLAGE",
+      "address": "A-1, Medan Botani (Pusat Komersial Botani Village,Medan Botani 1A,Bandar Seri Botani",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.69",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 21361,
+      "premise": "ECONSAVE JELAPANG",
+      "address": "NO 2, JALAN JELAPANG 1,,JELAPANG,",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.69",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 10975,
+      "premise": "TF VALUE MART BATU GAJAH",
+      "address": "PLOT 1, JALAN BHARU 1,BANDAR BARU,BATU GAJAH,",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.90",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 20703,
+      "premise": "TF VALUE MART TAMBUN",
+      "address": "No.2 Jalan, Persiaran Sci 2/2,Sunway City,",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.90",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 20957,
+      "premise": "SEGI FRESH KLEBANG",
+      "address": "NO 65-G, 67-G, 69-G, 71-G & 73G,LENGKOK KLEBANG PUTRA,PUASAT PERDAGANGAN PUTRA",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.90",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 17636,
+      "premise": "BILLION JELAPANG",
+      "address": "NO 2, JALAN PUSAT PERNIAGAAN SILIBIN 2,PUSAT PERNIAGAAN SILIBIN,JALAN JELAPANG, 30100 IPOH PERAK",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.99",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 21357,
+      "premise": "SEGI FRESH AMPANG",
+      "address": "NO 5-G, 7-G, 9-G & 11-G, JALAN PERNIAGAAN AMPANG 4,,PUSAT PERNIAGAAN AMPANG,",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "8.00",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 14807,
+      "premise": "AEON KINTA CITY",
+      "address": "JUSCO IPOH,NO.2 JALAN TEH LEAN SWEE,TAMAN IPOH SELATAN, 31400 IPOH PERAK",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "8.50",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 2775,
+      "premise": "PASAR GUNUNG RAPAT",
+      "address": "LORONG GUNUNG RAPAT 5,TAMAN RAPAT SETIA, 31350, IPOH PERAK,",
+      "premise_type": "Pasar Basah ",
+      "price": "9.60",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 434,
+      "premise": "PASAR BATU GAJAH",
+      "address": "BATU GAJAH,30200 BATU GAJAH, PERAK,",
+      "premise_type": "Pasar Basah ",
+      "price": "10.80",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 2,
+      "premise": "PASAR BESAR IPOH",
+      "address": "JALAN LAKSAMANA,TAMAN JUBILEE,30300 IPOH, PERAK",
+      "premise_type": "Pasar Basah ",
+      "price": "11.00",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 431,
+      "premise": "PASAR TANJUNG RAMBUTAN",
+      "address": "JALAN MAJLIS,SOUTH WARD,31250 TANJUNG RAMBUTAN, PERAK",
+      "premise_type": "Pasar Basah ",
+      "price": "11.00",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 433,
+      "premise": "PASAR GOPENG",
+      "address": "PEKAN GOPENG,31600, GOPENG PERAK,",
+      "premise_type": "Pasar Basah ",
+      "price": "11.00",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    }
+  ]
+}

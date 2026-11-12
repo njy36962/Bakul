@@ -1,0 +1,417 @@
+{
+  "release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+  "as_of": "2026-11-12",
+  "rules_version": "pilot-prices-v1",
+  "status": "available",
+  "min_observed_on": "2026-10-10",
+  "max_observed_on": "2026-11-11",
+  "source_age_days": 1,
+  "max_age_days": 3,
+  "published_at": "2026-11-12T17:22:17.269669+08:00",
+  "coverage_start": "2026-10-01",
+  "coverage_end": "2026-11-11",
+  "row_count": 45983,
+  "pilot_quarantined": 94,
+  "unresolved_item_rows": 32887,
+  "missing_observation_dates": [
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-03",
+    "2026-10-04",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-11-08",
+    "2026-11-09"
+  ],
+  "forecast_enabled": false,
+  "districts": [
+    {
+      "district_id": "pilot-district-1",
+      "state": "Johor",
+      "district": "Johor Bahru",
+      "observed_days": 31,
+      "missing_dates": [
+        "2026-10-01",
+        "2026-10-02",
+        "2026-10-03",
+        "2026-10-04",
+        "2026-10-05",
+        "2026-10-06",
+        "2026-10-07",
+        "2026-10-08",
+        "2026-10-09",
+        "2026-11-08",
+        "2026-11-09"
+      ],
+      "daily_coverage": [
+        {
+          "date": "2026-10-10",
+          "items": 25,
+          "observations": 949
+        },
+        {
+          "date": "2026-10-11",
+          "items": 25,
+          "observations": 948
+        },
+        {
+          "date": "2026-10-12",
+          "items": 25,
+          "observations": 1249
+        },
+        {
+          "date": "2026-10-13",
+          "items": 25,
+          "observations": 916
+        },
+        {
+          "date": "2026-10-14",
+          "items": 25,
+          "observations": 941
+        },
+        {
+          "date": "2026-10-15",
+          "items": 25,
+          "observations": 943
+        },
+        {
+          "date": "2026-10-16",
+          "items": 25,
+          "observations": 953
+        },
+        {
+          "date": "2026-10-17",
+          "items": 25,
+          "observations": 948
+        },
+        {
+          "date": "2026-10-18",
+          "items": 25,
+          "observations": 952
+        },
+        {
+          "date": "2026-10-19",
+          "items": 25,
+          "observations": 1266
+        },
+        {
+          "date": "2026-10-20",
+          "items": 25,
+          "observations": 939
+        },
+        {
+          "date": "2026-10-21",
+          "items": 25,
+          "observations": 946
+        },
+        {
+          "date": "2026-10-22",
+          "items": 25,
+          "observations": 952
+        },
+        {
+          "date": "2026-10-23",
+          "items": 25,
+          "observations": 949
+        },
+        {
+          "date": "2026-10-24",
+          "items": 25,
+          "observations": 959
+        },
+        {
+          "date": "2026-10-25",
+          "items": 25,
+          "observations": 958
+        },
+        {
+          "date": "2026-10-26",
+          "items": 25,
+          "observations": 1274
+        },
+        {
+          "date": "2026-10-27",
+          "items": 25,
+          "observations": 924
+        },
+        {
+          "date": "2026-10-28",
+          "items": 25,
+          "observations": 953
+        },
+        {
+          "date": "2026-10-29",
+          "items": 25,
+          "observations": 957
+        },
+        {
+          "date": "2026-10-30",
+          "items": 25,
+          "observations": 963
+        },
+        {
+          "date": "2026-10-31",
+          "items": 25,
+          "observations": 953
+        },
+        {
+          "date": "2026-11-01",
+          "items": 25,
+          "observations": 972
+        },
+        {
+          "date": "2026-11-02",
+          "items": 25,
+          "observations": 1252
+        },
+        {
+          "date": "2026-11-03",
+          "items": 25,
+          "observations": 959
+        },
+        {
+          "date": "2026-11-04",
+          "items": 25,
+          "observations": 950
+        },
+        {
+          "date": "2026-11-05",
+          "items": 25,
+          "observations": 1419
+        },
+        {
+          "date": "2026-11-06",
+          "items": 25,
+          "observations": 939
+        },
+        {
+          "date": "2026-11-07",
+          "items": 25,
+          "observations": 937
+        },
+        {
+          "date": "2026-11-10",
+          "items": 25,
+          "observations": 896
+        },
+        {
+          "date": "2026-11-11",
+          "items": 25,
+          "observations": 919
+        }
+      ]
+    },
+    {
+      "district_id": "pilot-district-2",
+      "state": "Perak",
+      "district": "Kinta",
+      "observed_days": 30,
+      "missing_dates": [
+        "2026-10-01",
+        "2026-10-02",
+        "2026-10-03",
+        "2026-10-04",
+        "2026-10-05",
+        "2026-10-06",
+        "2026-10-07",
+        "2026-10-08",
+        "2026-10-09",
+        "2026-11-06",
+        "2026-11-08",
+        "2026-11-09"
+      ],
+      "daily_coverage": [
+        {
+          "date": "2026-10-10",
+          "items": 25,
+          "observations": 467
+        },
+        {
+          "date": "2026-10-11",
+          "items": 25,
+          "observations": 472
+        },
+        {
+          "date": "2026-10-12",
+          "items": 25,
+          "observations": 632
+        },
+        {
+          "date": "2026-10-13",
+          "items": 25,
+          "observations": 472
+        },
+        {
+          "date": "2026-10-14",
+          "items": 25,
+          "observations": 474
+        },
+        {
+          "date": "2026-10-15",
+          "items": 25,
+          "observations": 474
+        },
+        {
+          "date": "2026-10-16",
+          "items": 25,
+          "observations": 474
+        },
+        {
+          "date": "2026-10-17",
+          "items": 25,
+          "observations": 476
+        },
+        {
+          "date": "2026-10-18",
+          "items": 25,
+          "observations": 479
+        },
+        {
+          "date": "2026-10-19",
+          "items": 25,
+          "observations": 639
+        },
+        {
+          "date": "2026-10-20",
+          "items": 25,
+          "observations": 469
+        },
+        {
+          "date": "2026-10-21",
+          "items": 25,
+          "observations": 474
+        },
+        {
+          "date": "2026-10-22",
+          "items": 25,
+          "observations": 471
+        },
+        {
+          "date": "2026-10-23",
+          "items": 25,
+          "observations": 474
+        },
+        {
+          "date": "2026-10-24",
+          "items": 25,
+          "observations": 476
+        },
+        {
+          "date": "2026-10-25",
+          "items": 25,
+          "observations": 472
+        },
+        {
+          "date": "2026-10-26",
+          "items": 25,
+          "observations": 631
+        },
+        {
+          "date": "2026-10-27",
+          "items": 25,
+          "observations": 476
+        },
+        {
+          "date": "2026-10-28",
+          "items": 25,
+          "observations": 477
+        },
+        {
+          "date": "2026-10-29",
+          "items": 25,
+          "observations": 471
+        },
+        {
+          "date": "2026-10-30",
+          "items": 25,
+          "observations": 475
+        },
+        {
+          "date": "2026-10-31",
+          "items": 25,
+          "observations": 475
+        },
+        {
+          "date": "2026-11-01",
+          "items": 25,
+          "observations": 472
+        },
+        {
+          "date": "2026-11-02",
+          "items": 25,
+          "observations": 620
+        },
+        {
+          "date": "2026-11-03",
+          "items": 25,
+          "observations": 471
+        },
+        {
+          "date": "2026-11-04",
+          "items": 25,
+          "observations": 475
+        },
+        {
+          "date": "2026-11-05",
+          "items": 25,
+          "observations": 617
+        },
+        {
+          "date": "2026-11-07",
+          "items": 25,
+          "observations": 474
+        },
+        {
+          "date": "2026-11-10",
+          "items": 25,
+          "observations": 459
+        },
+        {
+          "date": "2026-11-11",
+          "items": 25,
+          "observations": 460
+        }
+      ]
+    }
+  ],
+  "last_successful_job_at": "2026-11-12T17:25:11.614662+08:00",
+  "last_attempt": {
+    "status": "succeeded",
+    "job_type": "publish",
+    "started_at": "2026-11-12T17:25:11.497483+08:00",
+    "finished_at": "2026-11-12T17:25:11.614662+08:00"
+  },
+  "sources": [
+    {
+      "dataset": "pricecatcher",
+      "month": "2026-10",
+      "sha256": "3e9927f4e558ff8ed35ee68c73e1c07041e3b4b853ce0354412e692c6ad904f3",
+      "retrieved_at_utc": "2026-11-12T08:49:32.708306Z",
+      "url": "https://storage.data.gov.my/pricecatcher/pricecatcher_2026-10.parquet"
+    },
+    {
+      "dataset": "pricecatcher",
+      "month": "2026-11",
+      "sha256": "c337341ac5d1c63cb816ef554c67477bb486f270f391dcf01278c83ad904ee63",
+      "retrieved_at_utc": "2026-11-12T09:03:39.344767Z",
+      "url": "https://storage.data.gov.my/pricecatcher/pricecatcher_2026-11.parquet"
+    },
+    {
+      "dataset": "lookup_item",
+      "month": "2026-11",
+      "sha256": "b2d17377ac6b19bbc72020e472784e1401120f395f22a87fcd6bcc75ccede7b7",
+      "retrieved_at_utc": "2026-11-12T09:03:39.471895Z",
+      "url": "https://storage.data.gov.my/pricecatcher/lookup_item.parquet"
+    },
+    {
+      "dataset": "lookup_premise",
+      "month": "2026-11",
+      "sha256": "fb01ad4f28d934f7e0f4b5d4ce59dd0d24961a4408e9a7c63e2176dcf6b9cd8c",
+      "retrieved_at_utc": "2026-11-12T09:03:39.628987Z",
+      "url": "https://storage.data.gov.my/pricecatcher/lookup_premise.parquet"
+    }
+  ]
+}

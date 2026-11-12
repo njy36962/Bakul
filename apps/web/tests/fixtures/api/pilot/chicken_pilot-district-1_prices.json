@@ -1,0 +1,376 @@
+{
+  "release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+  "as_of": "2026-11-12",
+  "rules_version": "pilot-prices-v1",
+  "item": {
+    "item_code": 1,
+    "item": "AYAM BERSIH - STANDARD",
+    "unit": "1kg",
+    "item_group": "BARANGAN SEGAR",
+    "item_category": "AYAM"
+  },
+  "district": {
+    "district_id": "pilot-district-1",
+    "state": "Johor",
+    "district": "Johor Bahru"
+  },
+  "status": "available",
+  "reason": null,
+  "max_age_days": 3,
+  "total": 39,
+  "limit": 100,
+  "offset": 0,
+  "prices": [
+    {
+      "premise_code": 21843,
+      "premise": "ECONSAVE PERMAS JAYA",
+      "address": "LOT 385, 2112 & 2114, JALAN PERMAS UTARA 1,BANDAR PERMAS JAYA,MASAI",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "6.79",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 591,
+      "premise": "LOTUS`S SERI ALAM",
+      "address": "111515,JALAN SERI ALAM,BANDAR BARU SERI ALAM,",
+      "premise_type": "Hypermarket",
+      "price": "6.85",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 22124,
+      "premise": "HWA THAI SUPERMART THE COMMUNE",
+      "address": "The Commune, No. 291 Jalan Kiambang 10,Pusat Komersial Indah,Bandar Indahpura, Kulai",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.09",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 22187,
+      "premise": "HWA THAI SUPERMART LARKIN JUNCTION",
+      "address": "UNIT NO.1-01, LEVEL 1, LARKIN MUTIARA,JALAN LARKIN PERDANA 2, LARKIN PERDANA,",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.09",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 11669,
+      "premise": "LOTUS`S DESA TEBRAU",
+      "address": "NO. 1,TAMAN DESA TEBRAU,81100 JOHOR BHARU",
+      "premise_type": "Hypermarket",
+      "price": "7.29",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 18063,
+      "premise": "MYDIN HYPERMARKET MUTIARA RINI",
+      "address": "NO 7, PERSIARAN JAYA 1,TAMAN MUTIARA RINI,81300 SKUDAI, JOHOR.",
+      "premise_type": "Hypermarket",
+      "price": "7.29",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 21840,
+      "premise": "LOTUS'S PLENTONG",
+      "address": "LOT 34, JALAN MASAI,BATU 10, MASAI,",
+      "premise_type": "Hypermarket",
+      "price": "7.29",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 864,
+      "premise": "GIANT HYPERMARKET PLENTONG",
+      "address": "NO.3 JALAN MASAI LAMA,MUKIM PLENTONG,81750 MASAI JOHOR",
+      "premise_type": "Hypermarket",
+      "price": "7.39",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 2028,
+      "premise": "GIANT HYPERMARKET TAMPOI",
+      "address": "LOT 54, JALAN SKUDAI,JALAN SKUDAI,81200 TAMPOI, JOHOR.",
+      "premise_type": "Hypermarket",
+      "price": "7.39",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 2158,
+      "premise": "GIANT HYPERMARKET LEISURE MALL",
+      "address": "LOT 1.01 & B1.01, PELANGI LEISURE MALL,JALAN SERAMPANG, TAMAN PELANGI,80400 JOHOR",
+      "premise_type": "Hypermarket",
+      "price": "7.39",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 17100,
+      "premise": "MYDIN WHOLESALE HYPERMARKET KULAI UTAMA",
+      "address": "LOT 1.18A KULAI HYPERMARKET,JALAN ANGGERIK 8, TAMAN KULAI UTAMA,81000 KULAI, JOHOR DARUL TAKZIM.",
+      "premise_type": "Hypermarket",
+      "price": "7.39",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 20786,
+      "premise": "MYDIN HYPERMARKET TAMAN RINTING",
+      "address": "PTD 92368, JALAN RINTING,TAMAN RINTING, MASAI,",
+      "premise_type": "Hypermarket",
+      "price": "7.39",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 20914,
+      "premise": "HERO MARKET ANGSANA MALL",
+      "address": "1-12 ARAS 1,ANGSANA JOHOR BAHRU MALL,JALAN SKUDAI, PUSAT BANDAR TAMPOI",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.39",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 21854,
+      "premise": "GIANT HYPERMARKET SOUTHERN CITY",
+      "address": "NO. 3, JALAN SURIA 19,TAMAN SURIA,",
+      "premise_type": "Hypermarket",
+      "price": "7.39",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 20912,
+      "premise": "TARGET SUPERMARKET MASAI",
+      "address": "LS1, U SENTRAL MASAI, PTD 163160,JALAN SERANGKAI 1,TAMAN BUKIT DAHLIA",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.49",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 21862,
+      "premise": "TARGET SUPERMARKET IOI MALL",
+      "address": "LOT G-06, GROUND FLOOR, IOI MALL,LEBUH PUTRA UTARA,BANDAR PUTRA, KULAI",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.49",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 12742,
+      "premise": "ECONSAVE TAMAN DESA CEMERLANG",
+      "address": "PASARAYA ECONSAVE CASH & CARRY ( TAMAN DESA CEMERLANG ),LOT PTD 60190, TAMAN DESA CEMERLANG, MUKIM TEBRAU,81800 JOHOR BAHRU, JOHOR",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.69",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 17102,
+      "premise": "ECONSAVE SENAI",
+      "address": "ECONSAVE CASH & CARRY SDN BHD (SENAI),JALAN LAPANGAN TERBANG SULTAN ISMAIL,81400 SENAI, JOHOR",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.69",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 20860,
+      "premise": "ECONSAVE TAMAN TERATAI",
+      "address": "PTD 43282, JALAN ENAU 14,TAMAN TERATAI,",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.69",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 21894,
+      "premise": "ECONSAVE TAMAN DAYA",
+      "address": "LOT PTD 124006,TAMAN DAYA,",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.69",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 21896,
+      "premise": "WARDA MART BANDAR BARU UDA",
+      "address": "NO. 32 - 42, JALAN PADI EMAS 4/1,BANDAR BARU UDA,",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.69",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 17035,
+      "premise": "MASLEE LARKIN IDAMAN",
+      "address": "NO. 22, 24, 26, 28, 30 & 32,JALAN IDAMAN 2, TAMAN LARKIN IDAMAN, 80350 JOHOR BAHRU,80350 JOHOR BAHRU.",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.79",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 20788,
+      "premise": "MASLEE EXPRESS KEMPAS",
+      "address": "LG1,1,1-01-LG 25,25,25-01, 1 JALAN CENGKERIK 6,PUSAT PERDAGANGAN KEMPAS,",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.79",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 21823,
+      "premise": "MASLEE EXPRES B5 JOHOR STREET MARKET",
+      "address": "LOT CD 01, B5, JOHOR STREET MARKET,PUSAT BANDAR TAMPOI,",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.79",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 21831,
+      "premise": "MASLEE EXPRESS BANDAR BARU UDA",
+      "address": "NO. 2, 3 & 4, JALAN PADI MAHSURI 12,BANDAR BARU UDA,",
+      "premise_type": "Pasar Mini",
+      "price": "7.79",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 21852,
+      "premise": "MASLEE EXPRESS KAMPUNG AMAN",
+      "address": "NO. 10, JALAN KASAWARI 1,KAMPUNG AMAN LARKIN,",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.79",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 21895,
+      "premise": "MASLEE EXPRESS TAMAN DAYA",
+      "address": "NO. 1, JALAN DAYA 1,TAMAN DAYA,",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.79",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 21898,
+      "premise": "MASLEE EXPRESS TAMAN TERATAI",
+      "address": "NO. 49, 49A, 51, 51A, 53, 53A, 55, 55A, 57, 57A, 59, 59A, 61, 61A, 63, 63A, 65, 65A, JALAN ENAU 9,TAMAN TERATAI,SKUDAI",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.79",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 21899,
+      "premise": "MASLEE EXPRESS TAMAN PULAI UTAMA",
+      "address": "NO. 1, 1A, 3, 3A, 5, 5A, 7, 7A, 9, 11, 13 & 15, JALAN PULAI 21,TAMAN PULAI UTAMA,SKUDAI",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.79",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 21897,
+      "premise": "TF VALUE MART U-MALL PULAI UTAMA",
+      "address": "U-MALL, NO. 45, JALAN PULAI UTAMA,TAMAN PUL;AI UTAMA,",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.90",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 20918,
+      "premise": "HERO MARKET DESA TEBRAU",
+      "address": "G-02 LOT 3,JALAN HARMONIUM 24/1,TAMAN DESA TEBRAU",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "7.99",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 18144,
+      "premise": "NSK TRADE CITY (PANDAN) SDN BHD",
+      "address": "LOT 138, BATU 71/2,JLN KOTA TINGGI, PANDAN,81100 JOHOR BAHRU, JOHOR.",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "8.19",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 17101,
+      "premise": "AEON MALL KULAIJAYA",
+      "address": "PTD 106273 PERSIARAN INDAPURA UTAMA,BANDAR INDAHPURA,81000 KULAIJAYA, JOHOR",
+      "premise_type": "Pasar Raya / Supermarket",
+      "price": "8.50",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 17096,
+      "premise": "PASAR AWAM PERLING",
+      "address": "PASAR AWAM PERLING,531, PERSISIRAN PERLING 1,81200 TAMAN PERLING",
+      "premise_type": "Pasar Basah ",
+      "price": "9.50",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 1053,
+      "premise": "PASAR AWAM MASAI",
+      "address": "JALAN MASAI LAMA,KAMPUNG SEPAKAT,81750 MASAI, JOHOR.",
+      "premise_type": "Pasar Basah ",
+      "price": "10.00",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 2048,
+      "premise": "PASAR AWAM LARKIN",
+      "address": "KOMPLEKS PENGANGKUTAN AWAM,JALAN GARUDA, LARKIN,80350, JOHOR BAHRU, JOHOR",
+      "premise_type": "Pasar Basah ",
+      "price": "10.00",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 15524,
+      "premise": "PASAR AWAM KULAI",
+      "address": "PASAR AWAM KULAI,TAMAN KULAI,81000 KULAI JOHOR",
+      "premise_type": "Pasar Basah ",
+      "price": "10.50",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 12740,
+      "premise": "PASAR AWAM ULU TIRAM",
+      "address": "PASAR AWAM ULU TIRAM,TAMAN TIRAM BARU,81800 ULU TIRAM, JOHOR",
+      "premise_type": "Pasar Basah ",
+      "price": "11.00",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    },
+    {
+      "premise_code": 12745,
+      "premise": "PASAR AWAM TAMAN UNIVERSITI",
+      "address": "LOT PTD 55821 JALAN KEBANGSAAN 19,TAMAN UNIVERSITI,81300 SKUDAI, JOHOR",
+      "premise_type": "Pasar Basah ",
+      "price": "11.00",
+      "observed_on": "2026-11-11",
+      "age_days": 1
+    }
+  ]
+}

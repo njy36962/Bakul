@@ -1,0 +1,173 @@
+"""Read-only FastAPI transport; ingestion and publication are CLI-only processes."""
+
+import logging
+import time
+from contextlib import asynccontextmanager
+from datetime import date
+from typing import Annotated, Literal
+from uuid import UUID, uuid4
+
+from fastapi import Depends, FastAPI, Path, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
+
+from bakul_core.config import Settings, malaysia_today
+from bakul_core.database import make_engine
+from bakul_core.logging_config import configure_logging
+from bakul_core.price_service import PriceService, ReadError
+from bakul_core.repository import PriceRepository
+from services.api.schemas import ErrorResponse, HistoryResponse, PricesResponse, StatusResponse
+
+LOG = logging.getLogger("bakul.api")
+
+
+def get_service(request: Request):
+    engine = request.app.state.engine
+    with engine.connect().execution_options(isolation_level="REPEATABLE READ") as connection:
+        with connection.begin():
+            connection.execute(text("SET TRANSACTION READ ONLY"))
+            yield PriceService(
+                PriceRepository(connection), request.app.state.settings, request.app.state.today
+            )
+
+
+Service = Annotated[PriceService, Depends(get_service)]
+DistrictQuery = Annotated[str, Query(min_length=1, max_length=80, pattern=r"^[a-zA-Z0-9-]+$")]
+ItemCode = Annotated[int, Path(gt=0)]
+
+
+def create_app(settings=None, *, engine=None, today=malaysia_today):
+    configure_logging()
+    settings = settings or Settings()
+    owned_engine = engine is None
+    engine = engine or make_engine(settings.database_url)
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        yield
+        if owned_engine:
+            engine.dispose()
+
+    app = FastAPI(
+        title="Bakul price API",
+        version="0.1.0",
+        lifespan=lifespan,
+        description="Recorded exact-item prices from KPDN/DOSM via data.gov.my, CC BY 4.0. "
+        "Independent transformations; prices do not guarantee stock or live quotes.",
+    )
+    app.state.engine, app.state.settings, app.state.today = engine, settings, today
+
+    @app.middleware("http")
+    async def request_context(request, call_next):
+        request_id = str(uuid4())
+        started = time.perf_counter()
+        request.state.request_id = request_id
+        response = await call_next(request)
+        response.headers["X-Request-ID"] = request_id
+        LOG.info(
+            "http_request",
+            extra={
+                "request_id": request_id,
+                "method": request.method,
+                "path": request.url.path,
+                "status": response.status_code,
+                "duration_ms": round((time.perf_counter() - started) * 1000, 2),
+            },
+        )
+        return response
+
+    @app.exception_handler(ReadError)
+    async def domain_error(_request, error):
+        return JSONResponse(
+            status_code=error.status_code,
+            content={"error": {"code": error.code, "message": error.message}},
+        )
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(_request, error):
+        message = "; ".join(
+            ".".join(str(part) for part in issue["loc"]) + ": " + issue["msg"]
+            for issue in error.errors()
+        )
+        return JSONResponse(
+            status_code=422, content={"error": {"code": "validation_error", "message": message}}
+        )
+
+    @app.exception_handler(SQLAlchemyError)
+    async def database_error(request, _error):
+        LOG.exception("database_read_failed", extra={"request_id": request.state.request_id})
+        return JSONResponse(
+            status_code=503,
+            content={
+                "error": {
+                    "code": "database_unavailable",
+                    "message": "The price dataset is temporarily unavailable",
+                }
+            },
+        )
+
+    errors = {
+        404: {"model": ErrorResponse},
+        422: {"model": ErrorResponse},
+        503: {"model": ErrorResponse},
+    }
+
+    @app.get("/api/v1/data-status", response_model=StatusResponse, responses=errors)
+    def data_status(service: Service):
+        return service.status()
+
+    @app.get("/api/v1/items/{item_code}/history", response_model=HistoryResponse, responses=errors)
+    def item_history(
+        item_code: ItemCode,
+        district: DistrictQuery,
+        service: Service,
+        start: date | None = None,
+        end: date | None = None,
+        series_kind: Literal["observed_median"] = "observed_median",
+        release_id: UUID | None = None,
+    ):
+        return service.history(
+            item_code,
+            district,
+            start=start,
+            end=end,
+            series_kind=series_kind,
+            release_id=str(release_id) if release_id else None,
+        )
+
+    @app.get("/api/v1/items/{item_code}/prices", response_model=PricesResponse, responses=errors)
+    def item_prices(
+        item_code: ItemCode,
+        district: DistrictQuery,
+        service: Service,
+        as_of: date | None = None,
+        max_age_days: Annotated[int | None, Query(ge=0, le=3)] = None,
+        limit: Annotated[int, Query(ge=1, le=100)] = 25,
+        offset: Annotated[int, Query(ge=0, le=10000)] = 0,
+        release_id: UUID | None = None,
+    ):
+        return service.prices(
+            item_code,
+            district,
+            as_of=as_of,
+            max_age_days=max_age_days,
+            limit=limit,
+            offset=offset,
+            release_id=str(release_id) if release_id else None,
+        )
+
+    @app.get("/api/v1/health/live")
+    def live():
+        return {"status": "ok"}
+
+    @app.get("/api/v1/health/ready", responses=errors)
+    def ready(service: Service):
+        release = service.release()
+        return {"status": "ready", "release_id": release["id"]}
+
+    return app
+
+
+app = create_app()
