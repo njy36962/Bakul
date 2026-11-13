@@ -174,6 +174,24 @@ daily_summaries = Table(
 )
 
 
+media_assets = Table(
+    "media_assets",
+    metadata,
+    Column("id", UUID(as_uuid=False), primary_key=True),
+    Column("metadata", JSONB, nullable=False),
+)
+
+item_media = Table(
+    "item_media",
+    metadata,
+    Column("item_code", BigInteger, primary_key=True),
+    Column("expected_item", Text, nullable=False),
+    Column("expected_unit", String(100), nullable=False),
+    Column("asset_id", UUID(as_uuid=False), ForeignKey("media_assets.id"), nullable=False),
+    CheckConstraint("item_code > 0", name="positive_item_code"),
+)
+
+
 def make_engine(url: str):
     if not url.startswith("postgresql+psycopg://"):
         raise ValueError("Bakul serving requires PostgreSQL with the psycopg driver")

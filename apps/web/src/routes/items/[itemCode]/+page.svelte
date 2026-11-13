@@ -1,6 +1,7 @@
 <script lang="ts">
   import { navigating, page } from '$app/state';
   import BasketMark from '#lib/components/BasketMark.svelte';
+  import ItemPhoto from '#lib/components/ItemPhoto.svelte';
   import PriceHistory from '#lib/components/PriceHistory.svelte';
   import StorePrices from '#lib/components/StorePrices.svelte';
   import type { ItemScreenData } from '#lib/contracts.ts';
@@ -16,7 +17,8 @@
     category: page.url.searchParams.get('category') ?? undefined,
     release_id: data.releaseId ?? page.url.searchParams.get('release_id') ?? undefined,
   });
-  const retryUrl = $derived(itemUrl(data.itemCode, data.districtId, data.days, data.asOf, browseState));
+  const retryUrl = $derived(itemUrl(data.itemCode, data.districtId, data.days,
+    data.status ? data.asOf : page.url.searchParams.get('as_of') ?? '', browseState));
   const loading = $derived(navigating.to !== null);
 </script>
 
@@ -59,7 +61,8 @@
       <div class="notice freshness-notice" role="status"><strong>The source observations are older than three days.</strong><p>Latest recorded date: {formatDate(data.status.max_observed_on, true)}. Older values remain in history; unavailable prices do not enter current comparisons.</p></div>
     {/if}
 
-    <section class="product-overview" aria-labelledby="item-heading">
+    <section class={['product-overview', item && 'product-overview-with-photo']} aria-labelledby="item-heading">
+      {#if item}<div class="detail-item-photo"><ItemPhoto media={item.image} itemName={item.item} size="detail" /></div>{/if}
       <div class="product-copy">
         <div class="product-category"><span class="category-icon" aria-hidden="true">{#if data.itemCode === 1}<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M10.5 5.5C14 2 20.5 5 19.5 10C19 13 16.5 15.5 13.5 16L8 10.5C8.5 8.5 9 7 10.5 5.5Z" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 11.5L5.5 15C2 14 1.5 17.5 4 18C3.5 20.5 7 21 7.5 18L11.5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>{:else}<BasketMark size={25} />{/if}</span>Everyday essentials</div>
         <h1 id="item-heading">{title}</h1>

@@ -788,6 +788,16 @@
             "type": "string",
             "title": "Item Category"
           },
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ItemImage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "lowest_price": {
             "anyOf": [
               {
@@ -1190,6 +1200,31 @@
         ],
         "title": "HistoryResponse"
       },
+      "ImageVariant": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "width": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Width"
+          },
+          "height": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Height"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url",
+          "width",
+          "height"
+        ],
+        "title": "ImageVariant"
+      },
       "Item": {
         "properties": {
           "item_code": {
@@ -1211,6 +1246,16 @@
           "item_category": {
             "type": "string",
             "title": "Item Category"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ItemImage"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -1269,6 +1314,69 @@
           "available_series"
         ],
         "title": "ItemDetailsResponse"
+      },
+      "ItemImage": {
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Asset Id"
+          },
+          "kind": {
+            "type": "string",
+            "const": "illustrative_photo",
+            "title": "Kind"
+          },
+          "alt": {
+            "type": "string",
+            "title": "Alt"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "author": {
+            "type": "string",
+            "title": "Author"
+          },
+          "source_url": {
+            "type": "string",
+            "title": "Source Url"
+          },
+          "license_name": {
+            "type": "string",
+            "title": "License Name"
+          },
+          "license_url": {
+            "type": "string",
+            "title": "License Url"
+          },
+          "changes": {
+            "type": "string",
+            "title": "Changes"
+          },
+          "variants": {
+            "items": {
+              "$ref": "#/components/schemas/ImageVariant"
+            },
+            "type": "array",
+            "title": "Variants"
+          }
+        },
+        "type": "object",
+        "required": [
+          "asset_id",
+          "kind",
+          "alt",
+          "title",
+          "author",
+          "source_url",
+          "license_name",
+          "license_url",
+          "changes",
+          "variants"
+        ],
+        "title": "ItemImage"
       },
       "JobAttempt": {
         "properties": {

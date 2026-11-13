@@ -55,6 +55,29 @@ class Settings(BaseSettings):
     minimum_retained_fraction: float = Field(default=0.8, gt=0, le=1)
     max_history_days: int = Field(default=366, ge=1, le=3660)
     freshness_days: int = Field(default=3, ge=0, le=3)
+    media_base_url: str = "/media/"
+
+    @model_validator(mode="after")
+    def public_media_base_is_safe(self):
+        from urllib.parse import urlsplit
+
+        base = self.media_base_url
+        parsed = urlsplit(base)
+        if (
+            not base.endswith("/")
+            or parsed.query
+            or parsed.fragment
+            or parsed.username
+            or parsed.password
+            or "\\" in base
+            or ".." in parsed.path
+            or (parsed.scheme and (parsed.scheme != "https" or not parsed.netloc))
+            or (not parsed.scheme and (not base.startswith("/") or base.startswith("//")))
+        ):
+            raise ValueError(
+                "Media base must be a root-relative path or HTTPS origin/path ending in /"
+            )
+        return self
 
 
 def load_pilot(path: Path) -> Pilot:

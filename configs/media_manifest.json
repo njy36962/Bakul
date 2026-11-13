@@ -1,0 +1,1030 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "item_code": 1,
+      "expected_item": "AYAM BERSIH - STANDARD",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "A whole raw chicken; illustrative photo",
+        "title": "Whole uncooked chicken meat 20211127 175955",
+        "author": "Ibrahim Husain Meraj",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Whole_uncooked_chicken_meat_20211127_175955.jpg",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "ca43346da51ca8e2eef801a824904132bc78cdf8f13c84badf0e2f66a1a22f9d",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/1/ca43346da51ca8e2/160-aa09a8ec4f2e.webp",
+            "width": 160,
+            "height": 213,
+            "bytes": 4282,
+            "sha256": "aa09a8ec4f2e22be9e5fafcb2ddda690dd6b78cf89e87777134ab8f814293f94"
+          },
+          {
+            "object_key": "items/1/ca43346da51ca8e2/320-5570bf175c35.webp",
+            "width": 320,
+            "height": 427,
+            "bytes": 10824,
+            "sha256": "5570bf175c359074b33be0908ca1692a679968db51a6738dbff9a709edf19d28"
+          },
+          {
+            "object_key": "items/1/ca43346da51ca8e2/800-b9d175d5f4b2.webp",
+            "width": 800,
+            "height": 1067,
+            "bytes": 46676,
+            "sha256": "b9d175d5f4b24c12c483d6d5ce439035d6bb59ff0e029fd55d0e7fa3ea3bb419"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 47,
+      "expected_item": "IKAN CENCARU (ANTARA 4 HINGGA 6 EKOR SEKILOGRAM)",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "A torpedo scad (ikan cencaru); illustrative photo",
+        "title": "Megalaspis cordyla",
+        "author": "Neeraj Kumar Muniyasamy",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Megalaspis_cordyla.jpg",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "e1ff317801ee244b278cd910e7f5d7c1ed45bad687d9eec34917bd7f48b54b57",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/47/e1ff317801ee244b/160-e326709bb915.webp",
+            "width": 160,
+            "height": 92,
+            "bytes": 1552,
+            "sha256": "e326709bb915bc6bd8525ef32f9c4e32bda0a996d3042441fdec85df2f763f6d"
+          },
+          {
+            "object_key": "items/47/e1ff317801ee244b/320-b1fb457ca74e.webp",
+            "width": 320,
+            "height": 184,
+            "bytes": 4794,
+            "sha256": "b1fb457ca74ea9b5335c4513c99612d4b14902b4980c294b762c84bf3cdffb03"
+          },
+          {
+            "object_key": "items/47/e1ff317801ee244b/800-6ed2a90fea7c.webp",
+            "width": 800,
+            "height": 461,
+            "bytes": 31470,
+            "sha256": "6ed2a90fea7c9798c6100a3d55a73fa6b50dcb8a4e09f0492e00c3187e48a909"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 88,
+      "expected_item": "IKAN KELI (ANTARA 2 HINGGA 5 EKOR SEKILOGRAM)",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Raw catfish; illustrative photo",
+        "title": "African Cat fish",
+        "author": "Raju Kidoor",
+        "source_url": "https://commons.wikimedia.org/wiki/File:African_Cat_fish.jpg",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "2f8a50c46413d94bcad77a18ee7b1c8e80a851fbdc255f972d3df22f62a809e7",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/88/2f8a50c46413d94b/160-b777124518e9.webp",
+            "width": 160,
+            "height": 120,
+            "bytes": 6444,
+            "sha256": "b777124518e924036213717d06a6b0853de2b4f3a53d8489a9075c5206ce0ded"
+          },
+          {
+            "object_key": "items/88/2f8a50c46413d94b/320-8bd833f5209c.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 28298,
+            "sha256": "8bd833f5209caa88322f7ee0f303b19c2e910e1e9638a2fddc9d897791779b0a"
+          },
+          {
+            "object_key": "items/88/2f8a50c46413d94b/800-35ceeefa8b0f.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 148820,
+            "sha256": "35ceeefa8b0f47ece1915f93300a633cd1b168d3bc8eb5131ac40a32d5e1c469"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 92,
+      "expected_item": "CILI HIJAU",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Green chilli peppers; illustrative photo",
+        "title": "Green chili peppers",
+        "author": "Shalu Sharma",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Green_chili_peppers.jpg",
+        "license_name": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "92e08fbffb9921ae71825b436ab45302f20679d96211ad8cd1dae95d57d4b56e",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/92/92e08fbffb9921ae/160-1d8a541a2fda.webp",
+            "width": 160,
+            "height": 90,
+            "bytes": 6108,
+            "sha256": "1d8a541a2fda65fa0b9e9880fc55d5ce0736091ed5957487a13f739f7ac0d9df"
+          },
+          {
+            "object_key": "items/92/92e08fbffb9921ae/320-219a8cb32379.webp",
+            "width": 320,
+            "height": 180,
+            "bytes": 19080,
+            "sha256": "219a8cb323792d230a26a92ea730828abc89951527b82d012e4bbfdf56b91499"
+          },
+          {
+            "object_key": "items/92/92e08fbffb9921ae/800-75246b2d8fae.webp",
+            "width": 800,
+            "height": 450,
+            "bytes": 89764,
+            "sha256": "75246b2d8fae7db1b17be437dc56bec8f3c007f8fc53d7470d5e21a8778c81c5"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 94,
+      "expected_item": "CILI MERAH - MINYAK",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Red chilli peppers; illustrative photo",
+        "title": "Fresh Red Curly Chili Peppers (Capsicum annuum) Pile",
+        "author": "Undeka 11",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fresh_Red_Curly_Chili_Peppers_(Capsicum_annuum)_Pile.jpg",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "418c2265b0c38a1bf3ebe70194c1c68e37b94a3853dc9c045e9d93e04668f8df",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/94/418c2265b0c38a1b/160-123d971355f0.webp",
+            "width": 160,
+            "height": 120,
+            "bytes": 8658,
+            "sha256": "123d971355f09ff632b145c27e4134f9ef7490b2f388b9b977049d18dd7c8a11"
+          },
+          {
+            "object_key": "items/94/418c2265b0c38a1b/320-b61de2cd6f08.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 28206,
+            "sha256": "b61de2cd6f083031caaa99605b0f081d9c0c7f7d3713ee93cc8a967a5f9c36e0"
+          },
+          {
+            "object_key": "items/94/418c2265b0c38a1b/800-dba9140ca192.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 131300,
+            "sha256": "dba9140ca192d7e462e74769e4140576addafff9756eeada191951dfbd40c2fc"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 95,
+      "expected_item": "HALIA BASAH (TUA)",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Fresh ginger rhizomes; illustrative photo",
+        "title": "Fresh ginger rhizome 01",
+        "author": "Friday musa",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fresh_ginger_rhizome_01.jpg",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "7a7a6b5505767c2ddf776521ce6bafcb7ae8b7247856801fe0f8e4822c71517f",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/95/7a7a6b5505767c2d/160-08fd42484fef.webp",
+            "width": 160,
+            "height": 107,
+            "bytes": 6612,
+            "sha256": "08fd42484feffefb86ffd4749ea74c4d2d48260cee540349844fe81b110338c0"
+          },
+          {
+            "object_key": "items/95/7a7a6b5505767c2d/320-8e2725ae3b5a.webp",
+            "width": 320,
+            "height": 213,
+            "bytes": 22322,
+            "sha256": "8e2725ae3b5ab45dfae3527023eb3a7b0f9e3aa52d5c2529d588d39a32076d0c"
+          },
+          {
+            "object_key": "items/95/7a7a6b5505767c2d/800-de74333ba769.webp",
+            "width": 800,
+            "height": 533,
+            "bytes": 126480,
+            "sha256": "de74333ba76965c950801d1d87730eb7aaf375d9d141b8d2e3c4765ac03ac765"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 96,
+      "expected_item": "KACANG BENDI",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Raw okra pods; illustrative photo",
+        "title": "Bucket of raw okra pods",
+        "author": "Bill Tarpenning",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Bucket_of_raw_okra_pods.jpg",
+        "license_name": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "0afe3fce1408e683882808278b344777186eb853ad63b6a8b098e3775c7e6360",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/96/0afe3fce1408e683/160-4ada8473f278.webp",
+            "width": 160,
+            "height": 108,
+            "bytes": 5226,
+            "sha256": "4ada8473f278ddba3daf9d156d76861481b95072fe0c1b42d5459ed1e8886787"
+          },
+          {
+            "object_key": "items/96/0afe3fce1408e683/320-0217ed11d644.webp",
+            "width": 320,
+            "height": 216,
+            "bytes": 15650,
+            "sha256": "0217ed11d644117816a422b3db6f01b113efcb261da60eddfd916285eaf26ba1"
+          },
+          {
+            "object_key": "items/96/0afe3fce1408e683/640-c420d6891b44.webp",
+            "width": 640,
+            "height": 431,
+            "bytes": 50010,
+            "sha256": "c420d6891b44631a05d4144d3507d3becab1ee20651bbcb2f97b6be47ec7650c"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 97,
+      "expected_item": "KACANG BUNCIS",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Fresh French beans; illustrative photo",
+        "title": "Macro of Fresh Green Beans Buncis",
+        "author": "Undeka 11",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Macro_of_Fresh_Green_Beans_Buncis.jpg",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "3deb0cad974732cf2dba1a50f11a918bade33ac52a62c2faa3d69cd85cc5f073",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/97/3deb0cad974732cf/160-d80d86010d22.webp",
+            "width": 160,
+            "height": 120,
+            "bytes": 4958,
+            "sha256": "d80d86010d2290927c058003f74b678bb5e6d69e742c7c1f9442f01440eabf58"
+          },
+          {
+            "object_key": "items/97/3deb0cad974732cf/320-4bb8b62a706c.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 13694,
+            "sha256": "4bb8b62a706c80cf45a908bc3b020004e7a5676a3f5f001ad4525b5174799f76"
+          },
+          {
+            "object_key": "items/97/3deb0cad974732cf/800-b8b20a7c03e2.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 80834,
+            "sha256": "b8b20a7c03e2807856f1b2b42667e5a1b4aa8235a9c6502a1a950e2ce726a0ba"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 108,
+      "expected_item": "KUNYIT HIDUP",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Fresh turmeric rhizomes; illustrative photo",
+        "title": "Curcuma longa roots",
+        "author": "Simon A. Eugster",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Curcuma_longa_roots.jpg",
+        "license_name": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "0bc248d633d2d27e146b94ba19d2b2f061988cbaa96ed3bcdbd0625db6946164",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/108/0bc248d633d2d27e/160-0f4f9e06a7d0.webp",
+            "width": 160,
+            "height": 65,
+            "bytes": 1766,
+            "sha256": "0f4f9e06a7d0298e9ab4ce65d0b70a52a30fe1234aa17d03e978623f4967cb2d"
+          },
+          {
+            "object_key": "items/108/0bc248d633d2d27e/320-a7aee0e9fe06.webp",
+            "width": 320,
+            "height": 131,
+            "bytes": 5696,
+            "sha256": "a7aee0e9fe0649adbcc3beb289dc28938ee019c38c6201033cc261b808cc3df5"
+          },
+          {
+            "object_key": "items/108/0bc248d633d2d27e/800-9f4437bf62c3.webp",
+            "width": 800,
+            "height": 329,
+            "bytes": 35404,
+            "sha256": "9f4437bf62c32ebcd32675aef042a7402eec1e6bf384114a17138924a45e3c71"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 109,
+      "expected_item": "LOBAK MERAH",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Carrot roots; illustrative photo",
+        "title": "Carrots roots",
+        "author": "Ei'eke",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Carrots_roots.jpg",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "c6729dd12fd03590b8d47f9f8074aefc3cf0bcce09770f9c782f06291b1c377e",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/109/c6729dd12fd03590/160-d1cfa901a529.webp",
+            "width": 160,
+            "height": 213,
+            "bytes": 7294,
+            "sha256": "d1cfa901a5294faee299dd9f5f02ab6131fc2d9754cb9f105d59ed51bc356405"
+          },
+          {
+            "object_key": "items/109/c6729dd12fd03590/320-24d5a573277a.webp",
+            "width": 320,
+            "height": 427,
+            "bytes": 21070,
+            "sha256": "24d5a573277a87a2292fcd8eeb7f6cdec70c7a67a1d188bbe0342189c987969d"
+          },
+          {
+            "object_key": "items/109/c6729dd12fd03590/800-9c7aa3575d52.webp",
+            "width": 800,
+            "height": 1067,
+            "bytes": 107454,
+            "sha256": "9c7aa3575d52e55ac72f6dbc9867369d4fd3e4ecb1960376b90e0459ac57b2cf"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 113,
+      "expected_item": "TIMUN",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Cucumbers; illustrative photo",
+        "title": "Kurkkuja",
+        "author": "Photo taken by Muu-karhu",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kurkkuja.jpg",
+        "license_name": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "6c432417dbd1e8f2e4f4acd80cdf8f6ce0e8680c7cf5b54e04c56249e86b525c",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/113/6c432417dbd1e8f2/160-c74fa55a8722.webp",
+            "width": 160,
+            "height": 120,
+            "bytes": 4484,
+            "sha256": "c74fa55a8722eb7cfff1b1d91499dfea80de0bbf07694e704076942d9463cb82"
+          },
+          {
+            "object_key": "items/113/6c432417dbd1e8f2/320-244fc1de9fd6.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 14228,
+            "sha256": "244fc1de9fd6e74a70758bd7073c35e577de8326f3c05d021142ee7cb9757e79"
+          },
+          {
+            "object_key": "items/113/6c432417dbd1e8f2/800-92898b660ded.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 83778,
+            "sha256": "92898b660ded34c8f5f4e60b5e73b7bf786d00d94e544abc230cb93e544b6723"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 114,
+      "expected_item": "TOMATO",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Tomatoes; illustrative photo",
+        "title": "Fresh tomatoes 0",
+        "author": "U-musulem",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fresh_tomatoes_0.jpg",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "6ee2ebdd6320156e1482b7a062ef65b0abb2bb2f8934d0dc48a0b2521fff3058",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/114/6ee2ebdd6320156e/160-718da776e4eb.webp",
+            "width": 160,
+            "height": 120,
+            "bytes": 4376,
+            "sha256": "718da776e4ebfd0f9b8e0e0eeb856b8c9ec1a795c55174966431ac8c98235a54"
+          },
+          {
+            "object_key": "items/114/6ee2ebdd6320156e/320-e84dc68f2187.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 12308,
+            "sha256": "e84dc68f21873659628e578b64ccff5828755f7e0f5d800e0e568e3fcc8b0a06"
+          },
+          {
+            "object_key": "items/114/6ee2ebdd6320156e/800-920f7d753623.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 36948,
+            "sha256": "920f7d7536239102bdfb61a2fde11fd6ba52d0f43ac6222c0f6c382b7c8c1d5e"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 129,
+      "expected_item": "BAWANG BESAR KUNING/HOLLAND",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Yellow onions; illustrative photo",
+        "title": "Yellow onions vegetables",
+        "author": "Jon Sullivan",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Yellow_onions_vegetables.jpg",
+        "license_name": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "77fe112d3b1e31dfb563816a302acef17d70211bfc07bc0daa121c5b85bb936f",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/129/77fe112d3b1e31df/160-adf9b82a8aa2.webp",
+            "width": 160,
+            "height": 120,
+            "bytes": 2210,
+            "sha256": "adf9b82a8aa27bda3164d44c61f778a501e70e91cddbd9443fc3ccd9f390f382"
+          },
+          {
+            "object_key": "items/129/77fe112d3b1e31df/320-45f67bf22c2d.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 6372,
+            "sha256": "45f67bf22c2d9f95a5272e4fd11c6ca724d7282c6b333a2c1ed95f457a7d3647"
+          },
+          {
+            "object_key": "items/129/77fe112d3b1e31df/800-7fa405e28a19.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 37158,
+            "sha256": "7fa405e28a1921e21f1edda87e93c561f510192c4679e7bf46b403ab0257897c"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 1110,
+      "expected_item": "TELUR AYAM GRED B",
+      "expected_unit": "30 biji",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Chicken eggs; illustrative photo",
+        "title": "Chicken eggs",
+        "author": "Fir0002",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Chicken_eggs.jpg",
+        "license_name": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "66edef52dab81aaeb6112fb01ae563121e111d1d10111abf7c978d92b8599ac7",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/1110/66edef52dab81aae/160-537933d6a519.webp",
+            "width": 160,
+            "height": 112,
+            "bytes": 6854,
+            "sha256": "537933d6a51909c199db12f81124f609a38e472bf28126a8febcc6c5bb7d357b"
+          },
+          {
+            "object_key": "items/1110/66edef52dab81aae/320-6ac9d03aa361.webp",
+            "width": 320,
+            "height": 225,
+            "bytes": 25968,
+            "sha256": "6ac9d03aa361578517aef76367bbd54b579ac943c9cb3a54d6dba36afd370954"
+          },
+          {
+            "object_key": "items/1110/66edef52dab81aae/800-6b67208492a9.webp",
+            "width": 800,
+            "height": 562,
+            "bytes": 116398,
+            "sha256": "6b67208492a90db8b0dc6eeb01fc4db8cccf69451e18cd83445ba93b253d33d3"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 1131,
+      "expected_item": "UBI KENTANG IMPORT (CHINA)",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Potato tubers; illustrative photo",
+        "title": "Potatoes 2",
+        "author": "Tiia Monto",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Potatoes_2.jpg",
+        "license_name": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "f699ad56ddea7dfb321dab33d9ce485e99cb95eb055bddc64e6a70f6ec143e29",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/1131/f699ad56ddea7dfb/160-d2c35e152dda.webp",
+            "width": 160,
+            "height": 136,
+            "bytes": 5664,
+            "sha256": "d2c35e152dda672470c3966f2201fe061ff8e6dcb600ec69283d47494cde24bd"
+          },
+          {
+            "object_key": "items/1131/f699ad56ddea7dfb/320-b6ad8f07d75a.webp",
+            "width": 320,
+            "height": 273,
+            "bytes": 18216,
+            "sha256": "b6ad8f07d75a3fc279cde0b021aa03b746700fb1337daf56f8251935e9ed9afc"
+          },
+          {
+            "object_key": "items/1131/f699ad56ddea7dfb/800-f5a2f8b0011c.webp",
+            "width": 800,
+            "height": 683,
+            "bytes": 99682,
+            "sha256": "f5a2f8b0011cd4486eb08613a5aa7fe9716f90c0b5c2b6e5b7036679ffb3d720"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 1132,
+      "expected_item": "LIMAU NIPIS",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Whole and cut limes; illustrative photo",
+        "title": "Lime-Whole-Split",
+        "author": "Evan-Amos",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lime-Whole-Split.jpg",
+        "license_name": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "cb1cc07d037e5dd064f0077405ab27fc3ccccea3b602976e2915bbd46a7365c8",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/1132/cb1cc07d037e5dd0/160-a1ad988ccbca.webp",
+            "width": 160,
+            "height": 77,
+            "bytes": 1786,
+            "sha256": "a1ad988ccbca557620be98ed423f608e468076fc29ccf8dee40137f1d6bc80f6"
+          },
+          {
+            "object_key": "items/1132/cb1cc07d037e5dd0/320-dca92d666b0d.webp",
+            "width": 320,
+            "height": 153,
+            "bytes": 6100,
+            "sha256": "dca92d666b0dd1716c9d7d1c19977b0aba93df2b5182b36785fbfe55e213109a"
+          },
+          {
+            "object_key": "items/1132/cb1cc07d037e5dd0/800-a9e50ad7753d.webp",
+            "width": 800,
+            "height": 384,
+            "bytes": 34548,
+            "sha256": "a9e50ad7753d5135c06f019b46b9ecc865658b6feab8f03ec7c024966ed4eea9"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 1458,
+      "expected_item": "KUBIS BULAT IMPORT (BEIJING)",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Round green cabbages; illustrative photo",
+        "title": "Fresh green cabbage heads",
+        "author": "CharlesPoterai",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Fresh_green_cabbage_heads.jpg",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "e43396be2b7be09707ce00b7127880e39d269afec57bd9946dea216c3cef8d88",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/1458/e43396be2b7be097/160-de5ef04edccc.webp",
+            "width": 160,
+            "height": 72,
+            "bytes": 4188,
+            "sha256": "de5ef04edccceff92648e32f60c8708c805e83046299626fa332b2917213bff0"
+          },
+          {
+            "object_key": "items/1458/e43396be2b7be097/320-4ed888c29cd7.webp",
+            "width": 320,
+            "height": 144,
+            "bytes": 14502,
+            "sha256": "4ed888c29cd7c4ffb7ac0a07a268f85183c36ca8c9bb23cb4c4d31600de3d408"
+          },
+          {
+            "object_key": "items/1458/e43396be2b7be097/800-9525d5a6f546.webp",
+            "width": 800,
+            "height": 360,
+            "bytes": 81688,
+            "sha256": "9525d5a6f54664b0c79c37e95caae29b18a2ef8761c4b2c2ed499e5608d6317a"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 1481,
+      "expected_item": "KUBIS BUNGA (CAULIFLOWER)",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "A cauliflower head; illustrative photo",
+        "title": "Brassica oleracea var. botrytis (Coliflor)",
+        "author": "Rjcastillo",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_var._botrytis_(Coliflor).jpg",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "ed4d2876c5b25781fb6bfd760750b0cef394821cd1e2b79d95bd9454a33020d8",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/1481/ed4d2876c5b25781/160-1b6ceec7aaa1.webp",
+            "width": 160,
+            "height": 111,
+            "bytes": 3116,
+            "sha256": "1b6ceec7aaa133c161e895dcfefe462d898fd4f079bb6c687e21ec266860c92e"
+          },
+          {
+            "object_key": "items/1481/ed4d2876c5b25781/320-a9d773d487f5.webp",
+            "width": 320,
+            "height": 223,
+            "bytes": 9694,
+            "sha256": "a9d773d487f5b710752dcbc6232fdb298670583be39ab9c4127f8a1a52959d77"
+          },
+          {
+            "object_key": "items/1481/ed4d2876c5b25781/800-4cc8d99ca632.webp",
+            "width": 800,
+            "height": 558,
+            "bytes": 49438,
+            "sha256": "4cc8d99ca632d20d2f97dd1ee8a742c2dba49b75e29c539742c7479f6721b437"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 1555,
+      "expected_item": "UDANG PUTIH/VANNAMEI (TERNAK) (ANTARA 41 HINGGA 60 EKOR SEKILOGRAM)",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Whiteleg prawns (vannamei); illustrative photo",
+        "title": "Litopenaeus vannamei55",
+        "author": "Xufanc",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Litopenaeus_vannamei55.JPG",
+        "license_name": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "1d22afb775f2b9adffe526ea6f13d8eebb15541ec799a690e80815735fbb38ac",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/1555/1d22afb775f2b9ad/160-b928a9536cb6.webp",
+            "width": 160,
+            "height": 115,
+            "bytes": 5470,
+            "sha256": "b928a9536cb607b24f404d54b760cbddcbf8aabb301d7e0ea3a7537f6ebbdfa0"
+          },
+          {
+            "object_key": "items/1555/1d22afb775f2b9ad/320-7119ce916c6f.webp",
+            "width": 320,
+            "height": 230,
+            "bytes": 18114,
+            "sha256": "7119ce916c6f9f106c908be5dce8f41099fc8ec2121e47b8034be39fd1339d55"
+          },
+          {
+            "object_key": "items/1555/1d22afb775f2b9ad/800-622d75f6da91.webp",
+            "width": 800,
+            "height": 576,
+            "bytes": 86690,
+            "sha256": "622d75f6da9199ed705cb5cd22466df45d85fac0fbd7301a79e6cedf20a250ad"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 1558,
+      "expected_item": "SAWI HIJAU",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Sawi hijau leafy vegetables; illustrative photo",
+        "title": "Sawi hijau",
+        "author": "Rruunnaa",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Sawi_hijau.jpg",
+        "license_name": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "b753f56cf152975f7455f3fba6f8cdc3061dace85cdb7c3183a4ce767e4ab45d",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/1558/b753f56cf152975f/160-d9d5f73de7b8.webp",
+            "width": 160,
+            "height": 284,
+            "bytes": 4512,
+            "sha256": "d9d5f73de7b88d64d61b9d77a6749ae8a0ba2f58c404c19b12dadadf5b2f46d2"
+          },
+          {
+            "object_key": "items/1558/b753f56cf152975f/320-dd37aa8078b3.webp",
+            "width": 320,
+            "height": 569,
+            "bytes": 13830,
+            "sha256": "dd37aa8078b3f86fc80d89a2e0f82e81f98d3b724d6e93a365188abba381c0b9"
+          },
+          {
+            "object_key": "items/1558/b753f56cf152975f/800-2121301ca6ff.webp",
+            "width": 800,
+            "height": 1423,
+            "bytes": 66768,
+            "sha256": "2121301ca6fffd17e593fc2f4d21dcdf0ed6046ed208e19c6017c4be90c05456"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 1564,
+      "expected_item": "BAWANG PUTIH IMPORT (CHINA)",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Garlic bulbs and cloves; illustrative photo",
+        "title": "Garlic bulbs and cloves",
+        "author": "Ivar Leidus",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "c5a409784b535aad8bf6bf959dc8dfde93b5536b48a91e2d27b8fa620349b223",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/1564/c5a409784b535aad/160-862dc6b0081e.webp",
+            "width": 160,
+            "height": 107,
+            "bytes": 2342,
+            "sha256": "862dc6b0081e03d842ef50582e2dfeda47659d6c1f32366a4b03e611494b9a81"
+          },
+          {
+            "object_key": "items/1564/c5a409784b535aad/320-4e99660921f1.webp",
+            "width": 320,
+            "height": 213,
+            "bytes": 6638,
+            "sha256": "4e99660921f187d4c63bdb05e2e7adbb2533d098a3e7831e9b7d563fff650703"
+          },
+          {
+            "object_key": "items/1564/c5a409784b535aad/800-08108c1f74cb.webp",
+            "width": 800,
+            "height": 533,
+            "bytes": 35188,
+            "sha256": "08108c1f74cbfd6770cf99481155c32a2ba2e75d0a24851d006666ba8e40dbcf"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 1819,
+      "expected_item": "LENGKUAS",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Galangal rhizomes; illustrative photo",
+        "title": "Thai ginger (Alpinia galanga)",
+        "author": "Susan Slater",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Thai_ginger_(Alpinia_galanga).jpg",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "33083a3a427866dbd78f6a7d3f82691a75d470f9b01294e2e4bce514aa7ca015",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/1819/33083a3a427866db/160-fa6f41a52294.webp",
+            "width": 160,
+            "height": 120,
+            "bytes": 5928,
+            "sha256": "fa6f41a52294e1a2bb480ee7abe97e4ebee72b7f780fc04149d6f991aedaf2a5"
+          },
+          {
+            "object_key": "items/1819/33083a3a427866db/320-0deb84dfaf87.webp",
+            "width": 320,
+            "height": 241,
+            "bytes": 19602,
+            "sha256": "0deb84dfaf87e11939e00b49f7f7e407a4f397f854cf12628d549e048cb762d0"
+          },
+          {
+            "object_key": "items/1819/33083a3a427866db/800-1243fa4b1e16.webp",
+            "width": 800,
+            "height": 603,
+            "bytes": 110422,
+            "sha256": "1243fa4b1e16a9ed206c82e6fb1b379270e191cac6e229544da427f8b0d920f5"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 1928,
+      "expected_item": "LIMAU KASTURI",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Calamansi fruit; illustrative photo",
+        "title": "Calamansi (Philippines)",
+        "author": "Obsidian Soul",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Calamansi_(Philippines).jpg",
+        "license_name": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "6083c6ce1e913e56af19a068aba73d0778becc314052417e695656fcc22efe79",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/1928/6083c6ce1e913e56/160-4b5ec22fd1e6.webp",
+            "width": 160,
+            "height": 90,
+            "bytes": 4392,
+            "sha256": "4b5ec22fd1e69fda468ad04b788cf025f26eb14dfaaa804e96604169d9899f61"
+          },
+          {
+            "object_key": "items/1928/6083c6ce1e913e56/320-e550da33df8d.webp",
+            "width": 320,
+            "height": 180,
+            "bytes": 13708,
+            "sha256": "e550da33df8d09a23074e911ce9b01de85e0bb610748568ba950dca35c8c7340"
+          },
+          {
+            "object_key": "items/1928/6083c6ce1e913e56/800-c2ef7c1e93e4.webp",
+            "width": 800,
+            "height": 450,
+            "bytes": 88454,
+            "sha256": "c2ef7c1e93e4a272b287545629c670a8dcc3e0782cce80a05f08c624e6f868a8"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 2047,
+      "expected_item": "IKAN TONGKOL/AYA/KAYU HITAM/PUTIH (ANTARA 1 HINGGA 2 EKOR SEKILOGRAM)",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "A kawakawa/tongkol fish; illustrative photo",
+        "title": "Euthynnus affinis (USNM-443207)",
+        "author": "Jeff Williams / U.S. FDA, BFAR-NFRDI and Smithsonian collaboration",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Euthynnus_affinis_(USNM-443207).jpg",
+        "license_name": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "5ae61f0da40a64e548b92a52d223967b339d2f8c4c106ea67b0a223d581daadd",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/2047/5ae61f0da40a64e5/160-235a20ca0183.webp",
+            "width": 160,
+            "height": 63,
+            "bytes": 1322,
+            "sha256": "235a20ca0183759b079c258c06266849d6489672074790fa61b79eaebeef0419"
+          },
+          {
+            "object_key": "items/2047/5ae61f0da40a64e5/320-998df9f1ec6d.webp",
+            "width": 320,
+            "height": 127,
+            "bytes": 4110,
+            "sha256": "998df9f1ec6dbc6932a35547c5d4f0de429b22a73e148804556e84fad758fea4"
+          },
+          {
+            "object_key": "items/2047/5ae61f0da40a64e5/800-74400452c28a.webp",
+            "width": 800,
+            "height": 318,
+            "bytes": 25802,
+            "sha256": "74400452c28ab1d233c49614da8d21e323342c61700b09ebc42dd7b63bd14344"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 2087,
+      "expected_item": "LOBAK PUTIH (1KG)",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "White daikon radishes; illustrative photo",
+        "title": "Daikon radish - Minowase",
+        "author": "Eric Polk",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Daikon_radish_-_Minowase.jpg",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "599cf542076a8560130c6b99009e9b8cac595990823843714859dbd9206c15d5",
+        "reviewed_on": "2026-11-13",
+        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "variants": [
+          {
+            "object_key": "items/2087/599cf542076a8560/160-ce8b8c886838.webp",
+            "width": 160,
+            "height": 213,
+            "bytes": 9650,
+            "sha256": "ce8b8c886838894330d37d9aa4a2c6d9e6d8d3a0af0a19808652b0a0474322c5"
+          },
+          {
+            "object_key": "items/2087/599cf542076a8560/320-8be2efe39a34.webp",
+            "width": 320,
+            "height": 427,
+            "bytes": 33776,
+            "sha256": "8be2efe39a348432aa0e9021a111fb73dc5d594920123333c2d5712c0fd74b89"
+          },
+          {
+            "object_key": "items/2087/599cf542076a8560/800-a663b2aa96b6.webp",
+            "width": 800,
+            "height": 1067,
+            "bytes": 138548,
+            "sha256": "a663b2aa96b6991ccb0fa4888dd097c081884b2eda4f6bcbdc259f41b1a50f94"
+          }
+        ]
+      }
+    }
+  ]
+}

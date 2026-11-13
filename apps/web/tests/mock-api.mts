@@ -21,6 +21,21 @@ const catalogues: Record<string, Catalogue> = {
   'pilot-district-1': recorded('pilot-district-1'),
   'pilot-district-2': recorded('pilot-district-2'),
 };
+// Media files and credits are reviewed real assets; these UUIDs are fixture identities.
+const mediaManifest = JSON.parse(readFileSync(new URL('../../../configs/media_manifest.json', import.meta.url), 'utf8'));
+function imageFor(item: Catalogue['items'][number]) {
+  const binding = mediaManifest.items.find((entry: { item_code: number; expected_item: string; expected_unit: string }) =>
+    entry.item_code === item.item_code && entry.expected_item === item.item && entry.expected_unit === item.unit);
+  if (!binding?.asset || mode === 'no-media') return null;
+  const asset = binding.asset;
+  return { asset_id: `00000000-0000-4000-8000-${String(item.item_code).padStart(12, '0')}`,
+    kind: asset.kind, alt: asset.alt, title: asset.title, author: asset.author,
+    source_url: asset.source_url, license_name: asset.license_name,
+    license_url: asset.license_url, changes: asset.changes,
+    variants: asset.variants.map((variant: { object_key: string; width: number; height: number }) =>
+      ({ url: `/media/${variant.object_key}`, width: variant.width, height: variant.height })),
+  };
+}
 const addDays = (value: string, days: number) => {
   const date = new Date(`${value}T00:00:00Z`);
   date.setUTCDate(date.getUTCDate() + days);
@@ -59,7 +74,7 @@ createServer(async (req, res) => {
     const limit = mode === 'paged' ? 2 : 25;
     return respond({ ...base, q, category, as_of: asOf, total: matches.length, limit,
       next_cursor: matches.length > after + limit ? String(after + limit) : null,
-      items: matches.slice(after, after + limit).map((item) => ({ ...item,
+      items: matches.slice(after, after + limit).map((item) => ({ ...item, image: imageFor(item),
         status: unavailable ? 'unavailable' : item.status,
         lowest_price: unavailable ? null : item.lowest_price,
         fresh_premise_count: unavailable ? 0 : item.fresh_premise_count,
@@ -67,8 +82,9 @@ createServer(async (req, res) => {
       })) });
   }
   const code = Number(url.pathname.match(/\/items\/(\d+)/)?.[1] || '1');
-  const identity = catalogues[district].items.find((item) => item.item_code === code);
-  if (!identity) return respond({ error: { code: 'unknown_item' } }, 404);
+  const sourceIdentity = catalogues[district].items.find((item) => item.item_code === code);
+  if (!sourceIdentity) return respond({ error: { code: 'unknown_item' } }, 404);
+  const identity = { ...sourceIdentity, image: imageFor(sourceIdentity) };
   if (url.pathname.endsWith('/prices')) {
     if (mode === 'partial') return respond({ error: { code: 'database_unavailable' } }, 503);
     const asOf = url.searchParams.get('as_of') ?? status.as_of;

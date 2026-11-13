@@ -13,9 +13,29 @@ const context = z.object({
   release_id: z.uuid(), as_of: isoDate, rules_version: z.string().min(1),
 });
 
+const publicImageUrl = z.string().refine((value) => {
+  if (value.startsWith('/') && !value.startsWith('//')) return !value.includes('\\');
+  try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password; }
+  catch { return false; }
+}, 'Expected a local media path or public HTTPS URL');
+const creditUrl = z.url().refine((value) => {
+  const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password;
+});
+export const itemMediaSchema = z.object({
+  asset_id: z.uuid(), kind: z.enum(['illustrative_photo', 'official_product_photo']),
+  alt: z.string().min(1), title: z.string().min(1), author: z.string().min(1),
+  source_url: creditUrl, license_name: z.string().min(1), license_url: creditUrl,
+  changes: z.string().min(1), variants: z.array(z.object({
+    url: publicImageUrl, width: z.number().int().positive(), height: z.number().int().positive(),
+  })).min(1).max(3),
+}).refine((value) => value.variants.every((variant, index) =>
+  index === 0 || variant.width > value.variants[index - 1].width), 'Variants must have ascending widths');
+export type ItemMedia = z.infer<typeof itemMediaSchema>;
+
 export const itemSchema = z.object({
   item_code: z.number().int().positive(), item: z.string().min(1), unit: z.string().min(1),
   item_group: z.string(), item_category: z.string(),
+  image: itemMediaSchema.nullable().optional().catch(null),
 });
 export const districtSchema = z.object({
   district_id: z.string().min(1), state: z.string().min(1), district: z.string().min(1),

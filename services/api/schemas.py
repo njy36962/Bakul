@@ -8,12 +8,32 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 
+class ImageVariant(BaseModel):
+    url: str
+    width: int = Field(gt=0)
+    height: int = Field(gt=0)
+
+
+class ItemImage(BaseModel):
+    asset_id: UUID
+    kind: Literal["illustrative_photo"]
+    alt: str
+    title: str
+    author: str
+    source_url: str
+    license_name: str
+    license_url: str
+    changes: str
+    variants: list[ImageVariant]
+
+
 class Item(BaseModel):
     item_code: int
     item: str
     unit: str
     item_group: str
     item_category: str
+    image: ItemImage | None = None
 
 
 class District(BaseModel):

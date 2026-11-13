@@ -38,7 +38,8 @@ export function catalogueUrl(values: BrowseContext & {
 
 export function itemUrl(itemCode: number, district: string, days: number, asOf: string,
   browse: BrowseContext = {}): string {
-  const params = new URLSearchParams({ district, days: String(days), as_of: asOf });
+  const params = new URLSearchParams({ district, days: String(days) });
+  if (asOf) params.set('as_of', asOf);
   for (const [key, value] of Object.entries(browse)) if (value) params.set(key, value);
   return `/items/${itemCode}?${params}`;
 }

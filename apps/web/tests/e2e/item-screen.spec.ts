@@ -80,6 +80,7 @@ test('a complete API outage has a working retry', async ({ page, request }) => {
   await request.post(`${mockOrigin}/test-state`, { data: { mode: 'outage' } });
   await page.goto('/items/1');
   await expect(page.getByRole('heading', { name: 'Recorded prices are temporarily unavailable' })).toBeVisible();
+  expect(await page.getByRole('link', { name: 'Try again', exact: true }).getAttribute('href')).not.toContain('as_of');
   await expect(page.locator('.hero-price')).toHaveCount(0);
   await request.post(`${mockOrigin}/test-state`, { data: { mode: 'normal' } });
   await page.getByRole('link', { name: 'Try again', exact: true }).click();

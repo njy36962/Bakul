@@ -75,6 +75,7 @@ test('catalogue outage can retry and invalid URL offers reset', async ({ page, r
   await request.post('http://127.0.0.1:18181/test-state', { data: { mode: 'outage' } });
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Items are temporarily unavailable' })).toBeVisible();
+  expect(await page.getByRole('link', { name: 'Try again', exact: true }).getAttribute('href')).not.toContain('as_of');
   await request.post('http://127.0.0.1:18181/test-state', { data: { mode: 'normal' } });
   await page.getByRole('link', { name: 'Try again', exact: true }).click();
   await expect(page.getByTestId('catalogue-item')).toHaveCount(25);

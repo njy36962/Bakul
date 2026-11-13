@@ -1,8 +1,9 @@
 <script lang="ts">
   import { beforeNavigate, goto } from '$app/navigation';
-  import { navigating } from '$app/state';
+  import { navigating, page } from '$app/state';
   import { onDestroy, onMount } from 'svelte';
   import BasketMark from '#lib/components/BasketMark.svelte';
+  import ItemPhoto from '#lib/components/ItemPhoto.svelte';
   import type { CatalogueItem, CatalogueScreenData } from '#lib/contracts.ts';
   import { catalogueUrl, formatDate, formatMoney, itemUrl } from '#lib/format.ts';
 
@@ -12,6 +13,7 @@
   let draftFilters = $state<FilterDraft | null>(null);
   let searchPending = $state(false);
   let enhanced = $state(false);
+  let creditsOpen = $state(false);
   let intentGeneration = 0;
   let disposed = false;
   const displayedFilters = $derived(draftFilters ?? {
@@ -21,8 +23,13 @@
   const districts = $derived(data.locations?.districts ?? data.status?.districts ?? []);
   const district = $derived(districts.find((place) => place.district_id === data.districtId));
   const categories = $derived(data.catalogue?.categories ?? []);
+  const photoCredits = $derived((data.catalogue?.items ?? [])
+    .flatMap((item) => item.image ? [item.image] : [])
+    .filter((asset, index, assets) => assets.findIndex((candidate) => candidate.asset_id === asset.asset_id) === index));
   const retryUrl = $derived(catalogueUrl({
-    district: data.districtId, as_of: data.asOf, q: data.q, category: data.category,
+    district: data.districtId,
+    as_of: data.status ? data.asOf : page.url.searchParams.get('as_of') ?? '',
+    q: data.q, category: data.category,
   }));
   const clearUrl = $derived(catalogueUrl({ district: data.districtId, as_of: data.asOf }));
   const nextUrl = $derived(data.catalogue?.next_cursor ? catalogueUrl({
@@ -163,6 +170,9 @@
         {#if data.q || data.category}<a class="text-link" href={clearUrl}>Clear search and category</a>{/if}
       </div>
       <p class="catalogue-coverage-note">Lowest recorded prices use observations up to {data.catalogue.max_age_days} calendar days old. Open an item to see its stores, dates and history.</p>
+      <div class="catalogue-photo-context"><p>Illustrative photos do not verify origin, variety, grade, size or pack count. Use the source description and quoted unit.</p>
+        {#if photoCredits.length > 0}<a href="#image-credits" class="text-link" onclick={() => creditsOpen = true}>Photo credits</a>{/if}
+      </div>
 
       {#if data.catalogue.items.length === 0}
         <div class="content-section empty-state catalogue-empty"><h3>No exact items match these filters</h3><p>Try a source name such as ayam or tomato, enter an item code, or choose another category.</p><a class="button secondary" href={clearUrl}>Show all pilot items</a></div>
@@ -170,7 +180,7 @@
         <ul class="catalogue-list" aria-label="Exact catalogue items">
           {#each data.catalogue.items as item (item.item_code)}
             <li><a class="catalogue-item" href={detailUrl(item)} data-testid="catalogue-item">
-              <div class="catalogue-item-identity"><h3>{item.item}</h3><div class="catalogue-item-meta"><span>Code {item.item_code}</span><span>Quoted unit: {item.unit}</span></div><p>{item.item_category}</p></div>
+              <div class="catalogue-item-identity"><ItemPhoto media={item.image} itemName={item.item} /><div class="catalogue-item-copy"><h3>{item.item}</h3><div class="catalogue-item-meta"><span>Code {item.item_code}</span><span>Quoted unit: {item.unit}</span></div><p>{item.item_category}</p></div></div>
               <div class="catalogue-item-comparison">
                 {#if item.status === 'available' && item.lowest_price !== null}
                   <span class="catalogue-price-label">Lowest recorded</span><strong class="catalogue-price">{formatMoney(item.lowest_price)}</strong><span class="catalogue-quote-unit">per {item.unit}</span>
@@ -187,6 +197,19 @@
             <span>{data.catalogue.items.length} {data.catalogue.items.length === 1 ? 'item' : 'items'} on this page</span>
             <div>{#if nextUrl}<a class="button primary" href={nextUrl} onclick={cancelSearchIntent}>Next page</a>{/if}</div>
           </nav>
+        {/if}
+        {#if photoCredits.length > 0}
+          <details id="image-credits" class="image-credits" bind:open={creditsOpen}>
+            <summary>Photo credits <span>{photoCredits.length} {photoCredits.length === 1 ? 'image' : 'images'} on this page</span></summary>
+            <p>These credits apply to the images associated with the items currently displayed above.</p>
+            <ul>{#each photoCredits as media (media.asset_id)}
+              <li><strong>{media.title}</strong><span>By {media.author}.</span>
+                <a href={media.source_url} target="_blank" rel="noreferrer">Photo source<span class="sr-only"> (opens in a new tab)</span></a>
+                <a href={media.license_url} target="_blank" rel="noreferrer">{media.license_name}<span class="sr-only"> (opens in a new tab)</span></a>
+                <span>{media.changes}</span>
+              </li>
+            {/each}</ul>
+          </details>
         {/if}
       {/if}
     </section>

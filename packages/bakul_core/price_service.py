@@ -8,6 +8,7 @@ import json
 from datetime import date, timedelta
 
 from bakul_core.config import Settings, malaysia_today
+from bakul_core.media import read_media
 from bakul_core.repository import PriceRepository
 
 
@@ -38,7 +39,11 @@ class PriceService:
             raise ReadError("unknown_item", "Unknown item in this pilot release", 404)
         if district is None:
             raise ReadError("unknown_district", "Unknown pilot district", 404)
-        return release, item, district
+        return release, self.with_images([item])[0], district
+
+    def with_images(self, records):
+        images = read_media(self.repository.connection, records, self.settings.media_base_url)
+        return [{**dict(row), "image": images.get(row["item_code"])} for row in records]
 
     def common(self, release, as_of):
         return {
@@ -152,7 +157,7 @@ class PriceService:
                     **dict(row),
                     "status": "available" if row["fresh_premise_count"] else "unavailable",
                 }
-                for row in rows[:limit]
+                for row in self.with_images(rows[:limit])
             ],
         }
 
@@ -174,7 +179,7 @@ class PriceService:
             1,
             item_code=item_code,
         )
-        row = rows[0]
+        row = self.with_images(rows)[0]
         return {
             **self.common(release, as_of),
             "district": dict(district),
