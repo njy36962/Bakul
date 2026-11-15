@@ -6,6 +6,8 @@
   import BasketBreakdown from '#lib/components/BasketBreakdown.svelte';
   import BasketPhotoStrip from '#lib/components/BasketPhotoStrip.svelte';
   import ItemPhoto from '#lib/components/ItemPhoto.svelte';
+  import StoreLogo from '#lib/components/StoreLogo.svelte';
+  import StoreLogoCredits from '#lib/components/StoreLogoCredits.svelte';
   import { getBasketContext } from '#lib/basket-context.svelte.ts';
   import { basketComparisonSchema, type BasketComparison, type CatalogueScreenData, type Item } from '#lib/contracts.ts';
   import { contextNavigationUrl, formatDate, formatMoney } from '#lib/format.ts';
@@ -176,11 +178,29 @@
     <section class="basket-results" aria-labelledby="basket-results-heading" aria-live="polite"><h2 id="basket-results-heading">Recorded basket estimates</h2><p class="basket-results-context">{result.district.district} · {formatDate(result.as_of, true)} · observations up to {result.max_age_days} days old.</p>
       <section class="basket-result-section" aria-labelledby="complete-heading"><h3 id="complete-heading">Complete store estimates <span>({result.complete_count})</span></h3><p>Every requested item has an eligible recorded price. Ranked by full basket total.</p>
         {#if result.complete_stores.length === 0}<div class="basket-no-coverage">No store has a fresh observation for every item. Partial coverage is listed separately below.</div>{/if}
-        {#each result.complete_stores as store (store.premise_code)}<details class="basket-store"><summary><span><strong>{store.premise}</strong><span>{store.covered_count} of {result.items.length} items covered · View breakdown</span><span>{recordedDates(store.lines)}</span><BasketPhotoStrip items={result.items} /></span><strong class="basket-store-total">{formatMoney(store.total!)}</strong></summary><div class="basket-store-details"><p>{store.address ?? 'Address not supplied'}{store.premise_type ? ` · ${store.premise_type}` : ''}</p><BasketBreakdown lines={store.lines} items={result.items} /></div></details>{/each}
+        {#each result.complete_stores as store (store.premise_code)}
+          <details class="basket-store"><summary class="basket-branded-summary">
+            <span class="basket-store-heading"><strong>{store.premise}</strong><span>{store.covered_count} of {result.items.length} items covered</span></span>
+            <span class="basket-store-brand"><StoreLogo chain={store.chain} /></span>
+            <span class="basket-store-observations">{recordedDates(store.lines)}</span>
+            <BasketPhotoStrip items={result.items} />
+            <strong class="basket-store-total">{formatMoney(store.total!)}</strong>
+            <span class="basket-store-disclosure"><span class="sr-only">View breakdown</span></span>
+          </summary><div class="basket-store-details"><p>{store.address ?? 'Address not supplied'}{store.premise_type ? ` · ${store.premise_type}` : ''}</p><BasketBreakdown lines={store.lines} items={result.items} /></div></details>
+        {/each}
       </section>
       <section class="basket-result-section" aria-labelledby="partial-heading"><h3 id="partial-heading">Stores with missing items <span>({result.partial_count})</span></h3><p>Listed by coverage. These subtotals cannot be compared with a complete basket total.</p>
         {#if result.partial_stores.length === 0}<p class="basket-no-coverage">No partially covered stores.</p>{/if}
-        {#each result.partial_stores as store (store.premise_code)}<details class="basket-store basket-partial"><summary><span><strong>{store.premise}</strong><span>{store.covered_count} of {result.items.length} items covered · Incomplete</span><span>{recordedDates(store.lines)}</span><BasketPhotoStrip items={result.items} /></span><span class="basket-store-total"><small>Subtotal only</small>{store.subtotal !== null ? formatMoney(store.subtotal) : 'Unknown'}</span></summary><div class="basket-store-details"><p>{store.address ?? 'Address not supplied'}</p><p class="basket-missing"><strong>Missing:</strong> {store.missing_item_codes.map((code) => result?.items.find((entry) => entry.item.item_code === code)?.item.item ?? `Item ${code}`).join(', ')}</p><BasketBreakdown lines={store.lines} items={result.items} /></div></details>{/each}
+        {#each result.partial_stores as store (store.premise_code)}
+          <details class="basket-store basket-partial"><summary class="basket-branded-summary">
+            <span class="basket-store-heading"><strong>{store.premise}</strong><span>{store.covered_count} of {result.items.length} items covered · Incomplete</span></span>
+            <span class="basket-store-brand"><StoreLogo chain={store.chain} /></span>
+            <span class="basket-store-observations">{recordedDates(store.lines)}</span>
+            <BasketPhotoStrip items={result.items} />
+            <span class="basket-store-total"><small>Subtotal only</small>{store.subtotal !== null ? formatMoney(store.subtotal) : 'Unknown'}</span>
+            <span class="basket-store-disclosure"><span class="sr-only">View breakdown</span></span>
+          </summary><div class="basket-store-details"><p>{store.address ?? 'Address not supplied'}</p><p class="basket-missing"><strong>Missing:</strong> {store.missing_item_codes.map((code) => result?.items.find((entry) => entry.item.item_code === code)?.item.item ?? `Item ${code}`).join(', ')}</p><BasketBreakdown lines={store.lines} items={result.items} /></div></details>
+        {/each}
       </section>
       {#if result.has_more_complete || result.has_more_partial}<div class="basket-more"><p>Showing up to {result.limit} stores per group.</p><button type="button" class="button secondary" onclick={() => compare(result!.limit < 50 ? 50 : 100)} disabled={pending || result.limit >= 100}>Show more stores</button></div>{/if}
       <p class="basket-results-context">{result.unavailable_count} {result.unavailable_count === 1 ? 'store has' : 'stores have'} no eligible observations for this basket.</p>
@@ -190,6 +210,11 @@
         {:else}<p class="basket-no-coverage">No eligible observations are available for this basket. The total is unknown.</p>{/if}
         <details class="basket-theory-details"><summary>Selected stores, item prices and dates</summary><BasketBreakdown lines={result.multi_store.lines} items={result.items} /></details>
       </section>
+      <StoreLogoCredits id="basket-store-logo-credits" chains={[
+        ...result.complete_stores.map((store) => store.chain),
+        ...result.partial_stores.map((store) => store.chain),
+        ...result.multi_store.lines.map((line) => line.chain),
+      ]} />
     </section>
   {/if}
   {#if basket.ready && basket.lines.length > 0}

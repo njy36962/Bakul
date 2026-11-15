@@ -32,6 +32,17 @@ export const itemMediaSchema = z.object({
   index === 0 || variant.width > value.variants[index - 1].width), 'Variants must have ascending widths');
 export type ItemMedia = z.infer<typeof itemMediaSchema>;
 
+export const chainLogoSchema = z.object({...itemMediaSchema.shape,
+  kind:z.literal('retail_chain_logo'), trademark_notice:z.string().min(1),
+}).refine(value=>value.variants.every((variant,index)=>index===0||variant.width>value.variants[index-1].width),
+  'Logo variants must have ascending widths');
+export const retailChainSchema = z.object({
+  chain_id:z.string().regex(/^[a-z0-9-]{1,80}$/),chain_name:z.string().min(1),
+  logo:chainLogoSchema.nullable().catch(null),
+});
+export type ChainLogo = z.infer<typeof chainLogoSchema>;
+export type RetailChain = z.infer<typeof retailChainSchema>;
+
 export const itemSchema = z.object({
   item_code: z.number().int().positive(), item: z.string().min(1), unit: z.string().min(1),
   item_group: z.string(), item_category: z.string(),
@@ -51,6 +62,7 @@ export const storePriceSchema = z.object({
   premise_code: z.number().int().positive(), premise: z.string().min(1),
   address: z.string().nullable(), premise_type: z.string().nullable(),
   price: money(2), observed_on: isoDate, age_days: z.number().int().min(0).max(3),
+  chain: retailChainSchema.nullable().optional().catch(null),
 });
 
 export const pricesSchema = itemContext.extend({
@@ -177,6 +189,7 @@ const basketSummary = z.object({
 const basketStore = basketSummary.extend({
   premise_code: z.number().int().positive(), premise: z.string().min(1), address: z.string().nullable(),
   premise_type: z.string().nullable(), rank: z.number().int().positive().nullable(),
+  chain: retailChainSchema.nullable().optional().catch(null),
 });
 export const basketRequestSchema = z.object({
   district: z.string().regex(/^[a-zA-Z0-9-]{1,80}$/), as_of: isoDate, release_id: z.uuid(),
@@ -197,7 +210,8 @@ export const basketComparisonSchema = context.extend({
   has_more_complete: z.boolean(), has_more_partial: z.boolean(),
   multi_store: basketSummary.extend({
     status: z.enum(['complete', 'partial', 'unavailable']), store_count: z.number().int().nonnegative(),
-    lines: z.array(basketPriceLine.extend({premise_code: z.number().int().positive().nullable(), premise: z.string().nullable()})),
+    lines: z.array(basketPriceLine.extend({premise_code: z.number().int().positive().nullable(), premise: z.string().nullable(),
+      chain: retailChainSchema.nullable().optional().catch(null)})),
   }),
 }).superRefine((value, ctx) => {
   const codes = value.items.map(line => line.item.item_code);

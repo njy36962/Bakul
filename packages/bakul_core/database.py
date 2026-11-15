@@ -191,6 +191,28 @@ item_media = Table(
     CheckConstraint("item_code > 0", name="positive_item_code"),
 )
 
+retail_chains = Table(
+    "retail_chains",
+    metadata,
+    Column("chain_id", String(80), primary_key=True),
+    Column("chain_name", Text, nullable=False),
+    Column("logo_asset_id", UUID(as_uuid=False), ForeignKey("media_assets.id")),
+)
+
+premise_chains = Table(
+    "premise_chains",
+    metadata,
+    Column("premise_code", BigInteger, primary_key=True),
+    Column("expected_premise", Text, nullable=False),
+    Column("expected_address", Text),
+    Column("expected_district_id", String(80), nullable=False),
+    Column(
+        "reviewed_release_id", UUID(as_uuid=False), ForeignKey("data_releases.id"), nullable=False
+    ),
+    Column("chain_id", String(80), ForeignKey("retail_chains.chain_id"), nullable=False),
+    CheckConstraint("premise_code > 0", name="positive_premise_code"),
+)
+
 
 def make_engine(url: str):
     if not url.startswith("postgresql+psycopg://"):

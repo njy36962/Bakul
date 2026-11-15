@@ -549,3 +549,35 @@ table { border-collapse: collapse; width: 100%; text-align: left; }
   .basket-breakdown-identity > .item-photo-compact { width: 44px; flex-basis: 44px; }
 }
 .basket-store > summary > span:first-child > .basket-photo-strip { display: flex; margin-top: 10px; }
+/* Reviewed chain identity: fixed white badges, with a reserved storefront fallback. */
+.store-logo-badge, .store-logo-badge.storefront-mark { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: 0 0 40px; padding: 4px; border: 1px solid #d8e2ed; border-radius: 8px; background: #fff; color: #6b819b; vertical-align: middle; }
+.store-logo-badge > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.store-logo-badge > svg { width: 25px; height: 25px; }
+.store-identity { align-items: start; }
+.store-identity > .store-name { min-width: 0; }
+.basket-store > .basket-branded-summary { display: grid; grid-template-columns: minmax(0, 1fr) 44px; grid-template-areas: 'name brand' 'dates dates' 'photos photos' 'total disclosure'; align-items: start; gap: 10px 12px; }
+.basket-store > .basket-branded-summary::after { content: none; }
+.basket-branded-summary > .basket-store-heading { grid-area: name; min-width: 0; }
+.basket-branded-summary > .basket-store-brand { grid-area: brand; justify-self: end; }
+.basket-branded-summary > .basket-store-observations { grid-area: dates; font-size: 12px; color: var(--muted); line-height: 1.8; }
+.basket-branded-summary > .basket-photo-strip { grid-area: photos; margin-top: 0; }
+.basket-branded-summary > .basket-store-total { grid-area: total; align-self: center; white-space: normal; overflow-wrap: anywhere; }
+.basket-branded-summary > .basket-store-disclosure { grid-area: disclosure; display: flex; width: 44px; min-height: 44px; align-items: center; justify-content: center; justify-self: end; align-self: end; border-radius: 7px; border: 1px solid var(--line); color: var(--blue); }
+.basket-store-disclosure::after { content: '+'; font-size: 24px; line-height: 1; }
+.basket-store[open] .basket-store-disclosure::after { content: '-'; }
+.basket-selected-store { display: flex; align-items: center; gap: 9px; padding-top: 5px; }
+.basket-selected-store > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.store-logo-attribution { margin-top: 24px; }
+.store-logo-attribution > p { max-width: 80ch; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.store-logo-credits { margin-top: 9px; }
+.store-logo-credits > summary { color: var(--blue); font-size: 14px; font-weight: 650; min-height: 44px; width: fit-content; padding: 12px 0; }
+.store-logo-credits > summary > span { color: var(--muted); font-size: 12px; margin-left: 8px; font-weight: 450; }
+.store-logo-credits > ul { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.store-logo-credits li { display: flex; flex-wrap: wrap; gap: 5px 12px; color: var(--muted); font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; min-width: 0; }
+.store-logo-credits li > strong { flex-basis: 100%; color: var(--blue); font-weight: 650; }
+.store-logo-credits li > span:nth-last-child(-n+2) { flex-basis: 100%; }
+.store-logo-credits a { color: var(--blue); text-underline-offset: 3px; }
+@media (min-width: 700px) {
+  .basket-store > .basket-branded-summary { grid-template-columns: minmax(0, 1fr) 44px; gap: 10px 24px; }
+  .store-logo-credits > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 36px; }
+}

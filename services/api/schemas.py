@@ -34,6 +34,26 @@ class QuantityRule(BaseModel):
     reviewed: bool
 
 
+class ChainLogo(BaseModel):
+    asset_id: UUID
+    kind: Literal["retail_chain_logo"]
+    alt: str
+    title: str
+    author: str
+    source_url: str
+    license_name: str
+    license_url: str
+    changes: str
+    trademark_notice: str
+    variants: list[ImageVariant]
+
+
+class RetailChain(BaseModel):
+    chain_id: str
+    chain_name: str
+    logo: ChainLogo | None
+
+
 class Item(BaseModel):
     item_code: int
     item: str
@@ -107,6 +127,7 @@ class StorePrice(BaseModel):
     price: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
     observed_on: date
     age_days: int = Field(ge=0, le=3)
+    chain: RetailChain | None = None
 
 
 class PricesResponse(ItemContext):
@@ -234,11 +255,13 @@ class BasketStore(BasketSummary):
     address: str | None
     premise_type: str | None
     rank: int | None
+    chain: RetailChain | None = None
 
 
 class MultiStoreLine(BasketPriceLine):
     premise_code: int | None
     premise: str | None
+    chain: RetailChain | None = None
 
 
 class MultiStoreSummary(BasketSummary):

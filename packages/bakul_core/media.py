@@ -57,8 +57,7 @@ class Asset(BaseModel):
             raise ValueError("Attribution URLs must be HTTPS without credentials")
         return value
 
-    @model_validator(mode="after")
-    def licence_and_variants(self):
+    def validate_licence(self):
         allowed = {
             "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
             "CC BY 2.5": "https://creativecommons.org/licenses/by/2.5/",
@@ -73,6 +72,10 @@ class Asset(BaseModel):
         }
         if allowed.get(self.license_name) != self.license_url:
             raise ValueError("Unsupported or inconsistent reviewed licence")
+
+    @model_validator(mode="after")
+    def licence_and_variants(self):
+        self.validate_licence()
         widths = [v.width for v in self.variants]
         if widths != sorted(set(widths)):
             raise ValueError("Variants must have unique ascending widths")

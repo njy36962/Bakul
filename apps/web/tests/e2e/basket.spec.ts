@@ -134,7 +134,7 @@ test('browse and basket navigation retain district, date and release context',as
 });
 
 test('mobile touch journey wraps long identities and store details at all supported widths', async ({browser,request}) => {
-  const output=resolve('../../.cache/browser-captures/basket-images'); mkdirSync(output,{recursive:true});
+  const output=resolve('../../.cache/browser-captures/store-brands'); mkdirSync(output,{recursive:true});
   const context=await browser.newContext({hasTouch:true,isMobile:true,viewport:{width:320,height:760}});
   const page=await context.newPage();
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));

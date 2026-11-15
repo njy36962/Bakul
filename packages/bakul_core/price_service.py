@@ -8,6 +8,7 @@ import json
 from datetime import date, timedelta
 
 from bakul_core.basket import compare, load_quantity_rules, normalize_lines, quantity_rule
+from bakul_core.brands import read_chains
 from bakul_core.config import Settings, malaysia_today
 from bakul_core.media import read_media
 from bakul_core.repository import PriceRepository
@@ -82,12 +83,25 @@ class PriceService:
             self.settings.freshness_days,
             [line["item"]["item_code"] for line in items],
         )
+        result = compare(items, rows, as_of, count, limit)
+        stores = result["complete_stores"] + result["partial_stores"]
+        chosen = result["multi_store"]["lines"]
+        codes = {store["premise_code"] for store in stores} | {
+            line["premise_code"] for line in chosen if line["premise_code"] is not None
+        }
+        chains = read_chains(
+            self.repository.connection, release["id"], sorted(codes), self.settings.media_base_url
+        )
+        for store in stores:
+            store["chain"] = chains.get(store["premise_code"])
+        for line in chosen:
+            line["chain"] = chains.get(line["premise_code"])
         return {
             **self.common(release, as_of),
             "basket_rules_version": version,
             "district": dict(district),
             "max_age_days": self.settings.freshness_days,
-            **compare(items, rows, as_of, count, limit),
+            **result,
         }
 
     def common(self, release, as_of):
@@ -261,6 +275,12 @@ class PriceService:
         result, total = self.repository.prices(
             release["id"], item_code, district_id, as_of, age, limit, offset
         )
+        chains = read_chains(
+            self.repository.connection,
+            release["id"],
+            [row["premise_code"] for row in result],
+            self.settings.media_base_url,
+        )
         return {
             **self.common(release, as_of),
             "item": dict(item),
@@ -272,7 +292,12 @@ class PriceService:
             "limit": limit,
             "offset": offset,
             "prices": [
-                {**dict(row), "age_days": (as_of - row["observed_on"]).days} for row in result
+                {
+                    **dict(row),
+                    "age_days": (as_of - row["observed_on"]).days,
+                    "chain": chains.get(row["premise_code"]),
+                }
+                for row in result
             ],
         }
 

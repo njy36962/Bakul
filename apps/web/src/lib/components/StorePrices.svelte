@@ -1,5 +1,7 @@
 <script lang="ts">
   import type { Prices } from '#lib/contracts.ts';
+  import StoreLogo from '#lib/components/StoreLogo.svelte';
+  import StoreLogoCredits from '#lib/components/StoreLogoCredits.svelte';
   import { formatDate, formatMoney } from '#lib/format.ts';
 
   let { prices }: { prices: Prices } = $props();
@@ -50,7 +52,7 @@
       <tbody>
         {#each visible as store (store.premise_code)}
           <tr data-testid="store-price-row">
-            <th scope="row"><span class="store-identity"><span class="storefront-mark" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 28 28" fill="none"><path d="M5 11.5V24H23V11.5M4 11.5L6.5 4H21.5L24 11.5M4 11.5C4 13 6.5 14 8 11.5C9.5 14 12.5 14 14 11.5C15.5 14 18.5 14 20 11.5C21.5 14 24 13 24 11.5M11 24V17H17V24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="store-name">{store.premise}</span></span>
+            <th scope="row"><span class="store-identity"><StoreLogo chain={store.chain} /><span class="store-name">{store.premise}</span></span>
               {#if store.address}<span class="store-address">{store.address}</span>{/if}
               <span class="mobile-observed">Recorded {formatDate(store.observed_on)} · {store.age_days === 0 ? 'same day' : `${store.age_days} ${store.age_days === 1 ? 'day' : 'days'} old`}</span>
             </th>
@@ -70,3 +72,5 @@
     </div>
   {/if}
 {/if}
+
+<StoreLogoCredits chains={visible.map((store) => store.chain)} />

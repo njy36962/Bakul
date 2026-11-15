@@ -30,6 +30,36 @@ const catalogues: Record<string, Catalogue> = {
 };
 // Media files and credits are reviewed real assets; these UUIDs are fixture identities.
 const mediaManifest = JSON.parse(readFileSync(new URL('../../../configs/media_manifest.json', import.meta.url), 'utf8'));
+const brandManifest = JSON.parse(readFileSync(new URL('../../../configs/store_brands.json', import.meta.url), 'utf8'));
+// Explicit synthetic branch scenarios only; production uses reviewed exact DB bindings.
+function fixtureChain(id: string) {
+  const chain = brandManifest.chains.find((entry: {chain_id: string}) => entry.chain_id === id)!;
+  const asset = chain.logo;
+  return {chain_id: chain.chain_id,chain_name: chain.chain_name,logo: asset ? {
+    ...asset,asset_id: `00000000-0000-4000-8000-${String(brandManifest.chains.indexOf(chain)+1).padStart(12,'0')}`,
+    variants: asset.variants.map((variant: {object_key: string; width: number; height: number}) =>
+      ({url:`/media/${variant.object_key}`,width:variant.width,height:variant.height})),
+  } : null};
+}
+function brandScenario(index: number) {
+  if(mode.startsWith('brands-remaining')) {
+    const ids=['aeon-big','billion','cold-storage','hero-market','hwa-thai','maslee','nsk-trade-city','segi-fresh','target-supermarket','v-segar-mart'];
+    if(index>=ids.length)return {premise:'Independent neighbourhood grocery',chain:null};
+    const offset=Number(mode.match(/^brands-remaining-(\d+)/)?.[1]??0);
+    const id=ids[(index+offset)%ids.length];
+    return {premise:brandManifest.premises.find((entry:{chain_id:string|null})=>entry.chain_id===id)!.expected_premise,chain:fixtureChain(id)};
+  }
+  if(mode.includes('expansion')) {
+    if(index===0)return {premise:'TF VALUE MART U-MALL PULAI UTAMA',chain:fixtureChain('tf-value-mart')};
+    if(index===1)return {premise:'MASLEE EXPRESS BANDAR BARU UDA',chain:fixtureChain('maslee-express')};
+    if(index===2)return {premise:'MASLEE LARKIN IDAMAN',chain:{...fixtureChain('maslee'),logo:null}};
+    return {premise:'Independent grocery store with a long source name',chain:null};
+  }
+  if(index===0)return {premise:'MYDIN HYPERMARKET MUTIARA RINI',chain:fixtureChain('mydin')};
+  if(index===1)return {premise:'ECONSAVE PERMAS JAYA',chain:fixtureChain('econsave')};
+  if(index===2)return {premise:'Independent neighbourhood grocery store with a long source name',chain:null};
+  return {premise:'AEON BIG FALIM',chain:{...fixtureChain('aeon-big'),logo:null}};
+}
 function imageFor(item: Catalogue['items'][number]) {
   const binding = mediaManifest.items.find((entry: { item_code: number; expected_item: string; expected_unit: string }) =>
     entry.item_code === item.item_code && entry.expected_item === item.item && entry.expected_unit === item.unit);
@@ -76,7 +106,7 @@ createServer(async (req, res) => {
       return {item: {...source, image: imageFor(source), quantity_rule: quantityRule(source)}, quantity: line.quantity};
     }).sort((a: {item: {item_code: number}}, b: {item: {item_code: number}}) => a.item.item_code - b.item.item_code);
     const absent = ['stale', 'empty'].includes(mode);
-    const partialOnly = mode === 'partial';
+    const partialOnly = ['partial','brands-partial','brands-expansion-partial'].includes(mode);
     const stores = [1, 2, 3].map(store => {
       const lines = items.map((entry: {item: {item_code: number}; quantity: string}, index: number) => {
         const known = !absent && (partialOnly ? index === store - 1 : store !== 3 || index === 0 && items.length > 1);
@@ -89,6 +119,7 @@ createServer(async (req, res) => {
       const known = lines.filter((line: {unit_price: string | null}) => line.unit_price !== null);
       const subtotal = known.length ? known.reduce((sum: number, line: {line_total: string}) => sum + Number(line.line_total), 0).toFixed(2) : null;
       return {premise_code: store, premise: store === 1 ? 'Pasaraya Johor Bahru Long Store Name for Wrapped Mobile Results' : `Store ${store}`,
+        chain:null,...(mode.startsWith('brands')?brandScenario(store-1):{}),
         address: 'Jalan Pasar, Taman Perumahan, Johor Bahru, Johor. A long address that must wrap without page overflow.', premise_type: 'Supermarket',
         covered_count: known.length, missing_item_codes: lines.filter((line: {unit_price: string | null}) => line.unit_price === null).map((line: {item_code: number}) => line.item_code),
         total: known.length === items.length ? subtotal : null, subtotal, rank: null, lines};
@@ -100,7 +131,7 @@ createServer(async (req, res) => {
       const candidates = stores.filter(store => store.lines[index].unit_price !== null)
         .sort((a, b) => Number(a.lines[index].unit_price) - Number(b.lines[index].unit_price) || a.premise_code - b.premise_code);
       const selected = candidates[0];
-      return {...(selected?.lines[index] ?? stores[0].lines[index]), premise_code: selected?.premise_code ?? null, premise: selected?.premise ?? null};
+      return {...(selected?.lines[index] ?? stores[0].lines[index]), premise_code: selected?.premise_code ?? null, premise: selected?.premise ?? null,chain:selected?.chain??null};
     });
     const missing = multiLines.filter((line: {unit_price: string | null}) => line.unit_price === null).map((line: {item_code: number}) => line.item_code);
     const multiSubtotal = missing.length < items.length ? multiLines.reduce((sum: number, line: {line_total: string | null}) => sum + Number(line.line_total ?? 0), 0).toFixed(2) : null;
@@ -146,11 +177,15 @@ createServer(async (req, res) => {
     const asOf = url.searchParams.get('as_of') ?? status.as_of;
     const base = prices[district];
     const unavailable = ['stale', 'empty'].includes(mode);
+    const sourceRows=mode.startsWith('brands-remaining')?
+      Array.from({length:10},(_,index)=>({...base.prices[index%base.prices.length],premise_code:90000+index,
+        price:(6.79+index/10).toFixed(2)})):base.prices;
     // Test dates are synthetic. Values/premise labels originate in saved public examples.
     return respond({ ...base, item: identity, as_of: asOf, status: unavailable ? 'unavailable' : 'available',
-      total: unavailable ? 0 : base.total, reason: unavailable ? 'no_fresh_observations' : null,
-      prices: unavailable ? [] : base.prices.map((row) => ({
-        ...row, observed_on: addDays(asOf, -1), age_days: 1,
+      total: unavailable ? 0 : mode.startsWith('brands-remaining')?sourceRows.length:base.total, reason: unavailable ? 'no_fresh_observations' : null,
+      prices: unavailable ? [] : sourceRows.map((row,index) => ({
+        ...row, observed_on: addDays(asOf, -1), age_days: 1,chain:null,
+        ...(mode.startsWith('brands')?brandScenario(index):{}),
       })) });
   }
   if (url.pathname.endsWith('/history')) {

@@ -1,0 +1,1582 @@
+{
+  "version": 1,
+  "chains": [
+    {
+      "chain_id": "99-speedmart",
+      "chain_name": "99 Speedmart",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "99 Speedmart logo",
+        "title": "99 Speedmart logo",
+        "author": "99speedmart",
+        "source_url": "https://commons.wikimedia.org/wiki/File:99LogoM.jpg",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Resized; rasterised where needed; metadata removed; losslessly converted to WebP. No cropping or recolouring.",
+        "source_sha256": "c17385ed5a7f736d3e06d8212c5585e1079008d77d74a67a48bc8d8d3a5c1ff6",
+        "reviewed_on": "2026-11-15",
+        "review_note": "Reviewed exact Malaysian retail brand wordmark, not current branch ownership or operating status. No logo redrawing or substitution. File-specific Wikimedia Commons CC BY-SA 4.0 declaration; trademark rights are separate.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/99-speedmart/c17385ed5a7f736d/96-073e2a3a596c.webp",
+            "width": 96,
+            "height": 19,
+            "bytes": 2238,
+            "sha256": "073e2a3a596c8e2a58f8461e3c5b25d320e39e36250cabf9991f4a1170a374e8"
+          },
+          {
+            "object_key": "chains/99-speedmart/c17385ed5a7f736d/192-270ad1acbbe1.webp",
+            "width": 192,
+            "height": 39,
+            "bytes": 4862,
+            "sha256": "270ad1acbbe1fc3d31a6ce952d94add60fb05cbdfeabd11eb25c063e0b0b3d2c"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "aeon",
+      "chain_name": "AEON",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "AEON logo",
+        "title": "AEON logo",
+        "author": "AEON CO., LTD.",
+        "source_url": "https://commons.wikimedia.org/wiki/File:AeonLogo.svg",
+        "license_name": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "changes": "Resized; rasterised where needed; metadata removed; losslessly converted to WebP. No cropping or recolouring.",
+        "source_sha256": "7f8d40098aff0f21631150c666e593ce311676a7fc5d17631681e5f48bf2f24f",
+        "reviewed_on": "2026-11-15",
+        "review_note": "Reviewed exact Malaysian retail brand wordmark, not current branch ownership or operating status. No logo redrawing or substitution. File-specific Wikimedia Commons Public domain declaration; trademark rights are separate.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/aeon/7f8d40098aff0f21/96-f34d2eb5caba.webp",
+            "width": 96,
+            "height": 29,
+            "bytes": 1616,
+            "sha256": "f34d2eb5caba5852cd99b3c03ada0e17206085f0941d371ef1cd4b9f1b065506"
+          },
+          {
+            "object_key": "chains/aeon/7f8d40098aff0f21/192-7f4c48bc51e9.webp",
+            "width": 192,
+            "height": 58,
+            "bytes": 3014,
+            "sha256": "7f4c48bc51e92691e5267c059aa5b36da1e9430e279364ee2c770c3059e4506b"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "aeon-big",
+      "chain_name": "AEON BiG",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "AEON BiG logo",
+        "title": "AEON BiG logo",
+        "author": "AEON BiG",
+        "source_url": "https://aeonbig.com.my/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://aeonbig.com.my/",
+        "changes": "Removed empty outer canvas. Resized; metadata removed; losslessly converted to WebP. No mark redrawing or recolouring.",
+        "source_sha256": "3c396b5bfe5d6c015a6a71216fbc0cfc0455c9bf958bd21e535bb5075d74d9ee",
+        "reviewed_on": "2026-11-15",
+        "review_note": "Selected logo published on the retailer website; exact mark visually inspected. Retailer artwork for identifying recorded branches, with source attribution at the project owner's direction. No open licence asserted.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/aeon-big/3c396b5bfe5d6c01/96-e6d8ad8854d0.webp",
+            "width": 96,
+            "height": 32,
+            "bytes": 2952,
+            "sha256": "e6d8ad8854d02e30756255ac235c6b6571633fa367544323a42ad01e1c4e3966"
+          },
+          {
+            "object_key": "chains/aeon-big/3c396b5bfe5d6c01/192-50a429b952e9.webp",
+            "width": 192,
+            "height": 63,
+            "bytes": 8600,
+            "sha256": "50a429b952e9b26c9680c1b45975524bb991ceeda2015fe200a23ee5caa0d769"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "billion",
+      "chain_name": "Billion",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Billion logo",
+        "title": "Billion logo",
+        "author": "Billion",
+        "source_url": "https://www.billiongroup.com.my/billion-brand/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://www.billiongroup.com.my/billion-brand/",
+        "changes": "Resized; rasterised where needed; metadata removed; losslessly converted to WebP. No cropping or recolouring.",
+        "source_sha256": "1974241b01190469995f6fe6f249af517384e45482209435465f114d3b4a72ef",
+        "reviewed_on": "2026-11-15",
+        "review_note": "Selected logo published on the retailer website; exact mark visually inspected. Retailer artwork for identifying recorded branches, with source attribution at the project owner's direction. No open licence asserted.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/billion/1974241b01190469/96-08b4d122d99d.webp",
+            "width": 96,
+            "height": 66,
+            "bytes": 3590,
+            "sha256": "08b4d122d99d5208367de498671b8c84e930dbe1ebcac2adf1ea953947c4a1e6"
+          },
+          {
+            "object_key": "chains/billion/1974241b01190469/192-996c2a4ce636.webp",
+            "width": 192,
+            "height": 133,
+            "bytes": 6674,
+            "sha256": "996c2a4ce6365aa79dc9e9bb03eecdc0109922ba92bf72fca0b34f4b39073994"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "cold-storage",
+      "chain_name": "Cold Storage",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Cold Storage logo",
+        "title": "Cold Storage logo",
+        "author": "Cold Storage",
+        "source_url": "https://www.roslindenterprise.com/network",
+        "license_name": "Retailer artwork",
+        "license_url": "https://www.roslindenterprise.com/network",
+        "changes": "Resized; rasterised where needed; metadata removed; losslessly converted to WebP. No cropping or recolouring.",
+        "source_sha256": "bcfc7aaacd44e15eeff2d1deeaaca53acea7c857095db43edb823d179c827a15",
+        "reviewed_on": "2026-11-15",
+        "review_note": "Retail supplier network publishes the Malaysian Cold Storage mark. The old retailer URL redirects to Mercato; no Mercato substitution. Retailer artwork for identifying recorded branches, with source attribution at the project owner's direction. No open licence asserted.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/cold-storage/bcfc7aaacd44e15e/96-9aea3909e388.webp",
+            "width": 96,
+            "height": 26,
+            "bytes": 2410,
+            "sha256": "9aea3909e388fcfb9db18c545a90f1dda5f7328e83503183c08a5aed41a720d3"
+          },
+          {
+            "object_key": "chains/cold-storage/bcfc7aaacd44e15e/192-43f4c0298bee.webp",
+            "width": 192,
+            "height": 52,
+            "bytes": 5442,
+            "sha256": "43f4c0298beeaef0a3675a90c63ed3eecd4da119eb4386694c5a84d0e31ddbd3"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "econsave",
+      "chain_name": "Econsave",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Econsave logo",
+        "title": "Econsave logo",
+        "author": "Econsave Cash & Carry Sdn. Bhd.",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Econsave_logo.png",
+        "license_name": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "changes": "Resized; rasterised where needed; metadata removed; losslessly converted to WebP. No cropping or recolouring.",
+        "source_sha256": "f85fd12e21b55a97ae83b1b323236c294e271c112ba2ae6a973815b6afbcbd80",
+        "reviewed_on": "2026-11-15",
+        "review_note": "Reviewed exact Malaysian retail brand wordmark, not current branch ownership or operating status. No logo redrawing or substitution. File-specific Wikimedia Commons Public domain declaration; trademark rights are separate.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/econsave/f85fd12e21b55a97/96-b5bdf98a7af0.webp",
+            "width": 96,
+            "height": 21,
+            "bytes": 3282,
+            "sha256": "b5bdf98a7af071ca1a3beaf1fe63de5dc38bd415de86e4fc39f4d044fb8a1779"
+          },
+          {
+            "object_key": "chains/econsave/f85fd12e21b55a97/192-371a6df91fd8.webp",
+            "width": 192,
+            "height": 42,
+            "bytes": 8002,
+            "sha256": "371a6df91fd80987eb5722d916735122f2d39fe3da692e4667ab074d66108790"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "giant",
+      "chain_name": "Giant",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Giant logo",
+        "title": "Giant logo",
+        "author": "DFI Retail Group & Macrovalue",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Giant.svg",
+        "license_name": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "changes": "Resized; rasterised where needed; metadata removed; losslessly converted to WebP. No cropping or recolouring.",
+        "source_sha256": "5687428b54e479d8b51b140fa19292128f310ea0cd43425d2c4b9edf48361808",
+        "reviewed_on": "2026-11-15",
+        "review_note": "Reviewed exact Malaysian retail brand wordmark, not current branch ownership or operating status. No logo redrawing or substitution. File-specific Wikimedia Commons Public domain declaration; trademark rights are separate.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/giant/5687428b54e479d8/96-74a9e56ee9c3.webp",
+            "width": 96,
+            "height": 60,
+            "bytes": 1960,
+            "sha256": "74a9e56ee9c346cf35c6676a33f2e6340631c662f6beabd598b63d61f2a7a808"
+          },
+          {
+            "object_key": "chains/giant/5687428b54e479d8/192-6d4e3012b4b0.webp",
+            "width": 192,
+            "height": 119,
+            "bytes": 3424,
+            "sha256": "6d4e3012b4b08d20f1c8253c10fdb3036af89a55559a9f230275f1cacef88b3f"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "hero-market",
+      "chain_name": "Hero Market",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Hero Market logo",
+        "title": "Hero Market logo",
+        "author": "Hero Market",
+        "source_url": "https://heromarket.com.my/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://heromarket.com.my/",
+        "changes": "Resized; rasterised where needed; metadata removed; losslessly converted to WebP. No cropping or recolouring.",
+        "source_sha256": "6dba8b5600d6b357c399a10a929ed3aa5873a07927c0fafe2cc23d2fc18382b7",
+        "reviewed_on": "2026-11-15",
+        "review_note": "Selected logo published on the retailer website; exact mark visually inspected. Retailer artwork for identifying recorded branches, with source attribution at the project owner's direction. No open licence asserted.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/hero-market/6dba8b5600d6b357/96-bebb0427a9b4.webp",
+            "width": 96,
+            "height": 96,
+            "bytes": 3792,
+            "sha256": "bebb0427a9b4cde340cc607f67875b954147a8f575521ea1c1213b64bc75cf47"
+          },
+          {
+            "object_key": "chains/hero-market/6dba8b5600d6b357/192-d71405c1780e.webp",
+            "width": 192,
+            "height": 192,
+            "bytes": 7326,
+            "sha256": "d71405c1780e8211e3fd4cede4ab4cae60dd3d737f813bab5c71c74c4c47085e"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "hwa-thai",
+      "chain_name": "Hwa Thai Supermart",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Hwa Thai Supermart logo",
+        "title": "Hwa Thai Supermart logo",
+        "author": "Hwa Thai Supermart",
+        "source_url": "https://www.hwathai.my/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://www.hwathai.my/",
+        "changes": "Resized; rasterised where needed; metadata removed; losslessly converted to WebP. No cropping or recolouring.",
+        "source_sha256": "5cfe01783a7872e2fe435feeaf36d8e4568e5888a2a19778782ebbd9c885e994",
+        "reviewed_on": "2026-11-15",
+        "review_note": "Selected logo published on the retailer website; exact mark visually inspected. Retailer artwork for identifying recorded branches, with source attribution at the project owner's direction. No open licence asserted.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/hwa-thai/5cfe01783a7872e2/96-fe1f61298c6b.webp",
+            "width": 96,
+            "height": 96,
+            "bytes": 10486,
+            "sha256": "fe1f61298c6b3889ff0eadb24590d346a0ec705800f1da0af23c1d00e9568ac7"
+          },
+          {
+            "object_key": "chains/hwa-thai/5cfe01783a7872e2/120-9aed614f6fb5.webp",
+            "width": 120,
+            "height": 120,
+            "bytes": 12536,
+            "sha256": "9aed614f6fb5867aed41badfa0746545865e0087a1c9caed8967b3a48a8cd8c0"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "lotuss",
+      "chain_name": "Lotus's",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Lotus's logo",
+        "title": "Lotus's logo",
+        "author": "Lotus's",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Lotus%27s_Logo.svg",
+        "license_name": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "changes": "Resized; rasterised where needed; metadata removed; losslessly converted to WebP. No cropping or recolouring.",
+        "source_sha256": "117ff67332e25b97fe7184626fb9ba733db7e1e731c91aaf1de9d8341aa14740",
+        "reviewed_on": "2026-11-15",
+        "review_note": "Reviewed exact Malaysian retail brand wordmark, not current branch ownership or operating status. No logo redrawing or substitution. File-specific Wikimedia Commons Public domain declaration; trademark rights are separate.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/lotuss/117ff67332e25b97/96-69b442be1379.webp",
+            "width": 96,
+            "height": 21,
+            "bytes": 1130,
+            "sha256": "69b442be1379982f915018cb31722bbcbfb73c72d52d257c80e182044200040c"
+          },
+          {
+            "object_key": "chains/lotuss/117ff67332e25b97/192-9ac724c42d49.webp",
+            "width": 192,
+            "height": 41,
+            "bytes": 2064,
+            "sha256": "9ac724c42d4901756e8244948364c9716f13d5d7cc68793f0ecdd5df547183e5"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "maslee",
+      "chain_name": "Maslee",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Maslee logo",
+        "title": "Maslee logo",
+        "author": "Maslee",
+        "source_url": "https://www.roslindenterprise.com/network",
+        "license_name": "Retailer artwork",
+        "license_url": "https://www.roslindenterprise.com/network",
+        "changes": "Extracted the complete mark from co-branded artwork. Removed empty outer canvas. Resized; metadata removed; losslessly converted to WebP. No mark redrawing or recolouring.",
+        "source_sha256": "8860231118029c2f02a45f51a6b65d59431a2c391a4afe99ff857bdd8e14fc9e",
+        "reviewed_on": "2026-11-15",
+        "review_note": "Supplier co-brand artwork: extracted the complete non-Express Maslee mark on the right; retained its smile and tagline. Retailer artwork for identifying recorded branches, with source attribution at the project owner's direction. No open licence asserted.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/maslee/8860231118029c2f/96-211beb384f0e.webp",
+            "width": 96,
+            "height": 47,
+            "bytes": 3998,
+            "sha256": "211beb384f0e9c5437d652d0072bd89f206ab17c88147fb19d32ecf0dca10bb2"
+          },
+          {
+            "object_key": "chains/maslee/8860231118029c2f/192-d2403d1a9361.webp",
+            "width": 192,
+            "height": 93,
+            "bytes": 8546,
+            "sha256": "d2403d1a936124a4c95273c70f5796fdf9d0837a18425cb72f31a16cbb505216"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "maslee-express",
+      "chain_name": "Maslee Express",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Maslee Express logo",
+        "title": "Maslee Express logo",
+        "author": "Maslee Express",
+        "source_url": "https://maslee.com/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://maslee.com/",
+        "changes": "Resized; rasterised; metadata removed; losslessly converted to WebP on the retailer website background. No cropping or recolouring of the mark.",
+        "source_sha256": "7c75539db54d3a6b2498bd4c1ffde87b29039873135c871cc66b534dfdcd1e3d",
+        "reviewed_on": "2026-11-15",
+        "review_note": "Extracted the unchanged brand-logo SVG from the official landing page; retained its embedded JPEG and rendered on the website purple background. Applies only to explicit Express source labels. Official retailer artwork used for source-branch identification at the project owner's direction. No open licence is asserted.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/maslee-express/7c75539db54d3a6b/96-764730faa401.webp",
+            "width": 96,
+            "height": 37,
+            "bytes": 2680,
+            "sha256": "764730faa4012153264a04fdab7ba9ff1139d7c1b89aa0cd45718564eca5269b"
+          },
+          {
+            "object_key": "chains/maslee-express/7c75539db54d3a6b/192-3cacfbed3dfe.webp",
+            "width": 192,
+            "height": 73,
+            "bytes": 7720,
+            "sha256": "3cacfbed3dfe4b801bd7b5a2d4d1c82a700336f150a9b247f4ce2ef4be7a4721"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "mydin",
+      "chain_name": "MYDIN",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "MYDIN logo",
+        "title": "MYDIN logo",
+        "author": "Mydin",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Logo_of_Mydin.png",
+        "license_name": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "changes": "Resized; rasterised where needed; metadata removed; losslessly converted to WebP. No cropping or recolouring.",
+        "source_sha256": "e4808d62a9851193fae5ef26761eb813589d077b5072b88f5339e1a45471ac2c",
+        "reviewed_on": "2026-11-15",
+        "review_note": "Reviewed exact Malaysian retail brand wordmark, not current branch ownership or operating status. No logo redrawing or substitution. File-specific Wikimedia Commons Public domain declaration; trademark rights are separate.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/mydin/e4808d62a9851193/96-2afbb61be611.webp",
+            "width": 96,
+            "height": 23,
+            "bytes": 2418,
+            "sha256": "2afbb61be6114785146649b190d0bfc18b4963a158107f4205328ccc53c69c61"
+          },
+          {
+            "object_key": "chains/mydin/e4808d62a9851193/192-1bdecde4eb34.webp",
+            "width": 192,
+            "height": 46,
+            "bytes": 4392,
+            "sha256": "1bdecde4eb34e785ac8490ff25b56692c2a0f07d0e75e3aedb9a794abf63d58c"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "nsk-trade-city",
+      "chain_name": "NSK Trade City",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "NSK Trade City logo",
+        "title": "NSK Trade City logo",
+        "author": "NSK Trade City",
+        "source_url": "https://www.delfimarketing.com.my/retail-partners/nsk-trade-city/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://www.delfimarketing.com.my/retail-partners/nsk-trade-city/",
+        "changes": "Removed empty outer canvas. Resized; metadata removed; losslessly converted to WebP. No mark redrawing or recolouring.",
+        "source_sha256": "b898b6018c9717086caff224fd2d1ee4a77d56dae3855724d8a469e1aba7f550",
+        "reviewed_on": "2026-11-15",
+        "review_note": "Retail supplier partner page explicitly identifies NSK Trade City, not the unrelated Japanese manufacturer. Retailer artwork for identifying recorded branches, with source attribution at the project owner's direction. No open licence asserted.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/nsk-trade-city/b898b6018c971708/96-c379a544444c.webp",
+            "width": 96,
+            "height": 54,
+            "bytes": 6092,
+            "sha256": "c379a544444cf788e422d3f4c83c249180c4ddf2f77069c46e3ccdea2f97cacf"
+          },
+          {
+            "object_key": "chains/nsk-trade-city/b898b6018c971708/192-e11dc85f01c2.webp",
+            "width": 192,
+            "height": 107,
+            "bytes": 16222,
+            "sha256": "e11dc85f01c21d866f0c1f4a3cbbedeb4177144aeb64ad1d1dd3019072d504c3"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "segi-fresh",
+      "chain_name": "Segi Fresh",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Segi Fresh logo",
+        "title": "Segi Fresh logo",
+        "author": "Segi Fresh",
+        "source_url": "https://segigroup.com/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://segigroup.com/",
+        "changes": "Resized; rasterised where needed; metadata removed; losslessly converted to WebP. No cropping or recolouring.",
+        "source_sha256": "1cdcd16bcec0a0223b0595062fb59d396c72da12fa06fcf9ecfd016ff14f6720",
+        "reviewed_on": "2026-11-15",
+        "review_note": "Selected logo published on the retailer website; exact mark visually inspected. Retailer artwork for identifying recorded branches, with source attribution at the project owner's direction. No open licence asserted.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/segi-fresh/1cdcd16bcec0a022/96-dab07330649f.webp",
+            "width": 96,
+            "height": 96,
+            "bytes": 6036,
+            "sha256": "dab07330649ffa8d581d8cf759b3211450913bcb0fc15caa3de537fe7326408f"
+          },
+          {
+            "object_key": "chains/segi-fresh/1cdcd16bcec0a022/192-699b19698a8c.webp",
+            "width": 192,
+            "height": 192,
+            "bytes": 8012,
+            "sha256": "699b19698a8c7b5fdb87b0b08275fb94e46a064088eb2a7ba6c0295de7007129"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "target-supermarket",
+      "chain_name": "Target Supermarket",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Target Supermarket logo",
+        "title": "Target Supermarket logo",
+        "author": "Target Supermarket",
+        "source_url": "https://www.ioimall.com.my/home/#Shop",
+        "license_name": "Retailer artwork",
+        "license_url": "https://www.ioimall.com.my/home/#Shop",
+        "changes": "Removed empty outer canvas. Resized; metadata removed; losslessly converted to WebP. No mark redrawing or recolouring.",
+        "source_sha256": "c50a070b9dd20e23e93818c137d45006411419f667982805f43f43df9a0fc95a",
+        "reviewed_on": "2026-11-15",
+        "review_note": "IOI Mall Kulai public directory identifies this as Target Supermarket. Malaysian Target mark, not the US retailer or stationery company. Retailer artwork for identifying recorded branches, with source attribution at the project owner's direction. No open licence asserted.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/target-supermarket/c50a070b9dd20e23/96-607bcd58a73a.webp",
+            "width": 96,
+            "height": 77,
+            "bytes": 10830,
+            "sha256": "607bcd58a73a08b1626c83837e978e0dd9f9a9b06694e804e95d796686da94a2"
+          },
+          {
+            "object_key": "chains/target-supermarket/c50a070b9dd20e23/185-f1af230c024e.webp",
+            "width": 185,
+            "height": 148,
+            "bytes": 27536,
+            "sha256": "f1af230c024eb36505aecc472f1983ace07f28ef847475c09534c66d5e8b1af1"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "tf-value-mart",
+      "chain_name": "TF Value-Mart",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "TF Value-Mart logo",
+        "title": "TF Value-Mart logo",
+        "author": "TF Value-Mart",
+        "source_url": "https://www.tfvaluemart.com.my/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://www.tfvaluemart.com.my/",
+        "changes": "Resized; rasterised where needed; metadata removed; losslessly converted to WebP. No cropping or recolouring.",
+        "source_sha256": "2be05a82582c3b4be7f624bd8a28e872e5d6212db98b2dd4e8a24671e085cb53",
+        "reviewed_on": "2026-11-15",
+        "review_note": "Official website square icon, selected for legibility in a 40px badge. Preserved complete delivered artwork, original colours and aspect ratio; no added crop or redrawing. Official retailer artwork used for source-branch identification at the project owner's direction. No open licence is asserted.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/tf-value-mart/2be05a82582c3b4b/96-8ef3fd953075.webp",
+            "width": 96,
+            "height": 96,
+            "bytes": 6892,
+            "sha256": "8ef3fd953075cacfa2434f41620db2bd4002322d1a61b63be02da57080bfb993"
+          },
+          {
+            "object_key": "chains/tf-value-mart/2be05a82582c3b4b/192-63728f2a5244.webp",
+            "width": 192,
+            "height": 192,
+            "bytes": 2140,
+            "sha256": "63728f2a52447a3063d7b7f0599ce930f2edc30e6cb91642dc9d6c95138545d1"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "v-segar-mart",
+      "chain_name": "V Segar Mart",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "V Segar Mart logo",
+        "title": "V Segar Mart logo",
+        "author": "V Segar Mart",
+        "source_url": "https://goldenbullaward.com/winners/my-hall-of-fame/malaysia-2023/outstanding-smes-my-2023/v-segar-mart-sdn-bhd/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://goldenbullaward.com/winners/my-hall-of-fame/malaysia-2023/outstanding-smes-my-2023/v-segar-mart-sdn-bhd/",
+        "changes": "Removed empty outer canvas. Resized; metadata removed; losslessly converted to WebP. No mark redrawing or recolouring.",
+        "source_sha256": "810e0e823faa6e8304f0dad7a1d83d805e4782e14968e57a0a4c4a3861e85aa4",
+        "reviewed_on": "2026-11-15",
+        "review_note": "Award organiser publishes this company logo on its named 2023 winner page. Retailer artwork for identifying recorded branches, with source attribution at the project owner's direction. No open licence asserted.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/v-segar-mart/810e0e823faa6e83/96-a53715bb29d3.webp",
+            "width": 96,
+            "height": 68,
+            "bytes": 4788,
+            "sha256": "a53715bb29d314607780009014aa5a943287631227f66c2f50766a2b8df493b4"
+          },
+          {
+            "object_key": "chains/v-segar-mart/810e0e823faa6e83/113-570a983f886e.webp",
+            "width": 113,
+            "height": 80,
+            "bytes": 4834,
+            "sha256": "570a983f886e183e388e747c5124d537f588fbc6afb82f481ec628f893ae3955"
+          }
+        ]
+      },
+      "fallback_reason": null
+    }
+  ],
+  "premises": [
+    {
+      "premise_code": 591,
+      "expected_premise": "LOTUS`S SERI ALAM",
+      "expected_address": "111515,JALAN SERI ALAM,BANDAR BARU SERI ALAM,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "lotuss",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 864,
+      "expected_premise": "GIANT HYPERMARKET PLENTONG",
+      "expected_address": "NO.3 JALAN MASAI LAMA,MUKIM PLENTONG,81750 MASAI JOHOR",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "giant",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 1053,
+      "expected_premise": "PASAR AWAM MASAI",
+      "expected_address": "JALAN MASAI LAMA,KAMPUNG SEPAKAT,81750 MASAI, JOHOR.",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 2028,
+      "expected_premise": "GIANT HYPERMARKET TAMPOI",
+      "expected_address": "LOT 54, JALAN SKUDAI,JALAN SKUDAI,81200 TAMPOI, JOHOR.",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "giant",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 2048,
+      "expected_premise": "PASAR AWAM LARKIN",
+      "expected_address": "KOMPLEKS PENGANGKUTAN AWAM,JALAN GARUDA, LARKIN,80350, JOHOR BAHRU, JOHOR",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 2158,
+      "expected_premise": "GIANT HYPERMARKET LEISURE MALL",
+      "expected_address": "LOT 1.01 & B1.01, PELANGI LEISURE MALL,JALAN SERAMPANG, TAMAN PELANGI,80400 JOHOR",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "giant",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 9100,
+      "expected_premise": "PASAR MINI STOR TAWAKAL (JOHOR BAHRU)",
+      "expected_address": "K2/101 & 102 DE' STULANG, KOMPLEKS PERDAGANGAN STULANG LAUT,JALAN IBRAHIM SULTAN,80300 JOHOR BAHRU, JOHOR",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 11669,
+      "expected_premise": "LOTUS`S DESA TEBRAU",
+      "expected_address": "NO. 1,TAMAN DESA TEBRAU,81100 JOHOR BHARU",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "lotuss",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 11699,
+      "expected_premise": "COLD STORAGE PLAZA PELANGI",
+      "expected_address": "NO 2, JALAN KUNING,TAMAN PELANGI,80400 JOHOR BAHRU, JOHOR",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "cold-storage",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 12740,
+      "expected_premise": "PASAR AWAM ULU TIRAM",
+      "expected_address": "PASAR AWAM ULU TIRAM,TAMAN TIRAM BARU,81800 ULU TIRAM, JOHOR",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 12742,
+      "expected_premise": "ECONSAVE TAMAN DESA CEMERLANG",
+      "expected_address": "PASARAYA ECONSAVE CASH & CARRY ( TAMAN DESA CEMERLANG ),LOT PTD 60190, TAMAN DESA CEMERLANG, MUKIM TEBRAU,81800 JOHOR BAHRU, JOHOR",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "econsave",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 12743,
+      "expected_premise": "AEON MALL TAMAN UNIVERSITI",
+      "expected_address": "NO. 4, JALAN PENDIDIKAN,TAMAN UNIVERSITI,81300 SKUDAI, JOHOR BAHRU, JOHOR,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "aeon",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 12745,
+      "expected_premise": "PASAR AWAM TAMAN UNIVERSITI",
+      "expected_address": "LOT PTD 55821 JALAN KEBANGSAAN 19,TAMAN UNIVERSITI,81300 SKUDAI, JOHOR",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 15524,
+      "expected_premise": "PASAR AWAM KULAI",
+      "expected_address": "PASAR AWAM KULAI,TAMAN KULAI,81000 KULAI JOHOR",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 16813,
+      "expected_premise": "PASAR MINI GI (TEBRAU)",
+      "expected_address": "NO 1&3 JALAN SAGU 32,TAMAN DAYA,81100 JOHOR BAHRU, JOHOR",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 17035,
+      "expected_premise": "MASLEE LARKIN IDAMAN",
+      "expected_address": "NO. 22, 24, 26, 28, 30 & 32,JALAN IDAMAN 2, TAMAN LARKIN IDAMAN, 80350 JOHOR BAHRU,80350 JOHOR BAHRU.",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "maslee",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 17095,
+      "expected_premise": "PASAR MINI RIZQ (PULAI)",
+      "expected_address": "NO 78,  JALAN PADI 1,BANDAR BARU UDA,81200 JOHOR BAHRU JOHOR.",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 17096,
+      "expected_premise": "PASAR AWAM PERLING",
+      "expected_address": "PASAR AWAM PERLING,531, PERSISIRAN PERLING 1,81200 TAMAN PERLING",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 17100,
+      "expected_premise": "MYDIN WHOLESALE HYPERMARKET KULAI UTAMA",
+      "expected_address": "LOT 1.18A KULAI HYPERMARKET,JALAN ANGGERIK 8, TAMAN KULAI UTAMA,81000 KULAI, JOHOR DARUL TAKZIM.",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "mydin",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 17101,
+      "expected_premise": "AEON MALL KULAIJAYA",
+      "expected_address": "PTD 106273 PERSIARAN INDAPURA UTAMA,BANDAR INDAHPURA,81000 KULAIJAYA, JOHOR",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "aeon",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 17102,
+      "expected_premise": "ECONSAVE SENAI",
+      "expected_address": "ECONSAVE CASH & CARRY SDN BHD (SENAI),JALAN LAPANGAN TERBANG SULTAN ISMAIL,81400 SENAI, JOHOR",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "econsave",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 18063,
+      "expected_premise": "MYDIN HYPERMARKET MUTIARA RINI",
+      "expected_address": "NO 7, PERSIARAN JAYA 1,TAMAN MUTIARA RINI,81300 SKUDAI, JOHOR.",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "mydin",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 18144,
+      "expected_premise": "NSK TRADE CITY (PANDAN) SDN BHD",
+      "expected_address": "LOT 138, BATU 71/2,JLN KOTA TINGGI, PANDAN,81100 JOHOR BAHRU, JOHOR.",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "nsk-trade-city",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 18575,
+      "expected_premise": "KEDAI RUNCIT BISMI",
+      "expected_address": "NO 3,JALAN BAKTI 1, TAMAN MUTIARA RINI,81300 SKUDAI, JOHOR DARUL TAKZIM.",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 20689,
+      "expected_premise": "STAR MINI MART (GELANG PATAH)",
+      "expected_address": "NO 2, JALAN SRI ORKID 36,TAMAN SERI ORKID,SKUDAI",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 20786,
+      "expected_premise": "MYDIN HYPERMARKET TAMAN RINTING",
+      "expected_address": "PTD 92368, JALAN RINTING,TAMAN RINTING, MASAI,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "mydin",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 20788,
+      "expected_premise": "MASLEE EXPRESS KEMPAS",
+      "expected_address": "LG1,1,1-01-LG 25,25,25-01, 1 JALAN CENGKERIK 6,PUSAT PERDAGANGAN KEMPAS,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "maslee-express",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion. Reviewed 15 November 2026: exact source label identifies Express; keep separate from the non-Express Maslee label for artwork selection."
+    },
+    {
+      "premise_code": 20860,
+      "expected_premise": "ECONSAVE TAMAN TERATAI",
+      "expected_address": "PTD 43282, JALAN ENAU 14,TAMAN TERATAI,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "econsave",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 20908,
+      "expected_premise": "KEDAI RUNCIT HAFA",
+      "expected_address": "NO 7 JALAN SAGU 33,TAMAN DAYA,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 20912,
+      "expected_premise": "TARGET SUPERMARKET MASAI",
+      "expected_address": "LS1, U SENTRAL MASAI, PTD 163160,JALAN SERANGKAI 1,TAMAN BUKIT DAHLIA",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "target-supermarket",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 20913,
+      "expected_premise": "KEDAI RUNCIT SINAR SHUHADA",
+      "expected_address": "NO 19 JALAN SEJAMBAK 14,TAMAN BUKIT DAHLIA,81700 PASIR GUDANG",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 20914,
+      "expected_premise": "HERO MARKET ANGSANA MALL",
+      "expected_address": "1-12 ARAS 1,ANGSANA JOHOR BAHRU MALL,JALAN SKUDAI, PUSAT BANDAR TAMPOI",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "hero-market",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 20915,
+      "expected_premise": "KHJ FRESH MARKET",
+      "expected_address": "44-01 JLN PADI RIA 13,BANDAR BARU UDA,81200 JOHOR BAHRU",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 20916,
+      "expected_premise": "PASAR MINI FIRST GRID",
+      "expected_address": "10 JALAN PALAS 5,TAMAN TERATAI,81300 SKUDAI",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 20918,
+      "expected_premise": "HERO MARKET DESA TEBRAU",
+      "expected_address": "G-02 LOT 3,JALAN HARMONIUM 24/1,TAMAN DESA TEBRAU",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "hero-market",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 20919,
+      "expected_premise": "99 SPEEDMART (DESA TEBRAU)",
+      "expected_address": "NO 9 & 11 (G) JALAN HARMONIUM 35/1,TAMAN DESA TEBRAU,81100 JOHOR BAHRU",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "99-speedmart",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 21091,
+      "expected_premise": "KEDAI RUNCIT DELIMA MAJU",
+      "expected_address": "6 & 8 JALAN KEMAJUAN,TAMAN DESA RAHMAT,JOHOR BAHRU",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 21092,
+      "expected_premise": "PASAR MINI M & N",
+      "expected_address": "NO. 32-A, LOT 5022,JALAN KENANGAN,KAMPUNG MELAYU MAJIDI",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 21094,
+      "expected_premise": "PERNIAGAAN SAUDARA JAYA ENTERPRISE",
+      "expected_address": "NO 14 JALAN SUSUR LARKIN PERDANA 2,LARKIN PERDANA,JOHOR BAHRU",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 21182,
+      "expected_premise": "KEDAI RUNCIT AL FALAH",
+      "expected_address": "NO 39 JALAN SIERRA PERDANA 2/1,TAMAN SIERRA PERDANA,81750 MASAI",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 21208,
+      "expected_premise": "KEDAI RUNCIT DELIMA MAJU (KULAI)",
+      "expected_address": "NO 562 & 563 JALAN SERUNAI 10,TAMAN SALENG,81400 SENAI",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 21823,
+      "expected_premise": "MASLEE EXPRES B5 JOHOR STREET MARKET",
+      "expected_address": "LOT CD 01, B5, JOHOR STREET MARKET,PUSAT BANDAR TAMPOI,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "maslee-express",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion. Reviewed 15 November 2026: exact source label identifies Express; keep separate from the non-Express Maslee label for artwork selection."
+    },
+    {
+      "premise_code": 21827,
+      "expected_premise": "PASAR MINI AL MASHUR",
+      "expected_address": "NO. 43 & 45, JALAN PERSISIRAN PERLING 1,TAMAN PERLING,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 21831,
+      "expected_premise": "MASLEE EXPRESS BANDAR BARU UDA",
+      "expected_address": "NO. 2, 3 & 4, JALAN PADI MAHSURI 12,BANDAR BARU UDA,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "maslee-express",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion. Reviewed 15 November 2026: exact source label identifies Express; keep separate from the non-Express Maslee label for artwork selection."
+    },
+    {
+      "premise_code": 21837,
+      "expected_premise": "FAHMID MINI MART",
+      "expected_address": "NO. 1, JALAN SIERRA PERDANA 6/3,TAMAN SIERRA PERDANA,MASAI",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 21840,
+      "expected_premise": "LOTUS'S PLENTONG",
+      "expected_address": "LOT 34, JALAN MASAI,BATU 10, MASAI,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "lotuss",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 21843,
+      "expected_premise": "ECONSAVE PERMAS JAYA",
+      "expected_address": "LOT 385, 2112 & 2114, JALAN PERMAS UTARA 1,BANDAR PERMAS JAYA,MASAI",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "econsave",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 21852,
+      "expected_premise": "MASLEE EXPRESS KAMPUNG AMAN",
+      "expected_address": "NO. 10, JALAN KASAWARI 1,KAMPUNG AMAN LARKIN,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "maslee-express",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion. Reviewed 15 November 2026: exact source label identifies Express; keep separate from the non-Express Maslee label for artwork selection."
+    },
+    {
+      "premise_code": 21853,
+      "expected_premise": "KEDAI RUNCIT FT MART",
+      "expected_address": "NO. 70, SUSUR LARKIN PERDANA 2,LARKIN PERDANA,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 21854,
+      "expected_premise": "GIANT HYPERMARKET SOUTHERN CITY",
+      "expected_address": "NO. 3, JALAN SURIA 19,TAMAN SURIA,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "giant",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 21855,
+      "expected_premise": "PASAR MINI RASYA",
+      "expected_address": "4970, JALAN MERBAU 11,BANDAR PUTRA,KULAI",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 21857,
+      "expected_premise": "PASAR MINI SITI HAWANI",
+      "expected_address": "NO. 3107 & 3108, JALAN MERBAU 1,BANDAR PUTRA,KULAI",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 21862,
+      "expected_premise": "TARGET SUPERMARKET IOI MALL",
+      "expected_address": "LOT G-06, GROUND FLOOR, IOI MALL,LEBUH PUTRA UTARA,BANDAR PUTRA, KULAI",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "target-supermarket",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 21894,
+      "expected_premise": "ECONSAVE TAMAN DAYA",
+      "expected_address": "LOT PTD 124006,TAMAN DAYA,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "econsave",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 21895,
+      "expected_premise": "MASLEE EXPRESS TAMAN DAYA",
+      "expected_address": "NO. 1, JALAN DAYA 1,TAMAN DAYA,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "maslee-express",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion. Reviewed 15 November 2026: exact source label identifies Express; keep separate from the non-Express Maslee label for artwork selection."
+    },
+    {
+      "premise_code": 21896,
+      "expected_premise": "WARDA MART BANDAR BARU UDA",
+      "expected_address": "NO. 32 - 42, JALAN PADI EMAS 4/1,BANDAR BARU UDA,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 21897,
+      "expected_premise": "TF VALUE MART U-MALL PULAI UTAMA",
+      "expected_address": "U-MALL, NO. 45, JALAN PULAI UTAMA,TAMAN PUL;AI UTAMA,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "tf-value-mart",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 21898,
+      "expected_premise": "MASLEE EXPRESS TAMAN TERATAI",
+      "expected_address": "NO. 49, 49A, 51, 51A, 53, 53A, 55, 55A, 57, 57A, 59, 59A, 61, 61A, 63, 63A, 65, 65A, JALAN ENAU 9,TAMAN TERATAI,SKUDAI",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "maslee-express",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion. Reviewed 15 November 2026: exact source label identifies Express; keep separate from the non-Express Maslee label for artwork selection."
+    },
+    {
+      "premise_code": 21899,
+      "expected_premise": "MASLEE EXPRESS TAMAN PULAI UTAMA",
+      "expected_address": "NO. 1, 1A, 3, 3A, 5, 5A, 7, 7A, 9, 11, 13 & 15, JALAN PULAI 21,TAMAN PULAI UTAMA,SKUDAI",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "maslee-express",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion. Reviewed 15 November 2026: exact source label identifies Express; keep separate from the non-Express Maslee label for artwork selection."
+    },
+    {
+      "premise_code": 21957,
+      "expected_premise": "JIASON BANDAR SERI ALAM",
+      "expected_address": "BANDAR SERI ALAM,PASIR GUDANG,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 22010,
+      "expected_premise": "THE PASAR MOUNT AUSTIN",
+      "expected_address": "G-21 & G-23, JALAN MUTIARA EMAS 10/19,TAMAN MOUNT AUSTIN,JOHOR BAHRU",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 22124,
+      "expected_premise": "HWA THAI SUPERMART THE COMMUNE",
+      "expected_address": "The Commune, No. 291 Jalan Kiambang 10,Pusat Komersial Indah,Bandar Indahpura, Kulai",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "hwa-thai",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 22176,
+      "expected_premise": "GS MART TAMAN UNIVERSITI",
+      "expected_address": "NO.4,6 & 8, JALAN KEMULIAAN 3,TAMAN UNIVERSITI KANGKAR PULAI,SKUDAI JOHOR",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 22187,
+      "expected_premise": "HWA THAI SUPERMART LARKIN JUNCTION",
+      "expected_address": "UNIT NO.1-01, LEVEL 1, LARKIN MUTIARA,JALAN LARKIN PERDANA 2, LARKIN PERDANA,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "hwa-thai",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 22274,
+      "expected_premise": "MISTER FRESH MART SDN BHD",
+      "expected_address": "3060,3061 JALAN MERBAU 10,BANDAR PUTRA KULAI,",
+      "expected_district_id": "pilot-district-1",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 2,
+      "expected_premise": "PASAR BESAR IPOH",
+      "expected_address": "JALAN LAKSAMANA,TAMAN JUBILEE,30300 IPOH, PERAK",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 431,
+      "expected_premise": "PASAR TANJUNG RAMBUTAN",
+      "expected_address": "JALAN MAJLIS,SOUTH WARD,31250 TANJUNG RAMBUTAN, PERAK",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 433,
+      "expected_premise": "PASAR GOPENG",
+      "expected_address": "PEKAN GOPENG,31600, GOPENG PERAK,",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 434,
+      "expected_premise": "PASAR BATU GAJAH",
+      "expected_address": "BATU GAJAH,30200 BATU GAJAH, PERAK,",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 2775,
+      "expected_premise": "PASAR GUNUNG RAPAT",
+      "expected_address": "LORONG GUNUNG RAPAT 5,TAMAN RAPAT SETIA, 31350, IPOH PERAK,",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 6039,
+      "expected_premise": "LOTUSS STORE STATION 18",
+      "expected_address": "TESCO STATION 18NO 1,MEDAN STESEN 19/9, STATION 18,31650 PENGKALAN, IPOHPERAK DARUL RIDZUAN",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "lotuss",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 7192,
+      "expected_premise": "PASAR MINI MESRA M.ALI SDN.BHD.",
+      "expected_address": "2 & 4,SUSURAN TANJONG 1,31250 TANJUNG RAMBUTAN, PERAK",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 10975,
+      "expected_premise": "TF VALUE MART BATU GAJAH",
+      "expected_address": "PLOT 1, JALAN BHARU 1,BANDAR BARU,BATU GAJAH,",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "tf-value-mart",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 12352,
+      "expected_premise": "LOTUSS STORE BERCHAM",
+      "expected_address": "NO. 2, LALUAN TASEK TIMUR 6,TAMAN TASEKINDRA,OFF JALAN KG BERCHAM, 34100 IPOH, PERAK.",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "lotuss",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 14807,
+      "expected_premise": "AEON KINTA CITY",
+      "expected_address": "JUSCO IPOH,NO.2 JALAN TEH LEAN SWEE,TAMAN IPOH SELATAN, 31400 IPOH PERAK",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "aeon",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 15903,
+      "expected_premise": "MYDIN MERU RAYA",
+      "expected_address": "PT 229142, JALAN MERU BESTARI B2,BANDAR MERU RAYA,30020 IPOH PERAK.",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "mydin",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 17036,
+      "expected_premise": "ECONSAVE KLEBANG",
+      "expected_address": "NO, 6 LENGKOK KLEBANG PUTRA,PUSAT PERDAGANGAN KLEBANG,CHEMOR",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "econsave",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 17037,
+      "expected_premise": "SAVE MINI MARKET TASEK",
+      "expected_address": "NO, 769, JALAN TASEK,MEDAN TASEK,31400 IPOH, PERAK",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 17038,
+      "expected_premise": "DM MINI MARKET",
+      "expected_address": "NO, 16 JALAN GOPENG,PERSIARAN 1, TAMAN ORKID,BATU GAJAH, PERAK.",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 17039,
+      "expected_premise": "PASARAYA SEM AH YEM",
+      "expected_address": "NO, 8-22,PUSAT PERDAGANGAN JELAPANG,30020 IPOH, PERAK",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 17636,
+      "expected_premise": "BILLION JELAPANG",
+      "expected_address": "NO 2, JALAN PUSAT PERNIAGAAN SILIBIN 2,PUSAT PERNIAGAAN SILIBIN,JALAN JELAPANG, 30100 IPOH PERAK",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "billion",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 18094,
+      "expected_premise": "ECONSAVE AMPANG",
+      "expected_address": "NO. 2, JALAN PERNIAGAAN AMPANG 4,PUSAT PERNIAGAAN AMPANG,31350 IPOH, PERAK",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "econsave",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 18095,
+      "expected_premise": "AEON BIG FALIM",
+      "expected_address": "NO 1, HALA FALIM 1,TAMAN MAS JAYA FALIM,30200 IPOH, PERAK",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "aeon-big",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 18099,
+      "expected_premise": "SAVE MINI MARKET ST.18",
+      "expected_address": "NO. 87,JALAN PENGKALAN BARAT,TAMAN KAR KING, IPOH, PERAK",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 18100,
+      "expected_premise": "99 SPEEDMART AMPANG",
+      "expected_address": "99 SPEED MART SDN BHD(1841), PK PP AMPANGNO 64(G),JALAN AMPANG JAYA 1,PUSAT PERNIAGAAN AMPANG, IPOH, PERAK",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "99-speedmart",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 18102,
+      "expected_premise": "99 SPEEDMART LAPANGAN PERDANA (BOTANI)",
+      "expected_address": "GROUND FLOOR, NO. 1 & 3,LALUAN LAPANGAN PERDANA 1,PANORAMA LAPANGAN PERDANA, IPOH, PERAK",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "99-speedmart",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 20703,
+      "expected_premise": "TF VALUE MART TAMBUN",
+      "expected_address": "No.2 Jalan, Persiaran Sci 2/2,Sunway City,",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "tf-value-mart",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 20704,
+      "expected_premise": "ECONSAVE BOTANI VILLAGE",
+      "expected_address": "A-1, Medan Botani (Pusat Komersial Botani Village,Medan Botani 1A,Bandar Seri Botani",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "econsave",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 20705,
+      "expected_premise": "MYDIN RTC GOPENG",
+      "expected_address": "Kampung Kepayang,Gopeng,",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "mydin",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 20957,
+      "expected_premise": "SEGI FRESH KLEBANG",
+      "expected_address": "NO 65-G, 67-G, 69-G, 71-G & 73G,LENGKOK KLEBANG PUTRA,PUASAT PERDAGANGAN PUTRA",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "segi-fresh",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 20984,
+      "expected_premise": "SAVE MINI MARKET TAMAN JATI",
+      "expected_address": "JALAN BESAR,TAMAN JATI JELAPANG,",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 20985,
+      "expected_premise": "SAVE MINI MARKET TAMAN CEMPAKA",
+      "expected_address": "45 & 47, REGAT SRI CEMPAKA,TAMAN CEMPAKA,",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 20986,
+      "expected_premise": "SAVE MINI MARKET KLEBANG",
+      "expected_address": "JALAN KLEBANG RIA 2,TAMAN KLEBANG RIA,",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 20987,
+      "expected_premise": "SAVE MINI MARKET SIMPANG PULAI",
+      "expected_address": "38, PERSIARAN PULAI JAYA 9,BANDAR PULAI JAYA,",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 20988,
+      "expected_premise": "SAVE MINI MARKET IPOH JAYA",
+      "expected_address": "53, SELASAR ROKAM 11,TAMAN IPOH JAYA,",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 20989,
+      "expected_premise": "99 SPEEDMART TAMBUN",
+      "expected_address": "NO 31 & 32,PERSIARAN SCI 2/1, TAMAN REKREASI TAMBUN,BANDAR SUNWAY CITY",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "99-speedmart",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 20990,
+      "expected_premise": "99 SPEEDMART RTC GOPENG",
+      "expected_address": "NO 47 & 49 (GROUND FLOOR), JALAN MEWAH 1,PUSAT PERNIAGAAN GOPENG,",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "99-speedmart",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 21122,
+      "expected_premise": "V SEGAR MART",
+      "expected_address": "V SEGAR MART (BATU GAJAH) SDN BHD,LOT 70009, TAMAN YUK KWAN,JALAN GOPENG",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "v-segar-mart",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 21353,
+      "expected_premise": "V SEGAR MART TG. RAMBUTAN",
+      "expected_address": "32-38, JALAN PUSAT PERDAGANGAN TANJUNG RAMBUTAN1,,PUSAT PERDAGANGAN TANJUNG,",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "v-segar-mart",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 21357,
+      "expected_premise": "SEGI FRESH AMPANG",
+      "expected_address": "NO 5-G, 7-G, 9-G & 11-G, JALAN PERNIAGAAN AMPANG 4,,PUSAT PERNIAGAAN AMPANG,",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "segi-fresh",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 21360,
+      "expected_premise": "TY PASARAYA STATION 18",
+      "expected_address": "NO 1(GF), 1(A) & 3(GF), JALAN PENGKALAN 1,,PUSAT PERNIAGAAN PENGKALAN,",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": null,
+      "review_note": "No confidently reviewed chain identity; retain source name and generic storefront. Public markets/independent or unresolved names are not guessed."
+    },
+    {
+      "premise_code": 21361,
+      "expected_premise": "ECONSAVE JELAPANG",
+      "expected_address": "NO 2, JALAN JELAPANG 1,,JELAPANG,",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "econsave",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 21369,
+      "expected_premise": "99 SPEEDMART TENGKU HUSSEIN",
+      "expected_address": "NO 9 & 11, GROUND FLOOR, JALAN PUSAT SYUKUR,,JALAN BARU,KAMPUNG TENGKU HUSSEIN",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "99-speedmart",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 21372,
+      "expected_premise": "99 SPEEDMART TAMAN KLEBANG RIA",
+      "expected_address": "GROUND FLOOR, NO 7 & 9,  JALAN KLEBANG RIA 2,,TAMAN KLEBANG RIA,",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "99-speedmart",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    },
+    {
+      "premise_code": 22004,
+      "expected_premise": "99 SPEEDMART TASEK",
+      "expected_address": "JALAN TAWAS BARU 1,TAMAN TASEK DAMAI,",
+      "expected_district_id": "pilot-district-2",
+      "reviewed_release_id": "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+      "chain_id": "99-speedmart",
+      "review_note": "Explicit source-branded identity reviewed against frozen pilot lookup. No runtime matching; no current ownership/operating-status assertion."
+    }
+  ]
+}

@@ -1202,6 +1202,16 @@
               }
             ],
             "title": "Rank"
+          },
+          "chain": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RetailChain"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -1413,6 +1423,74 @@
           "total"
         ],
         "title": "Category"
+      },
+      "ChainLogo": {
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Asset Id"
+          },
+          "kind": {
+            "type": "string",
+            "const": "retail_chain_logo",
+            "title": "Kind"
+          },
+          "alt": {
+            "type": "string",
+            "title": "Alt"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "author": {
+            "type": "string",
+            "title": "Author"
+          },
+          "source_url": {
+            "type": "string",
+            "title": "Source Url"
+          },
+          "license_name": {
+            "type": "string",
+            "title": "License Name"
+          },
+          "license_url": {
+            "type": "string",
+            "title": "License Url"
+          },
+          "changes": {
+            "type": "string",
+            "title": "Changes"
+          },
+          "trademark_notice": {
+            "type": "string",
+            "title": "Trademark Notice"
+          },
+          "variants": {
+            "items": {
+              "$ref": "#/components/schemas/ImageVariant"
+            },
+            "type": "array",
+            "title": "Variants"
+          }
+        },
+        "type": "object",
+        "required": [
+          "asset_id",
+          "kind",
+          "alt",
+          "title",
+          "author",
+          "source_url",
+          "license_name",
+          "license_url",
+          "changes",
+          "trademark_notice",
+          "variants"
+        ],
+        "title": "ChainLogo"
       },
       "DailyCoverage": {
         "properties": {
@@ -1996,6 +2074,16 @@
               }
             ],
             "title": "Premise"
+          },
+          "chain": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RetailChain"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -2187,6 +2275,35 @@
           "reviewed"
         ],
         "title": "QuantityRule"
+      },
+      "RetailChain": {
+        "properties": {
+          "chain_id": {
+            "type": "string",
+            "title": "Chain Id"
+          },
+          "chain_name": {
+            "type": "string",
+            "title": "Chain Name"
+          },
+          "logo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ChainLogo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "chain_id",
+          "chain_name",
+          "logo"
+        ],
+        "title": "RetailChain"
       },
       "Source": {
         "properties": {
@@ -2412,6 +2529,16 @@
             "maximum": 3.0,
             "minimum": 0.0,
             "title": "Age Days"
+          },
+          "chain": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RetailChain"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
