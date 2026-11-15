@@ -19,6 +19,8 @@ from bakul_core.logging_config import configure_logging
 from bakul_core.price_service import PriceService, ReadError
 from bakul_core.repository import PriceRepository
 from services.api.schemas import (
+    BasketRequest,
+    BasketResponse,
     CatalogueResponse,
     ErrorResponse,
     HistoryResponse,
@@ -121,6 +123,16 @@ def create_app(settings=None, *, engine=None, today=malaysia_today):
         422: {"model": ErrorResponse},
         503: {"model": ErrorResponse},
     }
+
+    @app.post("/api/v1/basket/compare", response_model=BasketResponse, responses=errors)
+    def basket_compare(body: BasketRequest, service: Service):
+        return service.compare_basket(
+            body.district,
+            [line.model_dump() for line in body.items],
+            as_of=body.as_of,
+            release_id=str(body.release_id) if body.release_id else None,
+            limit=body.limit,
+        )
 
     @app.get("/api/v1/data-status", response_model=StatusResponse, responses=errors)
     def data_status(service: Service, release_id: UUID | None = None):

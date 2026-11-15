@@ -3,6 +3,13 @@ import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import type { Catalogue, DataStatus, History, HistoryPoint, Locations, Prices } from '../src/lib/contracts.ts';
 
+const quantityRules = JSON.parse(readFileSync(new URL('../../../configs/basket_quantities.json', import.meta.url), 'utf8'));
+function quantityRule(item: Catalogue['items'][number]) {
+  const entry = quantityRules.items.find((rule: {item_code: number; item: string; unit: string}) =>
+    rule.item_code === item.item_code && rule.item === item.item && rule.unit === item.unit);
+  return {min: entry?.step ?? '1', max: '100', step: entry?.step ?? '1', reviewed: Boolean(entry)};
+}
+
 const fixture = <T,>(name: string): T => JSON.parse(readFileSync(
   new URL(`./fixtures/api/pilot/${name}.json`, import.meta.url), 'utf8'));
 const status = fixture<DataStatus>('data-status');
@@ -58,6 +65,55 @@ createServer(async (req, res) => {
     return respond(mode === 'stale' ? { ...status, status: 'stale', as_of: '2026-11-20', source_age_days: 9 } : status);
   }
   if (mode === 'slow') await new Promise((resolve) => setTimeout(resolve, 650));
+  if (url.pathname === '/api/v1/basket/compare' && req.method === 'POST') {
+    let raw = ''; for await (const chunk of req) raw += chunk;
+    const body = JSON.parse(raw);
+    if (mode === 'basket-error') return respond({error: {message: 'Recorded prices are temporarily unavailable.'}}, 503);
+    const district = body.district;
+    const base = catalogues[district];
+    const items = body.items.map((line: {item_code: number; quantity: string}) => {
+      const source = base.items.find(item => item.item_code === line.item_code)!;
+      return {item: {...source, image: imageFor(source), quantity_rule: quantityRule(source)}, quantity: line.quantity};
+    }).sort((a: {item: {item_code: number}}, b: {item: {item_code: number}}) => a.item.item_code - b.item.item_code);
+    const absent = ['stale', 'empty'].includes(mode);
+    const partialOnly = mode === 'partial';
+    const stores = [1, 2, 3].map(store => {
+      const lines = items.map((entry: {item: {item_code: number}; quantity: string}, index: number) => {
+        const known = !absent && (partialOnly ? index === store - 1 : store !== 3 || index === 0 && items.length > 1);
+        const price = entry.item.item_code === 1 ? 10 : entry.item.item_code === 1110 ? 12 : 2.3;
+        const unitPrice = price + (store === 2 ? 1 : store === 3 ? -1 : 0);
+        return {item_code: entry.item.item_code, unit_price: known ? unitPrice.toFixed(2) : null,
+          line_total: known ? (unitPrice * Number(entry.quantity)).toFixed(2) : null,
+          observed_on: known ? addDays(body.as_of, -1) : null, age_days: known ? 1 : null};
+      });
+      const known = lines.filter((line: {unit_price: string | null}) => line.unit_price !== null);
+      const subtotal = known.length ? known.reduce((sum: number, line: {line_total: string}) => sum + Number(line.line_total), 0).toFixed(2) : null;
+      return {premise_code: store, premise: store === 1 ? 'Pasaraya Johor Bahru Long Store Name for Wrapped Mobile Results' : `Store ${store}`,
+        address: 'Jalan Pasar, Taman Perumahan, Johor Bahru, Johor. A long address that must wrap without page overflow.', premise_type: 'Supermarket',
+        covered_count: known.length, missing_item_codes: lines.filter((line: {unit_price: string | null}) => line.unit_price === null).map((line: {item_code: number}) => line.item_code),
+        total: known.length === items.length ? subtotal : null, subtotal, rank: null, lines};
+    });
+    const complete = stores.filter(store => store.total !== null).sort((a, b) => Number(a.total) - Number(b.total) || a.premise_code - b.premise_code)
+      .map((store, index) => ({...store, rank: index + 1}));
+    const partial = stores.filter(store => store.total === null && store.covered_count > 0);
+    const multiLines = items.map((entry: {item: {item_code: number}}, index: number) => {
+      const candidates = stores.filter(store => store.lines[index].unit_price !== null)
+        .sort((a, b) => Number(a.lines[index].unit_price) - Number(b.lines[index].unit_price) || a.premise_code - b.premise_code);
+      const selected = candidates[0];
+      return {...(selected?.lines[index] ?? stores[0].lines[index]), premise_code: selected?.premise_code ?? null, premise: selected?.premise ?? null};
+    });
+    const missing = multiLines.filter((line: {unit_price: string | null}) => line.unit_price === null).map((line: {item_code: number}) => line.item_code);
+    const multiSubtotal = missing.length < items.length ? multiLines.reduce((sum: number, line: {line_total: string | null}) => sum + Number(line.line_total ?? 0), 0).toFixed(2) : null;
+    return respond({release_id: body.release_id, as_of: body.as_of, rules_version: base.rules_version,
+      basket_rules_version: 'basket-v1-fixture', district: base.district, max_age_days: 3,
+      status: complete.length ? 'available' : partial.length ? 'partial' : 'unavailable', items,
+      complete_stores: complete, partial_stores: partial, complete_count: complete.length,
+      partial_count: partial.length, unavailable_count: stores.length - complete.length - partial.length,
+      limit: body.limit ?? 25, has_more_complete: false, has_more_partial: false,
+      multi_store: {status: missing.length === 0 ? 'complete' : missing.length < items.length ? 'partial' : 'unavailable',
+        total: missing.length ? null : multiSubtotal, subtotal: multiSubtotal, covered_count: items.length - missing.length,
+        missing_item_codes: missing, store_count: new Set(multiLines.filter((line: {premise_code: number | null}) => line.premise_code !== null).map((line: {premise_code: number}) => line.premise_code)).size, lines: multiLines}});
+  }
   if (url.pathname.endsWith('/locations')) return respond(mode === 'stale' ?
     { ...locations, as_of: '2026-11-20' } : locations);
   const district = url.searchParams.get('district') || 'pilot-district-1';
@@ -74,7 +130,7 @@ createServer(async (req, res) => {
     const limit = mode === 'paged' ? 2 : 25;
     return respond({ ...base, q, category, as_of: asOf, total: matches.length, limit,
       next_cursor: matches.length > after + limit ? String(after + limit) : null,
-      items: matches.slice(after, after + limit).map((item) => ({ ...item, image: imageFor(item),
+      items: matches.slice(after, after + limit).map((item) => ({ ...item, image: imageFor(item), quantity_rule: quantityRule(item),
         status: unavailable ? 'unavailable' : item.status,
         lowest_price: unavailable ? null : item.lowest_price,
         fresh_premise_count: unavailable ? 0 : item.fresh_premise_count,
@@ -84,7 +140,7 @@ createServer(async (req, res) => {
   const code = Number(url.pathname.match(/\/items\/(\d+)/)?.[1] || '1');
   const sourceIdentity = catalogues[district].items.find((item) => item.item_code === code);
   if (!sourceIdentity) return respond({ error: { code: 'unknown_item' } }, 404);
-  const identity = { ...sourceIdentity, image: imageFor(sourceIdentity) };
+  const identity = { ...sourceIdentity, image: imageFor(sourceIdentity), quantity_rule: quantityRule(sourceIdentity) };
   if (url.pathname.endsWith('/prices')) {
     if (mode === 'partial') return respond({ error: { code: 'database_unavailable' } }, 503);
     const asOf = url.searchParams.get('as_of') ?? status.as_of;

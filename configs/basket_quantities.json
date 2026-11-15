@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "review": "Quoted-unit counts only; exact 1kg pilot identities reviewed as divisible in hundredths; 30 biji eggs remain whole packs. No conversion across source units.",
+  "items": [
+    {
+      "item_code": 1,
+      "item": "AYAM BERSIH - STANDARD",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 47,
+      "item": "IKAN CENCARU (ANTARA 4 HINGGA 6 EKOR SEKILOGRAM)",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 88,
+      "item": "IKAN KELI (ANTARA 2 HINGGA 5 EKOR SEKILOGRAM)",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 92,
+      "item": "CILI HIJAU",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 94,
+      "item": "CILI MERAH - MINYAK",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 95,
+      "item": "HALIA BASAH (TUA)",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 96,
+      "item": "KACANG BENDI",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 97,
+      "item": "KACANG BUNCIS",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 108,
+      "item": "KUNYIT HIDUP",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 109,
+      "item": "LOBAK MERAH",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 113,
+      "item": "TIMUN",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 114,
+      "item": "TOMATO",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 129,
+      "item": "BAWANG BESAR KUNING/HOLLAND",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 1110,
+      "item": "TELUR AYAM GRED B",
+      "unit": "30 biji",
+      "step": "1"
+    },
+    {
+      "item_code": 1131,
+      "item": "UBI KENTANG IMPORT (CHINA)",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 1132,
+      "item": "LIMAU NIPIS",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 1458,
+      "item": "KUBIS BULAT IMPORT (BEIJING)",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 1481,
+      "item": "KUBIS BUNGA (CAULIFLOWER)",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 1555,
+      "item": "UDANG PUTIH/VANNAMEI (TERNAK) (ANTARA 41 HINGGA 60 EKOR SEKILOGRAM)",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 1558,
+      "item": "SAWI HIJAU",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 1564,
+      "item": "BAWANG PUTIH IMPORT (CHINA)",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 1819,
+      "item": "LENGKUAS",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 1928,
+      "item": "LIMAU KASTURI",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 2047,
+      "item": "IKAN TONGKOL/AYA/KAYU HITAM/PUTIH (ANTARA 1 HINGGA 2 EKOR SEKILOGRAM)",
+      "unit": "1kg",
+      "step": "0.01"
+    },
+    {
+      "item_code": 2087,
+      "item": "LOBAK PUTIH (1KG)",
+      "unit": "1kg",
+      "step": "0.01"
+    }
+  ]
+}

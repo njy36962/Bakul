@@ -43,6 +43,117 @@ def test_exact_item_prices_use_latest_at_request_date_not_future_rows(api):
     assert r.headers["x-request-id"]
 
 
+def test_basket_api_latest_freshness_release_and_input_boundaries(api):
+    client, path, _, _ = api
+    body = {
+        "district": "pilot-district-1",
+        "as_of": "2026-10-02",
+        "release_id": path.name,
+        "items": [
+            {"item_code": 1, "quantity": "2", "expected_item": "Chicken", "expected_unit": "1kg"}
+        ],
+    }
+    response = client.post("/api/v1/basket/compare", json=body)
+    assert response.status_code == 200
+    data = response.json()
+    assert data["release_id"] == path.name and data["as_of"] == "2026-10-02"
+    assert data["complete_stores"][0]["total"] == "22.00"
+    assert data["complete_stores"][0]["lines"][0]["observed_on"] == "2026-10-02"
+    # Latest on Oct 8 is usable through Oct 11; Oct 12 is unknown, not zero.
+    inclusive = client.post("/api/v1/basket/compare", json={**body, "as_of": "2026-10-11"}).json()
+    assert inclusive["complete_stores"][0]["lines"][0]["age_days"] == 3
+    stale = client.post("/api/v1/basket/compare", json={**body, "as_of": "2026-10-12"}).json()
+    assert stale["status"] == "unavailable" and stale["multi_store"]["total"] is None
+    assert stale["unavailable_count"] == 1
+    for patch in [
+        {"as_of": "2026-10-13"},
+        {"items": []},
+        {"items": [{"item_code": 1, "quantity": 2}]},
+        {"items": [{"item_code": True, "quantity": "1"}]},
+        {"items": [{"item_code": 1, "quantity": "0.5"}]},
+        {"items": [{"item_code": 1, "quantity": "1", "expected_unit": "5kg"}]},
+    ]:
+        assert client.post("/api/v1/basket/compare", json={**body, **patch}).status_code == 422
+    for patch in [
+        {"district": "missing"},
+        {"release_id": "00000000-0000-0000-0000-000000000001"},
+        {"items": [{"item_code": 999, "quantity": "1"}]},
+    ]:
+        assert client.post("/api/v1/basket/compare", json={**body, **patch}).status_code == 404
+
+
+def test_basket_api_complete_partial_multi_and_future_rows_share_snapshot(api):
+    from sqlalchemy import insert, select
+
+    from bakul_core.database import items, observations, premises
+
+    client, path, _, engine = api
+    with engine.begin() as connection:
+        snapshot = connection.execute(select(observations.c.snapshot_id).limit(1)).scalar_one()
+        connection.execute(
+            insert(items),
+            [
+                {
+                    "release_id": path.name,
+                    "item_code": 2,
+                    "item": "Eggs",
+                    "unit": "30 biji",
+                    "item_group": "Fresh",
+                    "item_category": "Eggs",
+                }
+            ],
+        )
+        connection.execute(
+            insert(premises),
+            [
+                {
+                    "release_id": path.name,
+                    "premise_code": code,
+                    "premise": f"Store {code}",
+                    "district_id": "pilot-district-1",
+                }
+                for code in (3, 4, 5)
+            ],
+        )
+        connection.execute(
+            insert(observations),
+            [
+                {
+                    "release_id": path.name,
+                    "snapshot_id": snapshot,
+                    "item_code": item,
+                    "premise_code": store,
+                    "date": date(2026, 10, day),
+                    "price": Decimal(price),
+                }
+                for item, store, day, price in [
+                    (2, 1, 8, "9.00"),
+                    (2, 3, 8, "4.00"),
+                    (1, 4, 8, "8.00"),
+                    (2, 4, 8, "8.00"),
+                    (1, 5, 12, "0.01"),
+                    (2, 5, 7, "0.01"),
+                    (2, 2, 8, "0.01"),  # Different district cannot enter this basket.
+                ]
+            ],
+        )
+    body = {
+        "district": "pilot-district-1",
+        "as_of": "2026-10-11",
+        "items": [{"item_code": 1, "quantity": "1"}, {"item_code": 2, "quantity": "1"}],
+    }
+    response = client.post("/api/v1/basket/compare", json=body)
+    assert response.status_code == 200
+    data = response.json()
+    assert [store["premise_code"] for store in data["complete_stores"]] == [4, 1]
+    assert [store["total"] for store in data["complete_stores"]] == ["16.00", "19.00"]
+    assert data["partial_count"] == 1 and data["unavailable_count"] == 1
+    assert data["partial_stores"][0]["missing_item_codes"] == [1]
+    assert data["partial_stores"][0]["total"] is None
+    assert data["multi_store"]["total"] == "12.00" and data["multi_store"]["store_count"] == 2
+    assert {line["observed_on"] for line in data["multi_store"]["lines"]} == {"2026-10-08"}
+
+
 def test_freshness_boundary_and_default_today_do_not_make_stale_data_recent(api):
     client, _, _, _ = api
     base = {"district": "pilot-district-2"}

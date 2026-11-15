@@ -77,6 +77,20 @@ class PriceRepository:
             .all()
         )
 
+    def basket_prices(self, release_id, district_id, as_of, max_age_days, codes):
+        eligible = self.eligible_prices(release_id, district_id, as_of, max_age_days).subquery()
+        rows = (
+            self.connection.execute(select(eligible).where(eligible.c.item_code.in_(codes)))
+            .mappings()
+            .all()
+        )
+        count = self.connection.execute(
+            select(func.count())
+            .select_from(premises)
+            .where(premises.c.release_id == release_id, premises.c.district_id == district_id)
+        ).scalar_one()
+        return rows, count
+
     def prices(self, release_id, item_code, district_id, as_of, max_age_days, limit, offset):
         eligible = self.eligible_prices(release_id, district_id, as_of, max_age_days, item_code)
         total = self.connection.execute(

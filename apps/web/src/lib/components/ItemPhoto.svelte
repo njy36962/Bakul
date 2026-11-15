@@ -4,13 +4,14 @@
 
   let {
     media = null, itemName, size = 'thumbnail',
-  }: { media?: ItemMedia | null; itemName: string; size?: 'thumbnail' | 'detail' } = $props();
+  }: { media?: ItemMedia | null; itemName: string; size?: 'thumbnail' | 'detail' | 'compact' } = $props();
 
-  const selected = $derived(size === 'detail' ? media?.variants.at(-1) :
+  const selected = $derived(size === 'compact' ? media?.variants[0] : size === 'detail' ? media?.variants.at(-1) :
     media?.variants.find((variant) => variant.width >= 320) ?? media?.variants.at(-1));
   const sourceKey = $derived(media && selected ? `${media.asset_id}:${JSON.stringify(media.variants)}` : null);
   let failed = $derived(!sourceKey);
-  const srcset = $derived(media?.variants.map((variant) => `${variant.url} ${variant.width}w`).join(', '));
+  const srcset = $derived(size === 'compact' ? selected && `${selected.url} ${selected.width}w` :
+    media?.variants.map((variant) => `${variant.url} ${variant.width}w`).join(', '));
   const photoLabel = $derived(media?.kind === 'official_product_photo' ? 'Product photo' : 'Illustrative photo');
 
   function monitorImage(node: HTMLImageElement) {
@@ -21,22 +22,23 @@
   }
 </script>
 
-<figure class={['item-photo', size === 'detail' ? 'item-photo-detail' : 'item-photo-thumbnail']}>
-  <div class="item-photo-frame">
+<svelte:element this={size === 'compact' ? 'span' : 'figure'} class={['item-photo', `item-photo-${size}`]}>
+  <span class="item-photo-frame">
     {#if media && selected && !failed}
       {#key sourceKey}
         <img {@attach monitorImage} src={selected.url} {srcset}
-          sizes={size === 'detail' ? '(max-width: 650px) 280px, (max-width: 1000px) 180px, 200px' : '(max-width: 650px) 88px, 128px'}
+          sizes={size === 'compact' ? '48px' : size === 'detail' ? '(max-width: 650px) 280px, (max-width: 1000px) 180px, 200px' : '(max-width: 650px) 88px, 128px'}
           width={selected.width} height={selected.height} alt={media.alt}
           loading={size === 'detail' ? 'eager' : 'lazy'} decoding="async"
           fetchpriority={size === 'detail' ? 'high' : 'auto'} data-testid="item-photo" />
       {/key}
     {:else}
-      <div class="item-photo-fallback" role="img" aria-label={`No photo available for ${itemName}`} data-testid="item-photo-fallback">
-        <BasketMark size={size === 'detail' ? 54 : 34} />
-      </div>
+      <span class="item-photo-fallback" role="img" aria-label={`No photo available for ${itemName}`} data-testid="item-photo-fallback">
+        <BasketMark size={size === 'compact' ? 22 : size === 'detail' ? 54 : 34} />
+      </span>
     {/if}
-  </div>
+  </span>
+  {#if size === 'compact'}<span class="sr-only">{media && selected && !failed ? photoLabel : 'Photo unavailable'}</span>{:else}
   <figcaption>
     <span class="item-photo-label">{media && selected && !failed ? photoLabel : 'Photo unavailable'}</span>
     {#if size === 'detail'}
@@ -52,4 +54,5 @@
       {:else}<p class="item-photo-note">The exact source description and unit still identify this item.</p>{/if}
     {/if}
   </figcaption>
-</figure>
+  {/if}
+</svelte:element>

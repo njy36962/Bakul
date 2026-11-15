@@ -56,7 +56,7 @@
             </th>
             <td class="recorded-column"><time datetime={store.observed_on}>{formatDate(store.observed_on)}</time>
               <span class="age-label">{store.age_days === 0 ? 'Same day' : `${store.age_days} ${store.age_days === 1 ? 'day' : 'days'} old`}</span></td>
-            <td class="price-column"><span class="store-price">{formatMoney(store.price)}</span></td>
+            <td class="price-column"><span class="store-price">{formatMoney(store.price)}</span><span class="mobile-price-unit">per {prices.item.unit}</span></td>
           </tr>
         {/each}
       </tbody>

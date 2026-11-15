@@ -6,6 +6,64 @@
     "version": "0.1.0"
   },
   "paths": {
+    "/api/v1/basket/compare": {
+      "post": {
+        "summary": "Basket Compare",
+        "operationId": "basket_compare_api_v1_basket_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BasketRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BasketResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/data-status": {
       "get": {
         "summary": "Data Status",
@@ -766,6 +824,401 @@
   },
   "components": {
     "schemas": {
+      "BasketInputLine": {
+        "properties": {
+          "item_code": {
+            "type": "integer",
+            "maximum": 9007199254740991.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Item Code"
+          },
+          "quantity": {
+            "type": "string",
+            "maxLength": 6,
+            "minLength": 1,
+            "pattern": "^(?:0|[1-9][0-9]{0,2})(?:\\.[0-9]{1,2})?$",
+            "title": "Quantity"
+          },
+          "expected_item": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Item"
+          },
+          "expected_unit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Unit"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "item_code",
+          "quantity"
+        ],
+        "title": "BasketInputLine"
+      },
+      "BasketItem": {
+        "properties": {
+          "item": {
+            "$ref": "#/components/schemas/Item"
+          },
+          "quantity": {
+            "type": "string",
+            "title": "Quantity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "item",
+          "quantity"
+        ],
+        "title": "BasketItem"
+      },
+      "BasketPriceLine": {
+        "properties": {
+          "item_code": {
+            "type": "integer",
+            "title": "Item Code"
+          },
+          "unit_price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit Price"
+          },
+          "line_total": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line Total"
+          },
+          "observed_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed On"
+          },
+          "age_days": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 3.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "item_code",
+          "unit_price",
+          "line_total",
+          "observed_on",
+          "age_days"
+        ],
+        "title": "BasketPriceLine"
+      },
+      "BasketRequest": {
+        "properties": {
+          "district": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9-]+$",
+            "title": "District"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "release_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Id"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BasketInputLine"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Items"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 25
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "district",
+          "items"
+        ],
+        "title": "BasketRequest"
+      },
+      "BasketResponse": {
+        "properties": {
+          "release_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Release Id"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "rules_version": {
+            "type": "string",
+            "title": "Rules Version"
+          },
+          "basket_rules_version": {
+            "type": "string",
+            "title": "Basket Rules Version"
+          },
+          "district": {
+            "$ref": "#/components/schemas/District"
+          },
+          "max_age_days": {
+            "type": "integer",
+            "title": "Max Age Days"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "partial",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BasketItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "complete_stores": {
+            "items": {
+              "$ref": "#/components/schemas/BasketStore"
+            },
+            "type": "array",
+            "title": "Complete Stores"
+          },
+          "partial_stores": {
+            "items": {
+              "$ref": "#/components/schemas/BasketStore"
+            },
+            "type": "array",
+            "title": "Partial Stores"
+          },
+          "complete_count": {
+            "type": "integer",
+            "title": "Complete Count"
+          },
+          "partial_count": {
+            "type": "integer",
+            "title": "Partial Count"
+          },
+          "unavailable_count": {
+            "type": "integer",
+            "title": "Unavailable Count"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "has_more_complete": {
+            "type": "boolean",
+            "title": "Has More Complete"
+          },
+          "has_more_partial": {
+            "type": "boolean",
+            "title": "Has More Partial"
+          },
+          "multi_store": {
+            "$ref": "#/components/schemas/MultiStoreSummary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "release_id",
+          "as_of",
+          "rules_version",
+          "basket_rules_version",
+          "district",
+          "max_age_days",
+          "status",
+          "items",
+          "complete_stores",
+          "partial_stores",
+          "complete_count",
+          "partial_count",
+          "unavailable_count",
+          "limit",
+          "has_more_complete",
+          "has_more_partial",
+          "multi_store"
+        ],
+        "title": "BasketResponse"
+      },
+      "BasketStore": {
+        "properties": {
+          "covered_count": {
+            "type": "integer",
+            "title": "Covered Count"
+          },
+          "missing_item_codes": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Missing Item Codes"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total"
+          },
+          "subtotal": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtotal"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/BasketPriceLine"
+            },
+            "type": "array",
+            "title": "Lines"
+          },
+          "premise_code": {
+            "type": "integer",
+            "title": "Premise Code"
+          },
+          "premise": {
+            "type": "string",
+            "title": "Premise"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "premise_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Premise Type"
+          },
+          "rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank"
+          }
+        },
+        "type": "object",
+        "required": [
+          "covered_count",
+          "missing_item_codes",
+          "total",
+          "subtotal",
+          "lines",
+          "premise_code",
+          "premise",
+          "address",
+          "premise_type",
+          "rank"
+        ],
+        "title": "BasketStore"
+      },
       "CatalogueItem": {
         "properties": {
           "item_code": {
@@ -797,6 +1250,9 @@
                 "type": "null"
               }
             ]
+          },
+          "quantity_rule": {
+            "$ref": "#/components/schemas/QuantityRule"
           },
           "lowest_price": {
             "anyOf": [
@@ -842,6 +1298,7 @@
           "unit",
           "item_group",
           "item_category",
+          "quantity_rule",
           "lowest_price",
           "fresh_premise_count",
           "last_observed_on",
@@ -1256,6 +1713,9 @@
                 "type": "null"
               }
             ]
+          },
+          "quantity_rule": {
+            "$ref": "#/components/schemas/QuantityRule"
           }
         },
         "type": "object",
@@ -1264,7 +1724,8 @@
           "item",
           "unit",
           "item_group",
-          "item_category"
+          "item_category",
+          "quantity_rule"
         ],
         "title": "Item"
       },
@@ -1461,6 +1922,162 @@
         ],
         "title": "LocationsResponse"
       },
+      "MultiStoreLine": {
+        "properties": {
+          "item_code": {
+            "type": "integer",
+            "title": "Item Code"
+          },
+          "unit_price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit Price"
+          },
+          "line_total": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line Total"
+          },
+          "observed_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed On"
+          },
+          "age_days": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 3.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age Days"
+          },
+          "premise_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Premise Code"
+          },
+          "premise": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Premise"
+          }
+        },
+        "type": "object",
+        "required": [
+          "item_code",
+          "unit_price",
+          "line_total",
+          "observed_on",
+          "age_days",
+          "premise_code",
+          "premise"
+        ],
+        "title": "MultiStoreLine"
+      },
+      "MultiStoreSummary": {
+        "properties": {
+          "covered_count": {
+            "type": "integer",
+            "title": "Covered Count"
+          },
+          "missing_item_codes": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Missing Item Codes"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total"
+          },
+          "subtotal": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtotal"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/MultiStoreLine"
+            },
+            "type": "array",
+            "title": "Lines"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "partial",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "store_count": {
+            "type": "integer",
+            "title": "Store Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "covered_count",
+          "missing_item_codes",
+          "total",
+          "subtotal",
+          "lines",
+          "status",
+          "store_count"
+        ],
+        "title": "MultiStoreSummary"
+      },
       "PricesResponse": {
         "properties": {
           "release_id": {
@@ -1542,6 +2159,34 @@
           "prices"
         ],
         "title": "PricesResponse"
+      },
+      "QuantityRule": {
+        "properties": {
+          "min": {
+            "type": "string",
+            "title": "Min"
+          },
+          "max": {
+            "type": "string",
+            "title": "Max"
+          },
+          "step": {
+            "type": "string",
+            "title": "Step"
+          },
+          "reviewed": {
+            "type": "boolean",
+            "title": "Reviewed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "min",
+          "max",
+          "step",
+          "reviewed"
+        ],
+        "title": "QuantityRule"
       },
       "Source": {
         "properties": {

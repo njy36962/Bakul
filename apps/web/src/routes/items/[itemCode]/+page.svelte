@@ -2,6 +2,8 @@
   import { navigating, page } from '$app/state';
   import BasketMark from '#lib/components/BasketMark.svelte';
   import ItemPhoto from '#lib/components/ItemPhoto.svelte';
+  import BasketNavigation from '#lib/components/BasketNavigation.svelte';
+  import AddToBasket from '#lib/components/AddToBasket.svelte';
   import PriceHistory from '#lib/components/PriceHistory.svelte';
   import StorePrices from '#lib/components/StorePrices.svelte';
   import type { ItemScreenData } from '#lib/contracts.ts';
@@ -31,7 +33,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/" aria-label="Bakul home"><BasketMark /><span>Bakul<span class="brand-note">A clearer grocery shop.</span></span></a>
-    <nav aria-label="Main navigation"><a href="#store-prices">Compare stores</a><a href="#price-history">Price history</a><a href="#about-data">About data</a></nav>
+    <BasketNavigation />
   </div>
 </header>
 
@@ -65,8 +67,8 @@
       {#if item}<div class="detail-item-photo"><ItemPhoto media={item.image} itemName={item.item} size="detail" /></div>{/if}
       <div class="product-copy">
         <div class="product-category"><span class="category-icon" aria-hidden="true">{#if data.itemCode === 1}<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M10.5 5.5C14 2 20.5 5 19.5 10C19 13 16.5 15.5 13.5 16L8 10.5C8.5 8.5 9 7 10.5 5.5Z" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 11.5L5.5 15C2 14 1.5 17.5 4 18C3.5 20.5 7 21 7.5 18L11.5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>{:else}<BasketMark size={25} />{/if}</span>Everyday essentials</div>
-        <h1 id="item-heading">{title}</h1>
-        {#if item}<p class="source-item">{item.item}</p><span class="unit-tag">Quoted unit: {item.unit}</span>{/if}
+        <h1 id="item-heading" class={{ 'long-source-title': title.length > 26 }}>{title}</h1>
+        {#if item}{#if item.item !== title}<p class="source-item">{item.item}</p>{/if}<p class="source-code">Code {item.item_code}</p><span class="unit-tag">Quoted unit: {item.unit}</span><div class="detail-basket-action"><AddToBasket {item} /></div>{/if}
         <p class="product-description">Compare the same item at recorded stores in <strong>{district?.district ?? 'your district'}</strong>. Every price comes with its observation date.</p>
         <p class="comparison-context">Compared as of <strong>{formatDate(data.asOf, true)}</strong>. Prices up to three calendar days old are eligible.</p>
       </div>

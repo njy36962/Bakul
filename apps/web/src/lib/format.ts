@@ -43,3 +43,12 @@ export function itemUrl(itemCode: number, district: string, days: number, asOf: 
   for (const [key, value] of Object.entries(browse)) if (value) params.set(key, value);
   return `/items/${itemCode}?${params}`;
 }
+
+export function contextNavigationUrl(path: '/' | '/basket', search: Pick<URLSearchParams, 'get'>): string {
+  const params = new URLSearchParams();
+  for (const key of ['district', 'as_of', 'release_id']) {
+    const value = search.get(key);
+    if (value) params.set(key, value);
+  }
+  return path + (params.size ? `?${params}` : '');
+}

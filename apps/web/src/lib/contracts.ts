@@ -36,6 +36,7 @@ export const itemSchema = z.object({
   item_code: z.number().int().positive(), item: z.string().min(1), unit: z.string().min(1),
   item_group: z.string(), item_category: z.string(),
   image: itemMediaSchema.nullable().optional().catch(null),
+  quantity_rule: z.object({min: z.string(), max: z.string(), step: z.enum(['1', '0.01']), reviewed: z.boolean()}).optional(),
 });
 export const districtSchema = z.object({
   district_id: z.string().min(1), state: z.string().min(1), district: z.string().min(1),
@@ -162,3 +163,70 @@ export type CatalogueScreenData = {
   catalogue: Catalogue | null; problem: string | null; invalidQuery: string | null;
   backUrl: string | null;
 };
+
+const basketPriceLine = z.object({
+  item_code: z.number().int().positive(), unit_price: money(2).nullable(),
+  line_total: z.string().regex(/^\d+\.\d{2}$/).nullable(), observed_on: isoDate.nullable(),
+  age_days: z.number().int().min(0).max(3).nullable(),
+});
+const basketSummary = z.object({
+  covered_count: z.number().int().nonnegative(), missing_item_codes: z.array(z.number().int().positive()),
+  total: z.string().regex(/^\d+\.\d{2}$/).nullable(), subtotal: z.string().regex(/^\d+\.\d{2}$/).nullable(),
+  lines: z.array(basketPriceLine),
+});
+const basketStore = basketSummary.extend({
+  premise_code: z.number().int().positive(), premise: z.string().min(1), address: z.string().nullable(),
+  premise_type: z.string().nullable(), rank: z.number().int().positive().nullable(),
+});
+export const basketRequestSchema = z.object({
+  district: z.string().regex(/^[a-zA-Z0-9-]{1,80}$/), as_of: isoDate, release_id: z.uuid(),
+  limit: z.number().int().min(1).max(100).default(25),
+  items: z.array(z.object({
+    item_code: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
+    quantity: z.string().max(6).regex(/^(?:0|[1-9][0-9]{0,2})(?:\.[0-9]{1,2})?$/),
+    expected_item: z.string().min(1).max(500), expected_unit: z.string().min(1).max(100),
+  }).strict()).min(1).max(200),
+}).strict();
+export const basketComparisonSchema = context.extend({
+  basket_rules_version: z.string().min(1), district: districtSchema,
+  max_age_days: z.number().int().min(0).max(3), status: z.enum(['available', 'partial', 'unavailable']),
+  items: z.array(z.object({item: itemSchema, quantity: z.string()})).min(1).max(50),
+  complete_stores: z.array(basketStore).max(100), partial_stores: z.array(basketStore).max(100),
+  complete_count: z.number().int().nonnegative(), partial_count: z.number().int().nonnegative(),
+  unavailable_count: z.number().int().nonnegative(), limit: z.number().int().min(1).max(100),
+  has_more_complete: z.boolean(), has_more_partial: z.boolean(),
+  multi_store: basketSummary.extend({
+    status: z.enum(['complete', 'partial', 'unavailable']), store_count: z.number().int().nonnegative(),
+    lines: z.array(basketPriceLine.extend({premise_code: z.number().int().positive().nullable(), premise: z.string().nullable()})),
+  }),
+}).superRefine((value, ctx) => {
+  const codes = value.items.map(line => line.item.item_code);
+  if (new Set(codes).size !== codes.length) ctx.addIssue({code: 'custom', message: 'Duplicate basket identities'});
+  for (const store of [...value.complete_stores, ...value.partial_stores, value.multi_store]) {
+    const known = store.lines.filter(line => line.unit_price !== null);
+    const missing = store.lines.filter(line => line.unit_price === null).map(line => line.item_code);
+    if (store.lines.length !== codes.length || store.lines.some((line, index) => line.item_code !== codes[index]) ||
+        store.covered_count !== known.length || JSON.stringify(missing) !== JSON.stringify(store.missing_item_codes) ||
+        (store.total !== null) !== (missing.length === 0) || (store.subtotal !== null) !== (known.length > 0)) {
+      ctx.addIssue({code: 'custom', message: 'Inconsistent basket coverage'});
+    }
+    for (const line of store.lines) {
+      const present = line.unit_price !== null;
+      if (present !== (line.line_total !== null && line.observed_on !== null && line.age_days !== null) ||
+          (!present && (line.line_total !== null || line.observed_on !== null || line.age_days !== null)))
+        ctx.addIssue({code: 'custom', message: 'Missing observations must remain unknown'});
+      if (line.observed_on !== null && (Math.round((Date.parse(value.as_of) - Date.parse(line.observed_on)) / 86_400_000) !== line.age_days || line.age_days! > value.max_age_days))
+        ctx.addIssue({code: 'custom', message: 'Invalid basket freshness'});
+    }
+  }
+  if (value.complete_stores.some(store => store.total === null || store.rank === null) ||
+      value.partial_stores.some(store => store.total !== null || store.rank !== null))
+    ctx.addIssue({code: 'custom', message: 'Partial baskets cannot enter complete rankings'});
+  if (value.complete_count < value.complete_stores.length || value.partial_count < value.partial_stores.length ||
+      value.has_more_complete !== (value.complete_count > value.complete_stores.length) ||
+      value.has_more_partial !== (value.partial_count > value.partial_stores.length) ||
+      value.status !== (value.complete_count > 0 ? 'available' : value.partial_count > 0 ? 'partial' : 'unavailable'))
+    ctx.addIssue({code: 'custom', message: 'Inconsistent comparison result groups'});
+});
+export type BasketComparison = z.infer<typeof basketComparisonSchema>;
+export type BasketStore = z.infer<typeof basketStore>;

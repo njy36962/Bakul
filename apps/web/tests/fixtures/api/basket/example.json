@@ -1,0 +1,984 @@
+{
+    "release_id":  "5ac74eb6-4762-5d2c-bab0-9239ef57f7a5",
+    "as_of":  "2026-11-13",
+    "rules_version":  "pilot-prices-v1",
+    "basket_rules_version":  "basket-v1-7c9615b8fc5b61ae",
+    "district":  {
+                     "district_id":  "pilot-district-1",
+                     "state":  "Johor",
+                     "district":  "Johor Bahru"
+                 },
+    "max_age_days":  3,
+    "status":  "available",
+    "items":  [
+                  {
+                      "item":  {
+                                   "item_code":  1,
+                                   "item":  "AYAM BERSIH - STANDARD",
+                                   "unit":  "1kg",
+                                   "item_group":  "BARANGAN SEGAR",
+                                   "item_category":  "AYAM",
+                                   "image":  {
+                                                 "asset_id":  "b981dc12-25cc-5187-befd-0c37e9fa588c",
+                                                 "kind":  "illustrative_photo",
+                                                 "alt":  "A whole raw chicken; illustrative photo",
+                                                 "title":  "Whole uncooked chicken meat 20211127 175955",
+                                                 "author":  "Ibrahim Husain Meraj",
+                                                 "source_url":  "https://commons.wikimedia.org/wiki/File:Whole_uncooked_chicken_meat_20211127_175955.jpg",
+                                                 "license_name":  "CC BY-SA 4.0",
+                                                 "license_url":  "https://creativecommons.org/licenses/by-sa/4.0/",
+                                                 "changes":  "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+                                                 "variants":  [
+                                                                  {
+                                                                      "url":  "/media/items/1/ca43346da51ca8e2/160-aa09a8ec4f2e.webp",
+                                                                      "width":  160,
+                                                                      "height":  213
+                                                                  },
+                                                                  {
+                                                                      "url":  "/media/items/1/ca43346da51ca8e2/320-5570bf175c35.webp",
+                                                                      "width":  320,
+                                                                      "height":  427
+                                                                  },
+                                                                  {
+                                                                      "url":  "/media/items/1/ca43346da51ca8e2/800-b9d175d5f4b2.webp",
+                                                                      "width":  800,
+                                                                      "height":  1067
+                                                                  }
+                                                              ]
+                                             },
+                                   "quantity_rule":  {
+                                                         "min":  "0.01",
+                                                         "max":  "100",
+                                                         "step":  "0.01",
+                                                         "reviewed":  true
+                                                     }
+                               },
+                      "quantity":  "0.5"
+                  },
+                  {
+                      "item":  {
+                                   "item_code":  1110,
+                                   "item":  "TELUR AYAM GRED B",
+                                   "unit":  "30 biji",
+                                   "item_group":  "BARANGAN SEGAR",
+                                   "item_category":  "TELUR",
+                                   "image":  {
+                                                 "asset_id":  "d4a6dcaf-5018-5223-be95-678502f63508",
+                                                 "kind":  "illustrative_photo",
+                                                 "alt":  "Chicken eggs; illustrative photo",
+                                                 "title":  "Chicken eggs",
+                                                 "author":  "Fir0002",
+                                                 "source_url":  "https://commons.wikimedia.org/wiki/File:Chicken_eggs.jpg",
+                                                 "license_name":  "CC BY-SA 3.0",
+                                                 "license_url":  "https://creativecommons.org/licenses/by-sa/3.0/",
+                                                 "changes":  "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+                                                 "variants":  [
+                                                                  {
+                                                                      "url":  "/media/items/1110/66edef52dab81aae/160-537933d6a519.webp",
+                                                                      "width":  160,
+                                                                      "height":  112
+                                                                  },
+                                                                  {
+                                                                      "url":  "/media/items/1110/66edef52dab81aae/320-6ac9d03aa361.webp",
+                                                                      "width":  320,
+                                                                      "height":  225
+                                                                  },
+                                                                  {
+                                                                      "url":  "/media/items/1110/66edef52dab81aae/800-6b67208492a9.webp",
+                                                                      "width":  800,
+                                                                      "height":  562
+                                                                  }
+                                                              ]
+                                             },
+                                   "quantity_rule":  {
+                                                         "min":  "1",
+                                                         "max":  "100",
+                                                         "step":  "1",
+                                                         "reviewed":  true
+                                                     }
+                               },
+                      "quantity":  "1"
+                  }
+              ],
+    "complete_stores":  [
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "15.74",
+                                "subtotal":  "15.74",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.49",
+                                                  "line_total":  "3.75",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "11.99",
+                                                  "line_total":  "11.99",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  20912,
+                                "premise":  "TARGET SUPERMARKET MASAI",
+                                "address":  "LS1, U SENTRAL MASAI, PTD 163160,JALAN SERANGKAI 1,TAMAN BUKIT DAHLIA",
+                                "premise_type":  "Pasar Raya / Supermarket",
+                                "rank":  1
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "15.74",
+                                "subtotal":  "15.74",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.49",
+                                                  "line_total":  "3.75",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "11.99",
+                                                  "line_total":  "11.99",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  21862,
+                                "premise":  "TARGET SUPERMARKET IOI MALL",
+                                "address":  "LOT G-06, GROUND FLOOR, IOI MALL,LEBUH PUTRA UTARA,BANDAR PUTRA, KULAI",
+                                "premise_type":  "Pasar Raya / Supermarket",
+                                "rank":  2
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "16.15",
+                                "subtotal":  "16.15",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.69",
+                                                  "line_total":  "3.85",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "12.30",
+                                                  "line_total":  "12.30",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  17102,
+                                "premise":  "ECONSAVE SENAI",
+                                "address":  "ECONSAVE CASH \u0026 CARRY SDN BHD (SENAI),JALAN LAPANGAN TERBANG SULTAN ISMAIL,81400 SENAI, JOHOR",
+                                "premise_type":  "Pasar Raya / Supermarket",
+                                "rank":  3
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "16.15",
+                                "subtotal":  "16.15",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.69",
+                                                  "line_total":  "3.85",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "12.30",
+                                                  "line_total":  "12.30",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  20860,
+                                "premise":  "ECONSAVE TAMAN TERATAI",
+                                "address":  "PTD 43282, JALAN ENAU 14,TAMAN TERATAI,",
+                                "premise_type":  "Pasar Raya / Supermarket",
+                                "rank":  4
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "16.30",
+                                "subtotal":  "16.30",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "6.79",
+                                                  "line_total":  "3.40",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "12.90",
+                                                  "line_total":  "12.90",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  21843,
+                                "premise":  "ECONSAVE PERMAS JAYA",
+                                "address":  "LOT 385, 2112 \u0026 2114, JALAN PERMAS UTARA 1,BANDAR PERMAS JAYA,MASAI",
+                                "premise_type":  "Pasar Raya / Supermarket",
+                                "rank":  5
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "16.49",
+                                "subtotal":  "16.49",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.79",
+                                                  "line_total":  "3.90",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "12.59",
+                                                  "line_total":  "12.59",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  20788,
+                                "premise":  "MASLEE EXPRESS KEMPAS",
+                                "address":  "LG1,1,1-01-LG 25,25,25-01, 1 JALAN CENGKERIK 6,PUSAT PERDAGANGAN KEMPAS,",
+                                "premise_type":  "Pasar Raya / Supermarket",
+                                "rank":  6
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "16.49",
+                                "subtotal":  "16.49",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.79",
+                                                  "line_total":  "3.90",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "12.59",
+                                                  "line_total":  "12.59",
+                                                  "observed_on":  "2026-11-10",
+                                                  "age_days":  3
+                                              }
+                                          ],
+                                "premise_code":  21823,
+                                "premise":  "MASLEE EXPRES B5 JOHOR STREET MARKET",
+                                "address":  "LOT CD 01, B5, JOHOR STREET MARKET,PUSAT BANDAR TAMPOI,",
+                                "premise_type":  "Pasar Raya / Supermarket",
+                                "rank":  7
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "16.49",
+                                "subtotal":  "16.49",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.79",
+                                                  "line_total":  "3.90",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "12.59",
+                                                  "line_total":  "12.59",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  21852,
+                                "premise":  "MASLEE EXPRESS KAMPUNG AMAN",
+                                "address":  "NO. 10, JALAN KASAWARI 1,KAMPUNG AMAN LARKIN,",
+                                "premise_type":  "Pasar Raya / Supermarket",
+                                "rank":  8
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "16.60",
+                                "subtotal":  "16.60",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.39",
+                                                  "line_total":  "3.70",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "12.90",
+                                                  "line_total":  "12.90",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  2028,
+                                "premise":  "GIANT HYPERMARKET TAMPOI",
+                                "address":  "LOT 54, JALAN SKUDAI,JALAN SKUDAI,81200 TAMPOI, JOHOR.",
+                                "premise_type":  "Hypermarket",
+                                "rank":  9
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "16.60",
+                                "subtotal":  "16.60",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.39",
+                                                  "line_total":  "3.70",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "12.90",
+                                                  "line_total":  "12.90",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  2158,
+                                "premise":  "GIANT HYPERMARKET LEISURE MALL",
+                                "address":  "LOT 1.01 \u0026 B1.01, PELANGI LEISURE MALL,JALAN SERAMPANG, TAMAN PELANGI,80400 JOHOR",
+                                "premise_type":  "Hypermarket",
+                                "rank":  10
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "16.75",
+                                "subtotal":  "16.75",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.69",
+                                                  "line_total":  "3.85",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "12.90",
+                                                  "line_total":  "12.90",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  21896,
+                                "premise":  "WARDA MART BANDAR BARU UDA",
+                                "address":  "NO. 32 - 42, JALAN PADI EMAS 4/1,BANDAR BARU UDA,",
+                                "premise_type":  "Pasar Raya / Supermarket",
+                                "rank":  11
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "17.00",
+                                "subtotal":  "17.00",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.99",
+                                                  "line_total":  "4.00",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "13.00",
+                                                  "line_total":  "13.00",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  20918,
+                                "premise":  "HERO MARKET DESA TEBRAU",
+                                "address":  "G-02 LOT 3,JALAN HARMONIUM 24/1,TAMAN DESA TEBRAU",
+                                "premise_type":  "Pasar Raya / Supermarket",
+                                "rank":  12
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "17.05",
+                                "subtotal":  "17.05",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.09",
+                                                  "line_total":  "3.55",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "13.50",
+                                                  "line_total":  "13.50",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  22124,
+                                "premise":  "HWA THAI SUPERMART THE COMMUNE",
+                                "address":  "The Commune, No. 291 Jalan Kiambang 10,Pusat Komersial Indah,Bandar Indahpura, Kulai",
+                                "premise_type":  "Pasar Raya / Supermarket",
+                                "rank":  13
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "17.09",
+                                "subtotal":  "17.09",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.79",
+                                                  "line_total":  "3.90",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "13.19",
+                                                  "line_total":  "13.19",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  21898,
+                                "premise":  "MASLEE EXPRESS TAMAN TERATAI",
+                                "address":  "NO. 49, 49A, 51, 51A, 53, 53A, 55, 55A, 57, 57A, 59, 59A, 61, 61A, 63, 63A, 65, 65A, JALAN ENAU 9,TAMAN TERATAI,SKUDAI",
+                                "premise_type":  "Pasar Raya / Supermarket",
+                                "rank":  14
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "17.19",
+                                "subtotal":  "17.19",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.39",
+                                                  "line_total":  "3.70",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "13.49",
+                                                  "line_total":  "13.49",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  21854,
+                                "premise":  "GIANT HYPERMARKET SOUTHERN CITY",
+                                "address":  "NO. 3, JALAN SURIA 19,TAMAN SURIA,",
+                                "premise_type":  "Hypermarket",
+                                "rank":  15
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "17.30",
+                                "subtotal":  "17.30",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.39",
+                                                  "line_total":  "3.70",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "13.60",
+                                                  "line_total":  "13.60",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  20914,
+                                "premise":  "HERO MARKET ANGSANA MALL",
+                                "address":  "1-12 ARAS 1,ANGSANA JOHOR BAHRU MALL,JALAN SKUDAI, PUSAT BANDAR TAMPOI",
+                                "premise_type":  "Pasar Raya / Supermarket",
+                                "rank":  16
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "17.34",
+                                "subtotal":  "17.34",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.29",
+                                                  "line_total":  "3.65",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "13.69",
+                                                  "line_total":  "13.69",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  18063,
+                                "premise":  "MYDIN HYPERMARKET MUTIARA RINI",
+                                "address":  "NO 7, PERSIARAN JAYA 1,TAMAN MUTIARA RINI,81300 SKUDAI, JOHOR.",
+                                "premise_type":  "Hypermarket",
+                                "rank":  17
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "17.34",
+                                "subtotal":  "17.34",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.09",
+                                                  "line_total":  "3.55",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "13.79",
+                                                  "line_total":  "13.79",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  22187,
+                                "premise":  "HWA THAI SUPERMART LARKIN JUNCTION",
+                                "address":  "UNIT NO.1-01, LEVEL 1, LARKIN MUTIARA,JALAN LARKIN PERDANA 2, LARKIN PERDANA,",
+                                "premise_type":  "Pasar Raya / Supermarket",
+                                "rank":  18
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "17.35",
+                                "subtotal":  "17.35",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.69",
+                                                  "line_total":  "3.85",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "13.50",
+                                                  "line_total":  "13.50",
+                                                  "observed_on":  "2026-11-10",
+                                                  "age_days":  3
+                                              }
+                                          ],
+                                "premise_code":  12742,
+                                "premise":  "ECONSAVE TAMAN DESA CEMERLANG",
+                                "address":  "PASARAYA ECONSAVE CASH \u0026 CARRY ( TAMAN DESA CEMERLANG ),LOT PTD 60190, TAMAN DESA CEMERLANG, MUKIM TEBRAU,81800 JOHOR BAHRU, JOHOR",
+                                "premise_type":  "Pasar Raya / Supermarket",
+                                "rank":  19
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "17.35",
+                                "subtotal":  "17.35",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.69",
+                                                  "line_total":  "3.85",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "13.50",
+                                                  "line_total":  "13.50",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  21894,
+                                "premise":  "ECONSAVE TAMAN DAYA",
+                                "address":  "LOT PTD 124006,TAMAN DAYA,",
+                                "premise_type":  "Pasar Raya / Supermarket",
+                                "rank":  20
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "17.39",
+                                "subtotal":  "17.39",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.39",
+                                                  "line_total":  "3.70",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "13.69",
+                                                  "line_total":  "13.69",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  17100,
+                                "premise":  "MYDIN WHOLESALE HYPERMARKET KULAI UTAMA",
+                                "address":  "LOT 1.18A KULAI HYPERMARKET,JALAN ANGGERIK 8, TAMAN KULAI UTAMA,81000 KULAI, JOHOR DARUL TAKZIM.",
+                                "premise_type":  "Hypermarket",
+                                "rank":  21
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "17.39",
+                                "subtotal":  "17.39",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.39",
+                                                  "line_total":  "3.70",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "13.69",
+                                                  "line_total":  "13.69",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  20786,
+                                "premise":  "MYDIN HYPERMARKET TAMAN RINTING",
+                                "address":  "PTD 92368, JALAN RINTING,TAMAN RINTING, MASAI,",
+                                "premise_type":  "Hypermarket",
+                                "rank":  22
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "17.45",
+                                "subtotal":  "17.45",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.90",
+                                                  "line_total":  "3.95",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "13.50",
+                                                  "line_total":  "13.50",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  21897,
+                                "premise":  "TF VALUE MART U-MALL PULAI UTAMA",
+                                "address":  "U-MALL, NO. 45, JALAN PULAI UTAMA,TAMAN PUL;AI UTAMA,",
+                                "premise_type":  "Pasar Raya / Supermarket",
+                                "rank":  23
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "17.60",
+                                "subtotal":  "17.60",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "7.39",
+                                                  "line_total":  "3.70",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "13.90",
+                                                  "line_total":  "13.90",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  864,
+                                "premise":  "GIANT HYPERMARKET PLENTONG",
+                                "address":  "NO.3 JALAN MASAI LAMA,MUKIM PLENTONG,81750 MASAI JOHOR",
+                                "premise_type":  "Hypermarket",
+                                "rank":  24
+                            },
+                            {
+                                "covered_count":  2,
+                                "missing_item_codes":  [
+
+                                                       ],
+                                "total":  "17.62",
+                                "subtotal":  "17.62",
+                                "lines":  [
+                                              {
+                                                  "item_code":  1,
+                                                  "unit_price":  "6.85",
+                                                  "line_total":  "3.43",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              },
+                                              {
+                                                  "item_code":  1110,
+                                                  "unit_price":  "14.19",
+                                                  "line_total":  "14.19",
+                                                  "observed_on":  "2026-11-11",
+                                                  "age_days":  2
+                                              }
+                                          ],
+                                "premise_code":  591,
+                                "premise":  "LOTUS`S SERI ALAM",
+                                "address":  "111515,JALAN SERI ALAM,BANDAR BARU SERI ALAM,",
+                                "premise_type":  "Hypermarket",
+                                "rank":  25
+                            }
+                        ],
+    "partial_stores":  [
+                           {
+                               "covered_count":  1,
+                               "missing_item_codes":  [
+                                                          1110
+                                                      ],
+                               "total":  null,
+                               "subtotal":  "5.00",
+                               "lines":  [
+                                             {
+                                                 "item_code":  1,
+                                                 "unit_price":  "10.00",
+                                                 "line_total":  "5.00",
+                                                 "observed_on":  "2026-11-11",
+                                                 "age_days":  2
+                                             },
+                                             {
+                                                 "item_code":  1110,
+                                                 "unit_price":  null,
+                                                 "line_total":  null,
+                                                 "observed_on":  null,
+                                                 "age_days":  null
+                                             }
+                                         ],
+                               "premise_code":  1053,
+                               "premise":  "PASAR AWAM MASAI",
+                               "address":  "JALAN MASAI LAMA,KAMPUNG SEPAKAT,81750 MASAI, JOHOR.",
+                               "premise_type":  "Pasar Basah ",
+                               "rank":  null
+                           },
+                           {
+                               "covered_count":  1,
+                               "missing_item_codes":  [
+                                                          1110
+                                                      ],
+                               "total":  null,
+                               "subtotal":  "3.65",
+                               "lines":  [
+                                             {
+                                                 "item_code":  1,
+                                                 "unit_price":  "7.29",
+                                                 "line_total":  "3.65",
+                                                 "observed_on":  "2026-11-11",
+                                                 "age_days":  2
+                                             },
+                                             {
+                                                 "item_code":  1110,
+                                                 "unit_price":  null,
+                                                 "line_total":  null,
+                                                 "observed_on":  null,
+                                                 "age_days":  null
+                                             }
+                                         ],
+                               "premise_code":  11669,
+                               "premise":  "LOTUS`S DESA TEBRAU",
+                               "address":  "NO. 1,TAMAN DESA TEBRAU,81100 JOHOR BHARU",
+                               "premise_type":  "Hypermarket",
+                               "rank":  null
+                           },
+                           {
+                               "covered_count":  1,
+                               "missing_item_codes":  [
+                                                          1
+                                                      ],
+                               "total":  null,
+                               "subtotal":  "14.85",
+                               "lines":  [
+                                             {
+                                                 "item_code":  1,
+                                                 "unit_price":  null,
+                                                 "line_total":  null,
+                                                 "observed_on":  null,
+                                                 "age_days":  null
+                                             },
+                                             {
+                                                 "item_code":  1110,
+                                                 "unit_price":  "14.85",
+                                                 "line_total":  "14.85",
+                                                 "observed_on":  "2026-11-11",
+                                                 "age_days":  2
+                                             }
+                                         ],
+                               "premise_code":  12743,
+                               "premise":  "AEON MALL TAMAN UNIVERSITI",
+                               "address":  "NO. 4, JALAN PENDIDIKAN,TAMAN UNIVERSITI,81300 SKUDAI, JOHOR BAHRU, JOHOR,",
+                               "premise_type":  "Pasar Raya / Supermarket",
+                               "rank":  null
+                           },
+                           {
+                               "covered_count":  1,
+                               "missing_item_codes":  [
+                                                          1110
+                                                      ],
+                               "total":  null,
+                               "subtotal":  "3.90",
+                               "lines":  [
+                                             {
+                                                 "item_code":  1,
+                                                 "unit_price":  "7.79",
+                                                 "line_total":  "3.90",
+                                                 "observed_on":  "2026-11-11",
+                                                 "age_days":  2
+                                             },
+                                             {
+                                                 "item_code":  1110,
+                                                 "unit_price":  null,
+                                                 "line_total":  null,
+                                                 "observed_on":  null,
+                                                 "age_days":  null
+                                             }
+                                         ],
+                               "premise_code":  21831,
+                               "premise":  "MASLEE EXPRESS BANDAR BARU UDA",
+                               "address":  "NO. 2, 3 \u0026 4, JALAN PADI MAHSURI 12,BANDAR BARU UDA,",
+                               "premise_type":  "Pasar Mini",
+                               "rank":  null
+                           }
+                       ],
+    "complete_count":  36,
+    "partial_count":  4,
+    "unavailable_count":  25,
+    "limit":  25,
+    "has_more_complete":  true,
+    "has_more_partial":  false,
+    "multi_store":  {
+                        "covered_count":  2,
+                        "missing_item_codes":  [
+
+                                               ],
+                        "total":  "15.39",
+                        "subtotal":  "15.39",
+                        "lines":  [
+                                      {
+                                          "item_code":  1,
+                                          "unit_price":  "6.79",
+                                          "line_total":  "3.40",
+                                          "observed_on":  "2026-11-11",
+                                          "age_days":  2,
+                                          "premise_code":  21843,
+                                          "premise":  "ECONSAVE PERMAS JAYA"
+                                      },
+                                      {
+                                          "item_code":  1110,
+                                          "unit_price":  "11.99",
+                                          "line_total":  "11.99",
+                                          "observed_on":  "2026-11-11",
+                                          "age_days":  2,
+                                          "premise_code":  20912,
+                                          "premise":  "TARGET SUPERMARKET MASAI"
+                                      }
+                                  ],
+                        "status":  "complete",
+                        "store_count":  2
+                    }
+}

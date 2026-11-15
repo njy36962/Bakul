@@ -10,6 +10,7 @@ def test_checked_in_contract_matches_routes_and_money_response_types():
     assert set(schema["paths"]) == {
         "/api/v1/data-status",
         "/api/v1/locations",
+        "/api/v1/basket/compare",
         "/api/v1/items",
         "/api/v1/items/{item_code}",
         "/api/v1/items/{item_code}/history",

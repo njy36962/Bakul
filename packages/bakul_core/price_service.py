@@ -7,6 +7,7 @@ import hashlib
 import json
 from datetime import date, timedelta
 
+from bakul_core.basket import compare, load_quantity_rules, normalize_lines, quantity_rule
 from bakul_core.config import Settings, malaysia_today
 from bakul_core.media import read_media
 from bakul_core.repository import PriceRepository
@@ -43,7 +44,51 @@ class PriceService:
 
     def with_images(self, records):
         images = read_media(self.repository.connection, records, self.settings.media_base_url)
-        return [{**dict(row), "image": images.get(row["item_code"])} for row in records]
+        rules, _ = load_quantity_rules(self.settings.quantity_rules_path)
+        return [
+            {
+                **dict(row),
+                "image": images.get(row["item_code"]),
+                "quantity_rule": quantity_rule(row, rules),
+            }
+            for row in records
+        ]
+
+    def compare_basket(self, district_id, raw_items, *, as_of=None, release_id=None, limit=25):
+        release = self.release(release_id)
+        district = self.repository.district(release["id"], district_id)
+        if district is None:
+            raise ReadError("unknown_district", "Unknown pilot district", 404)
+        as_of = as_of or self.current_day
+        if as_of > self.current_day:
+            raise ReadError(
+                "future_comparison_date", "Comparison date cannot be in the future", 422
+            )
+        rules, version = load_quantity_rules(self.settings.quantity_rules_path)
+        item_cache = {}
+
+        def lookup(code):
+            if code not in item_cache:
+                item_cache[code] = self.repository.item(release["id"], code)
+            return item_cache[code]
+
+        items = normalize_lines(raw_items, lookup, rules, ReadError)
+        metadata = self.with_images([line["item"] for line in items])
+        items = [{**line, "item": item} for line, item in zip(items, metadata, strict=True)]
+        rows, count = self.repository.basket_prices(
+            release["id"],
+            district_id,
+            as_of,
+            self.settings.freshness_days,
+            [line["item"]["item_code"] for line in items],
+        )
+        return {
+            **self.common(release, as_of),
+            "basket_rules_version": version,
+            "district": dict(district),
+            "max_age_days": self.settings.freshness_days,
+            **compare(items, rows, as_of, count, limit),
+        }
 
     def common(self, release, as_of):
         return {

@@ -4,6 +4,8 @@
   import { onDestroy, onMount } from 'svelte';
   import BasketMark from '#lib/components/BasketMark.svelte';
   import ItemPhoto from '#lib/components/ItemPhoto.svelte';
+  import BasketNavigation from '#lib/components/BasketNavigation.svelte';
+  import AddToBasket from '#lib/components/AddToBasket.svelte';
   import type { CatalogueItem, CatalogueScreenData } from '#lib/contracts.ts';
   import { catalogueUrl, formatDate, formatMoney, itemUrl } from '#lib/format.ts';
 
@@ -117,7 +119,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/" aria-label="Bakul home" onclick={cancelSearchIntent}><BasketMark /><span>Bakul<span class="brand-note">A clearer grocery shop.</span></span></a>
-    <nav aria-label="Main navigation"><a href="#catalogue-results">Browse items</a><a href="#catalogue-about">About the data</a></nav>
+    <BasketNavigation />
   </div>
 </header>
 
@@ -188,7 +190,7 @@
                 {:else}<strong class="catalogue-unavailable">No fresh observations</strong><span class="catalogue-history-link">Open recorded history</span>{/if}
                 {#if item.last_observed_on}<span class="catalogue-last-observed">Latest item observation: {formatDate(item.last_observed_on)}</span>{/if}
               </div>
-            </a></li>
+            </a><div class="catalogue-basket-action"><AddToBasket {item} /></div></li>
           {/each}
         </ul>
         {#if data.backUrl || nextUrl}

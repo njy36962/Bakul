@@ -5,7 +5,7 @@ from decimal import Decimal
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 
 
 class ImageVariant(BaseModel):
@@ -27,6 +27,13 @@ class ItemImage(BaseModel):
     variants: list[ImageVariant]
 
 
+class QuantityRule(BaseModel):
+    min: str
+    max: str
+    step: str
+    reviewed: bool
+
+
 class Item(BaseModel):
     item_code: int
     item: str
@@ -34,6 +41,7 @@ class Item(BaseModel):
     item_group: str
     item_category: str
     image: ItemImage | None = None
+    quantity_rule: QuantityRule
 
 
 class District(BaseModel):
@@ -178,3 +186,79 @@ class ErrorBody(BaseModel):
 
 class ErrorResponse(BaseModel):
     error: ErrorBody
+
+
+class BasketInputLine(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    item_code: int = Field(strict=True, gt=0, le=9007199254740991)
+    quantity: StrictStr = Field(
+        min_length=1, max_length=6, pattern=r"^(?:0|[1-9][0-9]{0,2})(?:\.[0-9]{1,2})?$"
+    )
+    expected_item: str | None = Field(default=None, min_length=1, max_length=500)
+    expected_unit: str | None = Field(default=None, min_length=1, max_length=100)
+
+
+class BasketRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    district: str = Field(min_length=1, max_length=80, pattern=r"^[a-zA-Z0-9-]+$")
+    as_of: date | None = None
+    release_id: UUID | None = None
+    items: list[BasketInputLine] = Field(min_length=1, max_length=200)
+    limit: int = Field(default=25, strict=True, ge=1, le=100)
+
+
+class BasketItem(BaseModel):
+    item: Item
+    quantity: str
+
+
+class BasketPriceLine(BaseModel):
+    item_code: int
+    unit_price: Decimal | None
+    line_total: Decimal | None
+    observed_on: date | None
+    age_days: int | None = Field(ge=0, le=3)
+
+
+class BasketSummary(BaseModel):
+    covered_count: int
+    missing_item_codes: list[int]
+    total: Decimal | None
+    subtotal: Decimal | None
+    lines: list[BasketPriceLine]
+
+
+class BasketStore(BasketSummary):
+    premise_code: int
+    premise: str
+    address: str | None
+    premise_type: str | None
+    rank: int | None
+
+
+class MultiStoreLine(BasketPriceLine):
+    premise_code: int | None
+    premise: str | None
+
+
+class MultiStoreSummary(BasketSummary):
+    status: Literal["complete", "partial", "unavailable"]
+    store_count: int
+    lines: list[MultiStoreLine]
+
+
+class BasketResponse(Context):
+    basket_rules_version: str
+    district: District
+    max_age_days: int
+    status: Literal["available", "partial", "unavailable"]
+    items: list[BasketItem]
+    complete_stores: list[BasketStore]
+    partial_stores: list[BasketStore]
+    complete_count: int
+    partial_count: int
+    unavailable_count: int
+    limit: int
+    has_more_complete: bool
+    has_more_partial: bool
+    multi_store: MultiStoreSummary
