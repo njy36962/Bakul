@@ -15,7 +15,7 @@ import duckdb
 import lightgbm as lgb
 import numpy as np
 
-from pipelines import baselines, forecast_features, forecast_io
+from pipelines import baselines, forecast_features, forecast_io, forecast_profiles
 from pipelines.audit import rows
 from pipelines.baselines import metrics, origins, write_csv
 from pipelines.download import digest
@@ -207,6 +207,7 @@ def check_protocol(settings, metadata):
         or settings["num_boost_round"] < 1
         or settings["minimum_prediction"] <= 0
         or settings["early_stopping_target_days"] < 7
+        or settings.get("feature_profile", "base") not in forecast_profiles.PROFILES
     ):
         raise ValueError("Unsupported model protocol")
     if cutoff > date.fromisoformat(metadata["cutoff"]):
@@ -290,13 +291,17 @@ def track_run(output, summary, settings, tracking_dir):
 
 
 def train(prepared, config_path, output_root, tracking_dir):
-    records, schema, metadata, prepared_manifest = load_dataset(prepared)
+    records, prepared_schema, metadata, prepared_manifest = load_dataset(prepared)
     settings = json.loads(config_path.read_text(encoding="utf-8"))
     check_protocol(settings, metadata)
+    records, schema = forecast_profiles.apply_profile(
+        records, prepared_schema, settings.get("feature_profile", "base")
+    )
     provenance = {
         "dataset_manifest": prepared_manifest,
         "metadata": metadata,
         "schema": schema,
+        "prepared_schema": prepared_schema,
         "feature_implementation": json.loads(
             (prepared / "provenance.json").read_text(encoding="utf-8")
         )["implementation"],
@@ -314,6 +319,7 @@ def train(prepared, config_path, output_root, tracking_dir):
                 forecast_features.__file__,
                 forecast_io.__file__,
                 baselines.__file__,
+                forecast_profiles.__file__,
             ]
         },
     }
@@ -428,6 +434,8 @@ def _train_new(output, records, schema, metadata, settings, provenance, identity
         summary = {
             "run_id": identity,
             "dataset_id": metadata["dataset_id"],
+            "feature_profile": settings.get("feature_profile", "base"),
+            "feature_count": len(schema["features"]),
             "training_cutoff": settings["training_cutoff"],
             "final_rounds": final_rounds,
             "metrics": scores["overall"],
@@ -468,8 +476,17 @@ def predict(model_dir, prepared, output_path, origin=None):
     records, schema, metadata, _ = load_dataset(prepared)
     provenance = json.loads((model_dir / "provenance.json").read_text(encoding="utf-8"))
     summary = json.loads((model_dir / "summary.json").read_text(encoding="utf-8"))
-    if schema != provenance["schema"]:
+    settings = provenance["protocol"]
+    if schema != provenance.get("prepared_schema", provenance["schema"]):
         raise ValueError("Feature schema or exact item/unit identities differ from the model")
+    profile = settings.get("feature_profile", "base")
+    if profile != "base" and provenance["implementation"].get("forecast_profiles.py") != digest(
+        Path(forecast_profiles.__file__)
+    ):
+        raise ValueError("Feature profile implementation differs; train a new model")
+    records, schema = forecast_profiles.apply_profile(records, schema, profile)
+    if schema != provenance["schema"]:
+        raise ValueError("Transformed feature schema differs from the trained model")
     cutoff = date.fromisoformat(summary["training_cutoff"])
     feature_implementation = json.loads((prepared / "provenance.json").read_text(encoding="utf-8"))[
         "implementation"
@@ -487,7 +504,6 @@ def predict(model_dir, prepared, output_path, origin=None):
     when = date.fromisoformat(origin or metadata["cutoff"])
     if when < cutoff or when > date.fromisoformat(metadata["cutoff"]):
         raise ValueError("Prediction origin must follow training and have prepared observations")
-    settings = provenance["protocol"]
     result = []
     with Resources() as measured:
         for h in range(1, 8):

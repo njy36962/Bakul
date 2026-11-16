@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "november-2026-prospective",
+  "timezone": "Asia/Kuala_Lumpur",
+  "first_issuance_date": "2026-11-16",
+  "target_start": "2026-11-17",
+  "target_end": "2026-12-14",
+  "issue_time_local": "13:30",
+  "scoring_grace_days": 7,
+  "model_horizons": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "model_run": "data/forecasting/lightgbm/86d14b152cc83e130a8a",
+  "model_run_id": "86d14b152cc83e130a8aa9551377d620749ec15d3587e836eac0eb0ee9838042",
+  "model_manifest_sha256": "16bbfc5a3a34d80300abe6ec6c6d1fe4effde03be300a724423170546f33f038",
+  "pilot_path": "configs/pilot.yaml",
+  "pilot_sha256": "67fcaedc04c705650b4551f56b809a2a42bea4978c59c6c27dd79e72a8012190",
+  "review_path": "configs/price_reviews.csv",
+  "review_sha256": "8ac5d1a34d813446121afce52322c1602ef1c273c69a492dc9b0e8b4b5a745e0",
+  "reference_bundle": "data/raw/2026-10/manifest.json",
+  "reference_bundle_sha256": "876103b4122c9a5a97504c54543294d17090bf54d9a4101e254f7c62b59a493e",
+  "history_start_month": "2025-11",
+  "public_forecasting_enabled": false
+}
