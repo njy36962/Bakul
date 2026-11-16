@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "history_start": "2025-11-01",
+  "cutoff": "2026-11-15",
+  "validation": {"target_start": "2026-07-27", "target_end": "2026-10-18"},
+  "test": {"target_start": "2026-10-19", "target_end": "2026-11-15"},
+  "horizons": 7,
+  "origin_step_days": 1,
+  "selection": {
+    "default": "persistence",
+    "challenger": "seasonal_naive_7",
+    "minimum_relative_macro_mae_improvement": 0.05,
+    "minimum_prediction_coverage_ratio": 0.9
+  },
+  "public_forecasting_enabled": false
+}
