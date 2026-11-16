@@ -24,6 +24,13 @@ packages = ["packages/bakul_core", "pipelines", "services"]
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.14,<1", "httpx>=0.28,<1"]
+forecasting = [
+    "lightgbm>=4.6,<5",
+    "numpy>=2,<3",
+    "mlflow-skinny>=3,<4",
+    "sqlparse>=0.5,<1",
+    "psutil>=7,<8",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

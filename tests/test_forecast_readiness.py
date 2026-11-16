@@ -13,7 +13,8 @@ from pipelines.history_download import collect, month_range
 
 @pytest.fixture
 def history_fixture(tmp_path):
-    def build(*, missing=None, extra=None, unit="1kg", changed_premise=False):
+    def build(*, missing=None, extra=None, unit="1kg", changed_premise=False, prices=None):
+        store_prices = prices or {p: 10.0 + p for p in (1, 2, 3)}
         pilot = yaml.safe_load(open("configs/pilot.yaml", encoding="utf-8"))
         pilot["items"] = [dict(item_code=1, item="Chicken", unit="1kg", item_category="AYAM")]
         pilot["districts"] = [dict(id="test", state="Johor", district="Johor Bahru")]
@@ -30,7 +31,7 @@ def history_fixture(tmp_path):
         connection.execute("INSERT INTO lookup_item VALUES (1,'Chicken',?,'Fresh','AYAM')", [unit])
         connection.executemany(
             "INSERT INTO lookup_premise VALUES (?,?,?,'Supermarket','Johor','Johor Bahru')",
-            [(p, f"Store {p}", f"Address {p}") for p in (1, 2, 3)],
+            [(p, f"Store {p}", f"Address {p}") for p in store_prices],
         )
 
         def snapshot(table, month):
@@ -58,9 +59,9 @@ def history_fixture(tmp_path):
                 day = date(2026, 8, 1) + timedelta(days=offset)
                 if day.strftime("%Y-%m") != month:
                     continue
-                for premise in (1, 2, 3):
+                for premise, price in store_prices.items():
                     if not missing or not missing(day, premise):
-                        records.append((day, premise, 1, 10.0 + premise))
+                        records.append((day, premise, 1, price))
             records.extend((extra or {}).get(month, []))
             if records:
                 connection.executemany("INSERT INTO pricecatcher VALUES (?,?,?,?)", records)
@@ -101,6 +102,12 @@ def test_dense_history_selects_three_stores_and_preserves_exact_daily_target(his
     assert len(targets) == 90
     assert {float(t["panel_median"]) for t in targets} == {12.0}
     assert summary["recent_start"] == "2026-08-03"
+
+
+def test_audit_panel_targets_preserve_half_sen_medians(history_fixture):
+    path, _, _ = audit(history_fixture, prices={1: 8.0, 2: 8.94, 3: 8.95, 4: 10.0})
+    with (path / "panel_targets.csv").open(newline="") as stream:
+        assert {r["panel_median"] for r in csv.DictReader(stream)} == {"8.945"}
 
 
 def test_sparse_calendar_does_not_pass_even_with_perfect_reporting_on_source_days(history_fixture):

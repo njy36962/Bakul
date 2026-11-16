@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "history_start": "2025-11-01",
+  "training_cutoff": "2026-11-15",
+  "origin_step_days": 1,
+  "folds": [
+    {"validation_start": "2026-07-27", "validation_end": "2026-08-23"},
+    {"validation_start": "2026-08-24", "validation_end": "2026-09-20"},
+    {"validation_start": "2026-09-21", "validation_end": "2026-10-18"}
+  ],
+  "early_stopping_target_days": 28,
+  "num_boost_round": 600,
+  "early_stopping_rounds": 40,
+  "target": "change_from_persistence",
+  "minimum_prediction": 0.01,
+  "params": {
+    "objective": "regression_l1",
+    "metric": "l1",
+    "learning_rate": 0.05,
+    "num_leaves": 15,
+    "max_depth": 6,
+    "min_data_in_leaf": 50,
+    "feature_fraction": 0.9,
+    "num_threads": 2,
+    "seed": 20261116,
+    "deterministic": true,
+    "force_col_wise": true,
+    "verbosity": -1
+  },
+  "validation_gate": {
+    "minimum_relative_macro_mae_improvement": 0.05,
+    "minimum_prediction_coverage_ratio": 1.0,
+    "maximum_district_mae_ratio": 1.1,
+    "minimum_shared_tasks_per_series_horizon": 10,
+    "maximum_training_seconds": 120
+  },
+  "final_test": {"target_start": "2026-11-16", "target_end": "2026-12-13"},
+  "public_forecasting_enabled": false
+}

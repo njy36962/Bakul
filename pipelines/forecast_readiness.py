@@ -308,7 +308,8 @@ def run_audit(inputs_path, pilot_path, output_root, *, reference_path=None, revi
         CREATE TABLE panel_sizes AS SELECT p.*,count(m.premise_code) members
         FROM pairs p LEFT JOIN members m USING(district_id,item_code) GROUP BY ALL;
         CREATE TABLE panel_daily AS
-        SELECT a.district_id,a.item_code,a.date,count(*) contributors,median(a.price) median_price
+        SELECT a.district_id,a.item_code,a.date,count(*) contributors,
+            median(a.price::DECIMAL(14,3)) median_price
         FROM accepted a JOIN members m USING(district_id,item_code,premise_code)
         GROUP BY ALL;
         CREATE TABLE panel_targets AS
@@ -346,7 +347,8 @@ def run_audit(inputs_path, pilot_path, output_root, *, reference_path=None, revi
         )
     connection.execute("""
         CREATE TABLE observed_daily AS
-        SELECT district_id,item_code,date,count(*) reporting_stores,median(price) observed_median
+        SELECT district_id,item_code,date,count(*) reporting_stores,
+            median(price::DECIMAL(14,3)) observed_median
         FROM accepted GROUP BY ALL;
         CREATE TABLE history_calendar AS
         SELECT p.*,c.date,coalesce(d.reporting_stores,0) reporting_stores
