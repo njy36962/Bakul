@@ -12,7 +12,7 @@ from bakul_core.database import job_runs, make_engine
 from bakul_core.logging_config import configure_logging
 from bakul_core.publication import begin_job, fail_job, publish_release
 from pipelines.download import download_bundle, validate_month
-from pipelines.ingest import build_release
+from pipelines.serving_ingest import build_release
 
 
 def refresh(

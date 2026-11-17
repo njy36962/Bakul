@@ -64,6 +64,13 @@ def put_parquet(connection, table, root: Path, name: str, release_id: str, trans
 
 
 def validate_candidate(root: Path, manifest: dict):
+    rule = manifest["rules_version"]
+    median_expression = {
+        "pilot-prices-v1": "median(price)::DECIMAL(14,3)",
+        "pilot-prices-v2-half-sen": "median(price::DECIMAL(14,3))::DECIMAL(14,3)",
+    }.get(rule)
+    if median_expression is None or manifest["identity"]["rules_version"] != rule:
+        raise PublicationError("Unsupported or inconsistent release rules version")
     required = {
         f"{name}.parquet"
         for name in [
@@ -97,9 +104,9 @@ def validate_candidate(root: Path, manifest: dict):
             "CREATE TABLE summaries AS SELECT * FROM read_parquet(?)",
             [str(root / "daily_item_district.parquet")],
         )
-        differences = c.execute("""
+        differences = c.execute(f"""
             WITH actual AS (
-                SELECT district_id,item_code,date,median(price)::DECIMAL(14,3) median_price,
+                SELECT district_id,item_code,date,{median_expression} median_price,
                        count(*) premise_count FROM p GROUP BY ALL
             )
             SELECT count(*) FROM (
