@@ -5,7 +5,7 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
-from sqlalchemy import update
+from sqlalchemy import text, update
 
 from bakul_core.config import Settings, malaysia_today
 from bakul_core.database import job_runs, make_engine
@@ -13,6 +13,8 @@ from bakul_core.logging_config import configure_logging
 from bakul_core.publication import begin_job, fail_job, publish_release
 from pipelines.download import download_bundle, validate_month
 from pipelines.serving_ingest import build_release
+
+REFRESH_LOCK = 2047032220
 
 
 def refresh(
@@ -28,26 +30,36 @@ def refresh(
     validate_month(month)
     job_id = begin_job(engine, "refresh", None)
     try:
-        if not offline:
-            download(month, raw_root)
-        if not (raw_root / month / "manifest.json").exists():
-            raise ValueError("Requested month has no complete source bundle")
-        manifests = sorted(
-            p for p in raw_root.glob("????-??/manifest.json") if p.parent.name <= month
-        )
-        release = build_release(manifests, settings)
-        result = publish_release(engine, release, settings)
-        with engine.begin() as connection:
-            connection.execute(
-                update(job_runs)
-                .where(job_runs.c.id == job_id)
-                .values(
-                    status="succeeded",
-                    finished_at=datetime.now(UTC),
-                    candidate_id=release.name,
-                    details={"publication_job_id": result["job_id"], "reused": result["reused"]},
-                )
+        # Hold a distinct transaction-scoped lock through acquisition and activation.
+        # Scheduler-only exclusion does not protect against a manual CLI refresh.
+        with engine.begin() as guard:
+            if not guard.scalar(
+                text("SELECT pg_try_advisory_xact_lock(:key)"), {"key": REFRESH_LOCK}
+            ):
+                raise ValueError("Another serving refresh is already running")
+            if not offline:
+                download(month, raw_root)
+            if not (raw_root / month / "manifest.json").exists():
+                raise ValueError("Requested month has no complete source bundle")
+            manifests = sorted(
+                p for p in raw_root.glob("????-??/manifest.json") if p.parent.name <= month
             )
+            release = build_release(manifests, settings)
+            result = publish_release(engine, release, settings)
+            with engine.begin() as connection:
+                connection.execute(
+                    update(job_runs)
+                    .where(job_runs.c.id == job_id)
+                    .values(
+                        status="succeeded",
+                        finished_at=datetime.now(UTC),
+                        candidate_id=release.name,
+                        details={
+                            "publication_job_id": result["job_id"],
+                            "reused": result["reused"],
+                        },
+                    )
+                )
         return {"refresh_job_id": job_id, **result}
     except Exception as error:
         fail_job(engine, job_id, error)
