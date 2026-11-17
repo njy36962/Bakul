@@ -611,3 +611,20 @@ table { border-collapse: collapse; width: 100%; text-align: left; }
 .nearby-radius > label > span { white-space: nowrap; }
 .basket-store[open] > summary.basket-branded-summary::after { content: none; }
 .nearby-panel { border-top: 0; margin-top: 14px; padding-top: 0; }
+/* Forecasts remain visibly separate from recorded observations and prices. */
+.forecast-section > h2 { color: var(--blue); font-size: 24px; font-weight: 700; line-height: 1.3; }
+.forecast-context { font-size: 16px; line-height: 1.65; margin-top: 15px; overflow-wrap: anywhere; }
+.forecast-context > strong { display: block; color: var(--ink); font-weight: 650; }
+.forecast-context > span { display: block; font-size: 12px; line-height: 1.8; color: var(--muted); margin-top: 5px; }
+.forecast-status { margin-top: 18px; padding: 18px; border-left: 3px solid #7d92aa; background: #f2f5f9; }
+.forecast-status > h3 { font-size: 18px; line-height: 1.5; font-weight: 700; color: var(--blue); }
+.forecast-status > p, .forecast-loading { font-size: 16px; line-height: 1.7; color: #475d76; max-width: 70ch; margin-top: 10px; }
+.forecast-error > .button { margin-top: 18px; font-size: 16px; min-height: 48px; }
+.forecast-methodology { margin-top: 15px; }
+.forecast-methodology > summary { font-size: 16px; font-weight: 650; color: var(--blue); min-height: 48px; padding: 12px 0; }
+.forecast-methodology > div { max-width: 70ch; }
+.forecast-methodology p { font-size: 16px; line-height: 1.7; color: var(--muted); margin: 10px 0 0; }
+@media (max-width: 650px) {
+  .forecast-section > h2 { font-size: 22px; }
+  .forecast-status { padding: 16px 14px; }
+}

@@ -6,11 +6,12 @@
   import AddToBasket from '#lib/components/AddToBasket.svelte';
   import PriceHistory from '#lib/components/PriceHistory.svelte';
   import StorePrices from '#lib/components/StorePrices.svelte';
+  import ForecastPanel from '#lib/components/ForecastPanel.svelte';
   import type { ItemScreenData } from '#lib/contracts.ts';
   import { formatDate, formatMoney, itemUrl } from '#lib/format.ts';
 
   let { data }: { data: ItemScreenData } = $props();
-  const item = $derived(data.prices?.item ?? data.history?.item);
+  const item = $derived(data.prices?.item ?? data.history?.item ?? data.forecast?.item);
   const title = $derived(data.itemCode === 1 ? 'Standard chicken' : item?.item ?? 'Catalogue item');
   const district = $derived(data.districts.find((place) => place.district_id === data.districtId));
   const lowest = $derived(data.prices?.prices[0]);
@@ -99,6 +100,8 @@
       {:else}<div class="empty-state" role="status"><h3>History is temporarily unavailable</h3><p>{data.problems.history}</p><a class="button secondary" href={retryUrl} data-sveltekit-reload>Try again</a></div>{/if}
     </section>
 
+    <ForecastPanel forecast={data.forecast} problem={data.problems.forecast} {loading} {retryUrl} />
+
     <section id="store-prices" class="content-section" aria-labelledby="stores-heading">
       <div class="section-heading"><div><h2 id="stores-heading">Recorded store prices</h2><p>Same item. Clear dates. Compare what has been observed.</p></div><span class="eligibility-note"><span aria-hidden="true"></span>Within three calendar days</span></div>
       {#if data.prices && data.prices.prices.length > 0}
@@ -111,7 +114,7 @@
   <section id="about-data" class="about-section" aria-labelledby="about-heading">
     <div><h2 id="about-heading">Know what you’re comparing.</h2><p>Bakul uses PriceCatcher observations from KPDN and DOSM via data.gov.my. We match exact catalogue items and units, keep dates visible, and leave missing observations as gaps.</p>
       <a class="text-link" href="https://data.gov.my/data-catalogue/pricecatcher" target="_blank" rel="noreferrer">View the official data source<span class="sr-only"> (opens in a new tab)</span></a></div>
-    <div class="method-notes"><h3>Dates before guesses</h3><p>Only validated observations within three calendar days of your comparison date enter store rankings. A district median describes the stores observed that day.</p><h3>Forecasts are not available yet</h3><p>We need a longer, evaluated price history before showing predictions.</p></div>
+    <div class="method-notes"><h3>Dates before guesses</h3><p>Only validated observations within three calendar days of your comparison date enter store rankings. A district median describes the stores observed that day.</p><h3>Forecast evaluation</h3><p>Public predictions remain unavailable while evaluation and uncertainty checks are completed.</p></div>
   </section>
 </main>
 

@@ -119,6 +119,19 @@ class ItemContext(Context):
     reason: str | None
 
 
+class ForecastResponse(Context):
+    """Closed public forecast contract; shadow output is never a serving artifact."""
+
+    model_config = ConfigDict(extra="forbid")
+    item: Item
+    district: District
+    status: Literal["unavailable"]
+    reason: Literal["evaluation_in_progress", "historical_comparison", "release_not_current"]
+    forecast_enabled: Literal[False]
+    series_kind: Literal["fixed_store_panel_median"]
+    forecast: None
+
+
 class StorePrice(BaseModel):
     premise_code: int
     premise: str

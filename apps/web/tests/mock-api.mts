@@ -2,6 +2,7 @@
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import type { Catalogue, DataStatus, History, HistoryPoint, Locations, Prices } from '../src/lib/contracts.ts';
+import {itemSchema} from '../src/lib/contracts.ts';
 
 const quantityRules = JSON.parse(readFileSync(new URL('../../../configs/basket_quantities.json', import.meta.url), 'utf8'));
 function quantityRule(item: Catalogue['items'][number]) {
@@ -112,7 +113,8 @@ createServer(async (req, res) => {
   if (url.pathname.endsWith('data-status')) {
     if (mode.startsWith('nearby')) return respond({...status, as_of: today(), source_age_days: mode.includes('stale') ? 9 : 1,
       status: mode.includes('stale') ? 'stale' : 'available', max_observed_on: addDays(today(), mode.includes('stale') ? -9 : -1)});
-    return respond(mode === 'stale' ? { ...status, status: 'stale', as_of: '2026-11-20', source_age_days: 9 } : status);
+    return respond(mode === 'stale' ? { ...status, status: 'stale', as_of: '2026-11-20', source_age_days: 9 } :
+      mode === 'forecast-old-release' && url.searchParams.has('release_id') ? {...status, release_id: url.searchParams.get('release_id')} : status);
   }
   if (url.pathname === '/api/v1/store-locations') {
     if (mode === 'nearby-locations-error') return respond({error: {message: 'Fixture locations unavailable'}}, 503);
@@ -211,7 +213,22 @@ createServer(async (req, res) => {
   const sourceIdentity = catalogues[district].items.find((item) => item.item_code === code);
   if (!sourceIdentity) return respond({ error: { code: 'unknown_item' } }, 404);
   const identity = { ...sourceIdentity, image: imageFor(sourceIdentity), quantity_rule: quantityRule(sourceIdentity) };
+  if (url.pathname.endsWith('/forecast')) {
+    if (mode === 'forecast-error') return respond({error: {message: 'Fixture forecast status unavailable'}}, 503);
+    if (mode === 'forecast-slow') await new Promise(resolve => setTimeout(resolve, 700));
+    const asOf = url.searchParams.get('as_of') ?? status.as_of;
+    const release = url.searchParams.get('release_id') ?? status.release_id;
+    const currentDate = mode === 'stale' ? '2026-11-20' : mode.startsWith('nearby') ? today() : status.as_of;
+    return respond({release_id: release, as_of: asOf, rules_version: status.rules_version,
+      item: mode === 'forecast-invalid-identity' ? {...itemSchema.parse(identity), unit: '500g'} : itemSchema.parse(identity),
+      district: catalogues[district].district, status: 'unavailable', forecast_enabled: false,
+      series_kind: 'fixed_store_panel_median', forecast: null,
+      reason: asOf < currentDate ? 'historical_comparison' : release !== status.release_id ? 'release_not_current' : 'evaluation_in_progress',
+      ...(mode === 'forecast-unexpected-values' ? {predicted_price: '8.50'} : {}),
+    });
+  }
   if (url.pathname.endsWith('/prices')) {
+    if (mode === 'forecast-observed-error') return respond({error: {code: 'database_unavailable'}}, 503);
     if (mode === 'partial') return respond({ error: { code: 'database_unavailable' } }, 503);
     const asOf = url.searchParams.get('as_of') ?? status.as_of;
     const base = prices[district];
@@ -220,7 +237,8 @@ createServer(async (req, res) => {
       Array.from({length:10},(_,index)=>({...base.prices[index%base.prices.length],premise_code:90000+index,
         price:(6.79+index/10).toFixed(2)})):base.prices;
     // Test dates are synthetic. Values/premise labels originate in saved public examples.
-    return respond({ ...base, item: identity, as_of: asOf, status: unavailable ? 'unavailable' : 'available',
+    return respond({ ...base, item: identity, as_of: asOf,
+      ...(mode === 'forecast-old-release' ? {release_id: url.searchParams.get('release_id') ?? base.release_id} : {}), status: unavailable ? 'unavailable' : 'available',
       total: unavailable ? 0 : mode.startsWith('brands-remaining')?sourceRows.length:base.total, reason: unavailable ? 'no_fresh_observations' : null,
       prices: unavailable ? [] : sourceRows.map((row,index) => ({
         ...row, observed_on: addDays(asOf, -1), age_days: 1,chain:null,
@@ -228,6 +246,7 @@ createServer(async (req, res) => {
       })) });
   }
   if (url.pathname.endsWith('/history')) {
+    if (mode === 'forecast-observed-error') return respond({error: {code: 'database_unavailable'}}, 503);
     const start = url.searchParams.get('start') ?? '2026-11-01';
     const end = url.searchParams.get('end') ?? status.as_of;
     const base = histories[district]; const points: HistoryPoint[] = [];
@@ -236,7 +255,7 @@ createServer(async (req, res) => {
         base.points.find((point) => point.date === day) || { date: day, median_price: null, premise_count: 0 });
     }
     const observed = points.filter((point) => point.median_price !== null).length;
-    return respond({ ...base, item: identity, start, end, points, observed_days: observed,
+    return respond({ ...base, item: identity, start, end, ...(mode === 'forecast-old-release' ? {release_id: url.searchParams.get('release_id') ?? base.release_id} : {}), points, observed_days: observed,
       missing_days: points.length - observed, status: observed ? 'available' : 'unavailable',
       reason: observed ? null : 'no_observations_in_range' });
   }

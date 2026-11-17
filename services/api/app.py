@@ -23,6 +23,7 @@ from services.api.schemas import (
     BasketResponse,
     CatalogueResponse,
     ErrorResponse,
+    ForecastResponse,
     HistoryResponse,
     ItemDetailsResponse,
     LocationsResponse,
@@ -184,6 +185,28 @@ def create_app(settings=None, *, engine=None, today=malaysia_today):
         release_id: UUID | None = None,
     ):
         return service.item_details(
+            item_code,
+            district,
+            as_of=as_of,
+            release_id=str(release_id) if release_id else None,
+        )
+
+    @app.get(
+        "/api/v1/items/{item_code}/forecast", response_model=ForecastResponse, responses=errors
+    )
+    def item_forecast(
+        request: Request,
+        item_code: ItemCode,
+        district: DistrictQuery,
+        service: Service,
+        as_of: date | None = None,
+        release_id: UUID | None = None,
+    ):
+        if any(key not in {"district", "as_of", "release_id"} for key in request.query_params):
+            raise ReadError("invalid_forecast_query", "Unsupported forecast query parameter", 422)
+        if any(len(request.query_params.getlist(key)) != 1 for key in request.query_params):
+            raise ReadError("invalid_forecast_query", "Repeated forecast query parameter", 422)
+        return service.forecast(
             item_code,
             district,
             as_of=as_of,

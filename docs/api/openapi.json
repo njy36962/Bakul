@@ -556,6 +556,112 @@
         }
       }
     },
+    "/api/v1/items/{item_code}/forecast": {
+      "get": {
+        "summary": "Item Forecast",
+        "operationId": "item_forecast_api_v1_items__item_code__forecast_get",
+        "parameters": [
+          {
+            "name": "item_code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "title": "Item Code"
+            }
+          },
+          {
+            "name": "district",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^[a-zA-Z0-9-]+$",
+              "title": "District"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "release_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Release Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForecastResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
     "/api/v1/items/{item_code}/history": {
       "get": {
         "summary": "Item History",
@@ -1734,6 +1840,74 @@
           "error"
         ],
         "title": "ErrorResponse"
+      },
+      "ForecastResponse": {
+        "properties": {
+          "release_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Release Id"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "rules_version": {
+            "type": "string",
+            "title": "Rules Version"
+          },
+          "item": {
+            "$ref": "#/components/schemas/Item"
+          },
+          "district": {
+            "$ref": "#/components/schemas/District"
+          },
+          "status": {
+            "type": "string",
+            "const": "unavailable",
+            "title": "Status"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "evaluation_in_progress",
+              "historical_comparison",
+              "release_not_current"
+            ],
+            "title": "Reason"
+          },
+          "forecast_enabled": {
+            "type": "boolean",
+            "const": false,
+            "title": "Forecast Enabled"
+          },
+          "series_kind": {
+            "type": "string",
+            "const": "fixed_store_panel_median",
+            "title": "Series Kind"
+          },
+          "forecast": {
+            "type": "null",
+            "title": "Forecast"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "release_id",
+          "as_of",
+          "rules_version",
+          "item",
+          "district",
+          "status",
+          "reason",
+          "forecast_enabled",
+          "series_kind",
+          "forecast"
+        ],
+        "title": "ForecastResponse",
+        "description": "Closed public forecast contract; shadow output is never a serving artifact."
       },
       "HistoryPoint": {
         "properties": {

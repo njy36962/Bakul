@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { dataStatusSchema, historySchema, isoDate, pricesSchema, type ItemScreenData } from '../contracts';
+import { dataStatusSchema, forecastSchema, historySchema, isoDate, pricesSchema, type ItemScreenData } from '../contracts';
 import { addDays, catalogueUrl, malaysiaToday } from '../format';
 
 const pilotDistricts = [
@@ -27,8 +27,8 @@ export async function loadItemScreen(
     releaseId: url.searchParams.get('release_id'),
     itemCode: Number(itemCodeText), districtId: url.searchParams.get('district') ?? 'pilot-district-1',
     districts: pilotDistricts, days: url.searchParams.get('days') === '7' ? 7 : 30,
-    asOf: today, today, status: null, prices: null, history: null,
-    problems: { status: null, prices: null, history: null }, invalidQuery: null,
+    asOf: today, today, status: null, prices: null, history: null, forecast: null,
+    problems: { status: null, prices: null, history: null, forecast: null }, invalidQuery: null,
   };
   data.catalogueUrl = catalogueUrl({ district: data.districtId,
     as_of: url.searchParams.get('as_of') || today,
@@ -80,11 +80,15 @@ export async function loadItemScreen(
     request(fetcher, origin, `/api/v1/items/${data.itemCode}/history?${new URLSearchParams({
       ...common, start, end: data.asOf,
     })}`, historySchema),
+    request(fetcher, origin, `/api/v1/items/${data.itemCode}/forecast?${new URLSearchParams({
+      ...common, as_of: data.asOf,
+    })}`, forecastSchema),
+    data.releaseId ? request(fetcher, origin, '/api/v1/data-status', dataStatusSchema) : Promise.resolve(data.status),
   ]);
   const matchesContext = (result: { release_id: string; item: { item_code: number };
     district: { district_id: string } }) => result.release_id === data.status!.release_id &&
       result.item.item_code === data.itemCode && result.district.district_id === data.districtId;
-  const [prices, history] = results;
+  const [prices, history, forecast, active] = results;
   if (prices.status === 'fulfilled' && matchesContext(prices.value) && prices.value.as_of === data.asOf) {
     data.prices = prices.value;
   } else {
@@ -98,9 +102,23 @@ export async function loadItemScreen(
   } else {
     data.problems.history = 'Price history could not be loaded. Please try again.';
   }
+  const identityConflict = data.prices && data.history && (data.prices.item.unit !== data.history.item.unit ||
+    data.prices.item.item !== data.history.item.item);
   if (data.prices && data.history && data.prices.item.unit !== data.history.item.unit) {
     data.prices = null; data.history = null;
     data.problems.prices = data.problems.history = 'The item details are inconsistent. Please try again.';
   }
+  const observedItem = data.prices?.item ?? data.history?.item;
+  const selectedDistrict = data.districts.find((district) => district.district_id === data.districtId)!;
+  if (forecast.status === 'fulfilled' && active.status === 'fulfilled' && matchesContext(forecast.value) &&
+      forecast.value.as_of === data.asOf && forecast.value.rules_version === data.status.rules_version &&
+      forecast.value.district.state === selectedDistrict.state && forecast.value.district.district === selectedDistrict.district &&
+      active.value.as_of === data.today && !identityConflict &&
+      (!observedItem || observedItem.item === forecast.value.item.item && observedItem.unit === forecast.value.item.unit)) {
+    const expectedReason = data.asOf < data.today ? 'historical_comparison' :
+      data.status.release_id !== active.value.release_id ? 'release_not_current' : 'evaluation_in_progress';
+    if (forecast.value.reason === expectedReason) data.forecast = forecast.value;
+  }
+  if (!data.forecast) data.problems.forecast = 'The forecast status could not be loaded or verified. Recorded prices and history remain separate.';
   return data;
 }
