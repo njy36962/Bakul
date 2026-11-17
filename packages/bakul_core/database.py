@@ -17,6 +17,7 @@ from sqlalchemy import (
     String,
     Table,
     Text,
+    UniqueConstraint,
     create_engine,
 )
 from sqlalchemy.dialects.postgresql import JSONB, UUID
@@ -211,6 +212,47 @@ premise_chains = Table(
     ),
     Column("chain_id", String(80), ForeignKey("retail_chains.chain_id"), nullable=False),
     CheckConstraint("premise_code > 0", name="positive_premise_code"),
+)
+
+
+premise_location_reviews = Table(
+    "premise_location_reviews",
+    metadata,
+    Column("id", UUID(as_uuid=False), primary_key=True),
+    Column("premise_code", BigInteger, nullable=False),
+    Column("reviewed_release_id", UUID(as_uuid=False), nullable=False),
+    Column("supersedes_review_id", UUID(as_uuid=False), ForeignKey("premise_location_reviews.id")),
+    Column("status", String(16), nullable=False),
+    Column("latitude", Numeric(9, 6)),
+    Column("longitude", Numeric(10, 6)),
+    Column("reviewed_on", Date),
+    Column("record", JSONB, nullable=False),
+    Column("imported_at", DateTime(timezone=True), nullable=False),
+    UniqueConstraint("id", "premise_code"),
+    ForeignKeyConstraint(
+        ["reviewed_release_id", "premise_code"], ["premises.release_id", "premises.premise_code"]
+    ),
+    CheckConstraint("status IN ('pending','verified','rejected')", name="known_status"),
+    CheckConstraint("(latitude IS NULL) = (longitude IS NULL)", name="coordinate_pair"),
+    CheckConstraint(
+        "latitude IS NULL OR (latitude BETWEEN 0 AND 8 AND longitude BETWEEN 99 AND 120)",
+        name="malaysia_envelope",
+    ),
+    CheckConstraint(
+        "status <> 'verified' OR (latitude IS NOT NULL AND reviewed_on IS NOT NULL)",
+        name="verified_coordinates",
+    ),
+)
+
+premise_locations = Table(
+    "premise_locations",
+    metadata,
+    Column("premise_code", BigInteger, primary_key=True),
+    Column("review_id", UUID(as_uuid=False), nullable=False),
+    ForeignKeyConstraint(
+        ["review_id", "premise_code"],
+        ["premise_location_reviews.id", "premise_location_reviews.premise_code"],
+    ),
 )
 
 

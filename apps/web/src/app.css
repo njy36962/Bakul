@@ -581,3 +581,33 @@ table { border-collapse: collapse; width: 100%; text-align: left; }
   .basket-store > .basket-branded-summary { grid-template-columns: minmax(0, 1fr) 44px; gap: 10px 24px; }
   .store-logo-credits > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 36px; }
 }
+/* Nearby is an optional comparison tool; totals remain the visual anchor. */
+.nearby-panel { margin-top: 24px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.nearby-toggle { display: flex; align-items: center; gap: 11px; min-height: 44px; font-size: 18px; font-weight: 700; margin: 0; color: var(--blue); }
+.nearby-toggle > input { width: 22px; height: 22px; min-height: 22px; accent-color: var(--blue); flex-shrink: 0; }
+.nearby-optional { font-size: 12px; font-weight: 450; color: var(--muted); margin-left: 8px; }
+.nearby-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 13px; max-width: 680px; }
+.nearby-explanation, .nearby-feedback, .nearby-coverage, .nearby-location-source p, .nearby-location-source > a { font-size: 12px; line-height: 1.8; color: var(--muted); }
+.nearby-options .nearby-device-button { width: 100%; }
+.nearby-list-error > p { font-size: 14px; line-height: 1.7; color: #9b3a35; margin-bottom: 10px; }
+.nearby-selected { font-size: 16px; line-height: 1.65; color: var(--leaf); overflow-wrap: anywhere; }
+.nearby-location-source > summary { font-size: 14px; color: var(--blue); min-height: 44px; padding: 11px 0; }
+.nearby-location-source > a { display: inline-block; color: var(--blue); text-underline-offset: 3px; }
+.nearby-radius { padding: 0; margin: 0; border: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.nearby-radius > legend { font-size: 14px; font-weight: 650; margin-bottom: 10px; }
+.nearby-radius > label { display: flex; flex: 1 0 68px; min-height: 48px; align-items: center; justify-content: center; gap: 8px; font-size: 16px; border: 1px solid #bdccdd; border-radius: 8px; background: white; margin: 0; padding: 9px; }
+.nearby-radius input { width: 18px; height: 18px; min-height: 18px; accent-color: var(--blue); }
+.nearby-radius > label:has(input:checked) { border-color: var(--blue); background: #eaf0f8; }
+.nearby-result-coverage { margin-top: 18px; padding: 16px; border-left: 3px solid var(--leaf); background: #edf5f2; }
+.nearby-result-coverage > p { font-size: 12px; line-height: 1.8; color: #405e54; }
+.nearby-result-coverage > p + p { margin-top: 7px; }
+.basket-store > .basket-branded-summary:has(> .basket-store-distance) { grid-template-areas: 'name brand' 'dates dates' 'distance distance' 'photos photos' 'total disclosure'; }
+.basket-branded-summary > .basket-store-distance { grid-area: distance; font-size: 12px; line-height: 1.8; color: var(--muted); }
+.store-directions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 16px; margin-top: 10px; }
+.store-directions > span { color: var(--muted); font-size: 12px; }
+.store-directions > a { display: inline-flex; min-height: 44px; align-items: center; font-size: 16px; color: var(--blue); font-weight: 600; text-underline-offset: 3px; }
+@media (min-width: 700px) { .nearby-options .nearby-device-button { width: fit-content; min-width: 220px; } }
+.nearby-radius > label { padding: 7px; gap: 6px; }
+.nearby-radius > label > span { white-space: nowrap; }
+.basket-store[open] > summary.basket-branded-summary::after { content: none; }
+.nearby-panel { border-top: 0; margin-top: 14px; padding-top: 0; }

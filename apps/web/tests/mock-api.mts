@@ -78,6 +78,24 @@ const addDays = (value: string, days: number) => {
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
 };
+const today = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Kuala_Lumpur', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+const reviewedStores = [1, 2, 3].map((code) => ({
+  premise_code: code, premise: code === 1 ? 'Reviewed Starting Store with a Long Exact Source Name in Johor Bahru' : `Reviewed Store ${code}`,
+  address: 'Jalan Pasar, Johor Bahru, Johor. Fixture address for wrapped mobile verification.',
+  latitude: 1.5 + (code - 1) * 0.036, longitude: 103.7, reviewed_on: '2026-11-17', precision: 'building',
+  source_name: 'Explicit test fixture location', source_url: 'https://example.com/reviewed-fixture',
+}));
+function distance(origin: {latitude: number; longitude: number}, target: {latitude: number; longitude: number}): number {
+  const radians = (degrees: number) => degrees * Math.PI / 180;
+  const lat = radians(target.latitude - origin.latitude), lon = radians(target.longitude - origin.longitude);
+  const value = Math.sin(lat / 2) ** 2 + Math.cos(radians(origin.latitude)) * Math.cos(radians(target.latitude)) * Math.sin(lon / 2) ** 2;
+  return 6371.0088 * 2 * Math.atan2(Math.sqrt(value), Math.sqrt(1 - value));
+}
+function navigation(target: {latitude: number; longitude: number}) {
+  const destination = `${target.latitude},${target.longitude}`;
+  return {google_maps: `https://www.google.com/maps/dir/?api=1&destination=${destination}`,
+    waze: `https://www.waze.com/ul?ll=${destination}&navigate=yes`};
+}
 let mode = 'normal';
 
 createServer(async (req, res) => {
@@ -92,12 +110,23 @@ createServer(async (req, res) => {
   }
   if (mode === 'outage') return respond({ error: { code: 'database_unavailable' } }, 503);
   if (url.pathname.endsWith('data-status')) {
+    if (mode.startsWith('nearby')) return respond({...status, as_of: today(), source_age_days: mode.includes('stale') ? 9 : 1,
+      status: mode.includes('stale') ? 'stale' : 'available', max_observed_on: addDays(today(), mode.includes('stale') ? -9 : -1)});
     return respond(mode === 'stale' ? { ...status, status: 'stale', as_of: '2026-11-20', source_age_days: 9 } : status);
+  }
+  if (url.pathname === '/api/v1/store-locations') {
+    if (mode === 'nearby-locations-error') return respond({error: {message: 'Fixture locations unavailable'}}, 503);
+    if (mode === 'nearby-locations-slow') await new Promise(resolve => setTimeout(resolve, 650));
+    const district = url.searchParams.get('district') ?? 'pilot-district-1';
+    const entries = mode === 'nearby-no-locations' ? [] : reviewedStores;
+    return respond({release_id: status.release_id, rules_version: status.rules_version, as_of: today(),
+      district: catalogues[district].district, total_stores: 3, verified_count: entries.length, excluded_count: 3 - entries.length, locations: entries});
   }
   if (mode === 'slow') await new Promise((resolve) => setTimeout(resolve, 650));
   if (url.pathname === '/api/v1/basket/compare' && req.method === 'POST') {
     let raw = ''; for await (const chunk of req) raw += chunk;
     const body = JSON.parse(raw);
+    if (mode === 'nearby-slow') await new Promise(resolve => setTimeout(resolve, 650));
     if (mode === 'basket-error') return respond({error: {message: 'Recorded prices are temporarily unavailable.'}}, 503);
     const district = body.district;
     const base = catalogues[district];
@@ -105,9 +134,10 @@ createServer(async (req, res) => {
       const source = base.items.find(item => item.item_code === line.item_code)!;
       return {item: {...source, image: imageFor(source), quantity_rule: quantityRule(source)}, quantity: line.quantity};
     }).sort((a: {item: {item_code: number}}, b: {item: {item_code: number}}) => a.item.item_code - b.item.item_code);
-    const absent = ['stale', 'empty'].includes(mode);
-    const partialOnly = ['partial','brands-partial','brands-expansion-partial'].includes(mode);
-    const stores = [1, 2, 3].map(store => {
+    const absent = ['stale', 'empty', 'nearby-stale'].includes(mode);
+    const partialOnly = ['partial','brands-partial','brands-expansion-partial', 'nearby-partial'].includes(mode);
+    const eligible = body.nearby ? reviewedStores.filter(store => mode !== 'nearby-no-locations' && distance(body.nearby, store) <= body.nearby.radius_km) : reviewedStores;
+    const stores = [1, 2, 3].filter(code => !body.nearby || eligible.some(store => store.premise_code === code)).map(store => {
       const lines = items.map((entry: {item: {item_code: number}; quantity: string}, index: number) => {
         const known = !absent && (partialOnly ? index === store - 1 : store !== 3 || index === 0 && items.length > 1);
         const price = entry.item.item_code === 1 ? 10 : entry.item.item_code === 1110 ? 12 : 2.3;
@@ -119,6 +149,8 @@ createServer(async (req, res) => {
       const known = lines.filter((line: {unit_price: string | null}) => line.unit_price !== null);
       const subtotal = known.length ? known.reduce((sum: number, line: {line_total: string}) => sum + Number(line.line_total), 0).toFixed(2) : null;
       return {premise_code: store, premise: store === 1 ? 'Pasaraya Johor Bahru Long Store Name for Wrapped Mobile Results' : `Store ${store}`,
+        distance_km: body.nearby ? Number(distance(body.nearby, reviewedStores[store - 1]).toFixed(3)) : null,
+        directions: body.nearby && body.as_of === today() ? navigation(reviewedStores[store - 1]) : null,
         chain:null,...(mode.startsWith('brands')?brandScenario(store-1):{}),
         address: 'Jalan Pasar, Taman Perumahan, Johor Bahru, Johor. A long address that must wrap without page overflow.', premise_type: 'Supermarket',
         covered_count: known.length, missing_item_codes: lines.filter((line: {unit_price: string | null}) => line.unit_price === null).map((line: {item_code: number}) => line.item_code),
@@ -131,11 +163,18 @@ createServer(async (req, res) => {
       const candidates = stores.filter(store => store.lines[index].unit_price !== null)
         .sort((a, b) => Number(a.lines[index].unit_price) - Number(b.lines[index].unit_price) || a.premise_code - b.premise_code);
       const selected = candidates[0];
-      return {...(selected?.lines[index] ?? stores[0].lines[index]), premise_code: selected?.premise_code ?? null, premise: selected?.premise ?? null,chain:selected?.chain??null};
+      return {...(selected?.lines[index] ?? stores[0]?.lines[index] ?? {item_code: entry.item.item_code, unit_price: null,
+        line_total: null, observed_on: null, age_days: null}), premise_code: selected?.premise_code ?? null,
+        premise: selected?.premise ?? null,chain:selected?.chain??null};
     });
     const missing = multiLines.filter((line: {unit_price: string | null}) => line.unit_price === null).map((line: {item_code: number}) => line.item_code);
     const multiSubtotal = missing.length < items.length ? multiLines.reduce((sum: number, line: {line_total: string | null}) => sum + Number(line.line_total ?? 0), 0).toFixed(2) : null;
     return respond({release_id: body.release_id, as_of: body.as_of, rules_version: base.rules_version,
+      nearby: body.nearby ? {origin_latitude: body.nearby.latitude, origin_longitude: body.nearby.longitude,
+        radius_km: body.nearby.radius_km, district_store_count: 3, verified_location_count: mode === 'nearby-no-locations' ? 0 : 3,
+        excluded_location_count: mode === 'nearby-no-locations' ? 3 : 0, within_radius_count: eligible.length,
+        outside_radius_count: mode === 'nearby-no-locations' ? 0 : 3 - eligible.length,
+        distance_method: 'great_circle', navigation_available: body.as_of === today()} : null,
       basket_rules_version: 'basket-v1-fixture', district: base.district, max_age_days: 3,
       status: complete.length ? 'available' : partial.length ? 'partial' : 'unavailable', items,
       complete_stores: complete, partial_stores: partial, complete_count: complete.length,
@@ -145,7 +184,7 @@ createServer(async (req, res) => {
         total: missing.length ? null : multiSubtotal, subtotal: multiSubtotal, covered_count: items.length - missing.length,
         missing_item_codes: missing, store_count: new Set(multiLines.filter((line: {premise_code: number | null}) => line.premise_code !== null).map((line: {premise_code: number}) => line.premise_code)).size, lines: multiLines}});
   }
-  if (url.pathname.endsWith('/locations')) return respond(mode === 'stale' ?
+  if (url.pathname.endsWith('/locations')) return respond(mode.startsWith('nearby') ? {...locations, as_of: today()} : mode === 'stale' ?
     { ...locations, as_of: '2026-11-20' } : locations);
   const district = url.searchParams.get('district') || 'pilot-district-1';
   if (!prices[district]) return respond({ error: { code: 'unknown_district' } }, 404);
@@ -154,7 +193,7 @@ createServer(async (req, res) => {
     const q = (url.searchParams.get('q') || '').trim().toLowerCase();
     const category = url.searchParams.get('category');
     const asOf = url.searchParams.get('as_of') || status.as_of;
-    const unavailable = ['stale', 'empty'].includes(mode);
+    const unavailable = ['stale', 'empty', 'nearby-stale'].includes(mode);
     const matches = base.items.filter((item) => (!q || item.item.toLowerCase().includes(q) ||
       String(item.item_code).includes(q)) && (!category || item.item_category === category));
     const after = Number(url.searchParams.get('cursor') || 0);

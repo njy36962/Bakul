@@ -148,7 +148,10 @@ test('mobile touch journey wraps long identities and store details at all suppor
     await noOverflow(page);
     for(const control of await page.locator('.basket-shell button,.basket-shell input,.basket-shell select,.basket-navigation a').all()) {
       if(!(await control.isVisible()))continue;
-      const box=await control.boundingBox();expect(box!.height).toBeGreaterThanOrEqual(44);expect(box!.width).toBeGreaterThanOrEqual(44);
+      // Checkbox/radio labels are their full interactive touch targets, beyond the native glyph.
+      const labelledToggle=await control.evaluate(node=>node.matches('input[type="checkbox"],input[type="radio"]'));
+      const target=labelledToggle?control.locator('..'):control;
+      const box=await target.boundingBox();expect(box!.height).toBeGreaterThanOrEqual(44);expect(box!.width).toBeGreaterThanOrEqual(44);
     }
     if([320,390].includes(width)) {
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));

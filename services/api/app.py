@@ -28,6 +28,7 @@ from services.api.schemas import (
     LocationsResponse,
     PricesResponse,
     StatusResponse,
+    StoreLocationsResponse,
 )
 
 LOG = logging.getLogger("bakul.api")
@@ -76,6 +77,8 @@ def create_app(settings=None, *, engine=None, today=malaysia_today):
         request.state.request_id = request_id
         response = await call_next(request)
         response.headers["X-Request-ID"] = request_id
+        if request.url.path.startswith("/api/"):
+            response.headers["Cache-Control"] = "no-store"
         LOG.info(
             "http_request",
             extra={
@@ -132,7 +135,12 @@ def create_app(settings=None, *, engine=None, today=malaysia_today):
             as_of=body.as_of,
             release_id=str(body.release_id) if body.release_id else None,
             limit=body.limit,
+            nearby=body.nearby.model_dump() if body.nearby else None,
         )
+
+    @app.get("/api/v1/store-locations", response_model=StoreLocationsResponse, responses=errors)
+    def store_locations(service: Service, district: DistrictQuery, release_id: UUID | None = None):
+        return service.store_locations(district, release_id=str(release_id) if release_id else None)
 
     @app.get("/api/v1/data-status", response_model=StatusResponse, responses=errors)
     def data_status(service: Service, release_id: UUID | None = None):

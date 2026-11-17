@@ -1,6 +1,7 @@
 import { BAKUL_API_ORIGIN } from '$app/env/private';
 import { json } from '@sveltejs/kit';
 import { basketRequestSchema, basketComparisonSchema } from '#lib/contracts.ts';
+import { validateNearbyEcho } from '#lib/server/nearby-validation.ts';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({request, fetch, url}) => {
@@ -36,6 +37,7 @@ export const POST: RequestHandler = async ({request, fetch, url}) => {
       [404, 422].includes(response.status) ? response.status : 503);
     }
     const result = basketComparisonSchema.parse(await response.json());
+    validateNearbyEcho(body.nearby, result);
     if (result.release_id !== body.release_id || result.as_of !== body.as_of ||
         result.district.district_id !== body.district) throw new Error('Context mismatch');
     const requested = new Map<number, {quantity: number; item: string; unit: string}>();

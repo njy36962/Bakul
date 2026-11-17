@@ -64,6 +64,85 @@
         }
       }
     },
+    "/api/v1/store-locations": {
+      "get": {
+        "summary": "Store Locations",
+        "operationId": "store_locations_api_v1_store_locations_get",
+        "parameters": [
+          {
+            "name": "district",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^[a-zA-Z0-9-]+$",
+              "title": "District"
+            }
+          },
+          {
+            "name": "release_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Release Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoreLocationsResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
     "/api/v1/data-status": {
       "get": {
         "summary": "Data Status",
@@ -1003,6 +1082,16 @@
             "minimum": 1.0,
             "title": "Limit",
             "default": 25
+          },
+          "nearby": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NearbyInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -1028,6 +1117,16 @@
           "rules_version": {
             "type": "string",
             "title": "Rules Version"
+          },
+          "nearby": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NearbyCoverage"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "basket_rules_version": {
             "type": "string",
@@ -1207,6 +1306,28 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/RetailChain"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "distance_km": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance Km"
+          },
+          "directions": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StoreDirections"
               },
               {
                 "type": "null"
@@ -2166,6 +2287,108 @@
         ],
         "title": "MultiStoreSummary"
       },
+      "NearbyCoverage": {
+        "properties": {
+          "origin_latitude": {
+            "type": "number",
+            "title": "Origin Latitude"
+          },
+          "origin_longitude": {
+            "type": "number",
+            "title": "Origin Longitude"
+          },
+          "radius_km": {
+            "type": "integer",
+            "enum": [
+              3,
+              5,
+              10
+            ],
+            "title": "Radius Km"
+          },
+          "district_store_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "District Store Count"
+          },
+          "verified_location_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Verified Location Count"
+          },
+          "excluded_location_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Excluded Location Count"
+          },
+          "within_radius_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Within Radius Count"
+          },
+          "outside_radius_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Outside Radius Count"
+          },
+          "distance_method": {
+            "type": "string",
+            "const": "great_circle",
+            "title": "Distance Method"
+          },
+          "navigation_available": {
+            "type": "boolean",
+            "title": "Navigation Available"
+          }
+        },
+        "type": "object",
+        "required": [
+          "origin_latitude",
+          "origin_longitude",
+          "radius_km",
+          "district_store_count",
+          "verified_location_count",
+          "excluded_location_count",
+          "within_radius_count",
+          "outside_radius_count",
+          "distance_method",
+          "navigation_available"
+        ],
+        "title": "NearbyCoverage"
+      },
+      "NearbyInput": {
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Longitude"
+          },
+          "radius_km": {
+            "type": "integer",
+            "enum": [
+              3,
+              5,
+              10
+            ],
+            "title": "Radius Km"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "latitude",
+          "longitude",
+          "radius_km"
+        ],
+        "title": "NearbyInput"
+      },
       "PricesResponse": {
         "properties": {
           "release_id": {
@@ -2482,6 +2705,144 @@
           "sources"
         ],
         "title": "StatusResponse"
+      },
+      "StoreDirections": {
+        "properties": {
+          "google_maps": {
+            "type": "string",
+            "title": "Google Maps"
+          },
+          "waze": {
+            "type": "string",
+            "title": "Waze"
+          }
+        },
+        "type": "object",
+        "required": [
+          "google_maps",
+          "waze"
+        ],
+        "title": "StoreDirections"
+      },
+      "StoreLocation": {
+        "properties": {
+          "premise_code": {
+            "type": "integer",
+            "title": "Premise Code"
+          },
+          "premise": {
+            "type": "string",
+            "title": "Premise"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "latitude": {
+            "type": "number",
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "title": "Longitude"
+          },
+          "reviewed_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Reviewed On"
+          },
+          "precision": {
+            "type": "string",
+            "enum": [
+              "building",
+              "entrance"
+            ],
+            "title": "Precision"
+          },
+          "source_name": {
+            "type": "string",
+            "title": "Source Name"
+          },
+          "source_url": {
+            "type": "string",
+            "title": "Source Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "premise_code",
+          "premise",
+          "address",
+          "latitude",
+          "longitude",
+          "reviewed_on",
+          "precision",
+          "source_name",
+          "source_url"
+        ],
+        "title": "StoreLocation"
+      },
+      "StoreLocationsResponse": {
+        "properties": {
+          "release_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Release Id"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "rules_version": {
+            "type": "string",
+            "title": "Rules Version"
+          },
+          "district": {
+            "$ref": "#/components/schemas/District"
+          },
+          "total_stores": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Stores"
+          },
+          "verified_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Verified Count"
+          },
+          "excluded_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Excluded Count"
+          },
+          "locations": {
+            "items": {
+              "$ref": "#/components/schemas/StoreLocation"
+            },
+            "type": "array",
+            "title": "Locations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "release_id",
+          "as_of",
+          "rules_version",
+          "district",
+          "total_stores",
+          "verified_count",
+          "excluded_count",
+          "locations"
+        ],
+        "title": "StoreLocationsResponse"
       },
       "StorePrice": {
         "properties": {

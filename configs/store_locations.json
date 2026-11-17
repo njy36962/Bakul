@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "kind": "premise_location_reviews",
+  "reviews": [
+    {
+      "premise_code": 17036,
+      "reviewed_release_id": "29c40485-64bf-5dd4-a5a2-6751f3050938",
+      "expected_premise": "ECONSAVE KLEBANG",
+      "expected_address": "NO, 6 LENGKOK KLEBANG PUTRA,PUSAT PERDAGANGAN KLEBANG,CHEMOR",
+      "expected_district_id": "pilot-district-2",
+      "supersedes_review_id": null,
+      "status": "verified",
+      "latitude": "4.687147",
+      "longitude": "101.120026",
+      "precision": "building",
+      "source_name": "Econsave official branch page",
+      "source_url": "https://econsave.com.my/econsave-offers-news-articles/store/econ2-klebang/",
+      "evidence_sha256": "2ff1d3b06d258e5b1f51f911ea26905eba5ab8305bfe35e8218ca1eef479e95f",
+      "reviewed_by": "Codex official-source review",
+      "reviewed_on": "2026-11-17",
+      "review_note": "Official Econ2 Klebang page matches No. 6, Lengkok Klebang Putra, Pusat Perdagangan Klebang, Chemor. Coordinates come from that page's branch-specific Waze link, rounded to six decimals. Retailer navigation point, not an independently surveyed entrance; source label ECONSAVE KLEBANG remains unchanged."
+    },
+    {
+      "premise_code": 21843,
+      "reviewed_release_id": "29c40485-64bf-5dd4-a5a2-6751f3050938",
+      "expected_premise": "ECONSAVE PERMAS JAYA",
+      "expected_address": "LOT 385, 2112 & 2114, JALAN PERMAS UTARA 1,BANDAR PERMAS JAYA,MASAI",
+      "expected_district_id": "pilot-district-1",
+      "supersedes_review_id": null,
+      "status": "verified",
+      "latitude": "1.511847",
+      "longitude": "103.816094",
+      "precision": "building",
+      "source_name": "Econsave official branch page",
+      "source_url": "https://econsave.com.my/econsave-offers-news-articles/store/econ2-permas-jaya/",
+      "evidence_sha256": "85e75dbe57027dad72d72c77f6aa63d1aa8b181ec43edb855e279f847282ed46",
+      "reviewed_by": "Codex official-source review",
+      "reviewed_on": "2026-11-17",
+      "review_note": "Official Econ2 Permas Jaya page matches lots 385, 2112 and 2114, Jalan Permas Utara, Bandar Permas Jaya, Masai; the official address omits the source's road suffix 1. Coordinates come from that page's branch-specific Waze link, rounded to six decimals. Retailer navigation point, not an independently surveyed entrance; source label ECONSAVE PERMAS JAYA remains unchanged."
+    }
+  ]
+}

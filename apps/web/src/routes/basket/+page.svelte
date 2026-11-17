@@ -8,8 +8,10 @@
   import ItemPhoto from '#lib/components/ItemPhoto.svelte';
   import StoreLogo from '#lib/components/StoreLogo.svelte';
   import StoreLogoCredits from '#lib/components/StoreLogoCredits.svelte';
+  import NearbyStores from '#lib/components/NearbyStores.svelte';
+  import StoreDirections from '#lib/components/StoreDirections.svelte';
   import { getBasketContext } from '#lib/basket-context.svelte.ts';
-  import { basketComparisonSchema, type BasketComparison, type CatalogueScreenData, type Item } from '#lib/contracts.ts';
+  import { basketComparisonSchema, type BasketComparison, type CatalogueScreenData, type Item, type NearbyRequest } from '#lib/contracts.ts';
   import { contextNavigationUrl, formatDate, formatMoney } from '#lib/format.ts';
 
   let { data }: { data: CatalogueScreenData } = $props();
@@ -19,6 +21,8 @@
   let draftErrors = $state<Record<number, string>>({});
   let draftRevision = $state(0);
   let filterDraftKey = $state<string | null>(null);
+  let nearbyState = $state<{ context: string; enabled: boolean; origin: NearbyRequest | null; pending: boolean } | null>(null);
+  let nearbyRevision = $state(0);
   let responseState = $state<{ key: string; value: BasketComparison } | null>(null);
   let failureState = $state<{ key: string; message: string } | null>(null);
   let activeKey = $state<string | null>(null);
@@ -33,7 +37,9 @@
   }));
   const identityProblem = $derived(identities.some((entry) => entry.changed));
   const hasDraftError = $derived(basket.lines.some((line) => Boolean(draftErrors[line.item_code])));
-  const contextKey = $derived(JSON.stringify([data.districtId, data.asOf, releaseId, basket.revision, draftRevision]));
+  const comparisonContext = $derived(JSON.stringify([data.districtId, data.asOf, releaseId, filterDraftKey]));
+  const nearby = $derived(nearbyState?.context === comparisonContext ? nearbyState : null);
+  const contextKey = $derived(JSON.stringify([data.districtId, data.asOf, releaseId, basket.revision, draftRevision, nearbyRevision]));
   const result = $derived(responseState?.key === contextKey ? responseState.value : null);
   const photoCredits = $derived([
     ...identities.flatMap((entry) => !entry.changed && entry.item?.image ? [entry.item.image] : []),
@@ -43,7 +49,8 @@
   const pending = $derived(activeKey === contextKey);
   const filtersUnapplied = $derived(filterDraftKey !== null && filterDraftKey !== JSON.stringify([data.districtId, data.asOf]));
   const canCompare = $derived(basket.ready && basket.lines.length > 0 && !identityProblem && !hasDraftError && !filtersUnapplied &&
-    !data.problem && !data.invalidQuery && releaseId !== null && navigating.to === null);
+    !data.problem && !data.invalidQuery && releaseId !== null && navigating.to === null &&
+    (!nearby?.enabled || Boolean(nearby.origin) && !nearby.pending));
   const retryUrl = $derived('/basket?' + new URLSearchParams({ district: data.districtId,
     ...(data.status || page.url.searchParams.has('as_of') ? { as_of: page.url.searchParams.get('as_of') ?? data.asOf } : {}) }));
 
@@ -65,6 +72,11 @@
     const fields = new FormData(event.currentTarget);
     filterDraftKey = JSON.stringify([fields.get('district'), fields.get('as_of')]);
     invalidate();
+  }
+
+  function nearbyChanged(state: { enabled: boolean; origin: NearbyRequest | null; pending: boolean }): void {
+    invalidate(); nearbyRevision++;
+    nearbyState = {context: comparisonContext, ...state};
   }
 
   function recordedDates(lines: BasketComparison['complete_stores'][number]['lines']): string {
@@ -109,6 +121,7 @@
       const response = await fetch('/basket/compare', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: requestController.signal,
         body: JSON.stringify({ district: data.districtId, as_of: data.asOf, release_id: releaseId, limit,
+          ...(nearby?.enabled && nearby.origin ? {nearby: nearby.origin} : {}),
           items: basket.lines.map((line) => ({ item_code: line.item_code, quantity: line.quantity,
             expected_item: line.item, expected_unit: line.unit })) }),
       });
@@ -148,6 +161,7 @@
   </form>
   {#if data.invalidQuery}<div class="notice error-notice" role="alert"><h2>Check the comparison filters</h2><p>{data.invalidQuery}</p><a class="button secondary" href="/basket">Reset filters</a></div>
   {:else if data.problem}<div class="notice error-notice" role="alert"><h2>Item data is temporarily unavailable</h2><p>{data.problem}</p><a class="button secondary" href={retryUrl} data-sveltekit-reload>Try again</a></div>{/if}
+  {#if data.status?.status === 'stale'}<div class="notice freshness-notice" role="status"><strong>Source observations are older than three days.</strong><p>Latest recorded date: {formatDate(data.status.max_observed_on, true)}. Nearby locations do not make stale prices eligible; missing basket prices remain unknown.</p></div>{/if}
   {#if basket.notice}<p class="basket-storage-notice" role="status">{basket.notice}</p>{/if}
   <noscript><div class="notice"><p>Enable JavaScript to save and compare a basket in this browser. You can still browse recorded item prices.</p><a href={browseUrl} class="text-link">Browse items</a></div></noscript>
 
@@ -165,6 +179,7 @@
           <button type="button" class="button secondary basket-remove" onclick={() => remove(entry.line.item_code)} aria-label={`Remove ${entry.line.item}`}>Remove</button></li>
         {/each}
       </ul>
+      {#key comparisonContext}<NearbyStores district={data.districtId} {releaseId} onchange={nearbyChanged} />{/key}
       <div class="basket-compare-action"><button class="button primary" type="button" disabled={!canCompare || pending} onclick={() => compare()}>{pending ? 'Comparing recorded prices…' : 'Compare recorded prices'}</button><p>As of {formatDate(data.asOf, true)}. Only observations within three calendar days are eligible.</p></div>
       {#if identityProblem && data.catalogue}<p class="basket-validation" role="alert">Resolve the saved item identities above before comparing.</p>{/if}
       {#if hasDraftError}<p class="basket-validation" role="alert">Check the highlighted quantities before comparing.</p>{/if}
@@ -176,6 +191,10 @@
 
   {#if result}
     <section class="basket-results" aria-labelledby="basket-results-heading" aria-live="polite"><h2 id="basket-results-heading">Recorded basket estimates</h2><p class="basket-results-context">{result.district.district} · {formatDate(result.as_of, true)} · observations up to {result.max_age_days} days old.</p>
+      {#if result.nearby}<div class="nearby-result-coverage"><p><strong>{result.nearby.within_radius_count} reviewed {result.nearby.within_radius_count === 1 ? 'store' : 'stores'} within {result.nearby.radius_km} km</strong> in {result.district.district}. {result.nearby.excluded_location_count} district stores have no eligible reviewed location; {result.nearby.outside_radius_count} reviewed {result.nearby.outside_radius_count === 1 ? 'store is' : 'stores are'} outside the radius.</p>
+        {#if result.nearby.within_radius_count === 0}<p>No reviewed stores are inside this radius. Choose a larger radius, another starting point, or turn Nearby stores off.</p>{/if}
+        {#if !result.nearby.navigation_available}<p>Directions are available only for today's comparison against the active data release.</p>{/if}
+        <p>Distances are straight-line estimates, not driving distance or time.</p></div>{/if}
       <section class="basket-result-section" aria-labelledby="complete-heading"><h3 id="complete-heading">Complete store estimates <span>({result.complete_count})</span></h3><p>Every requested item has an eligible recorded price. Ranked by full basket total.</p>
         {#if result.complete_stores.length === 0}<div class="basket-no-coverage">No store has a fresh observation for every item. Partial coverage is listed separately below.</div>{/if}
         {#each result.complete_stores as store (store.premise_code)}
@@ -183,10 +202,11 @@
             <span class="basket-store-heading"><strong>{store.premise}</strong><span>{store.covered_count} of {result.items.length} items covered</span></span>
             <span class="basket-store-brand"><StoreLogo chain={store.chain} /></span>
             <span class="basket-store-observations">{recordedDates(store.lines)}</span>
+            {#if store.distance_km !== null}<span class="basket-store-distance">{store.distance_km.toFixed(2)} km away · straight line</span>{/if}
             <BasketPhotoStrip items={result.items} />
             <strong class="basket-store-total">{formatMoney(store.total!)}</strong>
             <span class="basket-store-disclosure"><span class="sr-only">View breakdown</span></span>
-          </summary><div class="basket-store-details"><p>{store.address ?? 'Address not supplied'}{store.premise_type ? ` · ${store.premise_type}` : ''}</p><BasketBreakdown lines={store.lines} items={result.items} /></div></details>
+          </summary><div class="basket-store-details"><p>{store.address ?? 'Address not supplied'}{store.premise_type ? ` · ${store.premise_type}` : ''}</p><StoreDirections directions={store.directions} /><BasketBreakdown lines={store.lines} items={result.items} /></div></details>
         {/each}
       </section>
       <section class="basket-result-section" aria-labelledby="partial-heading"><h3 id="partial-heading">Stores with missing items <span>({result.partial_count})</span></h3><p>Listed by coverage. These subtotals cannot be compared with a complete basket total.</p>
@@ -196,10 +216,11 @@
             <span class="basket-store-heading"><strong>{store.premise}</strong><span>{store.covered_count} of {result.items.length} items covered · Incomplete</span></span>
             <span class="basket-store-brand"><StoreLogo chain={store.chain} /></span>
             <span class="basket-store-observations">{recordedDates(store.lines)}</span>
+            {#if store.distance_km !== null}<span class="basket-store-distance">{store.distance_km.toFixed(2)} km away · straight line</span>{/if}
             <BasketPhotoStrip items={result.items} />
             <span class="basket-store-total"><small>Subtotal only</small>{store.subtotal !== null ? formatMoney(store.subtotal) : 'Unknown'}</span>
             <span class="basket-store-disclosure"><span class="sr-only">View breakdown</span></span>
-          </summary><div class="basket-store-details"><p>{store.address ?? 'Address not supplied'}</p><p class="basket-missing"><strong>Missing:</strong> {store.missing_item_codes.map((code) => result?.items.find((entry) => entry.item.item_code === code)?.item.item ?? `Item ${code}`).join(', ')}</p><BasketBreakdown lines={store.lines} items={result.items} /></div></details>
+          </summary><div class="basket-store-details"><p>{store.address ?? 'Address not supplied'}</p><StoreDirections directions={store.directions} /><p class="basket-missing"><strong>Missing:</strong> {store.missing_item_codes.map((code) => result?.items.find((entry) => entry.item.item_code === code)?.item.item ?? `Item ${code}`).join(', ')}</p><BasketBreakdown lines={store.lines} items={result.items} /></div></details>
         {/each}
       </section>
       {#if result.has_more_complete || result.has_more_partial}<div class="basket-more"><p>Showing up to {result.limit} stores per group.</p><button type="button" class="button secondary" onclick={() => compare(result!.limit < 50 ? 50 : 100)} disabled={pending || result.limit >= 100}>Show more stores</button></div>{/if}

@@ -11,6 +11,7 @@ from bakul_core.basket import compare, load_quantity_rules, normalize_lines, qua
 from bakul_core.brands import read_chains
 from bakul_core.config import Settings, malaysia_today
 from bakul_core.media import read_media
+from bakul_core.nearby import directions, distance_km, locations_for_release
 from bakul_core.repository import PriceRepository
 
 
@@ -55,7 +56,40 @@ class PriceService:
             for row in records
         ]
 
-    def compare_basket(self, district_id, raw_items, *, as_of=None, release_id=None, limit=25):
+    def store_locations(self, district_id, *, release_id=None):
+        release = self.release(release_id)
+        district = self.repository.district(release["id"], district_id)
+        if district is None:
+            raise ReadError("unknown_district", "Unknown pilot district", 404)
+        points, total = locations_for_release(
+            self.repository.connection,
+            release["id"],
+            district_id,
+            self.current_day,
+        )
+        fields = [
+            "premise_code",
+            "premise",
+            "address",
+            "latitude",
+            "longitude",
+            "reviewed_on",
+            "precision",
+            "source_name",
+            "source_url",
+        ]
+        return {
+            **self.common(release, self.current_day),
+            "district": dict(district),
+            "total_stores": total,
+            "verified_count": len(points),
+            "excluded_count": total - len(points),
+            "locations": [{k: p[k] for k in fields} for p in points],
+        }
+
+    def compare_basket(
+        self, district_id, raw_items, *, as_of=None, release_id=None, limit=25, nearby=None
+    ):
         release = self.release(release_id)
         district = self.repository.district(release["id"], district_id)
         if district is None:
@@ -83,6 +117,39 @@ class PriceService:
             self.settings.freshness_days,
             [line["item"]["item_code"] for line in items],
         )
+        coverage, distances, point_map = None, {}, {}
+        if nearby is not None:
+            points, total = locations_for_release(
+                self.repository.connection,
+                release["id"],
+                district_id,
+                self.current_day,
+            )
+            for p in points:
+                distance = distance_km(
+                    nearby["latitude"], nearby["longitude"], p["latitude"], p["longitude"]
+                )
+                if distance <= nearby["radius_km"]:
+                    distances[p["premise_code"]] = distance
+                    point_map[p["premise_code"]] = p
+            current = self.repository.release()
+            can_navigate = (
+                bool(current) and as_of == self.current_day and current["id"] == release["id"]
+            )
+            coverage = {
+                "origin_latitude": nearby["latitude"],
+                "origin_longitude": nearby["longitude"],
+                "radius_km": nearby["radius_km"],
+                "district_store_count": total,
+                "verified_location_count": len(points),
+                "excluded_location_count": total - len(points),
+                "within_radius_count": len(distances),
+                "outside_radius_count": len(points) - len(distances),
+                "distance_method": "great_circle",
+                "navigation_available": can_navigate,
+            }
+            rows = [r for r in rows if r["premise_code"] in distances]
+            count = len(distances)
         result = compare(items, rows, as_of, count, limit)
         stores = result["complete_stores"] + result["partial_stores"]
         chosen = result["multi_store"]["lines"]
@@ -94,6 +161,13 @@ class PriceService:
         )
         for store in stores:
             store["chain"] = chains.get(store["premise_code"])
+            code = store["premise_code"]
+            store["distance_km"] = round(distances[code], 3) if code in distances else None
+            store["directions"] = (
+                directions(point_map[code]["latitude"], point_map[code]["longitude"])
+                if coverage and coverage["navigation_available"]
+                else None
+            )
         for line in chosen:
             line["chain"] = chains.get(line["premise_code"])
         return {
@@ -101,6 +175,7 @@ class PriceService:
             "basket_rules_version": version,
             "district": dict(district),
             "max_age_days": self.settings.freshness_days,
+            "nearby": coverage,
             **result,
         }
 

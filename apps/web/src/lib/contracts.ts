@@ -181,17 +181,75 @@ const basketPriceLine = z.object({
   line_total: z.string().regex(/^\d+\.\d{2}$/).nullable(), observed_on: isoDate.nullable(),
   age_days: z.number().int().min(0).max(3).nullable(),
 });
+const latitude = z.number().finite().min(-90).max(90);
+const longitude = z.number().finite().min(-180).max(180);
+export const nearbyRequestSchema = z.object({
+  latitude, longitude, radius_km: z.union([z.literal(3), z.literal(5), z.literal(10)]),
+}).strict();
+export type NearbyRequest = z.infer<typeof nearbyRequestSchema>;
+
+function directionDestination(value: string, kind: 'google_maps' | 'waze'): number[] | null {
+  try {
+    const url = new URL(value);
+    const google = kind === 'google_maps';
+    if (url.protocol !== 'https:' || url.username || url.password || url.port || url.hash ||
+      !((google ? ['www.google.com', 'google.com'] : ['www.waze.com', 'waze.com']).includes(url.hostname)) ||
+      url.pathname !== (google ? '/maps/dir/' : '/ul') ||
+      url.searchParams.get(google ? 'api' : 'navigate') !== (google ? '1' : 'yes')) return null;
+    const allowed = google ? ['api', 'destination'] : ['ll', 'navigate'];
+    if ([...url.searchParams.keys()].some((key) => !allowed.includes(key)) ||
+        allowed.some((key) => url.searchParams.getAll(key).length !== 1)) return null;
+    const target = url.searchParams.get(google ? 'destination' : 'll') ?? '';
+    if (!/^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$/.test(target)) return null;
+    const [lat, lon] = target.split(',').map(Number);
+    return latitude.safeParse(lat).success && longitude.safeParse(lon).success ? [lat, lon] : null;
+  } catch { return null; }
+}
+export const directionsSchema = z.object({google_maps: z.string(), waze: z.string()}).strict().refine((value) => {
+  const google = directionDestination(value.google_maps, 'google_maps');
+  const waze = directionDestination(value.waze, 'waze');
+  return google !== null && waze !== null && google[0] === waze[0] && google[1] === waze[1];
+}, 'Expected matching, destination-only Google Maps and Waze links');
+export const storeLocationsSchema = context.extend({
+  district: districtSchema, total_stores: z.number().int().nonnegative(),
+  verified_count: z.number().int().nonnegative(), excluded_count: z.number().int().nonnegative(),
+  locations: z.array(z.object({
+    premise_code: z.number().int().positive(), premise: z.string().min(1), address: z.string().nullable(),
+    latitude, longitude, reviewed_on: isoDate, precision: z.enum(['building', 'entrance']),
+    source_name: z.string().min(1), source_url: creditUrl,
+  })),
+}).refine((value) => value.verified_count === value.locations.length &&
+  value.total_stores === value.verified_count + value.excluded_count &&
+  new Set(value.locations.map((location) => location.premise_code)).size === value.locations.length,
+  'Inconsistent reviewed-store coverage');
+export type StoreLocations = z.infer<typeof storeLocationsSchema>;
+const nearbyCoverageSchema = z.object({
+  origin_latitude: latitude, origin_longitude: longitude,
+  radius_km: nearbyRequestSchema.shape.radius_km,
+  district_store_count: z.number().int().nonnegative(), verified_location_count: z.number().int().nonnegative(),
+  excluded_location_count: z.number().int().nonnegative(), within_radius_count: z.number().int().nonnegative(),
+  outside_radius_count: z.number().int().nonnegative(), distance_method: z.literal('great_circle'),
+  navigation_available: z.boolean(),
+}).refine((value) => value.district_store_count === value.verified_location_count + value.excluded_location_count &&
+  value.verified_location_count === value.within_radius_count + value.outside_radius_count,
+  'Inconsistent nearby coverage');
+const navigationFields = {
+  distance_km: z.number().finite().min(0).max(21_000).nullable().optional().default(null),
+  directions: directionsSchema.nullable().optional().default(null),
+};
 const basketSummary = z.object({
   covered_count: z.number().int().nonnegative(), missing_item_codes: z.array(z.number().int().positive()),
   total: z.string().regex(/^\d+\.\d{2}$/).nullable(), subtotal: z.string().regex(/^\d+\.\d{2}$/).nullable(),
   lines: z.array(basketPriceLine),
 });
 const basketStore = basketSummary.extend({
+  ...navigationFields,
   premise_code: z.number().int().positive(), premise: z.string().min(1), address: z.string().nullable(),
   premise_type: z.string().nullable(), rank: z.number().int().positive().nullable(),
   chain: retailChainSchema.nullable().optional().catch(null),
 });
 export const basketRequestSchema = z.object({
+  nearby: nearbyRequestSchema.optional(),
   district: z.string().regex(/^[a-zA-Z0-9-]{1,80}$/), as_of: isoDate, release_id: z.uuid(),
   limit: z.number().int().min(1).max(100).default(25),
   items: z.array(z.object({
@@ -201,6 +259,7 @@ export const basketRequestSchema = z.object({
   }).strict()).min(1).max(200),
 }).strict();
 export const basketComparisonSchema = context.extend({
+  nearby: nearbyCoverageSchema.nullable().optional().default(null),
   basket_rules_version: z.string().min(1), district: districtSchema,
   max_age_days: z.number().int().min(0).max(3), status: z.enum(['available', 'partial', 'unavailable']),
   items: z.array(z.object({item: itemSchema, quantity: z.string()})).min(1).max(50),
@@ -216,6 +275,14 @@ export const basketComparisonSchema = context.extend({
 }).superRefine((value, ctx) => {
   const codes = value.items.map(line => line.item.item_code);
   if (new Set(codes).size !== codes.length) ctx.addIssue({code: 'custom', message: 'Duplicate basket identities'});
+  const destinations = [...value.complete_stores, ...value.partial_stores];
+  if (destinations.some((store) => (!value.nearby && (store.distance_km !== null || store.directions !== null)) ||
+      (value.nearby && store.distance_km !== null && store.distance_km > value.nearby.radius_km) ||
+      (store.directions !== null && (!value.nearby?.navigation_available || store.distance_km === null))))
+    ctx.addIssue({code: 'custom', message: 'Invalid nearby navigation context'});
+  if (value.nearby && (value.complete_count + value.partial_count + value.unavailable_count !== value.nearby.within_radius_count ||
+      [...value.complete_stores, ...value.partial_stores].some((store) => store.distance_km === null)))
+    ctx.addIssue({code: 'custom', message: 'Nearby estimates must preserve reviewed-store coverage and distances'});
   for (const store of [...value.complete_stores, ...value.partial_stores, value.multi_store]) {
     const known = store.lines.filter(line => line.unit_price !== null);
     const missing = store.lines.filter(line => line.unit_price === null).map(line => line.item_code);

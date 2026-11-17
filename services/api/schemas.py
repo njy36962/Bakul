@@ -219,6 +219,13 @@ class BasketInputLine(BaseModel):
     expected_unit: str | None = Field(default=None, min_length=1, max_length=100)
 
 
+class NearbyInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    latitude: float = Field(strict=True, ge=-90, le=90, allow_inf_nan=False)
+    longitude: float = Field(strict=True, ge=-180, le=180, allow_inf_nan=False)
+    radius_km: Literal[3, 5, 10]
+
+
 class BasketRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     district: str = Field(min_length=1, max_length=80, pattern=r"^[a-zA-Z0-9-]+$")
@@ -226,6 +233,7 @@ class BasketRequest(BaseModel):
     release_id: UUID | None = None
     items: list[BasketInputLine] = Field(min_length=1, max_length=200)
     limit: int = Field(default=25, strict=True, ge=1, le=100)
+    nearby: NearbyInput | None = None
 
 
 class BasketItem(BaseModel):
@@ -256,6 +264,46 @@ class BasketStore(BasketSummary):
     premise_type: str | None
     rank: int | None
     chain: RetailChain | None = None
+    distance_km: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    directions: "StoreDirections | None" = None
+
+
+class StoreDirections(BaseModel):
+    google_maps: str
+    waze: str
+
+
+class NearbyCoverage(BaseModel):
+    origin_latitude: float
+    origin_longitude: float
+    radius_km: Literal[3, 5, 10]
+    district_store_count: int = Field(ge=0)
+    verified_location_count: int = Field(ge=0)
+    excluded_location_count: int = Field(ge=0)
+    within_radius_count: int = Field(ge=0)
+    outside_radius_count: int = Field(ge=0)
+    distance_method: Literal["great_circle"]
+    navigation_available: bool
+
+
+class StoreLocation(BaseModel):
+    premise_code: int
+    premise: str
+    address: str | None
+    latitude: float
+    longitude: float
+    reviewed_on: date
+    precision: Literal["building", "entrance"]
+    source_name: str
+    source_url: str
+
+
+class StoreLocationsResponse(Context):
+    district: District
+    total_stores: int = Field(ge=0)
+    verified_count: int = Field(ge=0)
+    excluded_count: int = Field(ge=0)
+    locations: list[StoreLocation]
 
 
 class MultiStoreLine(BasketPriceLine):
@@ -271,6 +319,7 @@ class MultiStoreSummary(BasketSummary):
 
 
 class BasketResponse(Context):
+    nearby: NearbyCoverage | None = None
     basket_rules_version: str
     district: District
     max_age_days: int
