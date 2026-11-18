@@ -108,6 +108,7 @@ export const dataStatusSchema = context.extend({
   status: z.enum(['available', 'stale']), min_observed_on: isoDate, max_observed_on: isoDate,
   source_age_days: z.number().int().min(0), max_age_days: z.number().int().min(0).max(3),
   published_at: z.string(), row_count: z.number().int().positive(),
+  last_successful_job_at: z.iso.datetime({offset: true}).nullable().optional(),
   pilot_quarantined: z.number().int().min(0), unresolved_item_rows: z.number().int().min(0),
   forecast_enabled: z.literal(false), districts: z.array(districtSchema).min(1),
 });

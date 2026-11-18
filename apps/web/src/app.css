@@ -628,3 +628,65 @@ table { border-collapse: collapse; width: 100%; text-align: left; }
   .forecast-section > h2 { font-size: 22px; }
   .forecast-status { padding: 16px 14px; }
 }
+/* Methodology is a reading page: narrow-first rows, dated support, quiet disclosures. */
+.methodology-shell { max-width: 1040px; }
+.methodology-intro { margin: 12px 0 32px; }
+.methodology-intro > h1 { color: var(--blue); font-size: clamp(32px, 5vw, 48px); line-height: 1.14; font-weight: 750; letter-spacing: -1.3px; max-width: 22ch; }
+.methodology-intro > p { font-size: 18px; line-height: 1.7; color: #475d76; max-width: 70ch; margin-top: 18px; }
+.methodology-intro > .methodology-attribution { font-size: 14px; }
+.methodology-intro > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 16px; }
+.methodology-section { border-top: 1px solid var(--line); padding: 28px 0; }
+.methodology-section > h2 { color: var(--blue); font-size: 27px; line-height: 1.3; font-weight: 700; margin-bottom: 17px; }
+.methodology-section > p, .methodology-section dd, .methodology-disclosure p { font-size: 16px; line-height: 1.75; max-width: 75ch; color: #475d76; }
+.methodology-section > p + p { margin-top: 12px; }
+.methodology-source-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: end; margin: 22px 0; }
+.methodology-source-form input, .methodology-source-form select, .methodology-source-form .button { font-size: 16px; min-height: 48px; }
+.methodology-facts { margin: 20px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.methodology-facts > div { min-width: 0; }
+.methodology-facts dt { font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.6; }
+.methodology-facts dd { font-size: 16px; font-weight: 650; color: var(--ink); line-height: 1.7; margin: 5px 0 0; overflow-wrap: anywhere; }
+.methodology-facts dd > span { display: block; font-size: 12px; color: var(--muted); font-weight: 450; line-height: 1.7; }
+.methodology-section > .methodology-source-note { font-size: 12px; color: var(--muted); }
+.methodology-warning { padding: 13px 16px; border-left: 3px solid #c2a738; background: #faf5df; margin-top: 18px; }
+.methodology-subheading { color: var(--blue); font-size: 20px; font-weight: 700; line-height: 1.5; margin: 24px 0 12px; }
+.methodology-notice { padding: 18px; margin-top: 20px; background: white; border: 1px solid var(--line); border-radius: 8px; }
+.methodology-notice h3 { font-size: 20px; font-weight: 700; line-height: 1.4; color: var(--blue); }
+.methodology-notice p, .methodology-loading { font-size: 16px; line-height: 1.75; margin-top: 10px; color: #475d76; max-width: 75ch; }
+.methodology-notice .button { margin-top: 18px; font-size: 16px; min-height: 48px; }
+.comparison-definitions { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.comparison-definitions dt { font-size: 17px; line-height: 1.5; font-weight: 700; color: var(--blue); }
+.comparison-definitions dd { margin: 7px 0 0; }
+.methodology-disclosure { padding-top: 12px; margin-top: 15px; border-top: 1px solid var(--line); }
+.methodology-disclosure > summary { min-height: 48px; padding: 12px 0; font-size: 16px; line-height: 1.5; color: var(--blue); font-weight: 650; }
+.methodology-disclosure > summary > span { font-size: 12px; font-weight: 450; color: var(--muted); margin-left: 8px; }
+.methodology-disclosure p { margin-top: 12px; }
+.methodology-disclosure .methodology-id { font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
+.performance-recommendation { padding: 19px; margin: 22px 0; border-left: 3px solid var(--blue); background: #eaf0f7; }
+.performance-recommendation h3 { color: var(--blue); font-size: 20px; font-weight: 700; line-height: 1.4; }
+.performance-recommendation p { font-size: 16px; line-height: 1.75; color: #475d76; margin-top: 10px; max-width: 75ch; }
+.methodology-section > .performance-state { color: var(--blue); font-size: 16px; font-weight: 650; }
+.performance-methods { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 17px; }
+.performance-methods > div { min-width: 0; padding: 17px 0; border-top: 1px solid var(--line); }
+.performance-methods h4 { font-size: 17px; line-height: 1.5; color: var(--blue); font-weight: 700; }
+.performance-methods dl { margin: 14px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.performance-methods dt { font-size: 12px; color: var(--muted); line-height: 1.7; }
+.performance-methods dd { font-size: 18px; line-height: 1.5; font-weight: 650; color: var(--ink); margin: 5px 0 0; overflow-wrap: anywhere; }
+.performance-methods dd > span { display: block; font-size: 12px; line-height: 1.6; color: var(--muted); font-weight: 450; }
+.performance-support, .performance-relative { color: var(--muted); font-size: 12px; line-height: 1.8; margin-top: 12px; max-width: 85ch; }
+.performance-breakdown > ul { list-style: none; padding: 0; margin: 0; }
+.performance-breakdown li { padding: 23px 0; border-top: 1px solid var(--line); }
+.performance-breakdown li > h3 { font-size: 17px; line-height: 1.6; font-weight: 700; color: var(--blue); overflow-wrap: anywhere; }
+.performance-breakdown li > p { font-size: 12px; line-height: 1.8; color: var(--muted); }
+@media (min-width: 700px) {
+  .methodology-source-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .methodology-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
+  .performance-methods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; }
+}
+@media (max-width: 650px) {
+  .header-inner { flex-wrap: wrap; padding-block: 14px 8px; gap: 10px; }
+  .header-inner .basket-navigation { width: 100%; flex-basis: 100%; justify-content: space-between; gap: 6px; }
+  .header-inner .basket-navigation a { min-height: 44px; }
+  .methodology-section > h2 { font-size: 24px; }
+  .methodology-intro > p { font-size: 16px; }
+  .methodology-section { padding-block: 24px; }
+}

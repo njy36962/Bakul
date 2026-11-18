@@ -3,6 +3,7 @@ import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import type { Catalogue, DataStatus, History, HistoryPoint, Locations, Prices } from '../src/lib/contracts.ts';
 import {itemSchema} from '../src/lib/contracts.ts';
+import {performanceFixture} from './fixtures/performance.ts';
 
 const quantityRules = JSON.parse(readFileSync(new URL('../../../configs/basket_quantities.json', import.meta.url), 'utf8'));
 function quantityRule(item: Catalogue['items'][number]) {
@@ -109,11 +110,28 @@ createServer(async (req, res) => {
     mode = JSON.parse(body).mode;
     return respond({ mode });
   }
+  if (url.pathname === '/api/v1/model-performance') {
+    if (mode === 'methodology-performance-error') return respond({error: {message: 'Evaluation unavailable'}}, 503);
+    if (mode === 'methodology-slow') await new Promise(resolve => setTimeout(resolve, 700));
+    if (mode === 'methodology-unpublished') return respond({as_of: today(), status: 'unavailable', reason: 'not_published', forecast_enabled: false, report: null});
+    const value = performanceFixture();
+    if (mode === 'methodology-invalid') return respond({...value, private_path: '/private/score.json'});
+    if (mode === 'methodology-zero-baseline') {
+      for (const row of [value.report!.overall, ...value.report!.by_item, ...value.report!.by_district, ...value.report!.by_horizon]) {
+        if (row.persistence_macro_mae !== null) {row.persistence_macro_mae = '0'; row.relative_mae_improvement_pct = null;}
+      }
+    }
+    return respond(value);
+  }
+  if (mode === 'methodology-source-error') return respond({error: {message: 'Source database unavailable'}}, 503);
   if (mode === 'outage') return respond({ error: { code: 'database_unavailable' } }, 503);
   if (url.pathname.endsWith('data-status')) {
+    if (mode.startsWith('methodology')) return respond({...status, as_of: today(), last_successful_job_at: new Date().toISOString(),
+      published_at: addDays(today(), -1) + 'T08:00:00+08:00', max_observed_on: addDays(today(), mode === 'methodology-stale' ? -9 : -1),
+      ...(mode === 'methodology-stale' ? {status: 'stale', source_age_days: 9} : {})});
     if (mode.startsWith('nearby')) return respond({...status, as_of: today(), source_age_days: mode.includes('stale') ? 9 : 1,
       status: mode.includes('stale') ? 'stale' : 'available', max_observed_on: addDays(today(), mode.includes('stale') ? -9 : -1)});
-    return respond(mode === 'stale' ? { ...status, status: 'stale', as_of: '2026-11-20', source_age_days: 9 } :
+    return respond(mode === 'stale' || mode === 'methodology-stale' ? { ...status, status: 'stale', as_of: '2026-11-20', source_age_days: 9 } :
       mode === 'forecast-old-release' && url.searchParams.has('release_id') ? {...status, release_id: url.searchParams.get('release_id')} : status);
   }
   if (url.pathname === '/api/v1/store-locations') {
@@ -121,7 +139,7 @@ createServer(async (req, res) => {
     if (mode === 'nearby-locations-slow') await new Promise(resolve => setTimeout(resolve, 650));
     const district = url.searchParams.get('district') ?? 'pilot-district-1';
     const entries = mode === 'nearby-no-locations' ? [] : reviewedStores;
-    return respond({release_id: status.release_id, rules_version: status.rules_version, as_of: today(),
+    return respond({release_id: status.release_id, rules_version: status.rules_version, as_of: mode.startsWith('nearby') || mode.startsWith('methodology') ? today() : mode === 'stale' ? '2026-11-20' : status.as_of,
       district: catalogues[district].district, total_stores: 3, verified_count: entries.length, excluded_count: 3 - entries.length, locations: entries});
   }
   if (mode === 'slow') await new Promise((resolve) => setTimeout(resolve, 650));
@@ -186,7 +204,7 @@ createServer(async (req, res) => {
         total: missing.length ? null : multiSubtotal, subtotal: multiSubtotal, covered_count: items.length - missing.length,
         missing_item_codes: missing, store_count: new Set(multiLines.filter((line: {premise_code: number | null}) => line.premise_code !== null).map((line: {premise_code: number}) => line.premise_code)).size, lines: multiLines}});
   }
-  if (url.pathname.endsWith('/locations')) return respond(mode.startsWith('nearby') ? {...locations, as_of: today()} : mode === 'stale' ?
+  if (url.pathname.endsWith('/locations')) return respond(mode.startsWith('nearby') ? {...locations, as_of: today()} : mode === 'stale' || mode === 'methodology-stale' ?
     { ...locations, as_of: '2026-11-20' } : locations);
   const district = url.searchParams.get('district') || 'pilot-district-1';
   if (!prices[district]) return respond({ error: { code: 'unknown_district' } }, 404);
@@ -195,7 +213,7 @@ createServer(async (req, res) => {
     const q = (url.searchParams.get('q') || '').trim().toLowerCase();
     const category = url.searchParams.get('category');
     const asOf = url.searchParams.get('as_of') || status.as_of;
-    const unavailable = ['stale', 'empty', 'nearby-stale'].includes(mode);
+    const unavailable = ['stale', 'empty', 'nearby-stale', 'methodology-stale'].includes(mode);
     const matches = base.items.filter((item) => (!q || item.item.toLowerCase().includes(q) ||
       String(item.item_code).includes(q)) && (!category || item.item_category === category));
     const after = Number(url.searchParams.get('cursor') || 0);
@@ -206,7 +224,7 @@ createServer(async (req, res) => {
         status: unavailable ? 'unavailable' : item.status,
         lowest_price: unavailable ? null : item.lowest_price,
         fresh_premise_count: unavailable ? 0 : item.fresh_premise_count,
-        last_observed_on: unavailable ? '2026-11-11' : addDays(asOf, -1),
+        last_observed_on: unavailable ? (mode === 'methodology-stale' ? addDays(today(), -9) : '2026-11-11') : addDays(asOf, -1),
       })) });
   }
   const code = Number(url.pathname.match(/\/items\/(\d+)/)?.[1] || '1');

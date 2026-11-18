@@ -21,6 +21,11 @@ if ($Action -eq 'Run') {
     $pythonPath = Join-Path $workspace '.venv/Scripts/python.exe'
     & $pythonPath -m pipelines.shadow_forecasts daily --campaign $campaignPath 2>&1 | Tee-Object -FilePath $logPath -Append
     $runExit = $LASTEXITCODE
+    if ($runExit -eq 0) {
+        # Publish dated aggregate metrics only; forecasts remain private and disabled.
+        & $pythonPath -m pipelines.publish_model_performance --latest --campaign $campaignPath 2>&1 | Tee-Object -FilePath $logPath -Append
+        $runExit = $LASTEXITCODE
+    }
     exit $runExit
 }
 $existing = Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue

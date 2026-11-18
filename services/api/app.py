@@ -18,6 +18,11 @@ from bakul_core.database import make_engine
 from bakul_core.logging_config import configure_logging
 from bakul_core.price_service import PriceService, ReadError
 from bakul_core.repository import PriceRepository
+from services.api.model_performance import (
+    PerformanceResponse,
+    PerformanceSettings,
+    read_performance,
+)
 from services.api.schemas import (
     BasketRequest,
     BasketResponse,
@@ -50,7 +55,7 @@ DistrictQuery = Annotated[str, Query(min_length=1, max_length=80, pattern=r"^[a-
 ItemCode = Annotated[int, Path(gt=0)]
 
 
-def create_app(settings=None, *, engine=None, today=malaysia_today):
+def create_app(settings=None, *, engine=None, today=malaysia_today, performance_settings=None):
     configure_logging()
     settings = settings or Settings()
     owned_engine = engine is None
@@ -70,6 +75,7 @@ def create_app(settings=None, *, engine=None, today=malaysia_today):
         "Independent transformations; prices do not guarantee stock or live quotes.",
     )
     app.state.engine, app.state.settings, app.state.today = engine, settings, today
+    performance_settings = performance_settings or PerformanceSettings()
 
     @app.middleware("http")
     async def request_context(request, call_next):
@@ -127,6 +133,25 @@ def create_app(settings=None, *, engine=None, today=malaysia_today):
         422: {"model": ErrorResponse},
         503: {"model": ErrorResponse},
     }
+
+    @app.get("/api/v1/model-performance", response_model=PerformanceResponse, responses=errors)
+    def model_performance(
+        request: Request,
+        district: Annotated[
+            str | None, Query(min_length=1, max_length=80, pattern=r"^[a-zA-Z0-9-]+$")
+        ] = None,
+        item_code: Annotated[int | None, Query(gt=0)] = None,
+    ):
+        if any(key not in {"district", "item_code"} for key in request.query_params) or any(
+            len(request.query_params.getlist(key)) != 1 for key in request.query_params
+        ):
+            raise ReadError("invalid_performance_query", "Unsupported performance query", 422)
+        return read_performance(
+            performance_settings.model_performance_path,
+            today(),
+            district=district,
+            item_code=item_code,
+        )
 
     @app.post("/api/v1/basket/compare", response_model=BasketResponse, responses=errors)
     def basket_compare(body: BasketRequest, service: Service):
