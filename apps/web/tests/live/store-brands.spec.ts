@@ -28,6 +28,7 @@ test('real reviewed branch logos render without changing recorded prices or bask
     }
     branded.forEach((row:{chain:{chain_id:string}})=>observedBrands.add(row.chain.chain_id));
     if(district==='pilot-district-1') {
+      await page.getByText('Find or sort stores', {exact: true}).click();
       await page.getByLabel('Find a store').fill('ECONSAVE');
       await expect(page.getByTestId('store-price-row').first().getByTestId('store-logo')).toHaveAttribute('src',/chains\/econsave\//);
       for(const width of [320,390]) {

@@ -9,7 +9,9 @@ export class BasketState {
   ready = $state(false);
   notice = $state<string | null>(null);
   revision = $state(0);
+  lastAdd = $state<{ itemCode: number; pointer: boolean; active: boolean } | null>(null);
   private storage: Storage | null = null;
+  private confirmationTimer: ReturnType<typeof setTimeout> | undefined;
 
   initialize(): void {
     try {
@@ -30,10 +32,21 @@ export class BasketState {
       'Browser storage is unavailable. Your basket works here, but will not survive a reload.';
   }
 
-  add(item: Item): boolean {
+  add(item: Item, pointer: boolean): boolean {
     if (!this.ready) return false;
-    try { this.lines = addLine(this.lines, item); this.save(); return true; }
-    catch (error) { this.notice = error instanceof Error ? error.message : 'This item could not be added.'; return false; }
+    try {
+      this.lines = addLine(this.lines, item);
+      this.save();
+    } catch (error) {
+      this.notice = error instanceof Error ? error.message : 'This item could not be added.';
+      return false;
+    }
+    this.lastAdd = { itemCode: item.item_code, pointer, active: true };
+    clearTimeout(this.confirmationTimer);
+    this.confirmationTimer = setTimeout(() => {
+      if (this.lastAdd) this.lastAdd.active = false;
+    }, 1000);
+    return true;
   }
 
   update(code: number, quantity: string): boolean {

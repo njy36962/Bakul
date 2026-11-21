@@ -27,9 +27,9 @@ test('real discovery covers every pilot item and opens exact dated comparisons',
     await expect(page.getByTestId('catalogue-item')).toHaveCount(25);
     for (const item of expected.items) {
       const row = page.getByTestId('catalogue-item').filter({ has: page.getByRole('heading', { name: item.item, exact: true }) });
-      await expect(row).toContainText(`Quoted unit: ${item.unit}`);
+      await expect(row).toContainText(`per ${item.unit}`);
       if (item.lowest_price !== null) await expect(row).toContainText(item.lowest_price);
-      else await expect(row).toContainText('No fresh observations');
+      else await expect(row).toContainText('No recent price');
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     evidence.push({ district: district.district_id, items: expected.total,
@@ -47,7 +47,7 @@ test('real discovery covers every pilot item and opens exact dated comparisons',
   await expect(page.getByTestId('catalogue-item')).toHaveCount(1);
   await page.getByTestId('catalogue-item').click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('TELUR AYAM GRED B');
-  await expect(page.locator('.unit-tag')).toHaveText('Quoted unit: 30 biji');
+  await expect(page.locator('.price-unit, .unit-tag')).toContainText('30 biji');
   const metadataResponse = await request.get(`${api}/api/v1/items/1110`, {
     params: { district, as_of: status.as_of, release_id: status.release_id },
   });

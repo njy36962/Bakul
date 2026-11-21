@@ -8,5 +8,5 @@
   {#each items.slice(0, 3) as entry (entry.item.item_code)}
     <span class="basket-photo-strip-item"><ItemPhoto media={entry.item.image} itemName={entry.item.item} size="compact" /></span>
   {/each}
-  {#if items.length > 3}<span class="basket-photo-overflow">+{items.length - 3}<span class="sr-only"> more basket items</span></span>{/if}
+  {#if items.length > 3}<span class="basket-photo-overflow">+{items.length - 3}<span class="sr-only"> more priced items</span></span>{/if}
 </span>

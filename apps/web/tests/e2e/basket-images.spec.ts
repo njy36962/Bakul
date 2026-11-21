@@ -7,7 +7,7 @@ const lines=[
   {item_code:1110,item:'TELUR AYAM GRED B',unit:'30 biji',quantity:'1'},
   {item_code:47,item:'IKAN CENCARU (ANTARA 4 HINGGA 6 EKOR SEKILOGRAM)',unit:'1kg',quantity:'1'},
 ];
-const output=resolve('../../.cache/browser-captures/store-brands');
+const output=resolve(process.env.BAKUL_LAYOUT_CAPTURES ?? '../../.cache/browser-captures/store-brands');
 async function seed(page:Page,saved=lines) {
   await page.addInitScript(lines=>localStorage.setItem('bakul.basket.v1',JSON.stringify({version:1,lines})),saved);
   await page.goto('/basket');
@@ -21,7 +21,7 @@ test.beforeEach(async({request})=>{
   await request.post('http://127.0.0.1:18181/test-state',{data:{mode:'normal'}});
 });
 
-test('cart and complete, partial and multi-store comparisons use matching small photos with credits',async({page,request})=>{
+test('cart and comparison photos match store coverage and include credits',async({page,request})=>{
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
   await seed(page);
   const catalogue=await(await request.get('http://127.0.0.1:18181/api/v1/items?district=pilot-district-1')).json();
@@ -35,15 +35,36 @@ test('cart and complete, partial and multi-store comparisons use matching small 
     await expect(img).toHaveAttribute('srcset',/160w/);
     await img.scrollIntoViewIfNeeded();
     await expect.poll(()=>img.evaluate((image:HTMLImageElement)=>image.complete&&image.naturalWidth>0)).toBe(true);
-    const box=await img.boundingBox();expect(box!.width).toBeLessThanOrEqual(56);
+    const box=await img.boundingBox();expect(box!.width).toBeGreaterThanOrEqual(60);expect(box!.width).toBeLessThanOrEqual(64);
   }
   await compare(page);
-  await expect(page.getByTestId('basket-store-thumbnails').first().getByTestId('item-photo')).toHaveCount(3);
+  const firstStrip=page.getByTestId('basket-store-thumbnails').first().getByTestId('item-photo');
+  await expect(firstStrip).toHaveCount(3);
+  expect((await firstStrip.first().boundingBox())!.width).toBeGreaterThanOrEqual(42);
   await page.locator('.basket-store summary').first().click();
   await expect(page.locator('.basket-store').first().locator('.basket-breakdown').getByTestId('item-photo')).toHaveCount(3);
-  await page.locator('.basket-partial summary').click();
-  await expect(page.locator('.basket-partial .basket-breakdown').getByTestId('item-photo')).toHaveCount(3);
-  await expect(page.locator('.basket-partial')).toContainText('Unknown');
+  await request.post('http://127.0.0.1:18181/test-state',{data:{mode:'partial'}});
+  await compare(page);
+  const partial=page.locator('.basket-partial');
+  await expect(partial).toHaveCount(3);
+  await expect(page.locator('.basket-store:not(.basket-partial)')).toHaveCount(0);
+  const ordered=[lines[0],lines[2],lines[1]];
+  for(const [index,priced] of ordered.entries()) {
+    const store=partial.nth(index);
+    const expected=catalogue.items.find((item:{item_code:number})=>item.item_code===priced.item_code).image;
+    await expect(store.locator('summary')).toContainText('Missing 2');
+    await expect(store.locator('summary')).toContainText('Subtotal');
+    const photos=store.getByTestId('basket-store-thumbnails').getByTestId('item-photo');
+    await expect(photos).toHaveCount(1);
+    await expect(photos).toHaveAttribute('alt',expected.alt);
+    await store.locator('summary').click();
+    const breakdown=store.locator('.basket-breakdown');
+    await expect(breakdown.getByTestId('item-photo')).toHaveCount(1);
+    await expect(breakdown.getByTestId('item-photo')).toHaveAttribute('alt',expected.alt);
+    await expect(breakdown).toContainText(priced.item);
+    await expect(store.locator('.basket-missing li')).toHaveText(ordered.filter(line=>line!==priced).map(line=>line.item));
+    for(const missing of ordered.filter(line=>line!==priced)) await expect(breakdown).not.toContainText(missing.item);
+  }
   await page.locator('.basket-theory-details summary').click();
   await expect(page.locator('.basket-theory-details').getByTestId('item-photo')).toHaveCount(3);
   await page.locator('#basket-photo-credits > summary').click();
@@ -65,6 +86,8 @@ test('missing, broken and mismatched photos never prevent basket editing or pric
   await page.reload();
   await expect(page.getByTestId('basket-editor-photo').getByTestId('item-photo-fallback')).toHaveCount(2);
   await compare(page);await expect(page.locator('.basket-store').first()).toContainText('RM 17.00');
+  await page.getByTestId('basket-store-thumbnails').first().scrollIntoViewIfNeeded();
+  await expect(page.getByTestId('basket-store-thumbnails').first().getByTestId('item-photo-fallback')).toHaveCount(2);
   await page.unroute('**/media/**/*.webp');
   await page.evaluate(line=>localStorage.setItem('bakul.basket.v1',JSON.stringify({version:1,lines:[line]})),{...lines[0],unit:'5kg'});
   // SPA state is initialized on reload; use a fresh page to avoid the seed init script.
@@ -91,6 +114,12 @@ test('phone photos stay compact and keyboard/touch comparisons retain readable s
     await page.getByRole('button',{name:'Compare recorded prices',exact:true}).tap();
     await expect(page.locator('.basket-results')).toBeVisible();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    const partial=page.locator('.basket-partial');
+    await partial.locator('summary').tap();
+    await expect(partial.locator('.basket-missing')).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    if([320,390].includes(width)) await partial.screenshot({path:resolve(output,`photos-${width}-partial.png`)});
+    await partial.locator('summary').tap();
     if([320,390].includes(width)) {
       await page.locator('.basket-lines').scrollIntoViewIfNeeded();
       await page.screenshot({path:resolve(output,`photos-${width}-editor.png`)});
@@ -101,7 +130,7 @@ test('phone photos stay compact and keyboard/touch comparisons retain readable s
       await page.locator('.basket-store summary').first().tap();
     }
     for(const img of await page.getByTestId('basket-editor-photo').getByTestId('item-photo').all()) {
-      const box=await img.boundingBox();expect(box!.width).toBeLessThanOrEqual(56);
+      const box=await img.boundingBox();expect(box!.width).toBeGreaterThanOrEqual(60);expect(box!.width).toBeLessThanOrEqual(64);
     }
   }
   for(const viewport of [{width:844,height:390},{width:1440,height:1000}]) {

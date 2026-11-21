@@ -22,6 +22,7 @@ test('real Maslee Express and TF badges preserve prices and exact source fascia'
     counts[district]=expected.length;expect(expected.length).toBeGreaterThan(0);
     await page.goto(`/items/1?${new URLSearchParams(context)}`);
     if(prices.total>8)await page.getByRole('button',{name:`Show all ${prices.total} stores`,exact:true}).click();
+    await page.getByText('Find or sort stores', {exact: true}).click();
     await page.getByLabel('Find a store').fill(district==='pilot-district-1'?'MASLEE':'TF VALUE');
     const rows=page.getByTestId('store-price-row');
     for(const logo of await rows.getByTestId('store-logo').all()) {

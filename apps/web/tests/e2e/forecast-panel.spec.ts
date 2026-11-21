@@ -12,14 +12,14 @@ async function noPrediction(page: Page) {
 }
 test.beforeEach(async ({request}) => { await request.post('http://127.0.0.1:18181/test-state', {data: {mode: 'normal'}}); });
 
-test('closed evaluation names the exact item/unit and district between history and recorded stores', async ({page}) => {
+test('closed evaluation names the exact item/unit and district after recorded stores and history', async ({page}) => {
   await page.goto('/items/1'); await ready(page);
   const panel = page.locator('#price-forecast');
   await expect(panel.getByRole('heading', {name: 'Forecast evaluation in progress'})).toBeVisible();
   await expect(panel).toContainText('AYAM BERSIH - STANDARD'); await expect(panel).toContainText('Quoted unit: 1kg');
   await expect(panel).toContainText('Johor Bahru, 12 Nov 2026');
   const positions = await page.locator('#price-history,#price-forecast,#store-prices').evaluateAll(nodes => nodes.map(node => node.id));
-  expect(positions).toEqual(['price-history', 'price-forecast', 'store-prices']); await noPrediction(page);
+  expect(positions).toEqual(['store-prices', 'price-history', 'price-forecast']); await noPrediction(page);
   await panel.getByText('How forecast evaluation works', {exact: true}).focus(); await page.keyboard.press('Enter');
   await expect(panel).toContainText('fixed set of stores'); await expect(panel).toContainText('1–6 days ahead');
   await expect(panel).toContainText('calibration'); await expect(page.locator('.hero-price')).toContainText('6.79');
@@ -41,7 +41,7 @@ test('forecast failures and invalid payloads are isolated, with working same-con
   await request.post('http://127.0.0.1:18181/test-state', {data: {mode: 'forecast-observed-error'}});
   await page.goto('/items/47'); await ready(page);
   await expect(page.getByRole('heading', {name: 'IKAN CENCARU (ANTARA 4 HINGGA 6 EKOR SEKILOGRAM)', exact: true})).toBeVisible();
-  await expect(page.locator('.unit-tag')).toHaveText('Quoted unit: 1kg');
+  await expect(page.locator('.unit-tag')).toHaveText('1kg');
   await expect(page.locator('#price-forecast')).toContainText('Forecast evaluation in progress');
   await expect(page.locator('.hero-price')).toHaveCount(0);
 });
@@ -62,6 +62,7 @@ test('context-changing navigation hides the old forecast context while the indep
   await page.goto('/items/1'); await ready(page);
   await expect(page.locator('#price-forecast')).toContainText('Johor Bahru');
   await request.post('http://127.0.0.1:18181/test-state', {data: {mode: 'forecast-slow'}});
+  await page.getByText('Comparison settings', {exact: true}).click();
   await page.getByLabel('Compare in', {exact: true}).selectOption('pilot-district-2');
   await page.getByRole('button', {name: 'Update comparison', exact: true}).click();
   await expect(page.locator('#price-forecast')).toContainText('Updating forecast status for your comparison…');

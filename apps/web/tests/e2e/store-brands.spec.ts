@@ -18,14 +18,14 @@ test.beforeEach(async({request})=>{
   await request.post('http://127.0.0.1:18181/test-state',{data:{mode:'brands'}});
 });
 
-test('price rows show matching40px white chain badges and preserve source details',async({page})=>{
+test('price rows use a row-height white badge and preserve source details',async({page})=>{
   await page.goto('/items/1');
   const rows=page.getByTestId('store-price-row');
   await expect(rows.first()).toContainText('MYDIN HYPERMARKET MUTIARA RINI');
   const logo=rows.first().getByTestId('store-logo');await expect(logo).toHaveAttribute('src',/chains\/mydin\/.*\/96-/);
   await logo.scrollIntoViewIfNeeded();
   await expect.poll(()=>logo.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
-  const badge=await logo.locator('..').boundingBox();expect(badge?.width).toBe(40);expect(badge?.height).toBe(40);
+  const badge=await logo.locator('..').boundingBox();expect(badge?.width).toBe(44);expect(badge!.height).toBeGreaterThanOrEqual(44);
   expect(await logo.locator('..').evaluate(node=>getComputedStyle(node).backgroundColor)).toBe('rgb(255, 255, 255)');
   await expect(rows.nth(1).getByTestId('store-logo')).toHaveAttribute('src',/chains\/econsave\//);
   await expect(rows.nth(2).getByTestId('store-logo-fallback')).toBeVisible();
@@ -49,9 +49,9 @@ test('basket cards and selected stores retain logos, partial coverage and dedupl
   await compare(page);
   await expect(page.locator('.basket-partial')).toHaveCount(2);
   await expect(page.locator('.basket-partial').first().getByTestId('store-logo')).toHaveAttribute('src',/chains\/mydin\//);
-  await expect(page.locator('.basket-partial').first()).toContainText('Subtotal only');
+  await expect(page.locator('.basket-partial').first()).toContainText('Subtotal');
   await page.locator('.basket-partial summary').first().click();
-  await expect(page.locator('.basket-partial').first()).toContainText('Unknown');
+  await expect(page.locator('.basket-partial .basket-missing li').first()).toBeVisible();
 });
 
 test('broken logos fall back while item photos, prices and basket controls remain usable',async({page})=>{
@@ -113,7 +113,7 @@ test('official retailer artwork fits phones and retains distinct fascia, source 
       const logo=rows.nth(index).getByTestId('store-logo');
       await expect(logo).toHaveAttribute('src',new RegExp(`chains/${chain}/`));await logo.scrollIntoViewIfNeeded();
       await expect.poll(()=>logo.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
-      const box=await logo.locator('..').boundingBox();expect(box!.width).toBe(40);expect(box!.height).toBe(40);
+      const box=await logo.locator('..').boundingBox();expect(box!.width).toBe(44);expect(box!.height).toBeGreaterThanOrEqual(44);
     }
     await expect(rows.nth(2).getByTestId('store-logo-fallback')).toBeVisible();await fit(page);
     if([320,390].includes(width))await page.screenshot({path:resolve(out,`fixture-${width}-prices.png`)});
@@ -148,7 +148,7 @@ test('official retailer artwork fits phones and retains distinct fascia, source 
   await page.locator('.basket-partial').first().scrollIntoViewIfNeeded();await page.screenshot({path:resolve(out,'fixture-390-partial.png')});
   await page.route('**/media/chains/**/*.webp',route=>route.abort('failed'));await page.reload();await compare(page);
   await expect(page.locator('.basket-partial').first().getByTestId('store-logo-fallback')).toBeVisible();
-  await expect(page.locator('.basket-partial').first()).toContainText('Subtotal only');await fit(page);
+  await expect(page.locator('.basket-partial').first()).toContainText('Subtotal');await fit(page);
   expect(errors).toEqual([]);await context.close();
 });
 
@@ -168,7 +168,7 @@ test('all remaining chain logos render in compact phone price rows and basket ca
       const row=page.getByTestId('store-price-row').nth(index);const logo=row.getByTestId('store-logo');
       await expect(logo).toHaveAttribute('src',new RegExp(`chains/${id}/`));await logo.scrollIntoViewIfNeeded();
       await expect.poll(()=>logo.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
-      const box=await logo.locator('..').boundingBox();expect(box!.width).toBe(40);expect(box!.height).toBe(40);await fit(page);
+      const box=await logo.locator('..').boundingBox();expect(box!.width).toBe(44);expect(box!.height).toBeGreaterThanOrEqual(44);await fit(page);
       if([320,390].includes(width)&&[0,3,6,9].includes(index))await page.screenshot({path:resolve(out,`fixture-${width}-prices-${index}.png`)});
     }
   }

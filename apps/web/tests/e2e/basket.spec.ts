@@ -17,6 +17,10 @@ async function compare(page: Page) {
   await page.getByRole('button', {name:'Compare recorded prices', exact:true}).click();
   await expect(page.getByRole('heading', {name:'Recorded basket estimates', exact:true})).toBeVisible();
 }
+async function openSettings(page: Page) {
+  const settings=page.locator('.basket-settings');
+  if(await settings.getAttribute('open')===null) await settings.locator('summary').click();
+}
 async function noOverflow(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 }
@@ -27,7 +31,7 @@ test.beforeEach(async ({request}) => {
 test('fills from catalogue and item details, preserves quantities on reload and compares', async ({page}) => {
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   await page.goto('/basket');
-  await expect(page.getByRole('heading', {name:'Your basket is ready to fill'})).toBeVisible();
+  await expect(page.getByRole('heading', {name:'Your basket is empty'})).toBeVisible();
   await page.getByRole('link', {name:'Browse items', exact:true}).click();
   const chicken = page.getByRole('button', {name:'Add AYAM BERSIH - STANDARD to basket', exact:true});
   await expect(chicken).toBeEnabled(); await chicken.click(); await chicken.click();
@@ -41,21 +45,39 @@ test('fills from catalogue and item details, preserves quantities on reload and 
   await expect(page.getByLabel('Quantity of 1kg', {exact:true})).toHaveValue('0.5');
   await page.getByLabel('Quantity of 30 biji', {exact:true}).fill('0.5');
   await expect(page.getByRole('button', {name:'Compare recorded prices', exact:true})).toBeDisabled();
-  await expect(page.getByText('Check the highlighted quantities before comparing.')).toBeVisible();
+  await expect(page.locator('#quantity-note-1110')).toContainText('Use 1 to 100, in steps of 1 quoted units.');
   await page.getByLabel('Quantity of 30 biji', {exact:true}).fill('1');
   await compare(page);
   await expect(page.locator('.basket-store').first()).toContainText('RM 17.00');
-  await expect(page.locator('.basket-partial')).toContainText('Subtotal only');
+  await expect(page.locator('.basket-partial')).toContainText('Subtotal');
+  await expect(page.locator('.basket-partial summary')).toContainText('Missing 1');
   await page.locator('.basket-partial summary').click();
-  await expect(page.locator('.basket-partial')).toContainText('Missing: TELUR AYAM GRED B');
-  await expect(page.locator('.basket-partial')).toContainText('Unknown');
+  await expect(page.locator('.basket-partial .basket-missing li')).toHaveText('TELUR AYAM GRED B');
+  await expect(page.locator('.basket-partial .basket-breakdown li')).toHaveCount(1);
   await page.getByRole('button', {name:'Remove TELUR AYAM GRED B',exact:true}).click();
   await expect(page.locator('.basket-results')).toHaveCount(0);
   await expect(page.locator('.basket-lines > li')).toHaveCount(1);
   expect(errors).toEqual([]);
 });
 
-test('editing quantities or unapplied filters cancels old comparisons', async ({page,request}) => {
+test('compact basket rows keep exact units and show only actionable quantity validation',async({page})=>{
+  await seed(page); await page.goto('/basket'); await ready(page);
+  expect((await page.locator('.basket-saved-copy').allTextContents()).join(' ')).not.toMatch(/Code \d|Quoted unit:/);
+  await expect(page.locator('.basket-quantity p')).toHaveCount(0);
+  const eggs=page.getByLabel('Quantity of 30 biji',{exact:true});
+  await eggs.fill('0.5');
+  await expect(eggs).toHaveAttribute('aria-invalid','true');
+  await expect(eggs).toHaveAttribute('aria-describedby','quantity-note-1110');
+  await expect(page.locator('#quantity-note-1110')).toContainText('Use 1 to 100');
+  await eggs.fill('1'); await expect(page.locator('.basket-quantity p')).toHaveCount(0);
+  await compare(page); await page.locator('.basket-store:not(.basket-partial) summary').first().click();
+  const breakdown=page.locator('.basket-store:not(.basket-partial)').first().locator('.basket-breakdown');
+  await expect(breakdown).toContainText('0.5 × 1kg'); await expect(breakdown).toContainText('1 × 30 biji');
+  await expect(breakdown).not.toContainText(/Code \d|per quoted unit/);
+  await expect(breakdown).toContainText('per 1kg'); await expect(breakdown).toContainText('per 30 biji');
+});
+
+test('editing quantities or auto-applying settings cancels old comparisons', async ({page,request}) => {
   await seed(page); await page.goto('/basket'); await ready(page);
   await request.post('http://127.0.0.1:18181/test-state',{data:{mode:'slow'}});
   await page.getByRole('button',{name:'Compare recorded prices',exact:true}).click();
@@ -63,12 +85,14 @@ test('editing quantities or unapplied filters cancels old comparisons', async ({
   await page.getByLabel('Quantity of 1kg',{exact:true}).fill('2');
   await page.waitForTimeout(900);
   await expect(page.locator('.basket-results')).toHaveCount(0);
+  await expect(page.getByLabel('Quantity of 1kg',{exact:true})).toBeFocused();
   await request.post('http://127.0.0.1:18181/test-state',{data:{mode:'normal'}});
   await compare(page);
+  await openSettings(page);
+  await page.getByLabel('Compare in',{exact:true}).focus();
   await page.getByLabel('Compare in',{exact:true}).selectOption('pilot-district-2');
   await expect(page.locator('.basket-results')).toHaveCount(0);
-  await expect(page.getByRole('button',{name:'Compare recorded prices',exact:true})).toBeDisabled();
-  await page.getByRole('button',{name:'Update comparison',exact:true}).click();
+  await expect(page).toHaveURL(/district=pilot-district-2/);
   await ready(page); await compare(page);
   await expect(page.locator('.basket-results-context').first()).toContainText('Kinta');
 });
@@ -93,7 +117,7 @@ test('empty basket makes no compare request and unsupported storage can be repla
   let calls=0; page.on('request', req => {if(req.url().endsWith('/basket/compare')) calls++;});
   await page.addInitScript(() => localStorage.setItem('bakul.basket.v1','{"version":2,"lines":[]}'));
   await page.goto('/basket');
-  await expect(page.getByRole('heading',{name:'Your basket is ready to fill'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Your basket is empty'})).toBeVisible();
   await expect(page.getByText('This saved basket could not be read. Add your items again.')).toBeVisible();
   expect(calls).toBe(0);
   await page.goto('/');
@@ -117,20 +141,77 @@ test('saved unit drift blocks comparison until the item is removed', async ({pag
   await expect(page.getByText('Resolve the saved item identities above before comparing.')).toBeVisible();
   await expect(page.getByRole('button',{name:'Compare recorded prices',exact:true})).toBeDisabled();
   await page.getByRole('button',{name:'Remove AYAM BERSIH - STANDARD',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Your basket is ready to fill'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Your basket is empty'})).toBeVisible();
 });
 
 test('browse and basket navigation retain district, date and release context',async({page})=>{
-  await seed(page);await page.goto('/items/1110?district=pilot-district-2&as_of=2026-11-10');
+  const pinned='5ac74eb6-4762-5d2c-bab0-9239ef57f7a5';
+  await seed(page);await page.goto(`/items/1110?district=pilot-district-2&as_of=2026-11-10&release_id=${pinned}`);
   await page.getByRole('link',{name:/^Basket /}).click();await ready(page);
   await expect(page.getByLabel('Compare in',{exact:true})).toHaveValue('pilot-district-2');
   await expect(page.getByLabel('Comparison date',{exact:true})).toHaveValue('2026-11-10');
-  await page.getByRole('button',{name:'Update comparison'}).click();await ready(page);
   const release=new URL(page.url()).searchParams.get('release_id');expect(release).toBeTruthy();
   await page.getByRole('link',{name:'Add more items',exact:true}).click();
   await expect(page.getByLabel('Compare in',{exact:true})).toHaveValue('pilot-district-2');
   await expect(page.getByLabel('Comparison date',{exact:true})).toHaveValue('2026-11-10');
   expect(new URL(page.url()).searchParams.get('release_id')).toBe(release);
+});
+
+test('one Compare action applies valid settings and focuses the current result without dropping request focus',async({page})=>{
+  await seed(page); await page.goto('/basket'); await ready(page);
+  await expect(page.locator('.basket-settings')).not.toHaveAttribute('open','');
+  await expect(page.getByRole('button',{name:'Update comparison',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Compare recorded prices',exact:true})).toHaveCount(1);
+  await openSettings(page); const district=page.getByLabel('Compare in',{exact:true});
+  await district.focus(); await district.selectOption('pilot-district-2'); await expect(page).toHaveURL(/district=pilot-district-2/);
+  await ready(page); await expect(district).toBeFocused();
+  expect(new URL(page.url()).searchParams.get('release_id')).toBeTruthy();
+  const date=page.getByLabel('Comparison date',{exact:true});
+  await date.fill('2099-01-01'); await expect(page.getByRole('button',{name:'Compare recorded prices',exact:true})).toBeDisabled();
+  expect(new URL(page.url()).searchParams.get('as_of')).toBe('2026-11-12');
+  await date.fill('2026-11-11'); await expect(page).toHaveURL(/as_of=2026-11-11/); await ready(page);
+  let release!:()=>void; let entered!:()=>void; let calls=0;
+  const gate=new Promise<void>(resolve=>{release=resolve;}); const requested=new Promise<void>(resolve=>{entered=resolve;});
+  await page.route('**/basket/compare',async route=>{calls++; const response=await route.fetch(); entered(); await gate; await route.fulfill({response});});
+  const compareButton=page.getByRole('button',{name:'Compare recorded prices',exact:true});
+  await compareButton.focus(); await compareButton.click(); await requested;
+  await expect(compareButton).toBeFocused(); await expect(compareButton).toBeEnabled();
+  await expect(compareButton).toHaveAttribute('aria-busy','true');
+  await expect(page.locator('.basket-comparison-feedback')).toContainText('Checking complete and partial store coverage');
+  await compareButton.click(); expect(calls).toBe(1); release();
+  const heading=page.getByRole('heading',{name:'Recorded basket estimates',exact:true});
+  await expect(heading).toBeFocused();
+  expect(await heading.evaluate(node=>{const bounds=node.getBoundingClientRect();return bounds.top>=0&&bounds.bottom<=innerHeight;})).toBe(true);
+  await expect(page.locator('.basket-results-context').first()).toContainText('Kinta');
+});
+
+test('malformed date URLs keep settings recovery available',async({page})=>{
+  await seed(page); await page.goto('/basket?as_of=not-a-date');
+  await expect(page.getByRole('heading',{name:'Check the comparison filters'})).toBeVisible();
+  await expect(page.locator('.basket-settings')).toHaveAttribute('open','');
+  await expect(page.getByRole('button',{name:'Compare recorded prices',exact:true})).toBeDisabled();
+  await page.getByRole('link',{name:'Reset filters',exact:true}).click(); await ready(page);
+  await compare(page); await expect(page.getByRole('heading',{name:'Recorded basket estimates',exact:true})).toBeFocused();
+});
+
+test('showing more stores keeps verified results and does not move focus to the heading',async({page})=>{
+  await seed(page); await page.goto('/basket'); await ready(page);
+  let release!:()=>void; let entered!:()=>void;
+  const gate=new Promise<void>(resolve=>{release=resolve;}); const requested=new Promise<void>(resolve=>{entered=resolve;});
+  await page.route('**/basket/compare',async route=>{
+    const response=await route.fetch(); const body=await response.json();
+    const limit=route.request().postDataJSON().limit;
+    const stores=Array.from({length:26},(_,index)=>({...body.complete_stores[0],premise_code:10000+index,premise:`Fixture comparison store ${index+1}`,rank:index+1}));
+    body.complete_stores=stores.slice(0,limit); body.complete_count=26; body.has_more_complete=limit<26;
+    if(limit>25) {entered(); await gate;}
+    await route.fulfill({response,json:body});
+  });
+  await compare(page); await expect(page.locator('.basket-store:not(.basket-partial)')).toHaveCount(25);
+  const more=page.getByRole('button',{name:'Show more stores',exact:true}); await more.click(); await requested;
+  await expect(more).toBeFocused(); await expect(more).toBeEnabled();
+  await expect(page.locator('.basket-store:not(.basket-partial)')).toHaveCount(25); release();
+  await expect(page.locator('.basket-store:not(.basket-partial)')).toHaveCount(26);
+  await expect(page.getByRole('heading',{name:'Recorded basket estimates',exact:true})).not.toBeFocused();
 });
 
 test('mobile touch journey wraps long identities and store details at all supported widths', async ({browser,request}) => {
@@ -143,6 +224,11 @@ test('mobile touch journey wraps long identities and store details at all suppor
   for(const width of [320,360,390,430]) {
     await page.setViewportSize({width,height:844});
     await compare(page);await noOverflow(page);
+    const quantity=page.locator('.basket-quantity').last();
+    const inputBox=await quantity.getByRole('textbox').boundingBox();
+    const removeBox=await quantity.getByRole('button').boundingBox();
+    expect(removeBox!.y).toBe(inputBox!.y);
+    expect(removeBox!.x - inputBox!.x - inputBox!.width).toBeCloseTo(10);
     await page.locator('.basket-store summary').first().tap();
     await expect(page.locator('.basket-store').first()).toHaveAttribute('open','');
     await noOverflow(page);

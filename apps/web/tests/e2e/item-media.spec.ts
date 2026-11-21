@@ -16,7 +16,9 @@ test('catalogue photos have responsive variants, captions and per-page credits',
   await expect.poll(() => photo.evaluate((image: HTMLImageElement) =>
     image.complete && image.naturalWidth > 0)).toBe(true);
   await expect(page.getByTestId('catalogue-item').first()).toContainText('Illustrative photo');
-  await page.getByRole('link', { name: 'Photo credits', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Photo credits', exact: true })).toHaveCount(0);
+  await expect(page.locator('#image-credits > summary')).toHaveText('Photo credits 25 images');
+  await page.locator('#image-credits > summary').click();
   await expect(page.locator('#image-credits')).toHaveAttribute('open', '');
   await expect(page.locator('#image-credits li')).toHaveCount(25);
   await expect(page.locator('#image-credits')).toContainText('CC BY-SA');
@@ -25,8 +27,8 @@ test('catalogue photos have responsive variants, captions and per-page credits',
   await expect(page.getByTestId('catalogue-item')).toHaveCount(1);
   await expect(page.locator('#image-credits li')).toHaveCount(1);
   await page.getByTestId('catalogue-item').click();
-  await expect(page.locator('.unit-tag')).toHaveText('Quoted unit: 30 biji');
-  await expect(page.locator('.item-photo-detail')).toContainText('pack count are not verified');
+  await expect(page.locator('.price-unit, .unit-tag')).toContainText('30 biji');
+  await expect(page.locator('.item-source-details')).toContainText('pack count are not verified');
   await expect(page.locator('.item-photo-credit')).toContainText('CC BY-SA');
   await expect(page.locator('.storefront-mark').first()).toBeVisible();
   expect(errors).toEqual([]);
@@ -59,7 +61,7 @@ test('absent media uses a labelled fallback and mobile photos do not overflow', 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByTestId('catalogue-item').click();
   await expect(page.getByTestId('item-photo')).toBeVisible();
-  await expect(page.locator('.unit-tag')).toContainText('30 biji');
+  await expect(page.locator('.price-unit, .unit-tag')).toContainText('30 biji');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -69,6 +71,6 @@ test('an explicit date survives outage recovery', async ({ page, request }) => {
   await expect(page.getByRole('link', { name: 'Try again', exact: true })).toHaveAttribute('href', /as_of=2026-11-05/);
   await request.post('http://127.0.0.1:18181/test-state', { data: { mode: 'normal' } });
   await page.getByRole('link', { name: 'Try again', exact: true }).click();
-  await expect(page.locator('.comparison-context')).toContainText('5 Nov 2026');
+  await expect(page.locator('.product-description')).toContainText('5 Nov 2026');
   await expect(page.locator('.hero-price')).toBeVisible();
 });

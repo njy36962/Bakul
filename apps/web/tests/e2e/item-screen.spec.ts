@@ -10,18 +10,26 @@ test('shows the exact item, dated eligible prices and a rendered history chart',
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/items/1');
   await expect(page.getByRole('heading', { name: 'Standard chicken', exact: true })).toBeVisible();
-  await expect(page.getByText('AYAM BERSIH - STANDARD', { exact: true }).first()).toBeVisible();
-  await expect(page.locator('.unit-tag')).toHaveText('Quoted unit: 1kg');
+  await expect(page.locator('.price-unit')).toHaveText('per 1kg');
+  await expect(page.locator('.item-source-details')).not.toHaveAttribute('open', '');
+  await page.getByText('Item details', { exact: true }).click();
+  await expect(page.locator('.item-source-details')).toContainText('AYAM BERSIH - STANDARD');
+  await expect(page.locator('.item-source-details')).toContainText('PriceCatcher item code 1');
+  const address = page.locator('.store-address').first();
+  await expect(address.locator('p')).toBeHidden();
+  await address.locator('summary').click();
+  await expect(address.locator('p')).toBeVisible();
   await expect(page.locator('.hero-price')).toContainText('6.79');
   await expect(page.locator('.store-results')).toContainText('39 stores');
   await expect(page.getByTestId('store-price-row')).toHaveCount(8);
   await expect(page.locator('.price-chart svg')).toBeVisible();
-  await expect(page.locator('.comparison-context')).toContainText('12 Nov 2026');
+  await expect(page.locator('.product-description')).toContainText('12 Nov 2026');
   expect(errors).toEqual([]);
 });
 
 test('district and history controls update shareable URL state', async ({ page }) => {
   await page.goto('/items/1');
+  await page.getByText('Comparison settings', { exact: true }).click();
   await page.getByLabel('Compare in').selectOption('pilot-district-2');
   await page.getByRole('button', { name: 'Update comparison' }).click();
   await expect(page).toHaveURL(/district=pilot-district-2/);
@@ -36,15 +44,17 @@ test('district and history controls update shareable URL state', async ({ page }
 
 test('an explicit comparison date stays explicit', async ({ page }) => {
   await page.goto('/items/1');
+  await page.getByText('Comparison settings', { exact: true }).click();
   await page.getByLabel('Comparison date').fill('2026-11-05');
   await page.getByRole('button', { name: 'Update comparison' }).click();
   await expect(page).toHaveURL(/as_of=2026-11-05/);
-  await expect(page.locator('.comparison-context')).toContainText('5 Nov 2026');
+  await expect(page.locator('.product-description')).toContainText('5 Nov 2026');
   await expect(page.locator('.label-date')).toContainText('4 Nov 2026');
 });
 
 test('store search, clear, sorting and show-all controls work', async ({ page }) => {
   await page.goto('/items/1');
+  await page.getByText('Find or sort stores', { exact: true }).click();
   await page.getByLabel('Find a store').fill('no-such-store-fixture');
   await expect(page.getByRole('heading', { name: 'No stores match your search' })).toBeVisible();
   await page.getByRole('button', { name: 'Clear search' }).click();
@@ -73,7 +83,7 @@ test('stale data does not become a current bargain', async ({ page, request }) =
   await expect(page.locator('.freshness-notice')).toContainText('older than three days');
   await expect(page.getByRole('heading', { name: 'No fresh price available' })).toBeVisible();
   await expect(page.locator('.hero-price')).toHaveCount(0);
-  await expect(page.locator('.comparison-context')).toContainText('20 Nov 2026');
+  await expect(page.locator('.product-description')).toContainText('20 Nov 2026');
 });
 
 test('a complete API outage has a working retry', async ({ page, request }) => {
@@ -114,11 +124,79 @@ test('invalid URL state is actionable', async ({ page }) => {
 test('mobile layout fits, and keyboard users can reach the comparison', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/items/1');
+  await expect(page.locator('.hero-price')).toBeInViewport();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to prices' })).toBeFocused();
   await page.keyboard.press('Enter');
+  await page.getByText('Comparison settings', { exact: true }).press('Enter');
   await page.getByLabel('Compare in').focus();
   await expect(page.getByLabel('Compare in')).toBeFocused();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await expect(page.locator('.hero-price')).toContainText('6.79');
+});
+
+test('item details stay anchored and store quotes align at phone and desktop widths', async ({ browser, request }, testInfo) => {
+  await request.post(`${mockOrigin}/test-state`, { data: { mode: 'brands' } });
+  const context = await browser.newContext({ isMobile: true, hasTouch: true, viewport: { width: 320, height: 844 } });
+  const page = await context.newPage();
+  for (const width of [320, 360, 390, 430, 844, 1440]) {
+    await page.setViewportSize({ width, height: width === 844 ? 390 : 844 });
+    await page.goto(width === 390 ? '/items/1' : '/items/47');
+    await expect(page.getByRole('button', { name: /Add .* to basket/ })).toBeEnabled();
+    await page.evaluate(() => document.fonts.ready);
+    const takeScreenshot = [320, 390, 1440].includes(width);
+    const overview = page.locator('.product-overview');
+    const position = () => overview.evaluate((node) => {
+      const { left, top, width, height } = node.getBoundingClientRect();
+      return { left: left + scrollX, top: top + scrollY, width, height };
+    });
+    const bounds = await position();
+    if (width > 650) {
+      const photo = (await overview.locator('.item-photo-frame').boundingBox())!;
+      const add = (await overview.getByRole('button', { name: /Add .* to basket/ }).boundingBox())!;
+      const compare = (await overview.getByRole('link', { name: 'Compare 39 stores' }).boundingBox())!;
+      expect(add.x).toBeCloseTo(photo.x, 0);
+      expect(add.y - photo.y - photo.height).toBeCloseTo(10, 0);
+      expect(compare.y).toBeCloseTo(add.y, 0);
+    }
+    if (takeScreenshot) await overview.screenshot({ path: testInfo.outputPath(`${width}-item.png`) });
+    await page.getByText('Item details', { exact: true }).tap();
+    await expect(page.locator('.item-photo-credit')).toBeVisible();
+    expect(await position()).toEqual(bounds);
+    if (takeScreenshot) await page.locator('.item-shell').screenshot({ path: testInfo.outputPath(`${width}-item-open.png`) });
+    await expect(page.locator('.price-label a[href="#store-prices"]')).toHaveCount(0);
+    await page.getByRole('link', { name: 'Compare 39 stores' }).tap();
+    await expect(page).toHaveURL(/#store-prices$/);
+    const firstRow = page.getByTestId('store-price-row').first();
+    const address = firstRow.locator('.store-address');
+    const badge = firstRow.locator('.store-logo-badge');
+    const badgeBefore = (await badge.boundingBox())!;
+    const rowBefore = (await firstRow.boundingBox())!;
+    expect(Math.abs(rowBefore.height - badgeBefore.height - 17)).toBeLessThan(1);
+    await expect(firstRow.locator('.store-price-unit')).toHaveText('per 1kg');
+    if (width > 650) {
+      const date = (await firstRow.locator('.recorded-column time').boundingBox())!;
+      const price = (await firstRow.locator('.store-price').boundingBox())!;
+      const priceUnit = (await firstRow.locator('.store-price-unit').boundingBox())!;
+      expect(Math.abs(date.y + date.height / 2 - (price.y + priceUnit.y + priceUnit.height) / 2)).toBeLessThan(3);
+    }
+    await address.locator('summary').tap();
+    const addressBox = await address.locator('p').boundingBox();
+    if (width <= 430) {
+      expect(addressBox!.width).toBeGreaterThan(rowBefore.width * 0.95);
+      expect((await badge.boundingBox())!.height).toBeCloseTo(badgeBefore.height, 0);
+    }
+    if (takeScreenshot) await page.locator('#store-prices').screenshot({ path: testInfo.outputPath(`${width}-stores.png`) });
+    await page.getByText('Find or sort stores', { exact: true }).tap();
+    await page.getByLabel('Sort by').selectOption('name');
+    await expect(page.getByLabel('Sort by')).toHaveCSS('padding-right', '38px');
+    await expect(page.getByLabel('Sort by')).toHaveCSS('appearance', 'none');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  await page.emulateMedia({ forcedColors: 'active' });
+  await expect(page.getByLabel('Sort by')).toHaveCSS('appearance', 'auto');
+  await page.setViewportSize({ width: 780, height: 1000 });
+  await page.evaluate(() => { document.documentElement.style.zoom = '2'; });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await context.close();
 });

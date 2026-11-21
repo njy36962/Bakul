@@ -10,6 +10,11 @@
 
 <nav class="basket-navigation" aria-label="Main navigation" data-enhanced={basket.ready}>
   <a href={browseUrl} aria-current={page.url.pathname === '/' ? 'page' : undefined}>Browse</a>
-  <a href={basketUrl} aria-current={page.url.pathname === '/basket' ? 'page' : undefined}>Basket <span aria-label={`${basket.lines.length} items`}>({basket.ready ? basket.lines.length : '…'})</span></a>
+  <a href={basketUrl} aria-current={page.url.pathname === '/basket' ? 'page' : undefined}>
+    Basket
+    <span class="basket-count" aria-hidden="true" data-pointer-feedback={basket.lastAdd?.pointer === true}
+      data-highlighted={basket.lastAdd?.active === true && basket.lastAdd.pointer}>{basket.ready ? basket.lines.length : '…'}</span>
+    {#if basket.ready}<span class="sr-only">{basket.lines.length} {basket.lines.length === 1 ? 'item' : 'items'}</span>{/if}
+  </a>
   <a href={methodologyUrl} aria-current={page.url.pathname === '/about-data' ? 'page' : undefined}>About data</a>
 </nav>

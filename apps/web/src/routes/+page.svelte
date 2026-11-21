@@ -15,7 +15,6 @@
   let draftFilters = $state<FilterDraft | null>(null);
   let searchPending = $state(false);
   let enhanced = $state(false);
-  let creditsOpen = $state(false);
   let intentGeneration = 0;
   let disposed = false;
   const displayedFilters = $derived(draftFilters ?? {
@@ -124,33 +123,36 @@
 </header>
 
 <main class="page-shell catalogue-shell" aria-busy={loading}>
-  <div class="page-intro"><span class="intro-path">Recorded grocery prices</span><span class="pilot-note">Johor Bahru &amp; Kinta pilot</span></div>
-  <div class="catalogue-heading"><h1>Find an item</h1><p>Search the 25 pilot items and compare recorded prices in your district.</p></div>
+  <div class="catalogue-heading"><h1>Find an item</h1></div>
 
   <form method="GET" action="/" class="catalogue-search-panel" data-enhanced={enhanced} onsubmit={submitSearch}>
-    <div class="catalogue-search-row">
-      <div class="catalogue-search-field"><label for="item-search">Item name or code</label>
-        <div class="catalogue-search-input"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 16L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <input id="item-search" name="q" type="search" value={displayedFilters.q} oninput={searchChanged} placeholder="Search the source name or item code" maxlength="120" autocomplete="off" aria-describedby="search-examples" />
+    <div class="catalogue-search-controls">
+      <div class="catalogue-search-row">
+        <div class="catalogue-search-field"><label for="item-search">Item name or code</label>
+          <div class="catalogue-search-input"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 16L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="item-search" name="q" type="search" value={displayedFilters.q} oninput={searchChanged} placeholder="e.g. tomato" maxlength="120" autocomplete="off" />
+          </div>
         </div>
+        <button type="submit" class="button primary catalogue-search-button">Search items</button>
       </div>
-      <button type="submit" class="button primary catalogue-search-button">Search items</button>
-    </div>
-    <p id="search-examples" class="catalogue-search-examples">Try
-      {#each ['ayam', 'tomato', '1110'] as example (example)}<a href={catalogueUrl({ district: displayedFilters.district, as_of: displayedFilters.as_of, q: example, category: displayedFilters.category })} onclick={cancelSearchIntent}>{example}</a>{/each}.
-      Names and units follow the source catalogue.
-    </p>
-    <div class="catalogue-filters">
       <div><label for="catalogue-district">Compare in</label><select id="catalogue-district" name="district" value={displayedFilters.district} onchange={filterChanged} disabled={districts.length === 0}>
         {#if districts.length === 0}<option value="">Districts temporarily unavailable</option>{/if}
         {#each districts as place (place.district_id)}<option value={place.district_id}>{place.district}, {place.state}</option>{/each}
       </select></div>
-      <div><label for="catalogue-date">Comparison date</label><input id="catalogue-date" type="date" name="as_of" value={displayedFilters.as_of} max={data.today} required onchange={filterChanged} /></div>
-      <div><label for="catalogue-category">Category</label><select id="catalogue-category" name="category" value={displayedFilters.category} onchange={filterChanged}>
-        <option value="">All categories</option>
-        {#each categories as category (category.category)}<option value={category.category}>{category.category} ({category.total})</option>{/each}
-      </select></div>
     </div>
+    <details class="shop-settings catalogue-settings">
+      <summary>Date and category{#if displayedFilters.category}<span> {displayedFilters.category}</span>{/if}</summary>
+      <div class="catalogue-filters">
+        <div><label for="catalogue-date">Comparison date</label><input id="catalogue-date" type="date" name="as_of" value={displayedFilters.as_of} max={data.today} required onchange={filterChanged} /></div>
+        <div><label for="catalogue-category">Category</label><select id="catalogue-category" name="category" value={displayedFilters.category} onchange={filterChanged}>
+          <option value="">All categories</option>
+          {#each categories as category (category.category)}<option value={category.category}>{category.category} ({category.total})</option>{/each}
+        </select></div>
+      </div>
+      <p class="catalogue-search-examples">Try
+        {#each ['ayam', 'tomato', '1110'] as example (example)}<a href={catalogueUrl({ district: displayedFilters.district, as_of: displayedFilters.as_of, q: example, category: displayedFilters.category })} onclick={cancelSearchIntent}>{example}</a>{/each}
+      </p>
+    </details>
   </form>
 
   {#if loading}<div class="loading-indicator catalogue-loading" role="status">Updating recorded items…</div>{/if}
@@ -168,31 +170,34 @@
 
     <section id="catalogue-results" class="catalogue-results-section" aria-labelledby="catalogue-results-heading">
       <div class="catalogue-results-heading"><div><h2 id="catalogue-results-heading">{data.catalogue.total} exact {data.catalogue.total === 1 ? 'item' : 'items'}{data.q || data.category ? ' found' : ' in the pilot'}</h2>
-        <p>{district?.district ?? data.catalogue.district.district}, compared as of <strong>{formatDate(data.asOf, true)}</strong>.</p></div>
+        <p>Lowest recorded prices in {district?.district ?? data.catalogue.district.district} as of <strong>{formatDate(data.asOf, true)}</strong>.</p></div>
         {#if data.q || data.category}<a class="text-link" href={clearUrl}>Clear search and category</a>{/if}
       </div>
-      <p class="catalogue-coverage-note">Lowest recorded prices use observations up to {data.catalogue.max_age_days} calendar days old. Open an item to see its stores, dates and history.</p>
-      <div class="catalogue-photo-context"><p>Illustrative photos do not verify origin, variety, grade, size or pack count. Use the source description and quoted unit.</p>
-        {#if photoCredits.length > 0}<a href="#image-credits" class="text-link" onclick={() => creditsOpen = true}>Photo credits</a>{/if}
-      </div>
-
       {#if data.catalogue.items.length === 0}
         <div class="content-section empty-state catalogue-empty"><h3>No exact items match these filters</h3><p>Try a source name such as ayam or tomato, enter an item code, or choose another category.</p><a class="button secondary" href={clearUrl}>Show all pilot items</a></div>
       {:else}
         <ul class="catalogue-list" aria-label="Exact catalogue items">
           {#each data.catalogue.items as item (item.item_code)}
             <li><a class="catalogue-item" href={detailUrl(item)} data-testid="catalogue-item">
-              <div class="catalogue-item-identity"><ItemPhoto media={item.image} itemName={item.item} /><div class="catalogue-item-copy"><h3>{item.item}</h3><div class="catalogue-item-meta"><span>Code {item.item_code}</span><span>Quoted unit: {item.unit}</span></div><p>{item.item_category}</p></div></div>
+              <ItemPhoto media={item.image} itemName={item.item} />
               <div class="catalogue-item-comparison">
+                <h3>{item.item}</h3>
                 {#if item.status === 'available' && item.lowest_price !== null}
-                  <span class="catalogue-price-label">Lowest recorded</span><strong class="catalogue-price">{formatMoney(item.lowest_price)}</strong><span class="catalogue-quote-unit">per {item.unit}</span>
-                  <span class="catalogue-fresh-count">{item.fresh_premise_count} {item.fresh_premise_count === 1 ? 'store' : 'stores'} within {data.catalogue.max_age_days} days</span>
-                {:else}<strong class="catalogue-unavailable">No fresh observations</strong><span class="catalogue-history-link">Open recorded history</span>{/if}
-                {#if item.last_observed_on}<span class="catalogue-last-observed">Latest item observation: {formatDate(item.last_observed_on)}</span>{/if}
+                  <span class="catalogue-unit-price"><strong class="catalogue-price">{formatMoney(item.lowest_price)}</strong><span class="catalogue-quote-unit">per {item.unit}</span></span>
+                {:else}
+                  <strong class="catalogue-unavailable">No recent price <span class="catalogue-quote-unit">per {item.unit}</span></strong>
+                {/if}
+                <span class="catalogue-observation">
+                  {#if item.status === 'available'}<span>{item.fresh_premise_count} {item.fresh_premise_count === 1 ? 'store' : 'stores'}</span>{/if}
+                  {#if item.last_observed_on}<span>Latest {formatDate(item.last_observed_on)}</span>{/if}
+                </span>
               </div>
             </a><div class="catalogue-basket-action"><AddToBasket {item} /></div></li>
           {/each}
         </ul>
+        <div class="catalogue-result-notes">
+          <p>Prices use observations up to {data.catalogue.max_age_days} calendar days old.</p>
+        </div>
         {#if data.backUrl || nextUrl}
           <nav class="catalogue-pagination" aria-label="Item pages">
             <div>{#if data.backUrl}<a class="button secondary" href={data.backUrl} onclick={cancelSearchIntent}>First page</a>{/if}</div>
@@ -201,9 +206,9 @@
           </nav>
         {/if}
         {#if photoCredits.length > 0}
-          <details id="image-credits" class="image-credits" bind:open={creditsOpen}>
-            <summary>Photo credits <span>{photoCredits.length} {photoCredits.length === 1 ? 'image' : 'images'} on this page</span></summary>
-            <p>These credits apply to the images associated with the items currently displayed above.</p>
+          <details id="image-credits" class="image-credits catalogue-credits">
+            <summary>Photo credits <span>{photoCredits.length} {photoCredits.length === 1 ? 'image' : 'images'}</span></summary>
+            <p>Photos help you recognise items. Check the item name and unit for the exact match.</p>
             <ul>{#each photoCredits as media (media.asset_id)}
               <li><strong>{media.title}</strong><span>By {media.author}.</span>
                 <a href={media.source_url} target="_blank" rel="noreferrer">Photo source<span class="sr-only"> (opens in a new tab)</span></a>
@@ -217,10 +222,11 @@
     </section>
   {/if}
 
-  <section id="catalogue-about" class="about-section catalogue-about" aria-labelledby="catalogue-about-heading">
-    <div><h2 id="catalogue-about-heading">Exact items make clearer comparisons.</h2><p>Brands, grades and pack sizes can change a price. Bakul keeps the original item code, description and quoted unit together so different products are not silently substituted.</p><a class="text-link" href="https://data.gov.my/data-catalogue/pricecatcher" target="_blank" rel="noreferrer">View the official data source<span class="sr-only"> (opens in a new tab)</span></a></div>
-    <div class="method-notes"><h3>Recorded prices, with dates</h3><p>These are validated PriceCatcher observations from KPDN and DOSM. Prices and stock at the store may differ. A missing observation is unknown, never RM0.</p><h3>History is still useful when prices are missing</h3><p>Items without a fresh store price stay discoverable. Open the item to inspect its dated observations and coverage gaps.</p></div>
-  </section>
+  <details class="shop-settings price-methodology">
+    <summary>About these prices</summary>
+    <p>Bakul uses recorded PriceCatcher observations from KPDN and DOSM. Matches use the exact item and unit. Open the price history to see earlier prices and gaps.</p>
+    <a class="text-link" href="https://data.gov.my/data-catalogue/pricecatcher" target="_blank" rel="noreferrer">Official data source<span class="sr-only"> (opens in a new tab)</span></a>
+  </details>
 </main>
 
 <footer class="site-footer"><div><span class="footer-brand"><BasketMark size={25} />Bakul</span><p>An independent grocery comparison project.</p></div><p>Source data: KPDN / DOSM, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0<span class="sr-only"> (opens in a new tab)</span></a>.<br />Bakul’s transformations are independent.</p></footer>

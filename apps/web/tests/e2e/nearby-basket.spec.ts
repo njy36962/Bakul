@@ -68,11 +68,12 @@ test('device location has no radius stores, partial prices stay separate, and hi
   await manual(page);
   await request.post('http://127.0.0.1:18181/test-state', {data: {mode: 'nearby-partial'}}); await compare(page);
   await expect(page.locator('.basket-partial')).toHaveCount(2); await page.locator('.basket-partial summary').first().click();
-  await expect(page.locator('.basket-partial').first()).toContainText('Unknown'); await fit(page);
+  await expect(page.locator('.basket-partial .basket-missing li').first()).toBeVisible(); await fit(page);
+  await page.locator('.basket-settings summary').click();
   const date = await page.getByLabel('Comparison date', {exact: true}).inputValue();
   const earlier = new Date(date + 'T00:00:00Z'); earlier.setUTCDate(earlier.getUTCDate() - 1);
   await page.getByLabel('Comparison date', {exact: true}).fill(earlier.toISOString().slice(0, 10));
-  await page.getByRole('button', {name: 'Update comparison', exact: true}).click(); await ready(page); await enable(page); await manual(page); await compare(page);
+  await expect(page).toHaveURL(new RegExp(`as_of=${earlier.toISOString().slice(0,10)}`)); await ready(page); await enable(page); await manual(page); await compare(page);
   await expect(page.locator('.nearby-result-coverage')).toContainText("Directions are available only for today's comparison");
   await page.locator('.basket-partial summary').first().click(); await expect(page.locator('.store-directions')).toHaveCount(0);
   await request.post('http://127.0.0.1:18181/test-state', {data: {mode: 'nearby-stale'}}); await page.goto('/basket'); await ready(page);
@@ -103,6 +104,7 @@ test('superseded radius responses and device callbacks cannot restore old compar
   await expect(page.getByText('Using your device location')).toHaveCount(0);
   await compare(page); await expect(page.locator('.nearby-result-coverage')).toHaveCount(0);
   await enable(page); await page.getByRole('button', {name: 'Use my location', exact: true}).click();
+  await page.locator('.basket-settings summary').click();
   await page.getByLabel('Compare in', {exact: true}).selectOption('pilot-district-2');
   await page.evaluate(() => (window as unknown as {finishFixtureLocation: () => void}).finishFixtureLocation());
   await expect(page.getByRole('checkbox', {name: 'Nearby stores Optional'})).not.toBeChecked();

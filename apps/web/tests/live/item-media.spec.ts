@@ -33,7 +33,7 @@ test('real pilot photos render, retain credits and keep exact price identities',
       await photo.scrollIntoViewIfNeeded();
       await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
       await expect(photo).toHaveAttribute('alt', expected.items[index].image.alt);
-      await expect(page.getByTestId('catalogue-item').nth(index)).toContainText(`Quoted unit: ${expected.items[index].unit}`);
+      await expect(page.getByTestId('catalogue-item').nth(index)).toContainText(`per ${expected.items[index].unit}`);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.getByRole('link', { name: 'Photo credits', exact: true }).click();
@@ -52,7 +52,7 @@ test('real pilot photos render, retain credits and keep exact price identities',
     }
   }
   await page.goto(`/items/1110?district=pilot-district-2&as_of=${status.as_of}&release_id=${status.release_id}`);
-  await expect(page.locator('.unit-tag')).toHaveText('Quoted unit: 30 biji');
+  await expect(page.locator('.price-unit, .unit-tag')).toContainText('30 biji');
   await expect(page.getByTestId('item-photo')).toBeVisible();
   await expect.poll(() => page.getByTestId('item-photo').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
   await expect(page.locator('.item-photo-credit')).toContainText('Fir0002');

@@ -26,6 +26,7 @@ test('remaining published logos render with unchanged recorded comparisons',asyn
       await logo.scrollIntoViewIfNeeded();await expect.poll(()=>logo.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
       seen.add((await logo.getAttribute('src'))!.split('/chains/')[1].split('/')[0]);
     }
+    await page.getByText('Find or sort stores', {exact: true}).click();
     await page.getByLabel('Find a store').fill(district==='pilot-district-1'?'MASLEE':'SEGI');
     for(const width of [320,390]) {
       await page.setViewportSize({width,height:844});await page.getByTestId('store-price-row').first().scrollIntoViewIfNeeded();
