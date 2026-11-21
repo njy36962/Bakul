@@ -2,7 +2,7 @@
 
 from datetime import date
 
-from sqlalchemy import String, and_, cast, func, or_, select
+from sqlalchemy import String, and_, case, cast, func, or_, select
 
 from bakul_core.database import (
     active_release,
@@ -194,7 +194,16 @@ class PriceRepository:
         )
         categories = (
             self.connection.execute(
-                select(items.c.item_category.label("category"), func.count().label("total"))
+                select(
+                    items.c.item_category.label("category"),
+                    func.count().label("total"),
+                    case(
+                        (
+                            func.min(items.c.item_group) == func.max(items.c.item_group),
+                            func.min(items.c.item_group),
+                        ),
+                    ).label("item_group"),
+                )
                 .where(items.c.release_id == release_id)
                 .group_by(items.c.item_category)
                 .order_by(items.c.item_category)

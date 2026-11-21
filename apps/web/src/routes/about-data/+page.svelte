@@ -3,6 +3,7 @@
   import BasketMark from '#lib/components/BasketMark.svelte';
   import BasketNavigation from '#lib/components/BasketNavigation.svelte';
   import PerformanceMetrics from '#lib/components/PerformanceMetrics.svelte';
+  import DistrictSelect from '#lib/components/DistrictSelect.svelte';
   import type {MethodologyData} from '#lib/server/methodology-data.ts';
   import {contextNavigationUrl, formatDate} from '#lib/format.ts';
   let {data}: {data: MethodologyData} = $props();
@@ -12,6 +13,10 @@
   const retryFields = $derived([...new URLSearchParams(retryUrl.split('?')[1] ?? '').entries()]);
   const district = $derived(data.status?.districts.find(row => row.district_id === data.districtId));
   const freshShown = $derived(data.catalogue?.items.filter(item => item.status === 'available').length ?? 0);
+  const districts = $derived(data.status?.districts ?? [
+    { district_id: 'pilot-district-1', district: 'Johor Bahru', state: 'Johor' },
+    { district_id: 'pilot-district-2', district: 'Kinta', state: 'Perak' },
+  ]);
   function time(value: string): string { return Number.isNaN(Date.parse(value)) ? 'Timestamp unavailable' : new Intl.DateTimeFormat('en-MY', {dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kuala_Lumpur'}).format(new Date(value)) + ' MYT'; }
 </script>
 
@@ -22,9 +27,9 @@
   <div class="methodology-intro"><h1>Know what you’re comparing</h1><p>Recorded grocery prices need exact identities, dates and clear coverage. Evaluation results need support and outcome dates, too.</p><p class="methodology-attribution">Price observations come from KPDN and DOSM via data.gov.my, under CC BY 4.0. Bakul’s transformations and model evaluation are independent.</p><a class="text-link" href="https://data.gov.my/data-catalogue/pricecatcher" target="_blank" rel="noreferrer">Official PriceCatcher data<span class="sr-only"> (opens in a new tab)</span></a></div>
 
   <section class="methodology-section" aria-labelledby="source-heading"><h2 id="source-heading">Source freshness and pilot coverage</h2>
-    <form method="GET" action="/about-data" class="methodology-source-form"><div><label for="methodology-district">Coverage district</label><select id="methodology-district" name="district" value={data.districtId}>
-      {#each data.status?.districts ?? [{district_id: 'pilot-district-1', district: 'Johor Bahru'}, {district_id: 'pilot-district-2', district: 'Kinta'}] as place (place.district_id)}<option value={place.district_id}>{place.district}</option>{/each}
-    </select></div><div><label for="methodology-date">Comparison date</label><input id="methodology-date" name="as_of" type="date" value={data.asOf} max={data.today} required /></div>{#if data.status}<input type="hidden" name="release_id" value={data.status.release_id} />{/if}<button class="button secondary" type="submit">Update coverage</button></form>
+    <form method="GET" action="/about-data" class="methodology-source-form"><div><label for="methodology-district">Coverage district</label>
+      <DistrictSelect id="methodology-district" {districts} value={data.districtId} />
+    </div><div><label for="methodology-date">Comparison date</label><input id="methodology-date" name="as_of" type="date" value={data.asOf} max={data.today} required /></div>{#if data.status}<input type="hidden" name="release_id" value={data.status.release_id} />{/if}<button class="button secondary" type="submit">Update coverage</button></form>
     {#if loading}<p role="status" class="methodology-loading">Updating source context and evaluation status…</p>
     {:else if data.invalidQuery}<div class="methodology-notice" role="alert"><p>{data.invalidQuery}</p><a class="button secondary" href="/about-data">Reset coverage filters</a></div>
     {:else if data.problems.source}<div class="methodology-notice" role="status"><h3>Source data is temporarily unavailable</h3><p>{data.problems.source}</p><form method="GET" action="/about-data" data-sveltekit-reload>{#each retryFields as [name, value] (name)}<input type="hidden" {name} {value} />{/each}<button type="submit" class="button secondary">Retry source data</button></form></div>

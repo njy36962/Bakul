@@ -11,7 +11,7 @@ import pytest
 pytestmark = pytest.mark.skipif(sys.platform != "win32", reason="Windows task helper")
 
 
-def invoke(tmp_path, scenario, action="Install", at="21:00"):
+def invoke(tmp_path, scenario, action="Install", at="21:00", *, nationwide=False):
     root = tmp_path / "workspace with spaces"
     (root / "scripts").mkdir(parents=True)
     (root / ".venv/Scripts").mkdir(parents=True)
@@ -30,7 +30,9 @@ def invoke(tmp_path, scenario, action="Install", at="21:00"):
         header
         + "\n"
         + Path("tests/fixtures/refresh_scheduler_harness.ps1").read_text(encoding="utf-8")
-        + f"\n& $scriptPath -Action {action} -At '{at}' -Json\nexit $LASTEXITCODE\n",
+        + f"\n& $scriptPath -Action {action} -At '{at}' -Json"
+        + (" -Nationwide" if nationwide else "")
+        + "\nexit $LASTEXITCODE\n",
         encoding="utf-8",
     )
     completed = subprocess.run(
@@ -117,3 +119,19 @@ def test_native_refresh_failure_propagates_and_logs_stay_readable(tmp_path):
     log = Path(receipt["log_file"]).read_text(encoding="utf-8")
     assert "fixture refresh output" in log and "fixture native failure" in log
     assert "\x00" not in log
+
+
+def test_nationwide_task_has_separate_name_and_arguments(tmp_path):
+    result, _, registered = invoke(tmp_path, "new", at="21:30", nationwide=True)
+    assert result.returncode == 0, result.stderr
+    assert registered["Name"] == "Bakul-Nationwide-Price-Refresh"
+    assert registered["Trigger"] == {"Daily": True, "At": "21:30"}
+    assert registered["Action"]["Arguments"].endswith('refresh_prices.ps1" -Action Run -Nationwide')
+
+
+def test_nationwide_failure_writes_its_own_receipt(tmp_path):
+    result, root, _ = invoke(tmp_path, "missing_python", "Run", nationwide=True)
+    assert result.returncode == 1
+    receipt_path = root / "data/nationwide-staging/task-logs/latest.json"
+    assert json.loads(receipt_path.read_text())["status"] == "failed"
+    assert not (root / "data/refresh/task-logs/latest.json").exists()

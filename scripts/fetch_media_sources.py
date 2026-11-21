@@ -1,5 +1,6 @@
 """Restore reviewed source renditions by URL and hash; no new image selection."""
 
+import argparse
 import hashlib
 import json
 import time
@@ -7,12 +8,41 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
+WIKIMEDIA_HOSTS = {"upload.wikimedia.org", "thumb.wikimedia.org"}
+REVIEWED_PHOTO_URLS = {"https://live.staticflickr.com/39/102891058_48bd326635_b.jpg"}
+FRUITS_360_TRAINING = (
+    "/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/"
+)
+
+
+def reviewed_url(value):
+    parsed = urlsplit(value)
+    if parsed.scheme != "https" or parsed.username or parsed.password:
+        return False
+    return (
+        value in REVIEWED_PHOTO_URLS
+        or parsed.hostname in WIKIMEDIA_HOSTS
+        or (parsed.hostname == "images.unsplash.com" and parsed.path.startswith("/photo-"))
+        or (
+            parsed.hostname == "images.openfoodfacts.org"
+            and parsed.path.startswith("/images/products/")
+        )
+        or (
+            parsed.hostname == "raw.githubusercontent.com"
+            and parsed.path.startswith(FRUITS_360_TRAINING)
+        )
+    )
+
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--nationwide", action="store_true")
+    args = parser.parse_args()
     workspace = Path(__file__).resolve().parent.parent
     root = (workspace / "data/media/sources").resolve()
     root.mkdir(parents=True, exist_ok=True)
-    sources = json.loads((workspace / "configs/media_sources.json").read_text(encoding="utf-8"))
+    name = "nationwide_media_sources.json" if args.nationwide else "media_sources.json"
+    sources = json.loads((workspace / "configs" / name).read_text(encoding="utf-8"))
     for item in sources["items"]:
         path = (workspace / item["source_file"]).resolve()
         if not path.is_relative_to(root):
@@ -22,17 +52,7 @@ def main():
             if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
                 raise ValueError(f"Existing source differs for item {item['item_code']}")
             continue
-        parsed = urlsplit(item["source_download_url"])
-        if (
-            parsed.scheme != "https"
-            or parsed.hostname
-            not in {
-                "upload.wikimedia.org",
-                "thumb.wikimedia.org",
-            }
-            or parsed.username
-            or parsed.password
-        ):
+        if not reviewed_url(item["source_download_url"]):
             raise ValueError("Unreviewed source download host")
         request = Request(
             item["source_download_url"],
@@ -41,10 +61,7 @@ def main():
             },
         )
         with urlopen(request, timeout=40) as response:
-            if urlsplit(response.url).hostname not in {
-                "upload.wikimedia.org",
-                "thumb.wikimedia.org",
-            }:
+            if not reviewed_url(response.url):
                 raise ValueError("Unexpected source redirect")
             data = response.read(12_000_001)
         if len(data) > 12_000_000 or hashlib.sha256(data).hexdigest() != expected:

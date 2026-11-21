@@ -15,7 +15,8 @@ from sqlalchemy import delete, select
 from sqlalchemy.dialects.postgresql import insert
 
 from bakul_core.config import Settings, load_pilot
-from bakul_core.database import item_media, make_engine, media_assets
+from bakul_core.database import data_releases, item_media, items, make_engine, media_assets
+from bakul_core.publication import NATIONWIDE_STAGING_RULE, require_nationwide_staging_database
 
 
 class Variant(BaseModel):
@@ -69,6 +70,7 @@ class Asset(BaseModel):
             "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
             "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
             "Public domain": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "Unsplash License": "https://unsplash.com/license",
         }
         if allowed.get(self.license_name) != self.license_url:
             raise ValueError("Unsupported or inconsistent reviewed licence")
@@ -122,7 +124,7 @@ class Binding(BaseModel):
 class Manifest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: Literal[1]
-    items: list[Binding] = Field(min_length=1, max_length=100)
+    items: list[Binding] = Field(min_length=1, max_length=2000)
 
     @model_validator(mode="after")
     def unique_items(self):
@@ -134,16 +136,28 @@ class Manifest(BaseModel):
         return self
 
 
-def publish_media(engine, manifest_path: Path, static_root: Path, settings: Settings):
+def publish_media(
+    engine, manifest_path: Path, static_root: Path, settings: Settings, *, staging_release_id=None
+):
     manifest = Manifest.model_validate_json(manifest_path.read_text(encoding="utf-8"))
-    pilot = {i.item_code: i for i in load_pilot(settings.pilot_path).items}
+    if staging_release_id is None:
+        identities = {(i.item_code, i.item, i.unit) for i in load_pilot(settings.pilot_path).items}
+    else:
+        with engine.connect() as connection:
+            require_nationwide_staging_database(connection)
+            identities = set(
+                connection.execute(
+                    select(items.c.item_code, items.c.item, items.c.unit)
+                    .join(data_releases, items.c.release_id == data_releases.c.id)
+                    .where(
+                        items.c.release_id == staging_release_id,
+                        data_releases.c.rules_version == NATIONWIDE_STAGING_RULE,
+                    )
+                ).tuples()
+            )
     for binding in manifest.items:
-        expected = pilot.get(binding.item_code)
-        if expected is None or (expected.item, expected.unit) != (
-            binding.expected_item,
-            binding.expected_unit,
-        ):
-            raise ValueError("Media binding does not match the approved exact pilot identity")
+        if (binding.item_code, binding.expected_item, binding.expected_unit) not in identities:
+            raise ValueError("Media binding does not match the approved exact item identity")
         if not binding.asset:
             continue
         for variant in binding.asset.variants:

@@ -7,7 +7,8 @@ import sharp from 'sharp';
 const workspace = resolve(import.meta.dirname, '..');
 const sourceRoot = resolve(workspace, 'data/media/sources');
 const outputRoot = resolve(workspace, 'apps/web/static/media');
-const sources = JSON.parse(await readFile(resolve(workspace, 'configs/media_sources.json'), 'utf8'));
+const prefix = process.argv.includes('--nationwide') ? 'nationwide_' : '';
+const sources = JSON.parse(await readFile(resolve(workspace, `configs/${prefix}media_sources.json`), 'utf8'));
 const verify = process.argv.includes('--verify');
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const inside = (root, path) => { const part = relative(root, path); return !part.startsWith('..') && !isAbsolute(part); };
@@ -54,7 +55,7 @@ for (const source of sources.items) {
     } });
 }
 const result = JSON.stringify({ version: 1, items }, null, 2) + '\n';
-const manifest = resolve(workspace, 'configs/media_manifest.json');
+const manifest = resolve(workspace, `configs/${prefix}media_manifest.json`);
 if (verify) {
   if (await readFile(manifest, 'utf8') !== result) throw new Error('Manifest differs from source records and locked processing');
 } else await writeFile(manifest, result);

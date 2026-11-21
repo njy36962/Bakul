@@ -91,6 +91,7 @@ class CatalogueItem(Item):
 class Category(BaseModel):
     category: str
     total: int = Field(ge=0)
+    item_group: str | None = None
 
 
 class CatalogueResponse(Context):

@@ -1,6 +1,7 @@
 param(
     [ValidateSet('Run', 'Install', 'Status', 'Uninstall')][string]$Action = 'Status',
     [ValidatePattern('^([01][0-9]|2[0-3]):[0-5][0-9]$')][string]$At = '21:00',
+    [switch]$Nationwide,
     [switch]$Json
 )
 $ErrorActionPreference = 'Stop'
@@ -11,6 +12,13 @@ $logRoot = Join-Path $workspace 'data/refresh/task-logs'
 $taskName = 'Bakul-Daily-Price-Refresh'
 $powershellPath = Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powershell.exe'
 $arguments = '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $scriptPath + '" -Action Run'
+$refreshArgs = @()
+if ($Nationwide) {
+    $logRoot = Join-Path $workspace 'data/nationwide-staging/task-logs'
+    $taskName = 'Bakul-Nationwide-Price-Refresh'
+    $arguments += ' -Nationwide'
+    $refreshArgs += '--nationwide'
+}
 Set-Location -LiteralPath $workspace
 
 function Write-Receipt($Path, $Value) {
@@ -49,13 +57,19 @@ if ($Action -eq 'Run') {
         # Probe configuration without printing credentials or starting an external database.
         $probe = @'
 from pathlib import Path
+from sys import argv
 from sqlalchemy.engine import make_url
 from bakul_core.config import Settings
-u = make_url(Settings().database_url)
-print('local' if u.host in ('127.0.0.1', 'localhost') and u.port == 55432 and u.database == 'bakul' and Path('data/postgres/PG_VERSION').is_file() else 'external')
+from bakul_core.publication import NATIONWIDE_STAGING_DATABASE
+from pipelines.refresh import nationwide_settings
+settings = Settings()
+nationwide = '--nationwide' in argv
+u = make_url((nationwide_settings(settings) if nationwide else settings).database_url)
+database = NATIONWIDE_STAGING_DATABASE if nationwide else 'bakul'
+print('local' if u.host in ('127.0.0.1', 'localhost') and u.port == 55432 and u.database == database and Path('data/postgres/PG_VERSION').is_file() else 'external')
 '@
         $ErrorActionPreference = 'Continue'
-        $probeOutput = @(& $pythonPath -c $probe 2>&1)
+        $probeOutput = @(& $pythonPath -c $probe @refreshArgs 2>&1)
         $probeExit = $LASTEXITCODE
         $ErrorActionPreference = 'Stop'
         if ($probeExit -ne 0) {
@@ -71,7 +85,7 @@ print('local' if u.host in ('127.0.0.1', 'localhost') and u.port == 55432 and u.
             if ($databaseExit -ne 0) { throw 'The existing project PostgreSQL cluster could not be started.' }
         }
         $ErrorActionPreference = 'Continue'
-        & $pythonPath -u -m pipelines.refresh 2>&1 | Write-RunLog
+        & $pythonPath -u -m pipelines.refresh @refreshArgs 2>&1 | Write-RunLog
         $runExit = $LASTEXITCODE
         $ErrorActionPreference = 'Stop'
         if ($runExit -ne 0) { throw "Serving refresh failed with exit code $runExit. See the task log and job_runs." }

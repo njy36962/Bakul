@@ -1,0 +1,29 @@
+<script lang="ts">
+  import type { District } from '#lib/contracts.ts';
+
+  let { id, districts, value, onchange }: {
+    id: string; districts: District[]; value: string; onchange?: (event: Event) => void;
+  } = $props();
+
+  const alphabet = new Intl.Collator('en-MY');
+  const states = $derived.by(() => {
+    const sorted = [...districts].sort((a, b) =>
+      alphabet.compare(a.state, b.state) || alphabet.compare(a.district, b.district));
+    const groups: Record<string, District[]> = Object.create(null);
+    for (const district of sorted) {
+      (groups[district.state] ??= []).push(district);
+    }
+    return Object.entries(groups);
+  });
+</script>
+
+<select {id} name="district" {value} {onchange} disabled={districts.length === 0}>
+  {#if districts.length === 0}<option value="">Districts temporarily unavailable</option>{/if}
+  {#each states as [state, places] (state)}
+    <optgroup label={state}>
+      {#each places as place (place.district_id)}
+        <option value={place.district_id}>{place.district}, {state}</option>
+      {/each}
+    </optgroup>
+  {/each}
+</select>

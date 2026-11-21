@@ -328,7 +328,7 @@ def discovery(api):
                     "item_code": code,
                     "item": name,
                     "unit": unit,
-                    "item_group": "Fresh",
+                    "item_group": "Other" if code == 4 else "Fresh",
                     "item_category": category,
                 }
                 for code, name, unit, category in [
@@ -386,6 +386,13 @@ def test_discovery_uses_latest_fresh_per_store_and_retains_items_without_prices(
     result = client.get("/api/v1/items", params={"district": "pilot-district-1"}).json()
     assert result["release_id"] == path.name and result["as_of"] == "2026-10-12"
     assert result["total"] == 4 and len(result["categories"]) == 3
+    categories = {entry["category"]: entry for entry in result["categories"]}
+    assert categories["TELUR"] == {"category": "TELUR", "total": 1, "item_group": "Fresh"}
+    assert categories["SAYUR-SAYURAN"] == {
+        "category": "SAYUR-SAYURAN",
+        "total": 2,
+        "item_group": None,
+    }
     chicken, tomato, eggs, never_observed = result["items"]
     assert tomato["lowest_price"] == "4.00"  # not old promo 1.00 or future 0.50
     assert tomato["fresh_premise_count"] == 2 and tomato["last_observed_on"] == "2026-10-11"

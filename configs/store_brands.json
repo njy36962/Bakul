@@ -630,6 +630,391 @@
         ]
       },
       "fallback_reason": null
+    },
+    {
+      "chain_id": "bataras",
+      "chain_name": "Bataras",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Bataras logo",
+        "title": "Bataras logo",
+        "author": "Bataras Sdn. Bhd.",
+        "source_url": "https://bataras.com/about/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://bataras.com/about/",
+        "changes": "Resized; rasterised where needed; metadata removed; losslessly converted to WebP. No cropping or recolouring.",
+        "source_sha256": "a598bdc0723e7247415ae3affefaf3dd9fbded56b04087164ed543e823367e04",
+        "reviewed_on": "2026-11-21",
+        "review_note": "Visually checked the retailer wordmark against its official website. Official retailer website artwork used for storefront identification.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/bataras/a598bdc0723e7247/96-76e727a27d2d.webp",
+            "width": 96,
+            "height": 88,
+            "bytes": 4194,
+            "sha256": "76e727a27d2d4e0678d41c51554baf24c51d25c9810a915f9e8d4992ee8b71d8"
+          },
+          {
+            "object_key": "chains/bataras/a598bdc0723e7247/192-e4d2d2f1d78f.webp",
+            "width": 192,
+            "height": 175,
+            "bytes": 12474,
+            "sha256": "e4d2d2f1d78fb6abb1c6f80107bb12895b2b72362e41305276e8339790a1d146"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "jaya-grocer",
+      "chain_name": "Jaya Grocer",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Jaya Grocer logo",
+        "title": "Jaya Grocer logo",
+        "author": "Trendcell Sdn. Bhd.",
+        "source_url": "https://www.jayagrocer.com/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://www.jayagrocer.com/",
+        "changes": "Resized; rasterised where needed; metadata removed; losslessly converted to WebP. No cropping or recolouring.",
+        "source_sha256": "ce40e6f179628bded9659d6efaec2d650f94bfd436e7bae20746b046908818f1",
+        "reviewed_on": "2026-11-21",
+        "review_note": "Visually checked the retailer wordmark against its official website. Official retailer website artwork used for storefront identification.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/jaya-grocer/ce40e6f179628bde/96-ae5b6e67aada.webp",
+            "width": 96,
+            "height": 40,
+            "bytes": 5672,
+            "sha256": "ae5b6e67aadaa9588b4019742634c95b9fb394b5cc4e5abd8131f31699df477e"
+          },
+          {
+            "object_key": "chains/jaya-grocer/ce40e6f179628bde/192-286073ab2753.webp",
+            "width": 192,
+            "height": 79,
+            "bytes": 15452,
+            "sha256": "286073ab2753e3d9fc7d11ee9dfdc9ab54fe88c40727839955021d7254e93a5d"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "village-grocer",
+      "chain_name": "Village Grocer",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Village Grocer logo",
+        "title": "Village Grocer logo",
+        "author": "TFP Retail Sdn. Bhd.",
+        "source_url": "https://villagegrocer.com.my/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://villagegrocer.com.my/",
+        "changes": "Resized; rasterised where needed; metadata removed; losslessly converted to WebP. No cropping or recolouring.",
+        "source_sha256": "f7dbbd9da512f9ae32fb88525154191275b094c11a38d987e64092f4a9435b1b",
+        "reviewed_on": "2026-11-21",
+        "review_note": "Visually checked the retailer wordmark against its official website. Official retailer website artwork used for storefront identification.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/village-grocer/f7dbbd9da512f9ae/96-bc7970675c60.webp",
+            "width": 96,
+            "height": 60,
+            "bytes": 3096,
+            "sha256": "bc7970675c601dc9dd7023ceff87d296ec682d13727077c5428cd42f8363c2e7"
+          },
+          {
+            "object_key": "chains/village-grocer/f7dbbd9da512f9ae/192-7d0ca7d87b67.webp",
+            "width": 192,
+            "height": 121,
+            "bytes": 9932,
+            "sha256": "7d0ca7d87b679735ff24f2c52d1ec1b4ac4660d10c3e81af0015f61e336ee537"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "servay",
+      "chain_name": "Servay",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Servay logo",
+        "title": "Servay logo",
+        "author": "Servay Group of Companies",
+        "source_url": "https://servay.com.my/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://servay.com.my/",
+        "changes": "Resized; rasterised where needed; metadata removed; losslessly converted to WebP. No cropping or recolouring.",
+        "source_sha256": "1c396a0fee89c420180ab59a653b5759ac7faae6ec472710195a9ce75fbc8be3",
+        "reviewed_on": "2026-11-21",
+        "review_note": "The complete retailer artwork was visually checked against the named official website. Official retailer artwork reproduced for storefront identification.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/servay/1c396a0fee89c420/96-e293a879035a.webp",
+            "width": 96,
+            "height": 36,
+            "bytes": 3440,
+            "sha256": "e293a879035ab4918df049416d72d68fa03ac95456f41325abf1209b6f77a0ca"
+          },
+          {
+            "object_key": "chains/servay/1c396a0fee89c420/192-03e022e37306.webp",
+            "width": 192,
+            "height": 72,
+            "bytes": 7484,
+            "sha256": "03e022e373068f0fac1e22f8c0f86198e89adaec9588f402f6e48f133bd421b1"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "tmg-mart",
+      "chain_name": "TMG Mart",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "TMG Mart logo",
+        "title": "TMG Mart logo",
+        "author": "Tunas Manja Group",
+        "source_url": "https://tunasmanja.com/about/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://tunasmanja.com/about/",
+        "changes": "Removed empty outer canvas. Resized; metadata removed; losslessly converted to WebP. No mark redrawing or recolouring.",
+        "source_sha256": "862e8cc970dfa7dbf1cc85579eb6555af06b241a09836f66c6691476f9e54550",
+        "reviewed_on": "2026-11-21",
+        "review_note": "The complete retailer artwork was visually checked against the named official website. Official retailer artwork reproduced for storefront identification.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/tmg-mart/862e8cc970dfa7db/96-ade72174c8e0.webp",
+            "width": 96,
+            "height": 35,
+            "bytes": 2614,
+            "sha256": "ade72174c8e03a20fa83d80f8f361d732969e6b8d80f9c89d89852c8a18692d9"
+          },
+          {
+            "object_key": "chains/tmg-mart/862e8cc970dfa7db/182-48214936c09a.webp",
+            "width": 182,
+            "height": 66,
+            "bytes": 2490,
+            "sha256": "48214936c09a3b5f81cf3655c211670f67acfab0013b322f21f39c43983c7c60"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "the-store",
+      "chain_name": "The Store",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "The Store logo",
+        "title": "The Store logo",
+        "author": "The Store (Malaysia) Sdn. Bhd.",
+        "source_url": "https://thestore.com.my/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://thestore.com.my/",
+        "changes": "Resized; rasterised where needed; metadata removed; losslessly converted to WebP. No cropping or recolouring.",
+        "source_sha256": "da0e2527bec1e3b7f3bbc2745c5ee48c857648dc34d805f007006e413a602d39",
+        "reviewed_on": "2026-11-21",
+        "review_note": "The complete retailer artwork was visually checked against the named official website. Official retailer artwork reproduced for storefront identification.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/the-store/da0e2527bec1e3b7/96-0c02ff8c61e8.webp",
+            "width": 96,
+            "height": 21,
+            "bytes": 3832,
+            "sha256": "0c02ff8c61e85f0edc130817cbfe7e1738d16245657f1979ba21d1fa278ebf2c"
+          },
+          {
+            "object_key": "chains/the-store/da0e2527bec1e3b7/182-2cee5cf409d5.webp",
+            "width": 182,
+            "height": 40,
+            "bytes": 9122,
+            "sha256": "2cee5cf409d51b6e074d37003bf52f33ca0253d03813aaa4251323ca5b372c58"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "milimewa",
+      "chain_name": "Milimewa",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Milimewa logo",
+        "title": "Milimewa logo",
+        "author": "The Store Corporation Sdn. Bhd.",
+        "source_url": "https://www.tstore.com.my/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://www.tstore.com.my/",
+        "changes": "Removed empty outer canvas. Resized; metadata removed; losslessly converted to WebP. No mark redrawing or recolouring.",
+        "source_sha256": "1ac5578a39eea2f670738c477ba4ca136b6ec02ea9424510b5403dcd8c57a8d2",
+        "reviewed_on": "2026-11-21",
+        "review_note": "The complete retailer artwork was visually checked against the named official website. Official retailer artwork reproduced for storefront identification.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/milimewa/1ac5578a39eea2f6/96-7042e1164d7a.webp",
+            "width": 96,
+            "height": 14,
+            "bytes": 2842,
+            "sha256": "7042e1164d7a8405f203173931b806dcce849b93993200651dc45c6bd9dadfe2"
+          },
+          {
+            "object_key": "chains/milimewa/1ac5578a39eea2f6/192-5fd8dddc750a.webp",
+            "width": 192,
+            "height": 27,
+            "bytes": 8086,
+            "sha256": "5fd8dddc750a9968e9db2c69e3c177231eb3ca1de3fa7c3e7c763d763393515c"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "pacific",
+      "chain_name": "Pacific",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Pacific logo",
+        "title": "Pacific logo",
+        "author": "Pacific Grocer & Department Store",
+        "source_url": "https://pacificgrocer-dept.com.my/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://pacificgrocer-dept.com.my/",
+        "changes": "Extracted the complete mark from co-branded artwork. Resized; metadata removed; losslessly converted to WebP. No mark redrawing or recolouring.",
+        "source_sha256": "c6c71c2fba19f8e731a0fc328628fb0eff48c66a5cdf309c6bcde0c507d7819b",
+        "reviewed_on": "2026-11-21",
+        "review_note": "The complete retailer artwork was visually checked against the named official website. Official retailer artwork reproduced for storefront identification.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/pacific/c6c71c2fba19f8e7/96-7395eaae219e.webp",
+            "width": 96,
+            "height": 44,
+            "bytes": 3146,
+            "sha256": "7395eaae219e67ef5dededbaef3364fbb9fda78867c9600427ad7a57619e325c"
+          },
+          {
+            "object_key": "chains/pacific/c6c71c2fba19f8e7/132-8d583b99f41a.webp",
+            "width": 132,
+            "height": 60,
+            "bytes": 3960,
+            "sha256": "8d583b99f41a7bec617fcb25038f90aeed7542556454ca4969b36a3aec3bf912"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "everrise",
+      "chain_name": "Everrise",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Everrise logo",
+        "title": "Everrise logo",
+        "author": "Everrise",
+        "source_url": "https://everrise.com.my/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://everrise.com.my/",
+        "changes": "Resized; rasterised where needed; metadata removed; losslessly converted to WebP. No cropping or recolouring.",
+        "source_sha256": "76d8673870cfc7706ffba8889afd18426a7904f4741fedf1d9fb7b82e4a4cd26",
+        "reviewed_on": "2026-11-21",
+        "review_note": "The complete retailer artwork was visually checked against the named official website. Official retailer artwork reproduced for storefront identification.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/everrise/76d8673870cfc770/96-492782df5707.webp",
+            "width": 96,
+            "height": 30,
+            "bytes": 3396,
+            "sha256": "492782df5707780f4b2b341dcd4f6fb430eedbcb736e8c15b8ef9bc3e18effd7"
+          },
+          {
+            "object_key": "chains/everrise/76d8673870cfc770/192-a0c229575c8b.webp",
+            "width": 192,
+            "height": 59,
+            "bytes": 8966,
+            "sha256": "a0c229575c8bc70fc263984e000a6831492f603456bac7ffe528e5a3f3daf643"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "cks",
+      "chain_name": "CKS",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "CKS logo",
+        "title": "CKS logo",
+        "author": "CKS Group",
+        "source_url": "https://cksgroup.com.my/about/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://cksgroup.com.my/about/",
+        "changes": "Removed empty outer canvas. Resized; metadata removed; losslessly converted to WebP. No mark redrawing or recolouring.",
+        "source_sha256": "ae2a9620dbe74486b46d12fe938f21db85cc224634402f0aabddf7d896ad4c2e",
+        "reviewed_on": "2026-11-21",
+        "review_note": "The complete retailer artwork was visually checked against the named official website. Official retailer artwork reproduced for storefront identification.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/cks/ae2a9620dbe74486/96-94b0947df8c2.webp",
+            "width": 96,
+            "height": 58,
+            "bytes": 9324,
+            "sha256": "94b0947df8c2366d8e020fc62957cb4f7c30d7149f16dd00a3bdcbaf912027a3"
+          },
+          {
+            "object_key": "chains/cks/ae2a9620dbe74486/188-2ec3ea28682c.webp",
+            "width": 188,
+            "height": 114,
+            "bytes": 18986,
+            "sha256": "2ec3ea28682cc2c9c12063ef97576f0488c41c3a9d73d9c4f5b431c0769335b2"
+          }
+        ]
+      },
+      "fallback_reason": null
+    },
+    {
+      "chain_id": "pantai-timor",
+      "chain_name": "Pantai Timor",
+      "logo": {
+        "kind": "retail_chain_logo",
+        "alt": "Pantai Timor logo",
+        "title": "Pantai Timor logo",
+        "author": "Billion Group of Companies",
+        "source_url": "https://www.billiongroup.com.my/about/pantai-timor/",
+        "license_name": "Retailer artwork",
+        "license_url": "https://www.billiongroup.com.my/about/pantai-timor/",
+        "changes": "Extracted the complete mark from co-branded artwork. Resized; metadata removed; losslessly converted to WebP. No mark redrawing or recolouring.",
+        "source_sha256": "89eceb5e9f8908fa0445b8c7f7723c6237c65b72678e60319d03e040900a742d",
+        "reviewed_on": "2026-11-21",
+        "review_note": "The complete retailer artwork was visually checked against the named official website. Official retailer artwork reproduced for storefront identification.",
+        "trademark_notice": "Brand marks belong to their respective owners. Identification only; no affiliation or endorsement.",
+        "variants": [
+          {
+            "object_key": "chains/pantai-timor/89eceb5e9f8908fa/96-752f535c81bc.webp",
+            "width": 96,
+            "height": 76,
+            "bytes": 5610,
+            "sha256": "752f535c81bc7674789f78f2b9fb41a49a4aafea9f7c1f193505ed93a5fb2018"
+          },
+          {
+            "object_key": "chains/pantai-timor/89eceb5e9f8908fa/142-6f2ef5206b65.webp",
+            "width": 142,
+            "height": 112,
+            "bytes": 4076,
+            "sha256": "6f2ef5206b656317bd3ef6f2de2e08dd552056967a04f5909f014b6f0367bb70"
+          }
+        ]
+      },
+      "fallback_reason": null
     }
   ],
   "premises": [

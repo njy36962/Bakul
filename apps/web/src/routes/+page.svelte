@@ -6,6 +6,8 @@
   import ItemPhoto from '#lib/components/ItemPhoto.svelte';
   import BasketNavigation from '#lib/components/BasketNavigation.svelte';
   import AddToBasket from '#lib/components/AddToBasket.svelte';
+  import CategorySelect from '#lib/components/CategorySelect.svelte';
+  import DistrictSelect from '#lib/components/DistrictSelect.svelte';
   import type { CatalogueItem, CatalogueScreenData } from '#lib/contracts.ts';
   import { catalogueUrl, formatDate, formatMoney, itemUrl } from '#lib/format.ts';
 
@@ -135,19 +137,17 @@
         </div>
         <button type="submit" class="button primary catalogue-search-button">Search items</button>
       </div>
-      <div><label for="catalogue-district">Compare in</label><select id="catalogue-district" name="district" value={displayedFilters.district} onchange={filterChanged} disabled={districts.length === 0}>
-        {#if districts.length === 0}<option value="">Districts temporarily unavailable</option>{/if}
-        {#each districts as place (place.district_id)}<option value={place.district_id}>{place.district}, {place.state}</option>{/each}
-      </select></div>
+      <div><label for="catalogue-district">Compare in</label>
+        <DistrictSelect id="catalogue-district" {districts} value={displayedFilters.district} onchange={filterChanged} />
+      </div>
     </div>
     <details class="shop-settings catalogue-settings">
       <summary>Date and category{#if displayedFilters.category}<span> {displayedFilters.category}</span>{/if}</summary>
       <div class="catalogue-filters">
         <div><label for="catalogue-date">Comparison date</label><input id="catalogue-date" type="date" name="as_of" value={displayedFilters.as_of} max={data.today} required onchange={filterChanged} /></div>
-        <div><label for="catalogue-category">Category</label><select id="catalogue-category" name="category" value={displayedFilters.category} onchange={filterChanged}>
-          <option value="">All categories</option>
-          {#each categories as category (category.category)}<option value={category.category}>{category.category} ({category.total})</option>{/each}
-        </select></div>
+        <div><label for="catalogue-category">Category</label>
+          <CategorySelect {categories} value={displayedFilters.category} onchange={filterChanged} />
+        </div>
       </div>
       <p class="catalogue-search-examples">Try
         {#each ['ayam', 'tomato', '1110'] as example (example)}<a href={catalogueUrl({ district: displayedFilters.district, as_of: displayedFilters.as_of, q: example, category: displayedFilters.category })} onclick={cancelSearchIntent}>{example}</a>{/each}

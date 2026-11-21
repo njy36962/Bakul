@@ -7,6 +7,7 @@
   import PriceHistory from '#lib/components/PriceHistory.svelte';
   import StorePrices from '#lib/components/StorePrices.svelte';
   import ForecastPanel from '#lib/components/ForecastPanel.svelte';
+  import DistrictSelect from '#lib/components/DistrictSelect.svelte';
   import type { ItemScreenData } from '#lib/contracts.ts';
   import { formatDate, formatMoney, itemUrl } from '#lib/format.ts';
 
@@ -100,9 +101,7 @@
     <summary>Comparison settings</summary>
     <form method="GET" class="comparison-controls">
       <div><label for="district">Compare in</label>
-        <select id="district" name="district" value={data.districtId}>
-          {#each data.districts as place (place.district_id)}<option value={place.district_id}>{place.district}, {place.state}</option>{/each}
-        </select>
+        <DistrictSelect id="district" districts={data.districts} value={data.districtId} />
       </div>
       <div><label for="comparison-date">Comparison date</label><input id="comparison-date" type="date" name="as_of" value={data.asOf} max={data.today} required /></div>
       <input type="hidden" name="days" value={data.days} />

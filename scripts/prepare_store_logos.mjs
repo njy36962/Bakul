@@ -9,6 +9,7 @@ const manifestPath=resolve(root,'configs/store_brands.json');
 const manifest=JSON.parse(await readFile(manifestPath,'utf8'));
 const verify=process.argv.includes('--verify');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const imageOptions={limitInputPixels:32_000_000};
 for(const source of sources.sources) {
   const path=resolve(root,source.source_path);
   if(!path.startsWith(resolve(root,'data/media/brand-review')+sep))throw new Error('Source path escapes reviewed logo directory');
@@ -30,11 +31,11 @@ for(const source of sources.sources) {
   }
   if(source.background&&!/^#[a-fA-F0-9]{6}$/.test(source.background))throw new Error('Invalid source logo background');
   let input=bytes;
-  if(source.extract)input=await sharp(input,{limitInputPixels:16_000_000}).extract(source.extract).png().toBuffer();
-  if(source.trim)input=await sharp(input,{limitInputPixels:16_000_000}).trim({threshold:5}).png().toBuffer();
+  if(source.extract)input=await sharp(input,imageOptions).extract(source.extract).png().toBuffer();
+  if(source.trim)input=await sharp(input,imageOptions).trim({threshold:5}).png().toBuffer();
   const variants=[];
   for(const width of [96,192]) {
-    let prepared=sharp(input,{limitInputPixels:16_000_000})
+    let prepared=sharp(input,imageOptions)
       .resize({width,withoutEnlargement:extname(path)!=='.svg'});
     if(source.background)prepared=prepared.flatten({background:source.background});
     const {data,info}=await prepared

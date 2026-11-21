@@ -27,10 +27,19 @@ from pipelines.ingest import verify_release
 
 LOG = logging.getLogger("bakul.publication")
 PUBLICATION_LOCK = 2047032218
+NATIONWIDE_STAGING_DATABASE = "bakul_nationwide_staging"
+NATIONWIDE_STAGING_RULE = "nationwide-staging-v1"
 
 
 class PublicationError(ValueError):
     pass
+
+
+def require_nationwide_staging_database(connection):
+    if connection.scalar(text("SELECT current_database()")) != NATIONWIDE_STAGING_DATABASE:
+        raise PublicationError(
+            f"Nationwide staging requires database {NATIONWIDE_STAGING_DATABASE}"
+        )
 
 
 def lock_publication(connection):
@@ -68,6 +77,7 @@ def validate_candidate(root: Path, manifest: dict):
     median_expression = {
         "pilot-prices-v1": "median(price)::DECIMAL(14,3)",
         "pilot-prices-v2-half-sen": "median(price::DECIMAL(14,3))::DECIMAL(14,3)",
+        NATIONWIDE_STAGING_RULE: "median(price::DECIMAL(14,3))::DECIMAL(14,3)",
     }.get(rule)
     if median_expression is None or manifest["identity"]["rules_version"] != rule:
         raise PublicationError("Unsupported or inconsistent release rules version")
@@ -219,8 +229,18 @@ def publish_release(engine, root: Path, settings: Settings, *, after_load=None) 
             )
         validate_candidate(root, manifest)
         with engine.begin() as connection:
+            if manifest["rules_version"] == NATIONWIDE_STAGING_RULE:
+                require_nationwide_staging_database(connection)
             lock_publication(connection)
             current = connection.execute(select(active_release.c.release_id)).scalar_one_or_none()
+            if current is not None and manifest["rules_version"] == NATIONWIDE_STAGING_RULE:
+                current_date = connection.scalar(
+                    select(data_releases.c.max_observed_on).where(data_releases.c.id == current)
+                )
+                if date.fromisoformat(manifest["counts"]["max_observed_on"]) < current_date:
+                    raise PublicationError(
+                        "Nationwide publication would move observations backward"
+                    )
             exists = connection.execute(
                 select(data_releases.c.id).where(data_releases.c.id == release_id)
             ).scalar_one_or_none()
@@ -305,6 +325,10 @@ def publish_release(engine, root: Path, settings: Settings, *, after_load=None) 
                     observation_row,
                 )
                 put_parquet(connection, daily_summaries, root, "daily_item_district", release_id)
+                if current is not None and manifest["rules_version"] == NATIONWIDE_STAGING_RULE:
+                    # The new release is still uncommitted. Without fresh statistics the
+                    # planner estimates one new row for the retention join and nests scans.
+                    connection.execute(text("ANALYZE premises, price_observations"))
                 if after_load:
                     after_load(connection)
             check_retention(connection, current, release_id, settings.minimum_retained_fraction)

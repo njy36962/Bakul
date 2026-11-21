@@ -11,6 +11,7 @@
   import StoreLogoCredits from '#lib/components/StoreLogoCredits.svelte';
   import NearbyStores from '#lib/components/NearbyStores.svelte';
   import StoreDirections from '#lib/components/StoreDirections.svelte';
+  import DistrictSelect from '#lib/components/DistrictSelect.svelte';
   import { getBasketContext } from '#lib/basket-context.svelte.ts';
   import { basketComparisonSchema, isoDate, type BasketComparison, type CatalogueScreenData, type Item, type NearbyRequest } from '#lib/contracts.ts';
   import { contextNavigationUrl, formatDate, formatMoney } from '#lib/format.ts';
@@ -183,10 +184,9 @@
     ontoggle={(event) => settingsOpen = event.currentTarget.open}>
     <summary class="basket-settings-summary">Comparison settings <span>{districts.find(place => place.district_id === data.districtId)?.district ?? 'Choose a district'} · {comparisonDateLabel}</span></summary>
     <form method="GET" action="/basket" class="comparison-controls basket-context-controls" data-enhanced={enhanced} oninput={applySettings} onsubmit={applySettings}>
-      <div><label for="basket-district">Compare in</label><select id="basket-district" name="district" value={displayedSettings[0]} disabled={districts.length === 0}>
-        {#if districts.length === 0}<option value="">Districts temporarily unavailable</option>{/if}
-        {#each districts as district (district.district_id)}<option value={district.district_id}>{district.district}, {district.state}</option>{/each}
-      </select></div>
+      <div><label for="basket-district">Compare in</label>
+        <DistrictSelect id="basket-district" {districts} value={displayedSettings[0]} />
+      </div>
       <div><label for="basket-date">Comparison date</label><input id="basket-date" name="as_of" type="date" value={displayedSettings[1]} max={data.today} required /></div>
       {#if releaseId}<input type="hidden" name="release_id" value={releaseId} />{/if}
       {#if !enhanced}<button class="button secondary" type="submit">Apply settings</button>{/if}

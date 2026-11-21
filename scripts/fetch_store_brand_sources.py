@@ -10,6 +10,17 @@ from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEWED_ASSET_URLS = {
+    "https://servay.com.my/img/logo.png",
+    "https://tunasmanja.com/wp-content/uploads/2024/11/cropped-tmg-group-favicon-192x192.png",
+    "https://thestore.com.my/images/logo.png",
+    "https://www.tstore.com.my/images/logo03.png",
+    "https://pacificgrocer-dept.com.my/images/logo.png",
+    "https://everrise.com.my/wp-content/uploads/2022/06/logo.png",
+    "https://cksgroup.com.my/wp-content/uploads/2024/05/CKS-Logo-v2.png",
+    "https://www.billiongroup.com.my/wp-content/uploads/2024/12/SEMENYIH-PANTAI-TIMOR-LOGO-300x112.png",
+    "https://bataras.com/wp-content/uploads/2022/05/LOGO-BTR-SDN-BHD-300x274.png",
+    "https://villagegrocer.com.my/wp-content/uploads/2020/07/Village-Grocer-Logo.jpg.webp",
+    "https://www.jayagrocer.com/cdn/shop/files/Jaya_grocer_Logo.jpg?v=1630593841&width=600",
     "https://maslee.com/",
     "https://www.tfvaluemart.com.my/wp-content/uploads/2020/11/cropped-favicon-192x192.png",
     "https://heromarket.com.my/wp-content/uploads/2026/11/hm_site_icon_2026_512-300x300.png",

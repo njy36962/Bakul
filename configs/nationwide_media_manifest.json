@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "item_code": 98,
+      "expected_item": "KACANG PANJANG",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Fresh yardlong beans; illustrative photo",
+        "title": "Long beans",
+        "author": "Paul Goyette",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Long_beans.jpg",
+        "license_name": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "85a3a8d34499c163cc0ef18ce578788a2f5d868514b260947ca06e2b5a2d8018",
+        "reviewed_on": "2026-11-21",
+        "review_note": "Illustrative photo of fresh yardlong beans at a vegetable stall.",
+        "variants": [
+          {
+            "object_key": "items/98/85a3a8d34499c163/160-554cdd2a5754.webp",
+            "width": 160,
+            "height": 241,
+            "bytes": 15766,
+            "sha256": "554cdd2a5754fc58081c1f01dc94110d41c525d2c43fd5d06312fad34efebf26"
+          },
+          {
+            "object_key": "items/98/85a3a8d34499c163/320-e34f50a011a6.webp",
+            "width": 320,
+            "height": 481,
+            "bytes": 47854,
+            "sha256": "e34f50a011a604cb537b7d1d2a02a7a5350f3b56c535c9ea26fbc34f2f9928e3"
+          },
+          {
+            "object_key": "items/98/85a3a8d34499c163/681-a07651aa1e9b.webp",
+            "width": 681,
+            "height": 1024,
+            "bytes": 133024,
+            "sha256": "a07651aa1e9b51a5c7afccfd21de4ee1cc07f2c0789c8ecf380908fcaa0a692d"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 1128,
+      "expected_item": "LADA BENGGALA HIJAU (CAPSICUM)",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Green bell peppers; illustrative photo",
+        "title": "Fresh green bell peppers",
+        "author": "Marie G.",
+        "source_url": "https://unsplash.com/photos/a-pile-of-fresh-green-bell-peppers-zyEKb3ACvD8",
+        "license_name": "Unsplash License",
+        "license_url": "https://unsplash.com/license",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "eae7fecaac106efed66813009ac0a4c8c0a0a0a20306844868af68a5a0e00ce0",
+        "reviewed_on": "2026-11-21",
+        "review_note": "Visually reviewed commodity photo. The picture does not identify origin, cultivar, or stock.",
+        "variants": [
+          {
+            "object_key": "items/1128/eae7fecaac106efe/160-724ed8baeab1.webp",
+            "width": 160,
+            "height": 240,
+            "bytes": 7826,
+            "sha256": "724ed8baeab112f40366258eb8cea89788d68609fbf75fbb965137528c1b0b02"
+          },
+          {
+            "object_key": "items/1128/eae7fecaac106efe/320-519f2a54eb6b.webp",
+            "width": 320,
+            "height": 480,
+            "bytes": 18426,
+            "sha256": "519f2a54eb6bb1cd5f7a11a79be194a924bdf0f5f12a8827dca1da5ea7d222c6"
+          },
+          {
+            "object_key": "items/1128/eae7fecaac106efe/800-a6c68fd51183.webp",
+            "width": 800,
+            "height": 1200,
+            "bytes": 55982,
+            "sha256": "a6c68fd51183353fb6659264223c1da46919bd44e6cf1e38cbdfeefb4ca5461d"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 25,
+      "expected_item": "NENAS BIASA (JOSAPINE/MORRIS/SARAWAK)",
+      "expected_unit": "1 biji",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "A whole pineapple; illustrative photo",
+        "title": "Whole pineapple",
+        "author": "mahdi Saviz",
+        "source_url": "https://unsplash.com/photos/pineapple-fruit-JjyCbyD-3ho",
+        "license_name": "Unsplash License",
+        "license_url": "https://unsplash.com/license",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "e01be78cebd37bcfbf5350a3b80a6bb93ef61363d6f2d598edafad6c46abecf5",
+        "reviewed_on": "2026-11-21",
+        "review_note": "Visually reviewed commodity photo. The picture does not identify origin, cultivar, or stock.",
+        "variants": [
+          {
+            "object_key": "items/25/e01be78cebd37bcf/160-42328d8ebe23.webp",
+            "width": 160,
+            "height": 240,
+            "bytes": 11506,
+            "sha256": "42328d8ebe23e13fcfecae98b2e133f6e8c3445790f31e79d76b822303b7d3eb"
+          },
+          {
+            "object_key": "items/25/e01be78cebd37bcf/320-15c0060fa311.webp",
+            "width": 320,
+            "height": 480,
+            "bytes": 34452,
+            "sha256": "15c0060fa311778af238434a9044f341ec891278ebd7c116fc7ef79dbf3f7a8c"
+          },
+          {
+            "object_key": "items/25/e01be78cebd37bcf/800-b9a7d1a51650.webp",
+            "width": 800,
+            "height": 1200,
+            "bytes": 125850,
+            "sha256": "b9a7d1a51650fa678da29cac7f461f9b0d52743d7cfd7e35118e8c3a74e00c2d"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 20,
+      "expected_item": "TEMBIKAI MERAH BERBIJI",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Red watermelon slices with seeds; illustrative photo",
+        "title": "Fresh seeded watermelon",
+        "author": "Duskfall Crew",
+        "source_url": "https://unsplash.com/photos/close-up-of-cut-watermelon-pieces-with-seeds-SbpnX4PYpL4",
+        "license_name": "Unsplash License",
+        "license_url": "https://unsplash.com/license",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "fe31aabea45127fc3a91d6bdb2bbce54041ff10265a2aad75a7f4e76757563ce",
+        "reviewed_on": "2026-11-21",
+        "review_note": "Visually reviewed commodity photo. The picture does not identify origin, cultivar, or stock.",
+        "variants": [
+          {
+            "object_key": "items/20/fe31aabea45127fc/160-1d303b5b4f58.webp",
+            "width": 160,
+            "height": 106,
+            "bytes": 2822,
+            "sha256": "1d303b5b4f58da59ebc86a23fecea2563be379060ffe4871396483382cf82651"
+          },
+          {
+            "object_key": "items/20/fe31aabea45127fc/320-43eecee30c35.webp",
+            "width": 320,
+            "height": 213,
+            "bytes": 7176,
+            "sha256": "43eecee30c35d4c74f4f19169ae668e99d8e2ef242573c807e53ff4d43631fef"
+          },
+          {
+            "object_key": "items/20/fe31aabea45127fc/800-2626bb9ddef3.webp",
+            "width": 800,
+            "height": 534,
+            "bytes": 25976,
+            "sha256": "2626bb9ddef302dc3a5ea778319d28126b46ecaff3db2ff111cc52411dafeb4b"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 1479,
+      "expected_item": "BROKOLI",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Fresh broccoli florets; illustrative photo",
+        "title": "Fresh broccoli florets",
+        "author": "Tim Mossholder",
+        "source_url": "https://unsplash.com/photos/close-up-of-fresh-green-broccoli-florets-Ir9xpf4Br8g",
+        "license_name": "Unsplash License",
+        "license_url": "https://unsplash.com/license",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "02c7a5a4882f4d67e933dbb689c776dce832c00a8b6162157d7bcb1100f36ba8",
+        "reviewed_on": "2026-11-21",
+        "review_note": "Visually reviewed commodity photo. The picture does not identify origin, cultivar, or stock.",
+        "variants": [
+          {
+            "object_key": "items/1479/02c7a5a4882f4d67/160-69aa9bcd17ab.webp",
+            "width": 160,
+            "height": 240,
+            "bytes": 10038,
+            "sha256": "69aa9bcd17abc0cc0bfbdf820f2c2556430cf2ce9d8d2ab24f2f5d37510196f0"
+          },
+          {
+            "object_key": "items/1479/02c7a5a4882f4d67/320-1aaaa16c8022.webp",
+            "width": 320,
+            "height": 480,
+            "bytes": 34116,
+            "sha256": "1aaaa16c8022138c24d7134bba85b227501854f7ab7c276d9a50ba0825480939"
+          },
+          {
+            "object_key": "items/1479/02c7a5a4882f4d67/800-32807061d26e.webp",
+            "width": 800,
+            "height": 1201,
+            "bytes": 130908,
+            "sha256": "32807061d26e32e4e7aedc59ada5b4a4288bf0c74cd15a1164d7bc1d19d047f9"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 16,
+      "expected_item": "BETIK BIASA",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "A whole papaya; illustrative photo",
+        "title": "Papaya from the Fruits-360 dataset",
+        "author": "Mihai Oltean",
+        "source_url": "https://github.com/fruits-360/fruits-360-original-size/blob/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Papaya%202/r1_10.jpg",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "3f3f92d9141b56bc307e16f02869820c51afa94fd5097b55038ba341490530a2",
+        "reviewed_on": "2026-11-21",
+        "review_note": "Visually reviewed commodity photo. The picture does not identify origin, cultivar, or stock.",
+        "variants": [
+          {
+            "object_key": "items/16/3f3f92d9141b56bc/160-5b9cffb86cb5.webp",
+            "width": 160,
+            "height": 135,
+            "bytes": 2332,
+            "sha256": "5b9cffb86cb5118417f00a73625221b36d18d24c193c5776ce1e0c40a4982df2"
+          },
+          {
+            "object_key": "items/16/3f3f92d9141b56bc/320-89bf03544c61.webp",
+            "width": 320,
+            "height": 270,
+            "bytes": 5452,
+            "sha256": "89bf03544c61df432556b5e48fbf7fdb753ba6f208f3c6a28ee1ce3491da2c61"
+          },
+          {
+            "object_key": "items/16/3f3f92d9141b56bc/634-3208191ee5aa.webp",
+            "width": 634,
+            "height": 535,
+            "bytes": 12888,
+            "sha256": "3208191ee5aae83c55dbe2593b9d22f23913b17bbfba1b3037a7609263ae6175"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 18,
+      "expected_item": "PISANG BERANGAN",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "A whole yellow banana; illustrative photo",
+        "title": "Banana from the Fruits-360 dataset",
+        "author": "Mihai Oltean",
+        "source_url": "https://github.com/fruits-360/fruits-360-original-size/blob/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Banana%202/r1_186.jpg",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "06ee44c8dbf282afcd3f8748fc4b94867f0a80d15fc06bb016438e5f6bf94091",
+        "reviewed_on": "2026-11-21",
+        "review_note": "Visually reviewed commodity photo. The picture does not identify origin, cultivar, or stock.",
+        "variants": [
+          {
+            "object_key": "items/18/06ee44c8dbf282af/160-4d3eae578613.webp",
+            "width": 160,
+            "height": 51,
+            "bytes": 994,
+            "sha256": "4d3eae578613b553c0eee05bc7946997980eb84a0f2578485742fee2bc84d532"
+          },
+          {
+            "object_key": "items/18/06ee44c8dbf282af/320-f41f8af160ac.webp",
+            "width": 320,
+            "height": 102,
+            "bytes": 2130,
+            "sha256": "f41f8af160ac6c288a7a3070796cf52393abb4d56e503845c141015cff227dba"
+          },
+          {
+            "object_key": "items/18/06ee44c8dbf282af/640-5e5c765f3462.webp",
+            "width": 640,
+            "height": 204,
+            "bytes": 4858,
+            "sha256": "5e5c765f3462f49daf0d418fc83d9269a8590b46f5b50606c86d95c4f260d6ba"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 1440,
+      "expected_item": "BAWANG BESAR IMPORT (INDIA)",
+      "expected_unit": "1kg",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "A whole red bulb onion; illustrative photo",
+        "title": "Red bulb onion from the Fruits-360 dataset",
+        "author": "Mihai Oltean",
+        "source_url": "https://github.com/fruits-360/fruits-360-original-size/blob/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/Onion%20Red%202/r1_0.jpg",
+        "license_name": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "a725629a603c9b644be6a7b927fa28f0e07c50ccb5e50966cc0b540d69b81d0d",
+        "reviewed_on": "2026-11-21",
+        "review_note": "Visually reviewed commodity photo. The picture does not identify origin, cultivar, or stock.",
+        "variants": [
+          {
+            "object_key": "items/1440/a725629a603c9b64/160-cc8c9fb0f413.webp",
+            "width": 160,
+            "height": 98,
+            "bytes": 1466,
+            "sha256": "cc8c9fb0f4134e49103e962227397a06811e8f4490a17ad66343f2e9ddd3b46e"
+          },
+          {
+            "object_key": "items/1440/a725629a603c9b64/320-4b47bf86c417.webp",
+            "width": 320,
+            "height": 197,
+            "bytes": 3440,
+            "sha256": "4b47bf86c417e6d2698f8e1b583ae991a5506ad7ca193ec626c103e2249fec7b"
+          },
+          {
+            "object_key": "items/1440/a725629a603c9b64/649-6252cd50e375.webp",
+            "width": 649,
+            "height": 399,
+            "bytes": 8152,
+            "sha256": "6252cd50e375fb8a1e11b73fa2b4f0ccc1d16b572900944292066e52c8cc3e48"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 1572,
+      "expected_item": "SERBUK KARI DAGING BABAS",
+      "expected_unit": "250 g",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Baba's Meat Curry Powder (250 g) packaging",
+        "title": "Baba's Meat Curry Powder (250 g)",
+        "author": "kiliweb / Open Food Facts contributors",
+        "source_url": "https://world.openfoodfacts.org/product/9556065022774",
+        "license_name": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "3ee42297eb1ae100fe140b24503e5ec5aa04765e435c1f4a1a557aa09bdb9b8f",
+        "reviewed_on": "2026-11-21",
+        "review_note": "Reviewed front-label brand and product. Pack size confirmed using the same barcode in the linked retailer or distributor catalogue.",
+        "variants": [
+          {
+            "object_key": "items/1572/3ee42297eb1ae100/160-0e9e3095ddc0.webp",
+            "width": 160,
+            "height": 196,
+            "bytes": 9396,
+            "sha256": "0e9e3095ddc0c5852a6868dffca6736ed3dcebc70dd63022bedaff4b8f771777"
+          },
+          {
+            "object_key": "items/1572/3ee42297eb1ae100/320-0d2a4ff73cdb.webp",
+            "width": 320,
+            "height": 392,
+            "bytes": 28478,
+            "sha256": "0d2a4ff73cdbc1818b018ba446fa175c45d0ca7e7e0ea2693436598ec4ab2ad4"
+          },
+          {
+            "object_key": "items/1572/3ee42297eb1ae100/800-2388710f9aab.webp",
+            "width": 800,
+            "height": 980,
+            "bytes": 105492,
+            "sha256": "2388710f9aab9d066669323f5fc0da96b3351833dcab430670e033b2cdae630e"
+          }
+        ]
+      }
+    },
+    {
+      "item_code": 1611,
+      "expected_item": "SANTAN KELAPA JENAMA KARA",
+      "expected_unit": "200 ml",
+      "asset": {
+        "kind": "illustrative_photo",
+        "alt": "Kara Coconut Cream (200 ml) packaging",
+        "title": "Kara Coconut Cream (200 ml)",
+        "author": "Open Food Facts contributors",
+        "source_url": "https://world.openfoodfacts.org/product/8886303220039",
+        "license_name": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
+        "source_sha256": "7689a149b2aeeaf2e99c6fb274e10cd0eda92af6832b255383b3f03278abe57a",
+        "reviewed_on": "2026-11-21",
+        "review_note": "Reviewed front-label brand and product. Pack size confirmed using the same barcode in the linked retailer or distributor catalogue.",
+        "variants": [
+          {
+            "object_key": "items/1611/7689a149b2aeeaf2/160-6d7dd001f414.webp",
+            "width": 160,
+            "height": 213,
+            "bytes": 3778,
+            "sha256": "6d7dd001f414345bcc7b9db0de53baeae1c49fd46a2f18efeb25b149fcf6352b"
+          },
+          {
+            "object_key": "items/1611/7689a149b2aeeaf2/320-2c41b005335c.webp",
+            "width": 320,
+            "height": 427,
+            "bytes": 8902,
+            "sha256": "2c41b005335cbe1908536b79cedd91772a04d98fc95425fe6ecd1ea88ee7d786"
+          },
+          {
+            "object_key": "items/1611/7689a149b2aeeaf2/800-119adf5cdecc.webp",
+            "width": 800,
+            "height": 1067,
+            "bytes": 28168,
+            "sha256": "119adf5cdecca2587c60b4d238ff1e1fdfa02d989df60eb0bc0bec064ec19be6"
+          }
+        ]
+      }
+    }
+  ]
+}

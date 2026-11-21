@@ -218,7 +218,11 @@ createServer(async (req, res) => {
       String(item.item_code).includes(q)) && (!category || item.item_category === category));
     const after = Number(url.searchParams.get('cursor') || 0);
     const limit = mode === 'paged' ? 2 : 25;
+    const categories = base.categories.map((entry) => ({ ...entry,
+      item_group: base.items.find((item) => item.item_category === entry.category)?.item_group,
+    }));
     return respond({ ...base, q, category, as_of: asOf, total: matches.length, limit,
+      categories,
       next_cursor: matches.length > after + limit ? String(after + limit) : null,
       items: matches.slice(after, after + limit).map((item) => ({ ...item, image: imageFor(item), quantity_rule: quantityRule(item),
         status: unavailable ? 'unavailable' : item.status,

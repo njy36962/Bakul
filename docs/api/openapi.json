@@ -1881,6 +1881,17 @@
             "type": "integer",
             "minimum": 0.0,
             "title": "Total"
+          },
+          "item_group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Item Group"
           }
         },
         "type": "object",

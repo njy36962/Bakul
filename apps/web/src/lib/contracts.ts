@@ -159,7 +159,9 @@ export const catalogueSchema = context.extend({
   q: z.string().max(120), category: z.string().nullable(),
   total: z.number().int().nonnegative(), limit: z.number().int().min(1).max(100),
   next_cursor: z.string().max(1024).nullable(),
-  categories: z.array(z.object({ category: z.string(), total: z.number().int().nonnegative() })),
+  categories: z.array(z.object({
+    category: z.string(), total: z.number().int().nonnegative(), item_group: z.string().nullish(),
+  })),
   items: z.array(catalogueItemSchema),
 }).superRefine((value, ctx) => {
   const codes = value.items.map((item) => item.item_code);
