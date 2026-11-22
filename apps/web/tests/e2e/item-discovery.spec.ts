@@ -9,7 +9,7 @@ test('home lists exact items and units, with source categories in the filters', 
   await expect(page.getByRole('heading', { name: 'Find an item', exact: true })).toBeVisible();
   await expect(page.getByTestId('catalogue-item')).toHaveCount(25);
   await expect(page.getByLabel('Category').locator('option')).toHaveCount(9);
-  const eggs = page.getByTestId('catalogue-item').filter({ hasText: 'TELUR AYAM GRED B' });
+  const eggs = page.getByTestId('catalogue-item').filter({ hasText: 'Grade B chicken eggs' });
   await expect(eggs).toHaveAttribute('href', /^\/items\/1110\?/);
   await expect(eggs).not.toContainText('Quoted unit:');
   await expect(eggs).toContainText('per 30 biji');
@@ -64,7 +64,7 @@ test('search, category and district persist into exact item comparison and retur
   await expect(page).toHaveURL(/district=pilot-district-2/);
   await page.getByTestId('catalogue-item').click();
   await expect(page).toHaveURL(/\/items\/1110\?.*release_id=/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('TELUR AYAM GRED B');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Grade B chicken eggs');
   await expect(page.locator('.price-unit, .unit-tag')).toContainText('30 biji');
   await expect(page.locator('.product-description')).toContainText('Kinta');
   await page.getByRole('link', { name: '7 days', exact: true }).click();
@@ -87,7 +87,7 @@ test('debounced searches keep the newest query when older requests finish later'
   await search.fill('tomato');
   await expect(page).toHaveURL(/q=tomato/);
   await expect(page.getByTestId('catalogue-item')).toHaveCount(1);
-  await expect(page.getByTestId('catalogue-item')).toContainText('TOMATO');
+  await expect(page.getByTestId('catalogue-item')).toContainText('Tomatoes');
   await expect(search).toHaveValue('tomato');
 });
 

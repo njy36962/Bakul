@@ -37,7 +37,7 @@ test('mobile grouped filters preserve exact selections and do not overflow', asy
     await expect(page).toHaveURL(/district=pilot-district-2/);
     await category.selectOption('TELUR');
     await expect(page).toHaveURL(/category=TELUR/);
-    await expect(page.getByRole('heading', { name: 'TELUR AYAM GRED B' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Grade B chicken eggs' })).toBeVisible();
     await category.selectOption('');
     await expect(page).not.toHaveURL(/category=/);
   } finally {

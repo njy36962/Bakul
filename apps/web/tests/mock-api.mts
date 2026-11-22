@@ -30,6 +30,10 @@ const catalogues: Record<string, Catalogue> = {
   'pilot-district-1': recorded('pilot-district-1'),
   'pilot-district-2': recorded('pilot-district-2'),
 };
+const englishNames = new Map<number, {item: string; unit: string; en: string}>(
+  (JSON.parse(readFileSync(new URL('../../../configs/item_translations.json', import.meta.url), 'utf8')) as
+    {item_code: number; item: string; unit: string; en: string}[]).map(entry => [entry.item_code, entry]),
+);
 // Media files and credits are reviewed real assets; these UUIDs are fixture identities.
 const mediaManifest = JSON.parse(readFileSync(new URL('../../../configs/media_manifest.json', import.meta.url), 'utf8'));
 const brandManifest = JSON.parse(readFileSync(new URL('../../../configs/store_brands.json', import.meta.url), 'utf8'));
@@ -143,6 +147,14 @@ createServer(async (req, res) => {
       district: catalogues[district].district, total_stores: 3, verified_count: entries.length, excluded_count: 3 - entries.length, locations: entries});
   }
   if (mode === 'slow') await new Promise((resolve) => setTimeout(resolve, 650));
+  if (url.pathname === '/api/v1/basket/items') {
+    if (mode === 'basket-items-error') return respond({error: {message: 'Saved items unavailable'}}, 503);
+    if (mode === 'basket-items-slow') await new Promise(resolve => setTimeout(resolve, 1200));
+    const codes = new Set(url.searchParams.getAll('item_code').map(Number));
+    const items = catalogues['pilot-district-1'].items.filter(item => codes.has(item.item_code))
+      .map(item => ({...item, image: imageFor(item), quantity_rule: quantityRule(item)}));
+    return respond({release_id: url.searchParams.get('release_id'), items});
+  }
   if (url.pathname === '/api/v1/basket/compare' && req.method === 'POST') {
     let raw = ''; for await (const chunk of req) raw += chunk;
     const body = JSON.parse(raw);
@@ -214,8 +226,12 @@ createServer(async (req, res) => {
     const category = url.searchParams.get('category');
     const asOf = url.searchParams.get('as_of') || status.as_of;
     const unavailable = ['stale', 'empty', 'nearby-stale', 'methodology-stale'].includes(mode);
-    const matches = base.items.filter((item) => (!q || item.item.toLowerCase().includes(q) ||
-      String(item.item_code).includes(q)) && (!category || item.item_category === category));
+    const matches = base.items.filter((item) => {
+      const alias = englishNames.get(item.item_code);
+      const english = alias?.item === item.item && alias.unit === item.unit ? alias.en : '';
+      return (!q || item.item.toLowerCase().includes(q) || english.toLowerCase().includes(q) ||
+        String(item.item_code).includes(q)) && (!category || item.item_category === category);
+    });
     const after = Number(url.searchParams.get('cursor') || 0);
     const limit = mode === 'paged' ? 2 : 25;
     const categories = base.categories.map((entry) => ({ ...entry,

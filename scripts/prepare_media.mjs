@@ -19,15 +19,29 @@ for (const source of sources.items) {
   const input = await readFile(sourcePath);
   if (sha(input) !== source.source_sha256) throw new Error(`Source hash mismatch for ${source.item_code}`);
   const metadata = await sharp(input, { limitInputPixels: 40_000_000 }).metadata();
-  if (!['jpeg', 'png', 'webp'].includes(metadata.format) || metadata.pages > 1 || !metadata.width || metadata.width < 400)
+  // The official PriceCatcher reference images are published as 200px thumbnails.
+  const officialPng = source.license_name === 'KPDN permission for Bakul' && metadata.format === 'png' &&
+    source.source_download_url === `https://myharga.kpdn.gov.my/myharga/mobile/apps/${source.item_code}.png`;
+  if (!['jpeg', 'png', 'webp'].includes(metadata.format) || metadata.pages > 1 || !metadata.width || metadata.width < (officialPng ? 160 : 400))
     throw new Error(`Unsupported or undersized source for ${source.item_code}`);
-  const widths = [...new Set([160, 320, Math.min(800, metadata.width)])].sort((a, b) => a - b);
+  const crop = source.crop;
+  if (crop && (![crop.left, crop.top, crop.width, crop.height].every(Number.isInteger) ||
+    crop.left < 0 || crop.top < 0 || crop.width < 400 || crop.height <= 0 ||
+    crop.left + crop.width > metadata.width || crop.top + crop.height > metadata.height)) {
+    throw new Error(`Invalid reviewed crop for ${source.item_code}`);
+  }
+  const maxWidth = Math.min(800, crop?.width ?? metadata.width);
+  const widths = [...new Set([160, 320, maxWidth].filter((width) => width <= maxWidth))];
   const variants = [];
   for (const width of widths) {
     let encoded;
     for (const quality of [78, 68, 58, 48]) {
-      encoded = await sharp(input, { limitInputPixels: 40_000_000 })
-        .autoOrient().resize({ width, withoutEnlargement: true }).webp({ quality, effort: 6 })
+      const photo = sharp(input, { limitInputPixels: 40_000_000 });
+      if (crop) photo.extract(crop);
+      const resize = crop
+        ? { width, height: width, fit: 'contain', background: '#f4f7fb', withoutEnlargement: true }
+        : { width, withoutEnlargement: true };
+      encoded = await photo.autoOrient().resize(resize).webp({ quality, effort: 6 })
         .toBuffer({ resolveWithObject: true });
       if (encoded.info.size <= 150_000) break;
     }
@@ -49,7 +63,9 @@ for (const source of sources.items) {
     expected_unit: source.expected_unit, asset: {
       kind: 'illustrative_photo', alt: source.alt, title: source.title, author: source.author,
       source_url: source.source_url, license_name: source.license_name, license_url: source.license_url,
-      changes: 'Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.',
+      changes: crop
+        ? 'Cropped to the reviewed specimen, framed on a neutral background, resized and converted to WebP; no subject retouching.'
+        : 'Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.',
       source_sha256: source.source_sha256, reviewed_on: source.reviewed_on,
       review_note: source.review_note, variants,
     } });

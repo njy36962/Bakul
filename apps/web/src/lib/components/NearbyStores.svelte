@@ -1,7 +1,9 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
+  import { ZodError } from 'zod';
   import { storeLocationsSchema, type NearbyRequest, type StoreLocations } from '#lib/contracts.ts';
-  import { formatDate } from '#lib/format.ts';
+  import { useLanguage } from '#lib/language.ts';
+  const { t, date } = useLanguage();
 
   let { district, releaseId, onchange }: {
     district: string; releaseId: string | null;
@@ -27,7 +29,7 @@
   function stopDeviceRequest(): void { ++geoGeneration; geoPending = false; }
 
   async function loadLocations(): Promise<void> {
-    if (!releaseId) { listProblem = 'A current data release is needed to load reviewed starting stores.'; return; }
+    if (!releaseId) { listProblem = t("A current data release is needed to load reviewed starting stores.", "Keluaran data terkini diperlukan untuk memuatkan kedai yang disemak."); return; }
     const generation = ++listGeneration;
     controller?.abort();
     const request = new AbortController(); controller = request;
@@ -35,13 +37,13 @@
     try {
       const query = new URLSearchParams({district, release_id: releaseId});
       const response = await fetch(`/basket/store-locations?${query}`, {signal: request.signal, cache: 'no-store'});
-      if (!response.ok) throw new Error('Reviewed starting stores could not be loaded. Try again or use your device location.');
+      if (!response.ok) throw new Error(t("Reviewed starting stores could not be loaded. Try again or use your device location.", "Kedai yang disemak tidak dapat dimuatkan. Cuba lagi atau gunakan lokasi peranti."));
       const parsed = storeLocationsSchema.parse(await response.json());
-      if (parsed.release_id !== releaseId || parsed.district.district_id !== district) throw new Error('The location list did not match this comparison. Try again.');
+      if (parsed.release_id !== releaseId || parsed.district.district_id !== district) throw new Error(t("The location list did not match this comparison. Try again.", "Senarai lokasi tidak sepadan dengan perbandingan ini. Sila cuba lagi."));
       if (!disposed && enabled && generation === listGeneration) locations = parsed;
     } catch (error) {
       if (!disposed && enabled && generation === listGeneration && !request.signal.aborted)
-        listProblem = error instanceof Error ? error.message : 'Reviewed starting stores could not be loaded.';
+        listProblem = error instanceof Error && !(error instanceof ZodError) ? error.message : t("Reviewed starting stores could not be loaded.", "Kedai permulaan yang disemak tidak dapat dimuatkan.");
     } finally { if (!disposed && generation === listGeneration) { listPending = false; controller = null; } }
   }
 
@@ -58,21 +60,21 @@
     stopDeviceRequest();
     const generation = geoGeneration;
     point = null; manualCode = ''; locationLabel = ''; geoMessage = '';
-    if (!navigator.geolocation) { geoMessage = 'This browser cannot share a location. Choose a reviewed starting store instead.'; publish(); return; }
-    geoPending = true; geoMessage = 'Finding your location…'; publish();
+    if (!navigator.geolocation) { geoMessage = t("This browser cannot share a location. Choose a reviewed starting store instead.", "Pelayar ini tidak boleh berkongsi lokasi. Pilih kedai permulaan yang disemak."); publish(); return; }
+    geoPending = true; geoMessage = t("Finding your location…", "Mencari lokasi anda…"); publish();
     navigator.geolocation.getCurrentPosition((position) => {
       if (disposed || !enabled || generation !== geoGeneration) return;
       const {latitude, longitude} = position.coords;
       if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
-        geoPending = false; geoMessage = 'Your location could not be verified. Choose a reviewed starting store instead.'; publish(); return;
+        geoPending = false; geoMessage = t("Your location could not be verified. Choose a reviewed starting store instead.", "Lokasi anda tidak dapat disahkan. Pilih kedai permulaan yang disemak."); publish(); return;
       }
-      point = {latitude, longitude}; locationLabel = 'Using your device location'; geoMessage = ''; geoPending = false; publish();
+      point = {latitude, longitude}; locationLabel = t("Using your device location", "Menggunakan lokasi peranti anda"); geoMessage = ''; geoPending = false; publish();
     }, (error) => {
       if (disposed || !enabled || generation !== geoGeneration) return;
       geoPending = false;
-      geoMessage = error.code === 1 ? 'Location access was denied. Choose a reviewed starting store instead.' :
-        error.code === 3 ? 'The location request timed out. Try again or choose a reviewed starting store.' :
-        'Your location is unavailable. Choose a reviewed starting store instead.';
+      geoMessage = error.code === 1 ? t("Location access was denied. Choose a reviewed starting store instead.", "Akses lokasi ditolak. Pilih kedai permulaan yang disemak.") :
+        error.code === 3 ? t("The location request timed out. Try again or choose a reviewed starting store.", "Masa permintaan lokasi tamat. Cuba lagi atau pilih kedai permulaan yang disemak.") :
+        t("Your location is unavailable. Choose a reviewed starting store instead.", "Lokasi anda tidak tersedia. Pilih kedai permulaan yang disemak.");
       publish();
     }, {enableHighAccuracy: false, timeout: 12_000, maximumAge: 0});
   }
@@ -82,13 +84,13 @@
     stopDeviceRequest(); manualCode = event.currentTarget.value; geoMessage = '';
     const store = locations?.locations.find((location) => String(location.premise_code) === manualCode);
     point = store ? {latitude: store.latitude, longitude: store.longitude} : null;
-    locationLabel = store ? `Starting from ${store.premise}` : '';
+    locationLabel = store ? `${t('Starting from', 'Bermula dari')} ${store.premise}` : '';
     publish();
   }
 
   function changeRadius(event: Event): void {
     if (!(event.currentTarget instanceof HTMLInputElement)) return;
-    if (geoPending) geoMessage = 'Radius changed. Choose Use my location again or select a starting store.';
+    if (geoPending) geoMessage = t("Radius changed. Choose Use my location again or select a starting store.", "Radius telah berubah. Pilih Guna lokasi saya sekali lagi atau pilih kedai permulaan.");
     stopDeviceRequest(); radius = Number(event.currentTarget.value) as 3 | 5 | 10; publish();
   }
 
@@ -96,23 +98,23 @@
 </script>
 
 <section class="nearby-panel" aria-labelledby="nearby-heading">
-  <label class="nearby-toggle"><input type="checkbox" checked={enabled} onchange={toggle} /><span id="nearby-heading">Nearby stores <span class="nearby-optional">Optional</span></span></label>
+  <label class="nearby-toggle"><input type="checkbox" checked={enabled} onchange={toggle} /><span id="nearby-heading">{t("Nearby stores", "Kedai berdekatan")} <span class="nearby-optional">{t("Optional", "Pilihan")}</span></span></label>
   {#if enabled}
     <div class="nearby-options">
-      <p class="nearby-explanation">Choose a starting point in your selected district. Your location stays in this tab and is sent only when you compare; it is not saved in your basket.</p>
-      <button class="button secondary nearby-device-button" type="button" onclick={useDevice}>{geoPending ? 'Find my location again' : 'Use my location'}</button>
+      <p class="nearby-explanation">{t("Choose a starting point in your selected district. Your location stays in this tab and is sent only when you compare; it is not saved in your basket.", "Pilih lokasi permulaan dalam daerah pilihan anda. Lokasi kekal dalam tab ini dan hanya dihantar ketika anda membandingkan harga. Lokasi tidak disimpan dalam bakul.")}</p>
+      <button class="button secondary nearby-device-button" type="button" onclick={useDevice}>{geoPending ? t("Find my location again", "Cari semula lokasi saya") : t("Use my location", "Guna lokasi saya")}</button>
       {#if geoMessage}<p class="nearby-feedback" role="status">{geoMessage}</p>{/if}
-      <div><label for="nearby-starting-store">Or choose a reviewed starting store</label><select id="nearby-starting-store" value={manualCode} onchange={chooseStore} disabled={listPending || !locations?.locations.length}>
-        <option value="">{listPending ? 'Loading reviewed stores…' : 'Choose a starting store'}</option>
+      <div><label for="nearby-starting-store">{t("Or choose a reviewed starting store", "Atau pilih kedai permulaan yang telah disemak")}</label><select id="nearby-starting-store" value={manualCode} onchange={chooseStore} disabled={listPending || !locations?.locations.length}>
+        <option value="">{listPending ? t("Loading reviewed stores…", "Memuatkan kedai yang disemak…") : t("Choose a starting store", "Pilih kedai permulaan")}</option>
         {#each locations?.locations ?? [] as store (store.premise_code)}<option value={String(store.premise_code)}>{store.premise}</option>{/each}
       </select></div>
-      {#if listPending}<p class="nearby-feedback" role="status">Loading reviewed starting stores…</p>
-      {:else if listProblem}<div class="nearby-list-error" role="alert"><p>{listProblem}</p><button class="button secondary" type="button" onclick={() => loadLocations()}>Retry reviewed stores</button></div>
-      {:else if locations}<p class="nearby-coverage">{locations.verified_count} of {locations.total_stores} district stores have reviewed locations; {locations.excluded_count} are excluded from nearby comparisons.{locations.verified_count === 0 ? ' Use your device location, or turn Nearby stores off to compare the whole district.' : ''}</p>{/if}
+      {#if listPending}<p class="nearby-feedback" role="status">{t("Loading reviewed starting stores…", "Memuatkan kedai permulaan yang disemak…")}</p>
+      {:else if listProblem}<div class="nearby-list-error" role="alert"><p>{listProblem}</p><button class="button secondary" type="button" onclick={() => loadLocations()}>{t("Retry reviewed stores", "Cuba muatkan semula kedai")}</button></div>
+      {:else if locations}<p class="nearby-coverage">{t(`${locations.verified_count} of ${locations.total_stores} district stores have reviewed locations; ${locations.excluded_count} are excluded from nearby comparisons.`, `Lokasi ${locations.verified_count} daripada ${locations.total_stores} kedai di daerah ini telah disemak. ${locations.excluded_count} kedai tidak disertakan dalam perbandingan berdekatan.`)}{locations.verified_count === 0 ? t(' Use your device location, or turn Nearby stores off to compare the whole district.', ' Gunakan lokasi peranti atau matikan Kedai berdekatan untuk membandingkan seluruh daerah.') : ''}</p>{/if}
       {#if locationLabel}<p class="nearby-selected" role="status">{locationLabel}</p>{/if}
-      {#if selected}<details class="nearby-location-source"><summary>Starting-store location source</summary><p>{selected.address ?? 'Address not supplied'}</p><p>Reviewed {formatDate(selected.reviewed_on, true)} · {selected.precision === 'entrance' ? 'Entrance location' : 'Building location'}.</p><a href={selected.source_url} target="_blank" rel="noreferrer">{selected.source_name}<span class="sr-only"> (opens in a new tab)</span></a></details>{/if}
-      <fieldset class="nearby-radius"><legend>Search radius</legend>{#each [3, 5, 10] as distance (distance)}<label><input type="radio" name="nearby-radius" value={distance} checked={radius === distance} onchange={changeRadius} /><span>{distance} km</span></label>{/each}</fieldset>
-      <p class="nearby-explanation">Only reviewed stores inside this district and radius are compared. Straight-line distance excludes driving time, tolls, delivery costs and stock availability.</p>
+      {#if selected}<details class="nearby-location-source"><summary>{t('Starting-store location source', 'Sumber lokasi kedai permulaan')}</summary><p>{selected.address ?? t('Address not supplied', 'Alamat tidak tersedia')}</p><p>{t('Reviewed', 'Disemak pada')} {date(selected.reviewed_on, true)} · {selected.precision === 'entrance' ? t('Entrance location', 'Lokasi pintu masuk') : t('Building location', 'Lokasi bangunan')}.</p><a href={selected.source_url} target="_blank" rel="noreferrer">{selected.source_name}<span class="sr-only">{t(' (opens in a new tab)', ' (dibuka dalam tab baharu)')}</span></a></details>{/if}
+      <fieldset class="nearby-radius"><legend>{t("Search radius", "Radius carian")}</legend>{#each [3, 5, 10] as distance (distance)}<label><input type="radio" name="nearby-radius" value={distance} checked={radius === distance} onchange={changeRadius} /><span>{distance} km</span></label>{/each}</fieldset>
+      <p class="nearby-explanation">{t("Only reviewed stores inside this district and radius are compared. Straight-line distance excludes driving time, tolls, delivery costs and stock availability.", "Perbandingan hanya melibatkan kedai yang disemak dalam daerah dan radius ini. Jarak garis lurus tidak mengambil kira masa pemanduan, tol, penghantaran atau stok.")}</p>
     </div>
   {/if}
 </section>

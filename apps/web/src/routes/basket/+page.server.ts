@@ -6,5 +6,5 @@ export const load: PageServerLoad = ({fetch, url, setHeaders}) => {
   setHeaders({'cache-control': 'no-store'});
   const context = new URL(url);
   for (const field of ['q', 'category', 'cursor']) context.searchParams.delete(field);
-  return loadCatalogue(fetch, BAKUL_API_ORIGIN, context);
+  return loadCatalogue(fetch, BAKUL_API_ORIGIN, context, {includeItems: false});
 };

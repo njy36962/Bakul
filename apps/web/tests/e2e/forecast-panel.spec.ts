@@ -16,7 +16,7 @@ test('closed evaluation names the exact item/unit and district after recorded st
   await page.goto('/items/1'); await ready(page);
   const panel = page.locator('#price-forecast');
   await expect(panel.getByRole('heading', {name: 'Forecast evaluation in progress'})).toBeVisible();
-  await expect(panel).toContainText('AYAM BERSIH - STANDARD'); await expect(panel).toContainText('Quoted unit: 1kg');
+  await expect(panel).toContainText('Standard chicken'); await expect(panel).toContainText('Quoted unit: 1kg');
   await expect(panel).toContainText('Johor Bahru, 12 Nov 2026');
   const positions = await page.locator('#price-history,#price-forecast,#store-prices').evaluateAll(nodes => nodes.map(node => node.id));
   expect(positions).toEqual(['store-prices', 'price-history', 'price-forecast']); await noPrediction(page);
@@ -40,7 +40,7 @@ test('forecast failures and invalid payloads are isolated, with working same-con
   expect(new URL(page.url()).searchParams.get('days')).toBe('7');
   await request.post('http://127.0.0.1:18181/test-state', {data: {mode: 'forecast-observed-error'}});
   await page.goto('/items/47'); await ready(page);
-  await expect(page.getByRole('heading', {name: 'IKAN CENCARU (ANTARA 4 HINGGA 6 EKOR SEKILOGRAM)', exact: true})).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'Hardtail scad (4-6 fish per kg)', exact: true})).toBeVisible();
   await expect(page.locator('.unit-tag')).toHaveText('1kg');
   await expect(page.locator('#price-forecast')).toContainText('Forecast evaluation in progress');
   await expect(page.locator('.hero-price')).toHaveCount(0);
@@ -78,7 +78,7 @@ test('phone panel keeps long identities, missing images, stale/empty observation
   for (const width of [320, 360, 390, 430]) {
     await page.setViewportSize({width, height: 844}); await page.goto('/items/47'); await ready(page); await fit(page);
     const panel = page.locator('#price-forecast'); await panel.scrollIntoViewIfNeeded(); await noPrediction(page);
-    await expect(panel).toContainText('IKAN CENCARU (ANTARA 4 HINGGA 6 EKOR SEKILOGRAM)');
+    await expect(panel).toContainText('Hardtail scad (4-6 fish per kg)');
     if ([320, 390].includes(width)) await page.screenshot({path: resolve(output, `fixture-${width}-panel.png`)});
     const summary = panel.locator('summary'); const box = await summary.boundingBox(); expect(box!.height).toBeGreaterThanOrEqual(44);
     await summary.tap(); await fit(page);

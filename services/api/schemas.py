@@ -250,6 +250,11 @@ class BasketRequest(BaseModel):
     nearby: NearbyInput | None = None
 
 
+class BasketItemsResponse(BaseModel):
+    release_id: UUID
+    items: list[Item]
+
+
 class BasketItem(BaseModel):
     item: Item
     quantity: str

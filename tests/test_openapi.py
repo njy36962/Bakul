@@ -12,6 +12,7 @@ def test_checked_in_contract_matches_routes_and_money_response_types():
         "/api/v1/model-performance",
         "/api/v1/locations",
         "/api/v1/store-locations",
+        "/api/v1/basket/items",
         "/api/v1/basket/compare",
         "/api/v1/items",
         "/api/v1/items/{item_code}",

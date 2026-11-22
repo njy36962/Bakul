@@ -3,13 +3,18 @@
 import argparse
 import hashlib
 import json
+import re
 import time
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 WIKIMEDIA_HOSTS = {"upload.wikimedia.org", "thumb.wikimedia.org"}
-REVIEWED_PHOTO_URLS = {"https://live.staticflickr.com/39/102891058_48bd326635_b.jpg"}
+REVIEWED_PHOTO_URLS = {
+    "https://live.staticflickr.com/39/102891058_48bd326635_b.jpg",
+    "https://media.springernature.com/full/springer-static/image/art%3A10.1186%2F"
+    "s12917-021-03006-5/MediaObjects/12917_2021_3006_Fig1_HTML.png",
+}
 FRUITS_360_TRAINING = (
     "/fruits-360/fruits-360-original-size/d08d3d5b1abfdace697870b0f6aeee0a4edb74b4/Training/"
 )
@@ -31,6 +36,8 @@ def reviewed_url(value):
             parsed.hostname == "raw.githubusercontent.com"
             and parsed.path.startswith(FRUITS_360_TRAINING)
         )
+        or re.fullmatch(r"https://myharga\.kpdn\.gov\.my/myharga/mobile/apps/[1-9]\d*\.png", value)
+        is not None
     )
 
 

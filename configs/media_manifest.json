@@ -7,37 +7,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "A whole raw chicken; illustrative photo",
-        "title": "Whole uncooked chicken meat 20211127 175955",
-        "author": "Ibrahim Husain Meraj",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Whole_uncooked_chicken_meat_20211127_175955.jpg",
-        "license_name": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "PriceCatcher reference photo for AYAM BERSIH - STANDARD",
+        "title": "AYAM BERSIH - STANDARD",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/1.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "ca43346da51ca8e2eef801a824904132bc78cdf8f13c84badf0e2f66a1a22f9d",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "7e6d7f6206c84c4a93d79eee0bd3376aca3c95f4f829811b32d760a25352a85a",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/1/ca43346da51ca8e2/160-aa09a8ec4f2e.webp",
+            "object_key": "items/1/7e6d7f6206c84c4a/160-63d58c114921.webp",
             "width": 160,
-            "height": 213,
-            "bytes": 4282,
-            "sha256": "aa09a8ec4f2e22be9e5fafcb2ddda690dd6b78cf89e87777134ab8f814293f94"
+            "height": 160,
+            "bytes": 3166,
+            "sha256": "63d58c1149213057680149470b48a5e298ab6e3a2118e980b6c22801fe3f1c7e"
           },
           {
-            "object_key": "items/1/ca43346da51ca8e2/320-5570bf175c35.webp",
-            "width": 320,
-            "height": 427,
-            "bytes": 10824,
-            "sha256": "5570bf175c359074b33be0908ca1692a679968db51a6738dbff9a709edf19d28"
-          },
-          {
-            "object_key": "items/1/ca43346da51ca8e2/800-b9d175d5f4b2.webp",
-            "width": 800,
-            "height": 1067,
-            "bytes": 46676,
-            "sha256": "b9d175d5f4b24c12c483d6d5ce439035d6bb59ff0e029fd55d0e7fa3ea3bb419"
+            "object_key": "items/1/7e6d7f6206c84c4a/200-87932cc10a0f.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 3970,
+            "sha256": "87932cc10a0fbeee77aad52cf88c81049d3ff23a9c593eeb8d68ccbcfe74b99b"
           }
         ]
       }
@@ -48,37 +41,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "A torpedo scad (ikan cencaru); illustrative photo",
-        "title": "Megalaspis cordyla",
-        "author": "Neeraj Kumar Muniyasamy",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Megalaspis_cordyla.jpg",
-        "license_name": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "PriceCatcher reference photo for IKAN CENCARU (ANTARA 4 HINGGA 6 EKOR SEKILOGRAM)",
+        "title": "IKAN CENCARU (ANTARA 4 HINGGA 6 EKOR SEKILOGRAM)",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/47.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "e1ff317801ee244b278cd910e7f5d7c1ed45bad687d9eec34917bd7f48b54b57",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "b37d99e339df178e209a56f6da2e17bc6c024d7920df3ffee82a8ea4514b237e",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/47/e1ff317801ee244b/160-e326709bb915.webp",
+            "object_key": "items/47/b37d99e339df178e/160-c1d4c4cd9d47.webp",
             "width": 160,
-            "height": 92,
-            "bytes": 1552,
-            "sha256": "e326709bb915bc6bd8525ef32f9c4e32bda0a996d3042441fdec85df2f763f6d"
+            "height": 160,
+            "bytes": 1554,
+            "sha256": "c1d4c4cd9d47eadf8db71295762595c6101a43393787b18f013facfeb1d18d73"
           },
           {
-            "object_key": "items/47/e1ff317801ee244b/320-b1fb457ca74e.webp",
-            "width": 320,
-            "height": 184,
-            "bytes": 4794,
-            "sha256": "b1fb457ca74ea9b5335c4513c99612d4b14902b4980c294b762c84bf3cdffb03"
-          },
-          {
-            "object_key": "items/47/e1ff317801ee244b/800-6ed2a90fea7c.webp",
-            "width": 800,
-            "height": 461,
-            "bytes": 31470,
-            "sha256": "6ed2a90fea7c9798c6100a3d55a73fa6b50dcb8a4e09f0492e00c3187e48a909"
+            "object_key": "items/47/b37d99e339df178e/200-aaca00727616.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 2212,
+            "sha256": "aaca00727616545a80907ba82c738037ec09773ec6d091b74ca0e897dda8fdc1"
           }
         ]
       }
@@ -89,37 +75,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Raw catfish; illustrative photo",
-        "title": "African Cat fish",
-        "author": "Raju Kidoor",
-        "source_url": "https://commons.wikimedia.org/wiki/File:African_Cat_fish.jpg",
-        "license_name": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "PriceCatcher reference photo for IKAN KELI (ANTARA 2 HINGGA 5 EKOR SEKILOGRAM)",
+        "title": "IKAN KELI (ANTARA 2 HINGGA 5 EKOR SEKILOGRAM)",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/88.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "2f8a50c46413d94bcad77a18ee7b1c8e80a851fbdc255f972d3df22f62a809e7",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "0518075ee519732825ea642c749ed5a4fb24d60bbbfe6485237b3fe2052cae40",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/88/2f8a50c46413d94b/160-b777124518e9.webp",
+            "object_key": "items/88/0518075ee5197328/160-dd992907ea9f.webp",
             "width": 160,
-            "height": 120,
-            "bytes": 6444,
-            "sha256": "b777124518e924036213717d06a6b0853de2b4f3a53d8489a9075c5206ce0ded"
+            "height": 160,
+            "bytes": 1386,
+            "sha256": "dd992907ea9fe971d52cf421251541630ad83c197a5f77a5894b97ac4c622627"
           },
           {
-            "object_key": "items/88/2f8a50c46413d94b/320-8bd833f5209c.webp",
-            "width": 320,
-            "height": 240,
-            "bytes": 28298,
-            "sha256": "8bd833f5209caa88322f7ee0f303b19c2e910e1e9638a2fddc9d897791779b0a"
-          },
-          {
-            "object_key": "items/88/2f8a50c46413d94b/800-35ceeefa8b0f.webp",
-            "width": 800,
-            "height": 600,
-            "bytes": 148820,
-            "sha256": "35ceeefa8b0f47ece1915f93300a633cd1b168d3bc8eb5131ac40a32d5e1c469"
+            "object_key": "items/88/0518075ee5197328/200-7d12ef4d3df1.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 2052,
+            "sha256": "7d12ef4d3df1b671ae7df8186793c097e028c27a8a84e300824aa73adba20bab"
           }
         ]
       }
@@ -130,37 +109,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Green chilli peppers; illustrative photo",
-        "title": "Green chili peppers",
-        "author": "Shalu Sharma",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Green_chili_peppers.jpg",
-        "license_name": "CC BY 2.0",
-        "license_url": "https://creativecommons.org/licenses/by/2.0/",
+        "alt": "PriceCatcher reference photo for CILI HIJAU",
+        "title": "CILI HIJAU",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/92.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "92e08fbffb9921ae71825b436ab45302f20679d96211ad8cd1dae95d57d4b56e",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "0d2958da2b8e09617e12b532e985adc18a65c5843caf0c1a2b419735648efefa",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/92/92e08fbffb9921ae/160-1d8a541a2fda.webp",
+            "object_key": "items/92/0d2958da2b8e0961/160-30a35177148b.webp",
             "width": 160,
-            "height": 90,
-            "bytes": 6108,
-            "sha256": "1d8a541a2fda65fa0b9e9880fc55d5ce0736091ed5957487a13f739f7ac0d9df"
+            "height": 160,
+            "bytes": 2536,
+            "sha256": "30a35177148baae05089dcbe5ece777d4a87419b8883c766e4cedebe2b6f88c1"
           },
           {
-            "object_key": "items/92/92e08fbffb9921ae/320-219a8cb32379.webp",
-            "width": 320,
-            "height": 180,
-            "bytes": 19080,
-            "sha256": "219a8cb323792d230a26a92ea730828abc89951527b82d012e4bbfdf56b91499"
-          },
-          {
-            "object_key": "items/92/92e08fbffb9921ae/800-75246b2d8fae.webp",
-            "width": 800,
-            "height": 450,
-            "bytes": 89764,
-            "sha256": "75246b2d8fae7db1b17be437dc56bec8f3c007f8fc53d7470d5e21a8778c81c5"
+            "object_key": "items/92/0d2958da2b8e0961/200-0748166344cc.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 3338,
+            "sha256": "0748166344cc2719f2911ad2d6d32734e480f5f5fed298898f3f6168ef2a27fa"
           }
         ]
       }
@@ -171,37 +143,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Red chilli peppers; illustrative photo",
-        "title": "Fresh Red Curly Chili Peppers (Capsicum annuum) Pile",
-        "author": "Undeka 11",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Fresh_Red_Curly_Chili_Peppers_(Capsicum_annuum)_Pile.jpg",
-        "license_name": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "PriceCatcher reference photo for CILI MERAH - MINYAK",
+        "title": "CILI MERAH - MINYAK",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/94.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "418c2265b0c38a1bf3ebe70194c1c68e37b94a3853dc9c045e9d93e04668f8df",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "74366d951ef154a89a5ca01ee332c513f149c5d00df2efab21786d24bbe156df",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/94/418c2265b0c38a1b/160-123d971355f0.webp",
+            "object_key": "items/94/74366d951ef154a8/160-d842fe7b8dfd.webp",
             "width": 160,
-            "height": 120,
-            "bytes": 8658,
-            "sha256": "123d971355f09ff632b145c27e4134f9ef7490b2f388b9b977049d18dd7c8a11"
+            "height": 160,
+            "bytes": 3544,
+            "sha256": "d842fe7b8dfd389ac1e21377bf21720971e6306a7e99cadab29c870215cf337c"
           },
           {
-            "object_key": "items/94/418c2265b0c38a1b/320-b61de2cd6f08.webp",
-            "width": 320,
-            "height": 240,
-            "bytes": 28206,
-            "sha256": "b61de2cd6f083031caaa99605b0f081d9c0c7f7d3713ee93cc8a967a5f9c36e0"
-          },
-          {
-            "object_key": "items/94/418c2265b0c38a1b/800-dba9140ca192.webp",
-            "width": 800,
-            "height": 600,
-            "bytes": 131300,
-            "sha256": "dba9140ca192d7e462e74769e4140576addafff9756eeada191951dfbd40c2fc"
+            "object_key": "items/94/74366d951ef154a8/200-d0f7e4c81c70.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 4636,
+            "sha256": "d0f7e4c81c700ebac97d0453a65f64f7c31c832688ba783c57b78c5c455bad50"
           }
         ]
       }
@@ -212,37 +177,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Fresh ginger rhizomes; illustrative photo",
-        "title": "Fresh ginger rhizome 01",
-        "author": "Friday musa",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Fresh_ginger_rhizome_01.jpg",
-        "license_name": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "PriceCatcher reference photo for HALIA BASAH (TUA)",
+        "title": "HALIA BASAH (TUA)",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/95.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "7a7a6b5505767c2ddf776521ce6bafcb7ae8b7247856801fe0f8e4822c71517f",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "6271c896429d643fadc30ad428703354da1d31a37b1cdb45e74b08ae07d54b5a",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/95/7a7a6b5505767c2d/160-08fd42484fef.webp",
+            "object_key": "items/95/6271c896429d643f/160-99e3974a8a4f.webp",
             "width": 160,
-            "height": 107,
-            "bytes": 6612,
-            "sha256": "08fd42484feffefb86ffd4749ea74c4d2d48260cee540349844fe81b110338c0"
+            "height": 160,
+            "bytes": 1798,
+            "sha256": "99e3974a8a4f83aac6b166791a8ef8f906ada856789e142527d4416a6952e146"
           },
           {
-            "object_key": "items/95/7a7a6b5505767c2d/320-8e2725ae3b5a.webp",
-            "width": 320,
-            "height": 213,
-            "bytes": 22322,
-            "sha256": "8e2725ae3b5ab45dfae3527023eb3a7b0f9e3aa52d5c2529d588d39a32076d0c"
-          },
-          {
-            "object_key": "items/95/7a7a6b5505767c2d/800-de74333ba769.webp",
-            "width": 800,
-            "height": 533,
-            "bytes": 126480,
-            "sha256": "de74333ba76965c950801d1d87730eb7aaf375d9d141b8d2e3c4765ac03ac765"
+            "object_key": "items/95/6271c896429d643f/200-966aa8e3745f.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 2280,
+            "sha256": "966aa8e3745f60dcc126d6542dc685b07694a0635304bab8554ba6704dde2ad4"
           }
         ]
       }
@@ -253,37 +211,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Raw okra pods; illustrative photo",
-        "title": "Bucket of raw okra pods",
-        "author": "Bill Tarpenning",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Bucket_of_raw_okra_pods.jpg",
-        "license_name": "Public domain",
-        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "alt": "PriceCatcher reference photo for KACANG BENDI",
+        "title": "KACANG BENDI",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/96.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "0afe3fce1408e683882808278b344777186eb853ad63b6a8b098e3775c7e6360",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "f42bfa01947d53d55ec0b929bb9a7d09b6ddb0660080bd9d9d2617fa422efe13",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/96/0afe3fce1408e683/160-4ada8473f278.webp",
+            "object_key": "items/96/f42bfa01947d53d5/160-590e4eeca309.webp",
             "width": 160,
-            "height": 108,
-            "bytes": 5226,
-            "sha256": "4ada8473f278ddba3daf9d156d76861481b95072fe0c1b42d5459ed1e8886787"
+            "height": 160,
+            "bytes": 1986,
+            "sha256": "590e4eeca309cddb112f709fd254f174e29e8ae0b9be58ed635871993430e199"
           },
           {
-            "object_key": "items/96/0afe3fce1408e683/320-0217ed11d644.webp",
-            "width": 320,
-            "height": 216,
-            "bytes": 15650,
-            "sha256": "0217ed11d644117816a422b3db6f01b113efcb261da60eddfd916285eaf26ba1"
-          },
-          {
-            "object_key": "items/96/0afe3fce1408e683/640-c420d6891b44.webp",
-            "width": 640,
-            "height": 431,
-            "bytes": 50010,
-            "sha256": "c420d6891b44631a05d4144d3507d3becab1ee20651bbcb2f97b6be47ec7650c"
+            "object_key": "items/96/f42bfa01947d53d5/200-3ba7feb5bb41.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 2596,
+            "sha256": "3ba7feb5bb416cdd0a2d408a7069de4837477410671768a9558678d286ce3676"
           }
         ]
       }
@@ -294,37 +245,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Fresh French beans; illustrative photo",
-        "title": "Macro of Fresh Green Beans Buncis",
-        "author": "Undeka 11",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Macro_of_Fresh_Green_Beans_Buncis.jpg",
-        "license_name": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "PriceCatcher reference photo for KACANG BUNCIS",
+        "title": "KACANG BUNCIS",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/97.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "3deb0cad974732cf2dba1a50f11a918bade33ac52a62c2faa3d69cd85cc5f073",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "375db3a0f659dda65c26cc7248c7fdfc64d2de70f36dd1c9a65e93d92d5f534d",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/97/3deb0cad974732cf/160-d80d86010d22.webp",
+            "object_key": "items/97/375db3a0f659dda6/160-03d8790f029c.webp",
             "width": 160,
-            "height": 120,
-            "bytes": 4958,
-            "sha256": "d80d86010d2290927c058003f74b678bb5e6d69e742c7c1f9442f01440eabf58"
+            "height": 160,
+            "bytes": 3444,
+            "sha256": "03d8790f029c74beaf9c7c6c04f32bd10a3336aad7d3114a4a5027706020c686"
           },
           {
-            "object_key": "items/97/3deb0cad974732cf/320-4bb8b62a706c.webp",
-            "width": 320,
-            "height": 240,
-            "bytes": 13694,
-            "sha256": "4bb8b62a706c80cf45a908bc3b020004e7a5676a3f5f001ad4525b5174799f76"
-          },
-          {
-            "object_key": "items/97/3deb0cad974732cf/800-b8b20a7c03e2.webp",
-            "width": 800,
-            "height": 600,
-            "bytes": 80834,
-            "sha256": "b8b20a7c03e2807856f1b2b42667e5a1b4aa8235a9c6502a1a950e2ce726a0ba"
+            "object_key": "items/97/375db3a0f659dda6/200-05c789526748.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 4526,
+            "sha256": "05c789526748aaf9ff6b55c7351ccf355557d9badb0feb2a5b21adf1030898c2"
           }
         ]
       }
@@ -335,37 +279,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Fresh turmeric rhizomes; illustrative photo",
-        "title": "Curcuma longa roots",
-        "author": "Simon A. Eugster",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Curcuma_longa_roots.jpg",
-        "license_name": "CC BY-SA 3.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "alt": "PriceCatcher reference photo for KUNYIT HIDUP",
+        "title": "KUNYIT HIDUP",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/108.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "0bc248d633d2d27e146b94ba19d2b2f061988cbaa96ed3bcdbd0625db6946164",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "06d60ecb7ac0ca6a6eabfccf940fbf9c56be87ea152a08da5ac2ca562f5dfb19",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/108/0bc248d633d2d27e/160-0f4f9e06a7d0.webp",
+            "object_key": "items/108/06d60ecb7ac0ca6a/160-d6268ac18b2f.webp",
             "width": 160,
-            "height": 65,
-            "bytes": 1766,
-            "sha256": "0f4f9e06a7d0298e9ab4ce65d0b70a52a30fe1234aa17d03e978623f4967cb2d"
+            "height": 160,
+            "bytes": 3006,
+            "sha256": "d6268ac18b2f4dbc62439ca622298ee94be630de14e953a9c2956469122b555a"
           },
           {
-            "object_key": "items/108/0bc248d633d2d27e/320-a7aee0e9fe06.webp",
-            "width": 320,
-            "height": 131,
-            "bytes": 5696,
-            "sha256": "a7aee0e9fe0649adbcc3beb289dc28938ee019c38c6201033cc261b808cc3df5"
-          },
-          {
-            "object_key": "items/108/0bc248d633d2d27e/800-9f4437bf62c3.webp",
-            "width": 800,
-            "height": 329,
-            "bytes": 35404,
-            "sha256": "9f4437bf62c32ebcd32675aef042a7402eec1e6bf384114a17138924a45e3c71"
+            "object_key": "items/108/06d60ecb7ac0ca6a/200-bdaf609f19bb.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 4092,
+            "sha256": "bdaf609f19bbb35b0b49369f5e9d9ced1789b93ce2136ef7b7301359daa15cd9"
           }
         ]
       }
@@ -376,37 +313,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Carrot roots; illustrative photo",
-        "title": "Carrots roots",
-        "author": "Ei'eke",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Carrots_roots.jpg",
-        "license_name": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "PriceCatcher reference photo for LOBAK MERAH",
+        "title": "LOBAK MERAH",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/109.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "c6729dd12fd03590b8d47f9f8074aefc3cf0bcce09770f9c782f06291b1c377e",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "f764fb87a0ba1c444cb1e84f22e08c4e8887808075777a97931eb44c71e5ab69",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/109/c6729dd12fd03590/160-d1cfa901a529.webp",
+            "object_key": "items/109/f764fb87a0ba1c44/160-b1a3a543f5ff.webp",
             "width": 160,
-            "height": 213,
-            "bytes": 7294,
-            "sha256": "d1cfa901a5294faee299dd9f5f02ab6131fc2d9754cb9f105d59ed51bc356405"
+            "height": 160,
+            "bytes": 1270,
+            "sha256": "b1a3a543f5ffdd15f129904bd4e96e7737f1b8e64cc049be13332d8eb8c32e8d"
           },
           {
-            "object_key": "items/109/c6729dd12fd03590/320-24d5a573277a.webp",
-            "width": 320,
-            "height": 427,
-            "bytes": 21070,
-            "sha256": "24d5a573277a87a2292fcd8eeb7f6cdec70c7a67a1d188bbe0342189c987969d"
-          },
-          {
-            "object_key": "items/109/c6729dd12fd03590/800-9c7aa3575d52.webp",
-            "width": 800,
-            "height": 1067,
-            "bytes": 107454,
-            "sha256": "9c7aa3575d52e55ac72f6dbc9867369d4fd3e4ecb1960376b90e0459ac57b2cf"
+            "object_key": "items/109/f764fb87a0ba1c44/200-df71ded794fb.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 1594,
+            "sha256": "df71ded794fb5076d5114d5ccdf7f5c4c868fa00f263ebe569653768f131c21f"
           }
         ]
       }
@@ -417,37 +347,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Cucumbers; illustrative photo",
-        "title": "Kurkkuja",
-        "author": "Photo taken by Muu-karhu",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Kurkkuja.jpg",
-        "license_name": "CC BY-SA 3.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "alt": "PriceCatcher reference photo for TIMUN",
+        "title": "TIMUN",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/113.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "6c432417dbd1e8f2e4f4acd80cdf8f6ce0e8680c7cf5b54e04c56249e86b525c",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "2066da7eb12012f1a60eed508375ecfa4a6f163d803913839c37d845cd6829bd",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/113/6c432417dbd1e8f2/160-c74fa55a8722.webp",
+            "object_key": "items/113/2066da7eb12012f1/160-dbf436ee6d9c.webp",
             "width": 160,
-            "height": 120,
-            "bytes": 4484,
-            "sha256": "c74fa55a8722eb7cfff1b1d91499dfea80de0bbf07694e704076942d9463cb82"
+            "height": 160,
+            "bytes": 2578,
+            "sha256": "dbf436ee6d9c2d4073ee2f0f2ee60f3e411d2fb7cf13cc97fb7ed52c1384d23d"
           },
           {
-            "object_key": "items/113/6c432417dbd1e8f2/320-244fc1de9fd6.webp",
-            "width": 320,
-            "height": 240,
-            "bytes": 14228,
-            "sha256": "244fc1de9fd6e74a70758bd7073c35e577de8326f3c05d021142ee7cb9757e79"
-          },
-          {
-            "object_key": "items/113/6c432417dbd1e8f2/800-92898b660ded.webp",
-            "width": 800,
-            "height": 600,
-            "bytes": 83778,
-            "sha256": "92898b660ded34c8f5f4e60b5e73b7bf786d00d94e544abc230cb93e544b6723"
+            "object_key": "items/113/2066da7eb12012f1/200-f142cfad0d6a.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 3668,
+            "sha256": "f142cfad0d6a508e2ed81a0cfb8aa7e9d4098ef4562e71857992f28b82142d2e"
           }
         ]
       }
@@ -458,37 +381,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Tomatoes; illustrative photo",
-        "title": "Fresh tomatoes 0",
-        "author": "U-musulem",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Fresh_tomatoes_0.jpg",
-        "license_name": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "PriceCatcher reference photo for TOMATO",
+        "title": "TOMATO",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/114.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "6ee2ebdd6320156e1482b7a062ef65b0abb2bb2f8934d0dc48a0b2521fff3058",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "3ff1b3050a07f3aab0bfd150d62d6cdbc83ced7949bafaf397d3151fd98fc7db",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/114/6ee2ebdd6320156e/160-718da776e4eb.webp",
+            "object_key": "items/114/3ff1b3050a07f3aa/160-a4d524a12d02.webp",
             "width": 160,
-            "height": 120,
-            "bytes": 4376,
-            "sha256": "718da776e4ebfd0f9b8e0e0eeb856b8c9ec1a795c55174966431ac8c98235a54"
+            "height": 160,
+            "bytes": 2500,
+            "sha256": "a4d524a12d02a9728e96b0523e1d77e7cf22afc52cd16094305a5d0bc4371ff7"
           },
           {
-            "object_key": "items/114/6ee2ebdd6320156e/320-e84dc68f2187.webp",
-            "width": 320,
-            "height": 240,
-            "bytes": 12308,
-            "sha256": "e84dc68f21873659628e578b64ccff5828755f7e0f5d800e0e568e3fcc8b0a06"
-          },
-          {
-            "object_key": "items/114/6ee2ebdd6320156e/800-920f7d753623.webp",
-            "width": 800,
-            "height": 600,
-            "bytes": 36948,
-            "sha256": "920f7d7536239102bdfb61a2fde11fd6ba52d0f43ac6222c0f6c382b7c8c1d5e"
+            "object_key": "items/114/3ff1b3050a07f3aa/200-45acf5b5a4f7.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 3300,
+            "sha256": "45acf5b5a4f79a6b79e95e43ea6f45cf135a68e813e0ce7b630b0adaa01e72e2"
           }
         ]
       }
@@ -499,37 +415,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Yellow onions; illustrative photo",
-        "title": "Yellow onions vegetables",
-        "author": "Jon Sullivan",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Yellow_onions_vegetables.jpg",
-        "license_name": "Public domain",
-        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "alt": "PriceCatcher reference photo for BAWANG BESAR KUNING/HOLLAND",
+        "title": "BAWANG BESAR KUNING/HOLLAND",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/129.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "77fe112d3b1e31dfb563816a302acef17d70211bfc07bc0daa121c5b85bb936f",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "33f5af5e693d9398e1e013d1f61f52883f73f7c8b2a11939feed081430faac88",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/129/77fe112d3b1e31df/160-adf9b82a8aa2.webp",
+            "object_key": "items/129/33f5af5e693d9398/160-d9c28448a2d6.webp",
             "width": 160,
-            "height": 120,
-            "bytes": 2210,
-            "sha256": "adf9b82a8aa27bda3164d44c61f778a501e70e91cddbd9443fc3ccd9f390f382"
+            "height": 160,
+            "bytes": 1504,
+            "sha256": "d9c28448a2d6cc5361a90856f1413b481e1ee64c63a7d38fbe1ed42ec2f43cef"
           },
           {
-            "object_key": "items/129/77fe112d3b1e31df/320-45f67bf22c2d.webp",
-            "width": 320,
-            "height": 240,
-            "bytes": 6372,
-            "sha256": "45f67bf22c2d9f95a5272e4fd11c6ca724d7282c6b333a2c1ed95f457a7d3647"
-          },
-          {
-            "object_key": "items/129/77fe112d3b1e31df/800-7fa405e28a19.webp",
-            "width": 800,
-            "height": 600,
-            "bytes": 37158,
-            "sha256": "7fa405e28a1921e21f1edda87e93c561f510192c4679e7bf46b403ab0257897c"
+            "object_key": "items/129/33f5af5e693d9398/200-840a1993d393.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 2110,
+            "sha256": "840a1993d39317e4214ad7059c0496f98b93b992037d75ec415b10cdd0461c67"
           }
         ]
       }
@@ -540,37 +449,30 @@
       "expected_unit": "30 biji",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Chicken eggs; illustrative photo",
-        "title": "Chicken eggs",
-        "author": "Fir0002",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Chicken_eggs.jpg",
-        "license_name": "CC BY-SA 3.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "alt": "PriceCatcher reference photo for TELUR AYAM GRED B",
+        "title": "TELUR AYAM GRED B",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/1110.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "66edef52dab81aaeb6112fb01ae563121e111d1d10111abf7c978d92b8599ac7",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "e04e41c7f8d28c1631a21a98e6833d80250ab8dd8961b4ce900090485b601e07",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/1110/66edef52dab81aae/160-537933d6a519.webp",
+            "object_key": "items/1110/e04e41c7f8d28c16/160-ebb7fd3a401a.webp",
             "width": 160,
-            "height": 112,
-            "bytes": 6854,
-            "sha256": "537933d6a51909c199db12f81124f609a38e472bf28126a8febcc6c5bb7d357b"
+            "height": 160,
+            "bytes": 2664,
+            "sha256": "ebb7fd3a401a8a2b52a68010d4794fd4f70f88205e35c2c08a7a5f2c97c03d2d"
           },
           {
-            "object_key": "items/1110/66edef52dab81aae/320-6ac9d03aa361.webp",
-            "width": 320,
-            "height": 225,
-            "bytes": 25968,
-            "sha256": "6ac9d03aa361578517aef76367bbd54b579ac943c9cb3a54d6dba36afd370954"
-          },
-          {
-            "object_key": "items/1110/66edef52dab81aae/800-6b67208492a9.webp",
-            "width": 800,
-            "height": 562,
-            "bytes": 116398,
-            "sha256": "6b67208492a90db8b0dc6eeb01fc4db8cccf69451e18cd83445ba93b253d33d3"
+            "object_key": "items/1110/e04e41c7f8d28c16/200-3a6088fd2d89.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 3492,
+            "sha256": "3a6088fd2d895efdffd866011b1d37b189f40727c74f38cc73ea72d6b22d9a79"
           }
         ]
       }
@@ -581,37 +483,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Potato tubers; illustrative photo",
-        "title": "Potatoes 2",
-        "author": "Tiia Monto",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Potatoes_2.jpg",
-        "license_name": "CC BY-SA 3.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "alt": "PriceCatcher reference photo for UBI KENTANG IMPORT (CHINA)",
+        "title": "UBI KENTANG IMPORT (CHINA)",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/1131.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "f699ad56ddea7dfb321dab33d9ce485e99cb95eb055bddc64e6a70f6ec143e29",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "edfbb08e8226369992984fec34c5c1ab089600072cb1e6e86f06c78c15c2c4da",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/1131/f699ad56ddea7dfb/160-d2c35e152dda.webp",
+            "object_key": "items/1131/edfbb08e82263699/160-22aaaa34aa55.webp",
             "width": 160,
-            "height": 136,
-            "bytes": 5664,
-            "sha256": "d2c35e152dda672470c3966f2201fe061ff8e6dcb600ec69283d47494cde24bd"
+            "height": 160,
+            "bytes": 1978,
+            "sha256": "22aaaa34aa55f407806a43e532312df09ed6c4d513cb88ad51f7a2d7096e78cb"
           },
           {
-            "object_key": "items/1131/f699ad56ddea7dfb/320-b6ad8f07d75a.webp",
-            "width": 320,
-            "height": 273,
-            "bytes": 18216,
-            "sha256": "b6ad8f07d75a3fc279cde0b021aa03b746700fb1337daf56f8251935e9ed9afc"
-          },
-          {
-            "object_key": "items/1131/f699ad56ddea7dfb/800-f5a2f8b0011c.webp",
-            "width": 800,
-            "height": 683,
-            "bytes": 99682,
-            "sha256": "f5a2f8b0011cd4486eb08613a5aa7fe9716f90c0b5c2b6e5b7036679ffb3d720"
+            "object_key": "items/1131/edfbb08e82263699/200-0dbaf9189544.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 2558,
+            "sha256": "0dbaf918954414cf84bf3d8c5eb23c0a10f1c9a23fa4492fffc31c7e87da6395"
           }
         ]
       }
@@ -622,37 +517,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Whole and cut limes; illustrative photo",
-        "title": "Lime-Whole-Split",
-        "author": "Evan-Amos",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Lime-Whole-Split.jpg",
-        "license_name": "CC0",
-        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "alt": "PriceCatcher reference photo for LIMAU NIPIS",
+        "title": "LIMAU NIPIS",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/1132.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "cb1cc07d037e5dd064f0077405ab27fc3ccccea3b602976e2915bbd46a7365c8",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "0909a38d9fd531948775fb3769abdf7db12066a8dc1104be058bcd174b59639a",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/1132/cb1cc07d037e5dd0/160-a1ad988ccbca.webp",
+            "object_key": "items/1132/0909a38d9fd53194/160-9ace5cbd7f49.webp",
             "width": 160,
-            "height": 77,
-            "bytes": 1786,
-            "sha256": "a1ad988ccbca557620be98ed423f608e468076fc29ccf8dee40137f1d6bc80f6"
+            "height": 160,
+            "bytes": 2416,
+            "sha256": "9ace5cbd7f49c5ac784e95fd07a3269766696db215e3d2ba69f7c349acd9ba00"
           },
           {
-            "object_key": "items/1132/cb1cc07d037e5dd0/320-dca92d666b0d.webp",
-            "width": 320,
-            "height": 153,
-            "bytes": 6100,
-            "sha256": "dca92d666b0dd1716c9d7d1c19977b0aba93df2b5182b36785fbfe55e213109a"
-          },
-          {
-            "object_key": "items/1132/cb1cc07d037e5dd0/800-a9e50ad7753d.webp",
-            "width": 800,
-            "height": 384,
-            "bytes": 34548,
-            "sha256": "a9e50ad7753d5135c06f019b46b9ecc865658b6feab8f03ec7c024966ed4eea9"
+            "object_key": "items/1132/0909a38d9fd53194/200-27a32e9d95d7.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 3422,
+            "sha256": "27a32e9d95d7a5cee8160bea247f40528fb4bf621a794071ff727dd5ac507359"
           }
         ]
       }
@@ -663,37 +551,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Round green cabbages; illustrative photo",
-        "title": "Fresh green cabbage heads",
-        "author": "CharlesPoterai",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Fresh_green_cabbage_heads.jpg",
-        "license_name": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "PriceCatcher reference photo for KUBIS BULAT IMPORT (BEIJING)",
+        "title": "KUBIS BULAT IMPORT (BEIJING)",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/1458.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "e43396be2b7be09707ce00b7127880e39d269afec57bd9946dea216c3cef8d88",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "0057ab9920d90210e7ccce07569e89f72e192752ddff74cfccd8fe0b4d62ede6",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/1458/e43396be2b7be097/160-de5ef04edccc.webp",
+            "object_key": "items/1458/0057ab9920d90210/160-989061f27a43.webp",
             "width": 160,
-            "height": 72,
-            "bytes": 4188,
-            "sha256": "de5ef04edccceff92648e32f60c8708c805e83046299626fa332b2917213bff0"
+            "height": 160,
+            "bytes": 3328,
+            "sha256": "989061f27a4318518ced8d346518bad5ca5e2dd317c4abac0c6f7a83e674633b"
           },
           {
-            "object_key": "items/1458/e43396be2b7be097/320-4ed888c29cd7.webp",
-            "width": 320,
-            "height": 144,
-            "bytes": 14502,
-            "sha256": "4ed888c29cd7c4ffb7ac0a07a268f85183c36ca8c9bb23cb4c4d31600de3d408"
-          },
-          {
-            "object_key": "items/1458/e43396be2b7be097/800-9525d5a6f546.webp",
-            "width": 800,
-            "height": 360,
-            "bytes": 81688,
-            "sha256": "9525d5a6f54664b0c79c37e95caae29b18a2ef8761c4b2c2ed499e5608d6317a"
+            "object_key": "items/1458/0057ab9920d90210/200-0c36595586f2.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 4310,
+            "sha256": "0c36595586f2515f09add96fdf98d6b43b8393cf3a17945be6357818630824f9"
           }
         ]
       }
@@ -704,37 +585,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "A cauliflower head; illustrative photo",
-        "title": "Brassica oleracea var. botrytis (Coliflor)",
-        "author": "Rjcastillo",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_var._botrytis_(Coliflor).jpg",
-        "license_name": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "PriceCatcher reference photo for KUBIS BUNGA (CAULIFLOWER)",
+        "title": "KUBIS BUNGA (CAULIFLOWER)",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/1481.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "ed4d2876c5b25781fb6bfd760750b0cef394821cd1e2b79d95bd9454a33020d8",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "acdffafca434ec35477446a32edefe8260323c251173e2879b61cc944d6758cf",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/1481/ed4d2876c5b25781/160-1b6ceec7aaa1.webp",
+            "object_key": "items/1481/acdffafca434ec35/160-21f27dc7fde4.webp",
             "width": 160,
-            "height": 111,
-            "bytes": 3116,
-            "sha256": "1b6ceec7aaa133c161e895dcfefe462d898fd4f079bb6c687e21ec266860c92e"
+            "height": 160,
+            "bytes": 3562,
+            "sha256": "21f27dc7fde4255c0c99dc3e98e131dee155e93b339698891bed23b5c04e1938"
           },
           {
-            "object_key": "items/1481/ed4d2876c5b25781/320-a9d773d487f5.webp",
-            "width": 320,
-            "height": 223,
-            "bytes": 9694,
-            "sha256": "a9d773d487f5b710752dcbc6232fdb298670583be39ab9c4127f8a1a52959d77"
-          },
-          {
-            "object_key": "items/1481/ed4d2876c5b25781/800-4cc8d99ca632.webp",
-            "width": 800,
-            "height": 558,
-            "bytes": 49438,
-            "sha256": "4cc8d99ca632d20d2f97dd1ee8a742c2dba49b75e29c539742c7479f6721b437"
+            "object_key": "items/1481/acdffafca434ec35/200-383e61825be3.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 4792,
+            "sha256": "383e61825be3572f74aea2c5ea2b3d9c1ddd3e8e9ba336890e3ac10f0ff98c01"
           }
         ]
       }
@@ -745,37 +619,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Whiteleg prawns (vannamei); illustrative photo",
-        "title": "Litopenaeus vannamei55",
-        "author": "Xufanc",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Litopenaeus_vannamei55.JPG",
-        "license_name": "CC BY-SA 3.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "alt": "PriceCatcher reference photo for UDANG PUTIH/VANNAMEI (TERNAK) (ANTARA 41 HINGGA 60 EKOR SEKILOGRAM)",
+        "title": "UDANG PUTIH/VANNAMEI (TERNAK) (ANTARA 41 HINGGA 60 EKOR SEKILOGRAM)",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/1555.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "1d22afb775f2b9adffe526ea6f13d8eebb15541ec799a690e80815735fbb38ac",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "853c5d85868339e33964dec2a63329d732c38a8c4b11f2bf6b1af587eda4ad4f",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/1555/1d22afb775f2b9ad/160-b928a9536cb6.webp",
+            "object_key": "items/1555/853c5d85868339e3/160-4e826dec301d.webp",
             "width": 160,
-            "height": 115,
-            "bytes": 5470,
-            "sha256": "b928a9536cb607b24f404d54b760cbddcbf8aabb301d7e0ea3a7537f6ebbdfa0"
+            "height": 160,
+            "bytes": 2336,
+            "sha256": "4e826dec301dd3360948eb244a7af5092d84633139fdc6b58d143dab69c8f3db"
           },
           {
-            "object_key": "items/1555/1d22afb775f2b9ad/320-7119ce916c6f.webp",
-            "width": 320,
-            "height": 230,
-            "bytes": 18114,
-            "sha256": "7119ce916c6f9f106c908be5dce8f41099fc8ec2121e47b8034be39fd1339d55"
-          },
-          {
-            "object_key": "items/1555/1d22afb775f2b9ad/800-622d75f6da91.webp",
-            "width": 800,
-            "height": 576,
-            "bytes": 86690,
-            "sha256": "622d75f6da9199ed705cb5cd22466df45d85fac0fbd7301a79e6cedf20a250ad"
+            "object_key": "items/1555/853c5d85868339e3/200-06c33f74624f.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 3060,
+            "sha256": "06c33f74624fca3008a61b6065eac3fe4d5a00d87251b77466c3a6f5da99f0d8"
           }
         ]
       }
@@ -786,37 +653,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Sawi hijau leafy vegetables; illustrative photo",
-        "title": "Sawi hijau",
-        "author": "Rruunnaa",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Sawi_hijau.jpg",
-        "license_name": "CC0",
-        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "alt": "PriceCatcher reference photo for SAWI HIJAU",
+        "title": "SAWI HIJAU",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/1558.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "b753f56cf152975f7455f3fba6f8cdc3061dace85cdb7c3183a4ce767e4ab45d",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "5a19bad36518d7afbfe91bb340ed83857f709a28efeceb021fde05f3ab8f6809",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/1558/b753f56cf152975f/160-d9d5f73de7b8.webp",
+            "object_key": "items/1558/5a19bad36518d7af/160-29ed93a57e9c.webp",
             "width": 160,
-            "height": 284,
-            "bytes": 4512,
-            "sha256": "d9d5f73de7b88d64d61b9d77a6749ae8a0ba2f58c404c19b12dadadf5b2f46d2"
+            "height": 160,
+            "bytes": 2162,
+            "sha256": "29ed93a57e9c3097d6c170607129204faf7987c1424ca94f061b763dc14ae8e4"
           },
           {
-            "object_key": "items/1558/b753f56cf152975f/320-dd37aa8078b3.webp",
-            "width": 320,
-            "height": 569,
-            "bytes": 13830,
-            "sha256": "dd37aa8078b3f86fc80d89a2e0f82e81f98d3b724d6e93a365188abba381c0b9"
-          },
-          {
-            "object_key": "items/1558/b753f56cf152975f/800-2121301ca6ff.webp",
-            "width": 800,
-            "height": 1423,
-            "bytes": 66768,
-            "sha256": "2121301ca6fffd17e593fc2f4d21dcdf0ed6046ed208e19c6017c4be90c05456"
+            "object_key": "items/1558/5a19bad36518d7af/200-776b0df3125b.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 2926,
+            "sha256": "776b0df3125be1870a476dd9b5b12fb8907d96fb6600101e88bc8deb74559445"
           }
         ]
       }
@@ -827,37 +687,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Garlic bulbs and cloves; illustrative photo",
-        "title": "Garlic bulbs and cloves",
-        "author": "Ivar Leidus",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg",
-        "license_name": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "PriceCatcher reference photo for BAWANG PUTIH IMPORT (CHINA)",
+        "title": "BAWANG PUTIH IMPORT (CHINA)",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/1564.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "c5a409784b535aad8bf6bf959dc8dfde93b5536b48a91e2d27b8fa620349b223",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "c5480e1ae8da5ec6396e315e4798464fef9977cce7a6953d57278b6fa63b064c",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/1564/c5a409784b535aad/160-862dc6b0081e.webp",
+            "object_key": "items/1564/c5480e1ae8da5ec6/160-63244c1aea49.webp",
             "width": 160,
-            "height": 107,
-            "bytes": 2342,
-            "sha256": "862dc6b0081e03d842ef50582e2dfeda47659d6c1f32366a4b03e611494b9a81"
+            "height": 160,
+            "bytes": 2076,
+            "sha256": "63244c1aea4904beb6d234e20a82a21713262136c4e57daabc3fbb63dbd3e01f"
           },
           {
-            "object_key": "items/1564/c5a409784b535aad/320-4e99660921f1.webp",
-            "width": 320,
-            "height": 213,
-            "bytes": 6638,
-            "sha256": "4e99660921f187d4c63bdb05e2e7adbb2533d098a3e7831e9b7d563fff650703"
-          },
-          {
-            "object_key": "items/1564/c5a409784b535aad/800-08108c1f74cb.webp",
-            "width": 800,
-            "height": 533,
-            "bytes": 35188,
-            "sha256": "08108c1f74cbfd6770cf99481155c32a2ba2e75d0a24851d006666ba8e40dbcf"
+            "object_key": "items/1564/c5480e1ae8da5ec6/200-86a596f7ee86.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 2796,
+            "sha256": "86a596f7ee8625d29b7eaa215b61c806d38289a0fd7334c5e6161a95b1c7ba58"
           }
         ]
       }
@@ -868,37 +721,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Galangal rhizomes; illustrative photo",
-        "title": "Thai ginger (Alpinia galanga)",
-        "author": "Susan Slater",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Thai_ginger_(Alpinia_galanga).jpg",
-        "license_name": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "PriceCatcher reference photo for LENGKUAS",
+        "title": "LENGKUAS",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/1819.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "33083a3a427866dbd78f6a7d3f82691a75d470f9b01294e2e4bce514aa7ca015",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "fdd38b9d1656e99664f509a18e01786898bf14e191a27fb32ded64ce6a92e23d",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/1819/33083a3a427866db/160-fa6f41a52294.webp",
+            "object_key": "items/1819/fdd38b9d1656e996/160-781287302266.webp",
             "width": 160,
-            "height": 120,
-            "bytes": 5928,
-            "sha256": "fa6f41a52294e1a2bb480ee7abe97e4ebee72b7f780fc04149d6f991aedaf2a5"
+            "height": 160,
+            "bytes": 2984,
+            "sha256": "781287302266cee4bd7b5b2e0f808bcb80e3fe16ae40814b57386da273f65681"
           },
           {
-            "object_key": "items/1819/33083a3a427866db/320-0deb84dfaf87.webp",
-            "width": 320,
-            "height": 241,
-            "bytes": 19602,
-            "sha256": "0deb84dfaf87e11939e00b49f7f7e407a4f397f854cf12628d549e048cb762d0"
-          },
-          {
-            "object_key": "items/1819/33083a3a427866db/800-1243fa4b1e16.webp",
-            "width": 800,
-            "height": 603,
-            "bytes": 110422,
-            "sha256": "1243fa4b1e16a9ed206c82e6fb1b379270e191cac6e229544da427f8b0d920f5"
+            "object_key": "items/1819/fdd38b9d1656e996/200-8adaf1d54c32.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 3942,
+            "sha256": "8adaf1d54c32d00258bd41a25f157e17f1f9fddefa537caa7c8daf740eb5a16c"
           }
         ]
       }
@@ -909,37 +755,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "Calamansi fruit; illustrative photo",
-        "title": "Calamansi (Philippines)",
-        "author": "Obsidian Soul",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Calamansi_(Philippines).jpg",
-        "license_name": "CC0",
-        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "alt": "PriceCatcher reference photo for LIMAU KASTURI",
+        "title": "LIMAU KASTURI",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/1928.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "6083c6ce1e913e56af19a068aba73d0778becc314052417e695656fcc22efe79",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "7a7b7a345be3ac78716f881821bcaf881cd73a1de3fbb50439262f50075226e6",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/1928/6083c6ce1e913e56/160-4b5ec22fd1e6.webp",
+            "object_key": "items/1928/7a7b7a345be3ac78/160-fe813a72d7c4.webp",
             "width": 160,
-            "height": 90,
-            "bytes": 4392,
-            "sha256": "4b5ec22fd1e69fda468ad04b788cf025f26eb14dfaaa804e96604169d9899f61"
+            "height": 160,
+            "bytes": 2880,
+            "sha256": "fe813a72d7c48ba2765a801c56962f050ce958476f95fcee59a2e53222757a01"
           },
           {
-            "object_key": "items/1928/6083c6ce1e913e56/320-e550da33df8d.webp",
-            "width": 320,
-            "height": 180,
-            "bytes": 13708,
-            "sha256": "e550da33df8d09a23074e911ce9b01de85e0bb610748568ba950dca35c8c7340"
-          },
-          {
-            "object_key": "items/1928/6083c6ce1e913e56/800-c2ef7c1e93e4.webp",
-            "width": 800,
-            "height": 450,
-            "bytes": 88454,
-            "sha256": "c2ef7c1e93e4a272b287545629c670a8dcc3e0782cce80a05f08c624e6f868a8"
+            "object_key": "items/1928/7a7b7a345be3ac78/200-463357b9b8a5.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 4062,
+            "sha256": "463357b9b8a558204df637740cfba9907000bddff891fc04f0dc989c9e2fcb7b"
           }
         ]
       }
@@ -950,37 +789,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "A kawakawa/tongkol fish; illustrative photo",
-        "title": "Euthynnus affinis (USNM-443207)",
-        "author": "Jeff Williams / U.S. FDA, BFAR-NFRDI and Smithsonian collaboration",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Euthynnus_affinis_(USNM-443207).jpg",
-        "license_name": "Public domain",
-        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "alt": "PriceCatcher reference photo for IKAN TONGKOL/AYA/KAYU HITAM/PUTIH (ANTARA 1 HINGGA 2 EKOR SEKILOGRAM)",
+        "title": "IKAN TONGKOL/AYA/KAYU HITAM/PUTIH (ANTARA 1 HINGGA 2 EKOR SEKILOGRAM)",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/2047.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "5ae61f0da40a64e548b92a52d223967b339d2f8c4c106ea67b0a223d581daadd",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "5850771b7c1d1531bebf17895a3537770b7c484d5fa8c4eee8d5df020b352e27",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/2047/5ae61f0da40a64e5/160-235a20ca0183.webp",
+            "object_key": "items/2047/5850771b7c1d1531/160-d86dd2b7d86f.webp",
             "width": 160,
-            "height": 63,
-            "bytes": 1322,
-            "sha256": "235a20ca0183759b079c258c06266849d6489672074790fa61b79eaebeef0419"
+            "height": 160,
+            "bytes": 2734,
+            "sha256": "d86dd2b7d86ff21875bc663763bccb9244e84379601ec41cfce086fda61d9a3c"
           },
           {
-            "object_key": "items/2047/5ae61f0da40a64e5/320-998df9f1ec6d.webp",
-            "width": 320,
-            "height": 127,
-            "bytes": 4110,
-            "sha256": "998df9f1ec6dbc6932a35547c5d4f0de429b22a73e148804556e84fad758fea4"
-          },
-          {
-            "object_key": "items/2047/5ae61f0da40a64e5/800-74400452c28a.webp",
-            "width": 800,
-            "height": 318,
-            "bytes": 25802,
-            "sha256": "74400452c28ab1d233c49614da8d21e323342c61700b09ebc42dd7b63bd14344"
+            "object_key": "items/2047/5850771b7c1d1531/200-add4c8aa5d6b.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 3960,
+            "sha256": "add4c8aa5d6b07c6fc162f8675162af41ca4f1625a20a41ec98b0ca0efefde42"
           }
         ]
       }
@@ -991,37 +823,30 @@
       "expected_unit": "1kg",
       "asset": {
         "kind": "illustrative_photo",
-        "alt": "White daikon radishes; illustrative photo",
-        "title": "Daikon radish - Minowase",
-        "author": "Eric Polk",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Daikon_radish_-_Minowase.jpg",
-        "license_name": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "PriceCatcher reference photo for LOBAK PUTIH (1KG)",
+        "title": "LOBAK PUTIH (1KG)",
+        "author": "KPDN / PriceCatcher",
+        "source_url": "https://myharga.kpdn.gov.my/myharga/mobile/apps/2087.png",
+        "license_name": "KPDN permission for Bakul",
+        "license_url": "https://pricecatcher.kpdn.gov.my/portal/terms",
         "changes": "Resized, orientation normalised, metadata removed and converted to WebP; no subject retouching or crop.",
-        "source_sha256": "599cf542076a8560130c6b99009e9b8cac595990823843714859dbd9206c15d5",
-        "reviewed_on": "2026-11-13",
-        "review_note": "Visually reviewed the downloaded rendition on 13 November 2026. Representative food photo only; exact variety, grade, origin, fish size, pack count and stock are not certified by the image.",
+        "source_sha256": "3e87bfb439f37e24a66b68b28c00a3b97b5d91ecd896a25dd7360373a182af80",
+        "reviewed_on": "2026-11-22",
+        "review_note": "Official reference matched to the exact PriceCatcher item code, name and unit, with a visual check of the depicted product.",
         "variants": [
           {
-            "object_key": "items/2087/599cf542076a8560/160-ce8b8c886838.webp",
+            "object_key": "items/2087/3e87bfb439f37e24/160-99a818db5ac5.webp",
             "width": 160,
-            "height": 213,
-            "bytes": 9650,
-            "sha256": "ce8b8c886838894330d37d9aa4a2c6d9e6d8d3a0af0a19808652b0a0474322c5"
+            "height": 160,
+            "bytes": 1172,
+            "sha256": "99a818db5ac5c6c2c99f8e377acc84a44f10d053925d5a3f517444a298669618"
           },
           {
-            "object_key": "items/2087/599cf542076a8560/320-8be2efe39a34.webp",
-            "width": 320,
-            "height": 427,
-            "bytes": 33776,
-            "sha256": "8be2efe39a348432aa0e9021a111fb73dc5d594920123333c2d5712c0fd74b89"
-          },
-          {
-            "object_key": "items/2087/599cf542076a8560/800-a663b2aa96b6.webp",
-            "width": 800,
-            "height": 1067,
-            "bytes": 138548,
-            "sha256": "a663b2aa96b6991ccb0fa4888dd097c081884b2eda4f6bcbdc259f41b1a50f94"
+            "object_key": "items/2087/3e87bfb439f37e24/200-9ef23c318ce9.webp",
+            "width": 200,
+            "height": 200,
+            "bytes": 1662,
+            "sha256": "9ef23c318ce969adaafd679264d730041cd4b4beb98cdb5381a6655ca8c50dea"
           }
         ]
       }

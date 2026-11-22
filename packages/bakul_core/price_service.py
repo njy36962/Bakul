@@ -114,6 +114,11 @@ class PriceService:
             "locations": [{k: p[k] for k in fields} for p in points],
         }
 
+    def basket_items(self, release_id, codes):
+        release = self.release(release_id)
+        records = self.repository.items_by_codes(release["id"], codes)
+        return {"release_id": release["id"], "items": self.with_images(records)}
+
     def compare_basket(
         self, district_id, raw_items, *, as_of=None, release_id=None, limit=25, nearby=None
     ):
@@ -127,14 +132,11 @@ class PriceService:
                 "future_comparison_date", "Comparison date cannot be in the future", 422
             )
         rules, version = load_quantity_rules(self.settings.quantity_rules_path)
-        item_cache = {}
-
-        def lookup(code):
-            if code not in item_cache:
-                item_cache[code] = self.repository.item(release["id"], code)
-            return item_cache[code]
-
-        items = normalize_lines(raw_items, lookup, rules, ReadError)
+        codes = {line["item_code"] for line in raw_items}
+        exact_items = {
+            item["item_code"]: item for item in self.repository.items_by_codes(release["id"], codes)
+        }
+        items = normalize_lines(raw_items, exact_items.get, rules, ReadError)
         metadata = self.with_images([line["item"] for line in items])
         items = [{**line, "item": item} for line, item in zip(items, metadata, strict=True)]
         rows, count = self.repository.basket_prices(

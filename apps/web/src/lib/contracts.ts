@@ -49,6 +49,10 @@ export const itemSchema = z.object({
   image: itemMediaSchema.nullable().optional().catch(null),
   quantity_rule: z.object({min: z.string(), max: z.string(), step: z.enum(['1', '0.01']), reviewed: z.boolean()}).optional(),
 });
+export const basketItemsSchema = z.object({
+  release_id: z.uuid(),
+  items: z.array(itemSchema.extend({ quantity_rule: itemSchema.shape.quantity_rule.unwrap() })).max(50),
+});
 export const districtSchema = z.object({
   district_id: z.string().min(1), state: z.string().min(1), district: z.string().min(1),
 });

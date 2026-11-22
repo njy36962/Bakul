@@ -18,6 +18,9 @@ from bakul_core.config import Settings, load_pilot
 from bakul_core.database import data_releases, item_media, items, make_engine, media_assets
 from bakul_core.publication import NATIONWIDE_STAGING_RULE, require_nationwide_staging_database
 
+PRICECATCHER_PHOTO_PERMISSION = "KPDN permission for Bakul"
+PRICECATCHER_PHOTO_ROOT = "https://myharga.kpdn.gov.my/myharga/mobile/apps/"
+
 
 class Variant(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -71,6 +74,7 @@ class Asset(BaseModel):
             "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
             "Public domain": "https://creativecommons.org/publicdomain/mark/1.0/",
             "Unsplash License": "https://unsplash.com/license",
+            PRICECATCHER_PHOTO_PERMISSION: "https://pricecatcher.kpdn.gov.my/portal/terms",
         }
         if allowed.get(self.license_name) != self.license_url:
             raise ValueError("Unsupported or inconsistent reviewed licence")
@@ -119,6 +123,13 @@ class Binding(BaseModel):
     expected_unit: str
     asset: Asset | None
     fallback_reason: str | None = None
+
+    @model_validator(mode="after")
+    def pricecatcher_photo_matches_item_code(self):
+        if self.asset and self.asset.license_name == PRICECATCHER_PHOTO_PERMISSION:
+            if self.asset.source_url != f"{PRICECATCHER_PHOTO_ROOT}{self.item_code}.png":
+                raise ValueError("KPDN photo URL must match the exact item code")
+        return self
 
 
 class Manifest(BaseModel):

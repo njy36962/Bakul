@@ -2,14 +2,17 @@
   import { beforeNavigate, goto } from '$app/navigation';
   import { navigating, page } from '$app/state';
   import { onDestroy, onMount } from 'svelte';
-  import BasketMark from '#lib/components/BasketMark.svelte';
+  import ShopFooter from '#lib/components/ShopFooter.svelte';
+  import AboutPrices from '#lib/components/AboutPrices.svelte';
   import ItemPhoto from '#lib/components/ItemPhoto.svelte';
-  import BasketNavigation from '#lib/components/BasketNavigation.svelte';
+  import AppHeader from '#lib/components/AppHeader.svelte';
   import AddToBasket from '#lib/components/AddToBasket.svelte';
   import CategorySelect from '#lib/components/CategorySelect.svelte';
   import DistrictSelect from '#lib/components/DistrictSelect.svelte';
   import type { CatalogueItem, CatalogueScreenData } from '#lib/contracts.ts';
-  import { catalogueUrl, formatDate, formatMoney, itemUrl } from '#lib/format.ts';
+  import { catalogueUrl, formatMoney, itemUrl } from '#lib/format.ts';
+  import { useLanguage } from '#lib/language.ts';
+  const { t, name, date, category: categoryName, message } = useLanguage();
 
   let { data }: { data: CatalogueScreenData } = $props();
   type FilterDraft = { q: string; category: string; district: string; as_of: string };
@@ -112,107 +115,103 @@
 </script>
 
 <svelte:head>
-  <title>Find an item | Bakul</title>
-  <meta name="description" content="Find an exact PriceCatcher grocery item, choose Johor Bahru or Kinta, and compare dated store prices and history." />
+  <title>{t('Find an item', 'Cari barang dapur')} | Bakul</title>
+  <meta name="description" content={t('Find a PriceCatcher grocery item and compare recorded store prices in your district.', 'Cari barang dapur daripada PriceCatcher dan bandingkan harga yang direkod di daerah anda.')} />
 </svelte:head>
 
-<a href="#catalogue-results" class="skip-link">Skip to items</a>
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="/" aria-label="Bakul home" onclick={cancelSearchIntent}><BasketMark /><span>Bakul<span class="brand-note">A clearer grocery shop.</span></span></a>
-    <BasketNavigation />
-  </div>
-</header>
+<a href="#catalogue-results" class="skip-link">{t('Skip to items', 'Langkau ke senarai barang')}</a>
+<AppHeader onhome={cancelSearchIntent} />
 
 <main class="page-shell catalogue-shell" aria-busy={loading}>
-  <div class="catalogue-heading"><h1>Find an item</h1></div>
+  <div class="catalogue-heading"><h1>{t('Find an item', 'Cari barang dapur')}</h1></div>
 
   <form method="GET" action="/" class="catalogue-search-panel" data-enhanced={enhanced} onsubmit={submitSearch}>
     <div class="catalogue-search-controls">
       <div class="catalogue-search-row">
-        <div class="catalogue-search-field"><label for="item-search">Item name or code</label>
+        <div class="catalogue-search-field"><label for="item-search">{t('Item name or code', 'Nama atau kod barang')}</label>
           <div class="catalogue-search-input"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 16L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <input id="item-search" name="q" type="search" value={displayedFilters.q} oninput={searchChanged} placeholder="e.g. tomato" maxlength="120" autocomplete="off" />
+            <input id="item-search" name="q" type="search" value={displayedFilters.q} oninput={searchChanged} placeholder={t('e.g. tomato', 'cth. ayam')} maxlength="120" autocomplete="off" />
           </div>
         </div>
-        <button type="submit" class="button primary catalogue-search-button">Search items</button>
+        <button type="submit" class="button primary catalogue-search-button">{t('Search items', 'Cari barang')}</button>
       </div>
-      <div><label for="catalogue-district">Compare in</label>
+      <div><label for="catalogue-district">{t('Compare in', 'Daerah perbandingan')}</label>
         <DistrictSelect id="catalogue-district" {districts} value={displayedFilters.district} onchange={filterChanged} />
       </div>
     </div>
     <details class="shop-settings catalogue-settings">
-      <summary>Date and category{#if displayedFilters.category}<span> {displayedFilters.category}</span>{/if}</summary>
+      <summary>{t('Date and category', 'Tarikh dan kategori')}{#if displayedFilters.category}<span> {categoryName(displayedFilters.category)}</span>{/if}</summary>
       <div class="catalogue-filters">
-        <div><label for="catalogue-date">Comparison date</label><input id="catalogue-date" type="date" name="as_of" value={displayedFilters.as_of} max={data.today} required onchange={filterChanged} /></div>
-        <div><label for="catalogue-category">Category</label>
+        <div><label for="catalogue-date">{t('Comparison date', 'Tarikh perbandingan')}</label><input id="catalogue-date" type="date" name="as_of" value={displayedFilters.as_of} max={data.today} required onchange={filterChanged} /></div>
+        <div><label for="catalogue-category">{t('Category', 'Kategori')}</label>
           <CategorySelect {categories} value={displayedFilters.category} onchange={filterChanged} />
         </div>
       </div>
-      <p class="catalogue-search-examples">Try
+      <p class="catalogue-search-examples">{t('Try', 'Cuba')}
         {#each ['ayam', 'tomato', '1110'] as example (example)}<a href={catalogueUrl({ district: displayedFilters.district, as_of: displayedFilters.as_of, q: example, category: displayedFilters.category })} onclick={cancelSearchIntent}>{example}</a>{/each}
       </p>
     </details>
   </form>
 
-  {#if loading}<div class="loading-indicator catalogue-loading" role="status">Updating recorded items…</div>{/if}
+  {#if loading}<div class="loading-indicator catalogue-loading" role="status">{t('Updating recorded items…', 'Mengemas kini senarai barang…')}</div>{/if}
 
   {#if searchPending}
     <div id="catalogue-results" class="catalogue-results-placeholder" aria-hidden="true"></div>
   {:else if data.invalidQuery}
-    <section id="catalogue-results" class="notice error-notice" role="alert" aria-labelledby="catalogue-error-heading"><h2 id="catalogue-error-heading">Check your item search</h2><p>{data.invalidQuery}</p><a class="button secondary" href="/">Reset search and filters</a></section>
+    <section id="catalogue-results" class="notice error-notice" role="alert" aria-labelledby="catalogue-error-heading"><h2 id="catalogue-error-heading">{t('Check your item search', 'Semak carian anda')}</h2><p>{message(data.invalidQuery)}</p><a class="button secondary" href="/">{t('Reset search and filters', 'Tetapkan semula carian dan penapis')}</a></section>
   {:else if data.problem}
-    <section id="catalogue-results" class="notice error-notice" role="alert" aria-labelledby="catalogue-error-heading"><h2 id="catalogue-error-heading">Items are temporarily unavailable</h2><p>{data.problem}</p><a class="button primary" href={retryUrl} data-sveltekit-reload>Try again</a></section>
+    <section id="catalogue-results" class="notice error-notice" role="alert" aria-labelledby="catalogue-error-heading"><h2 id="catalogue-error-heading">{t('Items are temporarily unavailable', 'Senarai barang tidak tersedia buat sementara')}</h2><p>{message(data.problem)}</p><a class="button primary" href={retryUrl} data-sveltekit-reload>{t('Try again', 'Cuba lagi')}</a></section>
   {:else if data.catalogue}
     {#if data.status?.status === 'stale'}
-      <div class="notice freshness-notice" role="status"><strong>The source observations are older than three days.</strong><p>Latest recorded date: {formatDate(data.status.max_observed_on, true)}. Items remain available to explore, but stale prices do not enter fresh comparisons.</p></div>
+      <div class="notice freshness-notice" role="status"><strong>{t('The source observations are older than three days.', 'Rekod sumber melebihi tiga hari.')}</strong><p>{t('Latest recorded date', 'Tarikh rekod terkini')}: {date(data.status.max_observed_on, true)}. {t('Items remain available to explore, but stale prices do not enter fresh comparisons.', 'Anda masih boleh menyemak barang. Harga lama tidak dimasukkan dalam perbandingan terkini.')}</p></div>
     {/if}
 
     <section id="catalogue-results" class="catalogue-results-section" aria-labelledby="catalogue-results-heading">
-      <div class="catalogue-results-heading"><div><h2 id="catalogue-results-heading">{data.catalogue.total} exact {data.catalogue.total === 1 ? 'item' : 'items'}{data.q || data.category ? ' found' : ' in the pilot'}</h2>
-        <p>Lowest recorded prices in {district?.district ?? data.catalogue.district.district} as of <strong>{formatDate(data.asOf, true)}</strong>.</p></div>
-        {#if data.q || data.category}<a class="text-link" href={clearUrl}>Clear search and category</a>{/if}
+      <div class="catalogue-results-heading"><div><h2 id="catalogue-results-heading">{data.catalogue.total} {t(`exact ${data.catalogue.total === 1 ? 'item' : 'items'}${data.q || data.category ? ' found' : ' in the pilot'}`, data.q || data.category ? 'barang sepadan ditemui' : 'barang dalam katalog')}</h2>
+        <p>{t('Lowest recorded prices in', 'Rekod harga terendah di')} {district?.district ?? data.catalogue.district.district} {t('as of', 'setakat')} <strong>{date(data.asOf, true)}</strong>.</p></div>
+        {#if data.q || data.category}<a class="text-link" href={clearUrl}>{t('Clear search and category', 'Kosongkan carian dan kategori')}</a>{/if}
       </div>
       {#if data.catalogue.items.length === 0}
-        <div class="content-section empty-state catalogue-empty"><h3>No exact items match these filters</h3><p>Try a source name such as ayam or tomato, enter an item code, or choose another category.</p><a class="button secondary" href={clearUrl}>Show all pilot items</a></div>
+        <div class="content-section empty-state catalogue-empty"><h3>{t('No exact items match these filters', 'Tiada barang sepadan dengan penapis ini')}</h3><p>{t('Try a source name such as ayam or tomato, enter an item code, or choose another category.', 'Cuba nama barang seperti ayam atau tomato, masukkan kod barang, atau pilih kategori lain.')}</p><a class="button secondary" href={clearUrl}>{t('Show all pilot items', 'Tunjukkan semua barang')}</a></div>
       {:else}
-        <ul class="catalogue-list" aria-label="Exact catalogue items">
+        <ul class="catalogue-list" aria-label={t('Exact catalogue items', 'Barang dalam katalog')}>
           {#each data.catalogue.items as item (item.item_code)}
+            {@const label = name(item)}
             <li><a class="catalogue-item" href={detailUrl(item)} data-testid="catalogue-item">
-              <ItemPhoto media={item.image} itemName={item.item} />
+              <ItemPhoto media={item.image} itemName={label} />
               <div class="catalogue-item-comparison">
-                <h3>{item.item}</h3>
+                <h3>{label}</h3>
                 {#if item.status === 'available' && item.lowest_price !== null}
-                  <span class="catalogue-unit-price"><strong class="catalogue-price">{formatMoney(item.lowest_price)}</strong><span class="catalogue-quote-unit">per {item.unit}</span></span>
+                  <span class="catalogue-unit-price"><strong class="catalogue-price">{formatMoney(item.lowest_price)}</strong><span class="catalogue-quote-unit">{t('per', 'bagi')} {item.unit}</span></span>
                 {:else}
-                  <strong class="catalogue-unavailable">No recent price <span class="catalogue-quote-unit">per {item.unit}</span></strong>
+                  <strong class="catalogue-unavailable">{t('No recent price', 'Tiada harga terkini')} <span class="catalogue-quote-unit">{t('per', 'bagi')} {item.unit}</span></strong>
                 {/if}
                 <span class="catalogue-observation">
-                  {#if item.status === 'available'}<span>{item.fresh_premise_count} {item.fresh_premise_count === 1 ? 'store' : 'stores'}</span>{/if}
-                  {#if item.last_observed_on}<span>Latest {formatDate(item.last_observed_on)}</span>{/if}
+                  {#if item.status === 'available'}<span>{item.fresh_premise_count} {t(item.fresh_premise_count === 1 ? 'store' : 'stores', 'kedai')}</span>{/if}
+                  {#if item.last_observed_on}<span>{t('Latest', 'Terkini')} {date(item.last_observed_on)}</span>{/if}
                 </span>
               </div>
             </a><div class="catalogue-basket-action"><AddToBasket {item} /></div></li>
           {/each}
         </ul>
         <div class="catalogue-result-notes">
-          <p>Prices use observations up to {data.catalogue.max_age_days} calendar days old.</p>
+          <p>{t(`Prices use observations up to ${data.catalogue.max_age_days} calendar days old.`, `Harga menggunakan rekod dalam tempoh ${data.catalogue.max_age_days} hari kalendar.`)}</p>
         </div>
         {#if data.backUrl || nextUrl}
-          <nav class="catalogue-pagination" aria-label="Item pages">
-            <div>{#if data.backUrl}<a class="button secondary" href={data.backUrl} onclick={cancelSearchIntent}>First page</a>{/if}</div>
-            <span>{data.catalogue.items.length} {data.catalogue.items.length === 1 ? 'item' : 'items'} on this page</span>
-            <div>{#if nextUrl}<a class="button primary" href={nextUrl} onclick={cancelSearchIntent}>Next page</a>{/if}</div>
+          <nav class="catalogue-pagination" aria-label={t('Item pages', 'Halaman barang')}>
+            <div>{#if data.backUrl}<a class="button secondary" href={data.backUrl} onclick={cancelSearchIntent}>{t('First page', 'Halaman pertama')}</a>{/if}</div>
+            <span>{data.catalogue.items.length} {t(data.catalogue.items.length === 1 ? 'item on this page' : 'items on this page', 'barang pada halaman ini')}</span>
+            <div>{#if nextUrl}<a class="button primary" href={nextUrl} onclick={cancelSearchIntent}>{t('Next page', 'Halaman seterusnya')}</a>{/if}</div>
           </nav>
         {/if}
         {#if photoCredits.length > 0}
           <details id="image-credits" class="image-credits catalogue-credits">
-            <summary>Photo credits <span>{photoCredits.length} {photoCredits.length === 1 ? 'image' : 'images'}</span></summary>
-            <p>Photos help you recognise items. Check the item name and unit for the exact match.</p>
+            <summary>{t('Photo credits', 'Kredit foto')} <span>{photoCredits.length} {t(photoCredits.length === 1 ? 'image' : 'images', 'foto')}</span></summary>
+            <p>{t('Photos help you recognise items. Check the item name and unit for the exact match.', 'Foto membantu anda mengenali barang. Semak nama dan unit untuk padanan tepat.')}</p>
             <ul>{#each photoCredits as media (media.asset_id)}
-              <li><strong>{media.title}</strong><span>By {media.author}.</span>
-                <a href={media.source_url} target="_blank" rel="noreferrer">Photo source<span class="sr-only"> (opens in a new tab)</span></a>
-                <a href={media.license_url} target="_blank" rel="noreferrer">{media.license_name}<span class="sr-only"> (opens in a new tab)</span></a>
+              <li><strong>{media.title}</strong><span>{t('By', 'Oleh')} {media.author}.</span>
+                <a href={media.source_url} target="_blank" rel="noreferrer">{t('Photo source', 'Sumber foto')}<span class="sr-only"> {t('(opens in a new tab)', '(dibuka dalam tab baharu)')}</span></a>
+                <a href={media.license_url} target="_blank" rel="noreferrer">{media.license_name}<span class="sr-only"> {t('(opens in a new tab)', '(dibuka dalam tab baharu)')}</span></a>
                 <span>{media.changes}</span>
               </li>
             {/each}</ul>
@@ -222,11 +221,7 @@
     </section>
   {/if}
 
-  <details class="shop-settings price-methodology">
-    <summary>About these prices</summary>
-    <p>Bakul uses recorded PriceCatcher observations from KPDN and DOSM. Matches use the exact item and unit. Open the price history to see earlier prices and gaps.</p>
-    <a class="text-link" href="https://data.gov.my/data-catalogue/pricecatcher" target="_blank" rel="noreferrer">Official data source<span class="sr-only"> (opens in a new tab)</span></a>
-  </details>
+  <AboutPrices />
 </main>
 
-<footer class="site-footer"><div><span class="footer-brand"><BasketMark size={25} />Bakul</span><p>An independent grocery comparison project.</p></div><p>Source data: KPDN / DOSM, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0<span class="sr-only"> (opens in a new tab)</span></a>.<br />Bakul’s transformations are independent.</p></footer>
+<ShopFooter />

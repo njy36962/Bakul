@@ -1,5 +1,7 @@
 <script lang="ts">
   import type { District } from '#lib/contracts.ts';
+  import { useLanguage } from '#lib/language.ts';
+  const { t } = useLanguage();
 
   let { id, districts, value, onchange }: {
     id: string; districts: District[]; value: string; onchange?: (event: Event) => void;
@@ -18,7 +20,7 @@
 </script>
 
 <select {id} name="district" {value} {onchange} disabled={districts.length === 0}>
-  {#if districts.length === 0}<option value="">Districts temporarily unavailable</option>{/if}
+  {#if districts.length === 0}<option value="">{t('Districts temporarily unavailable', 'Senarai daerah tidak tersedia buat sementara')}</option>{/if}
   {#each states as [state, places] (state)}
     <optgroup label={state}>
       {#each places as place (place.district_id)}

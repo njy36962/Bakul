@@ -7,7 +7,7 @@ test('real pilot photos render, retain credits and keep exact price identities',
   const statusResponse = await request.get(`${api}/api/v1/data-status`);
   expect(statusResponse.ok()).toBe(true);
   const status = await statusResponse.json();
-  const output = resolve('../../.cache/browser-captures/media');
+  const output = resolve(process.env.BAKUL_LAYOUT_CAPTURES ?? '../../.cache/browser-captures/media');
   mkdirSync(output, { recursive: true });
   const errors: string[] = [];
   const externalRequests: string[] = [];
@@ -23,7 +23,8 @@ test('real pilot photos render, retain credits and keep exact price identities',
     expect(expectedResponse.ok()).toBe(true);
     const expected = await expectedResponse.json();
     expect(expected.items).toHaveLength(25);
-    expect(expected.items.every((item: { image: unknown }) => item.image !== null)).toBe(true);
+    expect(expected.items.every((item: { image: { author: string } | null }) =>
+      item.image?.author === 'KPDN / PriceCatcher')).toBe(true);
     await page.goto(`/?${new URLSearchParams(params)}`);
     await expect(page.getByTestId('catalogue-item')).toHaveCount(25);
     const photos = page.getByTestId('item-photo');
@@ -32,13 +33,15 @@ test('real pilot photos render, retain credits and keep exact price identities',
       const photo = photos.nth(index);
       await photo.scrollIntoViewIfNeeded();
       await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
-      await expect(photo).toHaveAttribute('alt', expected.items[index].image.alt);
+      await expect(photo).toHaveAttribute('alt', /^Product reference photo for \S/);
+      expect(expected.items[index].image.variants.map((variant: { url: string }) => variant.url))
+        .toContain(await photo.getAttribute('src'));
       await expect(page.getByTestId('catalogue-item').nth(index)).toContainText(`per ${expected.items[index].unit}`);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.getByRole('link', { name: 'Photo credits', exact: true }).click();
+    await page.locator('#image-credits > summary').click();
     await expect(page.locator('#image-credits li')).toHaveCount(25);
-    await expect(page.locator('#image-credits')).toContainText('CC BY-SA');
+    await expect(page.locator('#image-credits')).toContainText('KPDN / PriceCatcher');
     districts.push({ district: district.district_id, images_decoded: 25,
       release_id: expected.release_id, asset_ids: expected.items.map((item: { image: { asset_id: string } }) => item.image.asset_id) });
     if (district.district_id === 'pilot-district-1') {
@@ -55,8 +58,8 @@ test('real pilot photos render, retain credits and keep exact price identities',
   await expect(page.locator('.price-unit, .unit-tag')).toContainText('30 biji');
   await expect(page.getByTestId('item-photo')).toBeVisible();
   await expect.poll(() => page.getByTestId('item-photo').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
-  await expect(page.locator('.item-photo-credit')).toContainText('Fir0002');
-  await expect(page.locator('.item-photo-credit')).toContainText('CC BY-SA 3.0');
+  await expect(page.locator('.item-photo-credit')).toContainText('KPDN / PriceCatcher');
+  await expect(page.locator('.item-photo-credit')).toContainText('KPDN permission for Bakul');
   await expect(page.locator('.item-photo-note')).toContainText('pack count are not verified');
   await page.screenshot({ path: resolve(output, 'item-desktop.png'), fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });

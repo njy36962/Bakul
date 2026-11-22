@@ -1,8 +1,11 @@
 """Read queries scoped to one release and one request transaction."""
 
+import json
 from datetime import date
+from functools import cache
+from pathlib import Path
 
-from sqlalchemy import String, and_, case, cast, func, or_, select
+from sqlalchemy import String, and_, case, cast, func, or_, select, tuple_
 
 from bakul_core.database import (
     active_release,
@@ -14,6 +17,12 @@ from bakul_core.database import (
     observations,
     premises,
 )
+
+
+@cache
+def item_translations():
+    path = Path(__file__).resolve().parents[2] / "configs/item_translations.json"
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 class PriceRepository:
@@ -38,6 +47,14 @@ class PriceRepository:
             .mappings()
             .one_or_none()
         )
+
+    def items_by_codes(self, release_id, codes):
+        query = (
+            select(items)
+            .where(items.c.release_id == release_id, items.c.item_code.in_(codes))
+            .order_by(items.c.item_code)
+        )
+        return self.connection.execute(query).mappings().all()
 
     def district(self, release_id, district_id):
         return (
@@ -223,12 +240,20 @@ class PriceRepository:
             .where(items.c.release_id == release_id)
         )
         if q:
-            query = query.where(
-                or_(
-                    items.c.item.icontains(q, autoescape=True),
-                    cast(items.c.item_code, String).icontains(q, autoescape=True),
+            english_matches = [
+                (entry["item_code"], entry["item"], entry["unit"])
+                for entry in item_translations()
+                if q in entry["en"].lower()
+            ]
+            matches = [
+                items.c.item.icontains(q, autoescape=True),
+                cast(items.c.item_code, String).icontains(q, autoescape=True),
+            ]
+            if english_matches:
+                matches.append(
+                    tuple_(items.c.item_code, items.c.item, items.c.unit).in_(english_matches)
                 )
-            )
+            query = query.where(or_(*matches))
         if category:
             query = query.where(items.c.item_category == category)
         if item_code is not None:

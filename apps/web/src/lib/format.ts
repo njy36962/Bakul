@@ -1,5 +1,5 @@
-export function formatDate(value: string, includeYear = false): string {
-  return new Intl.DateTimeFormat('en-MY', {
+export function formatDate(value: string, includeYear = false, locale = 'en-MY'): string {
+  return new Intl.DateTimeFormat(locale, {
     day: 'numeric', month: 'short', ...(includeYear ? { year: 'numeric' } : {}),
     timeZone: 'Asia/Kuala_Lumpur',
   }).format(new Date(`${value}T00:00:00+08:00`));

@@ -10,6 +10,7 @@ from uuid import UUID, uuid4
 from fastapi import Depends, FastAPI, Path, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from pydantic import Field
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -24,6 +25,7 @@ from services.api.model_performance import (
     read_performance,
 )
 from services.api.schemas import (
+    BasketItemsResponse,
     BasketRequest,
     BasketResponse,
     CatalogueResponse,
@@ -53,6 +55,7 @@ def get_service(request: Request):
 Service = Annotated[PriceService, Depends(get_service)]
 DistrictQuery = Annotated[str, Query(min_length=1, max_length=80, pattern=r"^[a-zA-Z0-9-]+$")]
 ItemCode = Annotated[int, Path(gt=0)]
+BasketItemCode = Annotated[int, Field(gt=0, le=9007199254740991)]
 
 
 def create_app(settings=None, *, engine=None, today=malaysia_today, performance_settings=None):
@@ -152,6 +155,14 @@ def create_app(settings=None, *, engine=None, today=malaysia_today, performance_
             district=district,
             item_code=item_code,
         )
+
+    @app.get("/api/v1/basket/items", response_model=BasketItemsResponse, responses=errors)
+    def basket_items(
+        service: Service,
+        release_id: UUID,
+        item_code: Annotated[list[BasketItemCode], Query(min_length=1, max_length=50)],
+    ):
+        return service.basket_items(str(release_id), item_code)
 
     @app.post("/api/v1/basket/compare", response_model=BasketResponse, responses=errors)
     def basket_compare(body: BasketRequest, service: Service):

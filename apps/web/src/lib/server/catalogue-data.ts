@@ -3,7 +3,9 @@ import { catalogueSchema, dataStatusSchema, isoDate, locationsSchema,
   type CatalogueScreenData } from '../contracts';
 import { catalogueUrl, malaysiaToday } from '../format';
 
-export async function loadCatalogue(fetcher: typeof fetch, origin: string, url: URL): Promise<CatalogueScreenData> {
+export async function loadCatalogue(
+  fetcher: typeof fetch, origin: string, url: URL, { includeItems = true } = {},
+): Promise<CatalogueScreenData> {
   const params = url.searchParams;
   const data: CatalogueScreenData = {
     districtId: params.get('district') ?? 'pilot-district-1',
@@ -43,6 +45,7 @@ export async function loadCatalogue(fetcher: typeof fetch, origin: string, url: 
       data.invalidQuery = 'Choose a district from the pilot catalogue.';
       return data;
     }
+    if (!includeItems) return data;
     const filters = { district: data.districtId, as_of: data.asOf, q: data.q,
       category: data.category, release_id: pinned };
     const query = new URLSearchParams({ district: filters.district, as_of: filters.as_of,

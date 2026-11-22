@@ -161,7 +161,7 @@ test('all remaining chain logos render in compact phone price rows and basket ca
   const ids=['aeon-big','billion','cold-storage','hero-market','hwa-thai','maslee','nsk-trade-city','segi-fresh','target-supermarket','v-segar-mart'];
   for(const width of [320,360,390,430]) {
     await page.setViewportSize({width,height:844});await page.goto('/items/1');
-    await expect(page.getByRole('button',{name:'Add AYAM BERSIH - STANDARD to basket',exact:true})).toBeEnabled();
+    await expect(page.getByRole('button',{name:'Add Standard chicken to basket',exact:true})).toBeEnabled();
     await page.getByRole('button',{name:/Show all \d+ stores/}).click();
     await expect(page.getByTestId('store-price-row')).toHaveCount(10);
     for(const [index,id] of ids.entries()) {

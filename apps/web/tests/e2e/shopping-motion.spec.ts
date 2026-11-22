@@ -32,7 +32,7 @@ test('settings fade on pointer input and stay instant when opened by keyboard', 
 
 test('add confirmation is immediate for keyboard and preserves the distinct count on repeat', async ({ page }) => {
   await page.goto('/?q=1110');
-  const add = page.getByRole('button', { name: 'Add TELUR AYAM GRED B to basket' });
+  const add = page.getByRole('button', { name: 'Add Grade B chicken eggs to basket' });
   const added = add.locator('.add-basket-confirmation');
   const status = page.locator('.add-basket-control').getByRole('status');
   const badge = page.locator('.basket-count');
@@ -61,7 +61,7 @@ test('add confirmation is immediate for keyboard and preserves the distinct coun
   await page.getByRole('link', { name: 'Basket 1 item', exact: true }).click();
   await page.getByLabel('Quantity of 30 biji').fill('3');
   await expect(badge).toHaveAttribute('data-highlighted', 'false');
-  await page.getByRole('button', { name: 'Remove TELUR AYAM GRED B' }).click();
+  await page.getByRole('button', { name: 'Remove Grade B chicken eggs' }).click();
   await expect(badge).toHaveText('0');
   await expect(badge).toHaveAttribute('data-highlighted', 'false');
 });
@@ -124,7 +124,7 @@ test('a rejected add keeps the warning visible and leaves the count still', asyn
     { item_code: 1110, item: 'TELUR AYAM GRED B', unit: '30 biji', quantity: '100' },
   ] })));
   await page.goto('/?q=1110');
-  const add = page.getByRole('button', { name: 'Add TELUR AYAM GRED B to basket' });
+  const add = page.getByRole('button', { name: 'Add Grade B chicken eggs to basket' });
   await add.click();
   await expect(page.locator('.basket-feedback')).toBeVisible();
   await expect(page.locator('.basket-feedback')).toHaveText('Each item can have a quantity up to 100.');
@@ -135,7 +135,7 @@ test('a rejected add keeps the warning visible and leaves the count still', asyn
 
 test('comparison feedback keeps the pointer and keyboard motion gate', async ({ page }) => {
   await page.goto('/?q=1110');
-  await page.getByRole('button', { name: 'Add TELUR AYAM GRED B to basket' }).click();
+  await page.getByRole('button', { name: 'Add Grade B chicken eggs to basket' }).click();
   await page.getByRole('link', { name: 'Basket 1 item' }).click();
   const compare = page.getByRole('button', { name: 'Compare recorded prices', exact: true });
   const feedback = page.locator('.basket-comparison-feedback');

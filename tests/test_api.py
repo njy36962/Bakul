@@ -82,6 +82,54 @@ def test_basket_api_latest_freshness_release_and_input_boundaries(api):
         assert client.post("/api/v1/basket/compare", json={**body, **patch}).status_code == 404
 
 
+def test_basket_items_resolve_exact_codes_on_the_requested_release(api, release_fixture):
+    from sqlalchemy import insert
+
+    from bakul_core.database import items
+
+    client, first, settings, engine = api
+    with engine.begin() as connection:
+        connection.execute(
+            insert(items),
+            [
+                {
+                    "release_id": first.name,
+                    "item_code": code,
+                    "item": f"Exact item {code}",
+                    "unit": "1kg",
+                    "item_group": "Group",
+                    "item_category": "Category",
+                }
+                for code in range(2000, 2030)
+            ],
+        )
+    _, bundle = release_fixture
+    revised = build_release([bundle(revised_price=12)], settings, as_of=date(2026, 11, 12))
+    publish_release(engine, revised, settings)
+    endpoint = "/api/v1/basket/items"
+    params = {"release_id": first.name, "item_code": [2029, 1, 9999, 2029]}
+    response = client.get(endpoint, params=params)
+    assert response.status_code == 200 and response.headers["Cache-Control"] == "no-store"
+    body = response.json()
+    assert body["release_id"] == first.name
+    assert [(item["item_code"], item["item"], item["unit"]) for item in body["items"]] == [
+        (1, "Chicken", "1kg"),
+        (2029, "Exact item 2029", "1kg"),
+    ]
+    assert body["items"][1]["quantity_rule"]["step"] == "1"
+    latest = client.get(endpoint, params={**params, "release_id": revised.name}).json()
+    assert [item["item_code"] for item in latest["items"]] == [1]
+    for codes in ([], [0], [9007199254740992], list(range(1, 52))):
+        assert client.get(endpoint, params={**params, "item_code": codes}).status_code == 422
+    assert client.get(endpoint, params={**params, "release_id": "bad"}).status_code == 422
+    assert (
+        client.get(
+            endpoint, params={**params, "release_id": "00000000-0000-0000-0000-000000000001"}
+        ).status_code
+        == 404
+    )
+
+
 def test_basket_api_complete_partial_multi_and_future_rows_share_snapshot(api):
     from sqlalchemy import insert, select
 
@@ -379,6 +427,49 @@ def test_locations_use_published_native_labels_and_optional_state_filter(discove
     filtered = client.get("/api/v1/locations", params={"state": "Perak"}).json()
     assert [d["district"] for d in filtered["districts"]] == ["Kinta"]
     assert client.get("/api/v1/locations", params={"state": "Other"}).json()["districts"] == []
+
+
+def test_english_search_matches_exact_source_identity_and_retains_malay_response(api):
+    from sqlalchemy import insert
+
+    from bakul_core.database import items
+
+    client, path, _, engine = api
+    with engine.begin() as connection:
+        connection.execute(
+            insert(items),
+            [
+                {
+                    "release_id": path.name,
+                    "item_code": 1110,
+                    "item": "TELUR AYAM GRED B",
+                    "unit": "30 biji",
+                    "item_group": "BARANGAN SEGAR",
+                    "item_category": "TELUR",
+                },
+                {
+                    "release_id": path.name,
+                    "item_code": 2086,
+                    "item": "SAWI PENDEK/JEPUN/SIOW PAK CHOY (1KG)",
+                    "unit": "2kg",
+                    "item_group": "BARANGAN SEGAR",
+                    "item_category": "SAYUR-SAYURAN",
+                },
+            ],
+        )
+    for query in ("grade b chicken eggs", "telur ayam gred b", "1110"):
+        result = client.get("/api/v1/items", params={"district": "pilot-district-1", "q": query})
+        assert result.status_code == 200
+        (row,) = result.json()["items"]
+        assert (row["item_code"], row["item"], row["unit"]) == (
+            1110,
+            "TELUR AYAM GRED B",
+            "30 biji",
+        )
+    result = client.get(
+        "/api/v1/items", params={"district": "pilot-district-1", "q": "short-stem pak choi"}
+    )
+    assert result.status_code == 200 and result.json()["items"] == []
 
 
 def test_discovery_uses_latest_fresh_per_store_and_retains_items_without_prices(discovery):

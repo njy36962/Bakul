@@ -69,6 +69,25 @@ def test_asset_metadata_rejects_unsafe_paths_links_licences_and_html(media_file)
         Manifest.model_validate({"version": 1, "items": manifest["items"] * 2})
 
 
+def test_pricecatcher_photo_requires_url_for_its_exact_item_code(media_file):
+    _, _, manifest = media_file
+    binding = manifest["items"][0]
+    binding["asset"].update(
+        source_url="https://myharga.kpdn.gov.my/myharga/mobile/apps/1.png",
+        license_name="KPDN permission for Bakul",
+        license_url="https://pricecatcher.kpdn.gov.my/portal/terms",
+    )
+    assert Manifest.model_validate(manifest).items[0].item_code == 1
+
+    for source in (
+        "https://myharga.kpdn.gov.my/myharga/mobile/apps/2.png",
+        "https://example.com/myharga/mobile/apps/1.png",
+    ):
+        binding["asset"]["source_url"] = source
+        with pytest.raises(ValidationError, match="exact item code"):
+            Manifest.model_validate(manifest)
+
+
 @pytest.mark.parametrize(
     "base",
     [

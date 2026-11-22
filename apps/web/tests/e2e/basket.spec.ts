@@ -33,10 +33,10 @@ test('fills from catalogue and item details, preserves quantities on reload and 
   await page.goto('/basket');
   await expect(page.getByRole('heading', {name:'Your basket is empty'})).toBeVisible();
   await page.getByRole('link', {name:'Browse items', exact:true}).click();
-  const chicken = page.getByRole('button', {name:'Add AYAM BERSIH - STANDARD to basket', exact:true});
+  const chicken = page.getByRole('button', {name:'Add Standard chicken to basket', exact:true});
   await expect(chicken).toBeEnabled(); await chicken.click(); await chicken.click();
   await page.goto('/items/1110');
-  await page.getByRole('button', {name:'Add TELUR AYAM GRED B to basket', exact:true}).click();
+  await page.getByRole('button', {name:'Add Grade B chicken eggs to basket', exact:true}).click();
   await page.getByRole('link', {name:/^Basket /}).click();
   await ready(page);
   await expect(page.getByLabel('Quantity of 1kg', {exact:true})).toHaveValue('2.00');
@@ -52,9 +52,9 @@ test('fills from catalogue and item details, preserves quantities on reload and 
   await expect(page.locator('.basket-partial')).toContainText('Subtotal');
   await expect(page.locator('.basket-partial summary')).toContainText('Missing 1');
   await page.locator('.basket-partial summary').click();
-  await expect(page.locator('.basket-partial .basket-missing li')).toHaveText('TELUR AYAM GRED B');
+  await expect(page.locator('.basket-partial .basket-missing li')).toHaveText('Grade B chicken eggs');
   await expect(page.locator('.basket-partial .basket-breakdown li')).toHaveCount(1);
-  await page.getByRole('button', {name:'Remove TELUR AYAM GRED B',exact:true}).click();
+  await page.getByRole('button', {name:'Remove Grade B chicken eggs',exact:true}).click();
   await expect(page.locator('.basket-results')).toHaveCount(0);
   await expect(page.locator('.basket-lines > li')).toHaveCount(1);
   expect(errors).toEqual([]);
@@ -121,7 +121,7 @@ test('empty basket makes no compare request and unsupported storage can be repla
   await expect(page.getByText('This saved basket could not be read. Add your items again.')).toBeVisible();
   expect(calls).toBe(0);
   await page.goto('/');
-  await page.getByRole('button',{name:'Add AYAM BERSIH - STANDARD to basket',exact:true}).click();
+  await page.getByRole('button',{name:'Add Standard chicken to basket',exact:true}).click();
   await page.getByRole('link',{name:/^Basket /}).click();
   await ready(page);
 });
@@ -131,7 +131,7 @@ test('blocked browser storage still allows an in-memory basket',async({page})=>{
     Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Blocked','SecurityError');}});
   });
   await page.goto('/?q=1');
-  await page.getByRole('button',{name:'Add AYAM BERSIH - STANDARD to basket',exact:true}).click();
+  await page.getByRole('button',{name:'Add Standard chicken to basket',exact:true}).click();
   await expect(page.locator('.basket-feedback').first()).toContainText('will not survive a reload');
   await page.getByRole('link',{name:/^Basket /}).click();await ready(page);await compare(page);
 });
@@ -142,6 +142,62 @@ test('saved unit drift blocks comparison until the item is removed', async ({pag
   await expect(page.getByRole('button',{name:'Compare recorded prices',exact:true})).toBeDisabled();
   await page.getByRole('button',{name:'Remove AYAM BERSIH - STANDARD',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Your basket is empty'})).toBeVisible();
+});
+
+test('checks only saved codes outside the first page and compares after retry', async ({page, request}) => {
+  const setMode = (mode: string) => request.post('http://127.0.0.1:18181/test-state', {data:{mode}});
+  await setMode('paged');
+  const firstPage = await (await request.get('http://127.0.0.1:18181/api/v1/items?district=pilot-district-1')).json();
+  expect(firstPage.items.map((item: {item_code: number}) => item.item_code)).not.toContain(1110);
+  await seed(page);
+  await setMode('basket-items-error');
+  const lookups: URL[] = [];
+  page.on('request', req => {
+    const url = new URL(req.url());
+    if (url.pathname === '/basket/items') lookups.push(url);
+  });
+  await page.goto('/basket');
+  await expect(page.getByText('Saved items could not be checked.')).toBeVisible();
+  await expect(page.getByText('Resolve the saved item identities above before comparing.')).toHaveCount(0);
+  await expect(page.getByRole('button', {name:'Compare recorded prices', exact:true})).toBeDisabled();
+
+  await setMode('paged');
+  await page.getByRole('button', {name:'Try item check again'}).click();
+  await ready(page);
+  expect(lookups).toHaveLength(2);
+  expect(lookups[1].searchParams.getAll('item_code')).toEqual(['1', '1110']);
+  expect(lookups[1].searchParams.get('release_id')).toBe(firstPage.release_id);
+  await expect(page.getByTestId('basket-editor-photo').nth(1).getByTestId('item-photo')).toBeVisible();
+  await page.locator('#quantity-1').fill('2');
+  await openSettings(page);
+  await page.getByLabel('Compare in', {exact:true}).selectOption('pilot-district-2');
+  await expect(page).toHaveURL(/district=pilot-district-2/);
+  await compare(page);
+  expect(lookups).toHaveLength(2);
+  await expect(page.locator('.basket-store:not(.basket-partial)').first()).toContainText('RM 32.00');
+  await page.locator('.basket-partial summary').click();
+  await expect(page.locator('.basket-partial .basket-missing li')).toHaveText('Grade B chicken eggs');
+});
+
+test('removing a line cancels a pending item check and leaves the current basket usable', async ({page, request}) => {
+  await request.post('http://127.0.0.1:18181/test-state', {data:{mode:'basket-items-slow'}});
+  await seed(page);
+  const matchesOriginal = (url: string) => {
+    const requestUrl = new URL(url);
+    return requestUrl.pathname === '/basket/items' && requestUrl.searchParams.getAll('item_code').length === 2;
+  };
+  const started = page.waitForRequest(req => matchesOriginal(req.url()));
+  const cancelled = page.waitForEvent('requestfailed', {predicate: req => matchesOriginal(req.url())});
+  await page.goto('/basket');
+  await started;
+  await expect(page.getByText('Checking saved items…')).toBeVisible();
+  await expect(page.getByRole('button', {name:'Compare recorded prices', exact:true})).toBeDisabled();
+  await page.getByRole('button', {name:'Remove Grade B chicken eggs', exact:true}).click();
+  await cancelled;
+  await ready(page);
+  await compare(page);
+  await expect(page.locator('.basket-store:not(.basket-partial)').first()).toContainText('RM 5.00');
+  await expect(page.locator('.basket-results')).not.toContainText('Grade B chicken eggs');
 });
 
 test('browse and basket navigation retain district, date and release context',async({page})=>{
@@ -274,10 +330,10 @@ test('phone touch users can add long-name items from browse and details before c
   const context=await browser.newContext({hasTouch:true,isMobile:true,viewport:{width:320,height:844}});
   const page=await context.newPage();
   await page.goto('/?q=47');
-  const addFish=page.getByRole('button',{name:'Add IKAN CENCARU (ANTARA 4 HINGGA 6 EKOR SEKILOGRAM) to basket',exact:true});
+  const addFish=page.getByRole('button',{name:'Add Hardtail scad (4-6 fish per kg) to basket',exact:true});
   await expect(addFish).toBeEnabled();await addFish.tap();await noOverflow(page);
   await page.goto('/items/1110');
-  await page.getByRole('button',{name:'Add TELUR AYAM GRED B to basket',exact:true}).tap();
+  await page.getByRole('button',{name:'Add Grade B chicken eggs to basket',exact:true}).tap();
   await page.getByRole('link',{name:/^Basket /}).tap();await ready(page);
   await expect(page.locator('.basket-lines > li')).toHaveCount(2);
   await page.getByLabel('Quantity of 1kg',{exact:true}).fill('0.5');

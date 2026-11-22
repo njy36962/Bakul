@@ -30,7 +30,8 @@ test('cart and comparison photos match store coverage and include credits',async
   for(let index=0;index<lines.length;index++) {
     const expected=catalogue.items.find((item:{item_code:number})=>item.item_code===lines[index].item_code).image;
     const img=editor.nth(index).getByTestId('item-photo');
-    await expect(img).toHaveAttribute('alt',expected.alt);
+    await expect(img).toHaveAttribute('src',expected.variants[0].url);
+    await expect(img).toHaveAttribute('alt',/^Product reference photo for \S/);
     await expect(img).toHaveAttribute('loading','lazy');
     await expect(img).toHaveAttribute('srcset',/160w/);
     await img.scrollIntoViewIfNeeded();
@@ -48,7 +49,11 @@ test('cart and comparison photos match store coverage and include credits',async
   const partial=page.locator('.basket-partial');
   await expect(partial).toHaveCount(3);
   await expect(page.locator('.basket-store:not(.basket-partial)')).toHaveCount(0);
-  const ordered=[lines[0],lines[2],lines[1]];
+  const ordered=[
+    { ...lines[0], label: 'Standard chicken' },
+    { ...lines[2], label: 'Hardtail scad (4-6 fish per kg)' },
+    { ...lines[1], label: 'Grade B chicken eggs' },
+  ];
   for(const [index,priced] of ordered.entries()) {
     const store=partial.nth(index);
     const expected=catalogue.items.find((item:{item_code:number})=>item.item_code===priced.item_code).image;
@@ -56,20 +61,20 @@ test('cart and comparison photos match store coverage and include credits',async
     await expect(store.locator('summary')).toContainText('Subtotal');
     const photos=store.getByTestId('basket-store-thumbnails').getByTestId('item-photo');
     await expect(photos).toHaveCount(1);
-    await expect(photos).toHaveAttribute('alt',expected.alt);
+    await expect(photos).toHaveAttribute('src',expected.variants[0].url);
     await store.locator('summary').click();
     const breakdown=store.locator('.basket-breakdown');
     await expect(breakdown.getByTestId('item-photo')).toHaveCount(1);
-    await expect(breakdown.getByTestId('item-photo')).toHaveAttribute('alt',expected.alt);
-    await expect(breakdown).toContainText(priced.item);
-    await expect(store.locator('.basket-missing li')).toHaveText(ordered.filter(line=>line!==priced).map(line=>line.item));
-    for(const missing of ordered.filter(line=>line!==priced)) await expect(breakdown).not.toContainText(missing.item);
+    await expect(breakdown.getByTestId('item-photo')).toHaveAttribute('src',expected.variants[0].url);
+    await expect(breakdown).toContainText(priced.label);
+    await expect(store.locator('.basket-missing li')).toHaveText(ordered.filter(line=>line!==priced).map(line=>line.label));
+    for(const missing of ordered.filter(line=>line!==priced)) await expect(breakdown).not.toContainText(missing.label);
   }
   await page.locator('.basket-theory-details summary').click();
   await expect(page.locator('.basket-theory-details').getByTestId('item-photo')).toHaveCount(3);
   await page.locator('#basket-photo-credits > summary').click();
   await expect(page.locator('#basket-photo-credits li')).toHaveCount(3);
-  await expect(page.locator('#basket-photo-credits')).toContainText('CC BY-SA');
+  await expect(page.locator('#basket-photo-credits')).toContainText('KPDN permission for Bakul');
   await expect(page.locator('#basket-photo-credits a').first()).toHaveAttribute('href',/^https:\/\//);
   expect(errors).toEqual([]);
 });
