@@ -9,7 +9,7 @@
   import AddToBasket from '#lib/components/AddToBasket.svelte';
   import CategorySelect from '#lib/components/CategorySelect.svelte';
   import DistrictSelect from '#lib/components/DistrictSelect.svelte';
-  import type { CatalogueItem, CatalogueScreenData } from '#lib/contracts.ts';
+  import { comparisonAreas, type CatalogueItem, type CatalogueScreenData } from '#lib/contracts.ts';
   import { catalogueUrl, formatMoney, itemUrl } from '#lib/format.ts';
   import { useLanguage } from '#lib/language.ts';
   const { t, name, date, category: categoryName, message } = useLanguage();
@@ -26,7 +26,7 @@
     q: data.q, category: data.category, district: data.districtId, as_of: data.asOf,
   });
   const loading = $derived(navigating.to !== null || searchPending);
-  const districts = $derived(data.locations?.districts ?? data.status?.districts ?? []);
+  const districts = $derived(comparisonAreas(data.locations ?? data.status));
   const district = $derived(districts.find((place) => place.district_id === data.districtId));
   const categories = $derived(data.catalogue?.categories ?? []);
   const photoCredits = $derived((data.catalogue?.items ?? [])
@@ -116,7 +116,7 @@
 
 <svelte:head>
   <title>{t('Find an item', 'Cari barang dapur')} | Bakul</title>
-  <meta name="description" content={t('Find a PriceCatcher grocery item and compare recorded store prices in your district.', 'Cari barang dapur daripada PriceCatcher dan bandingkan harga yang direkod di daerah anda.')} />
+  <meta name="description" content={t('Find a PriceCatcher grocery item and compare recorded store prices by state or district.', 'Cari barang dapur daripada PriceCatcher dan bandingkan rekod harga mengikut negeri atau daerah.')} />
 </svelte:head>
 
 <a href="#catalogue-results" class="skip-link">{t('Skip to items', 'Langkau ke senarai barang')}</a>
@@ -135,7 +135,7 @@
         </div>
         <button type="submit" class="button primary catalogue-search-button">{t('Search items', 'Cari barang')}</button>
       </div>
-      <div><label for="catalogue-district">{t('Compare in', 'Daerah perbandingan')}</label>
+      <div><label for="catalogue-district">{t('Compare in', 'Kawasan perbandingan')}</label>
         <DistrictSelect id="catalogue-district" {districts} value={displayedFilters.district} onchange={filterChanged} />
       </div>
     </div>

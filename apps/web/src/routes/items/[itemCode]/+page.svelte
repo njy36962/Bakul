@@ -30,8 +30,8 @@
 </script>
 
 <svelte:head>
-  <title>{title} · {t('Recorded prices in', 'Rekod harga di')} {district?.district ?? t('your district', 'daerah anda')} | Bakul</title>
-  <meta name="description" content={t('Compare recorded grocery prices and see price history in your district.', 'Bandingkan rekod harga barang dapur dan lihat sejarah harga di daerah anda.')} />
+  <title>{title} · {t('Recorded prices in', 'Rekod harga di')} {district?.district ?? t('your area', 'kawasan anda')} | Bakul</title>
+  <meta name="description" content={t('Compare recorded grocery prices and see price history in your area.', 'Bandingkan rekod harga barang dapur dan lihat sejarah harga di kawasan anda.')} />
 </svelte:head>
 
 <a href="#main-content" class="skip-link">{t('Skip to prices', 'Langkau ke harga')}</a>
@@ -54,7 +54,7 @@
       <div class="product-copy">
         <h1 id="item-heading" class={{ 'long-source-title': title.length > 26 }}>{title}</h1>
         {#if item && !lowest}<p class="unit-tag">{item.unit}</p>{/if}
-        <p class="product-description"><strong>{district?.district ?? t('Selected district', 'Daerah dipilih')}</strong> · {t('As of', 'Setakat')} {date(data.asOf, true)}</p>
+        <p class="product-description"><strong>{district?.district ?? t('Selected area', 'Kawasan dipilih')}</strong> · {t('As of', 'Setakat')} {date(data.asOf, true)}</p>
       </div>
       {#if item}<div class="detail-item-photo"><ItemPhoto media={item.image} itemName={title} size="detail" /></div>{/if}
 
@@ -98,7 +98,7 @@
   <details class="shop-settings item-settings" open={Boolean(data.invalidQuery)}>
     <summary>{t('Comparison settings', 'Tetapan perbandingan')}</summary>
     <form method="GET" class="comparison-controls">
-      <div><label for="district">{t('Compare in', 'Daerah perbandingan')}</label>
+      <div><label for="district">{t('Compare in', 'Kawasan perbandingan')}</label>
         <DistrictSelect id="district" districts={data.districts} value={data.districtId} />
       </div>
       <div><label for="comparison-date">{t('Comparison date', 'Tarikh perbandingan')}</label><input id="comparison-date" type="date" name="as_of" value={data.asOf} max={data.today} required /></div>
@@ -115,7 +115,7 @@
       <div class="section-heading store-section-heading"><h2 id="stores-heading">{t('Recorded store prices', 'Rekod harga kedai')}</h2><span class="eligibility-note"><span aria-hidden="true"></span>{t('Within three calendar days', 'Dalam tempoh tiga hari kalendar')}</span></div>
       {#if data.prices && data.prices.prices.length > 0}
         {#key `${data.districtId}-${data.asOf}`}<StorePrices prices={data.prices} />{/key}
-      {:else}<div class="empty-state"><h3>{data.problems.prices ? t('Store prices could not be loaded', 'Harga kedai tidak dapat dimuatkan') : t('No eligible store prices for this date', 'Tiada harga kedai yang layak bagi tarikh ini')}</h3><p>{message(data.problems.prices) ?? t('Choose another district or date, or check the price history below.', 'Pilih daerah atau tarikh lain, atau lihat sejarah harga di bawah.')}</p>{#if data.problems.prices}<a class="button secondary" href={retryUrl} data-sveltekit-reload>{t('Try again', 'Cuba lagi')}</a>{/if}</div>{/if}
+      {:else}<div class="empty-state"><h3>{data.problems.prices ? t('Store prices could not be loaded', 'Harga kedai tidak dapat dimuatkan') : t('No eligible store prices for this date', 'Tiada harga kedai yang layak bagi tarikh ini')}</h3><p>{message(data.problems.prices) ?? t('Choose another area or date, or check the price history below.', 'Pilih kawasan atau tarikh lain, atau lihat sejarah harga di bawah.')}</p>{#if data.problems.prices}<a class="button secondary" href={retryUrl} data-sveltekit-reload>{t('Try again', 'Cuba lagi')}</a>{/if}</div>{/if}
       <p class="store-caveat">{t('Prices, stock and promotions at the store may differ from the recorded observations.', 'Harga, stok dan promosi di kedai mungkin berbeza daripada maklumat dalam rekod.')}</p>
     </section>
 

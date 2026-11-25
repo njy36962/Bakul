@@ -44,6 +44,9 @@
     </div>
   </div>
 </details>
+{#if prices.prices.length < prices.total}
+  <p class="chart-note">{t(`This list covers the ${prices.prices.length} lowest-priced stores out of ${prices.total} with recent prices.`, `Senarai ini meliputi ${prices.prices.length} kedai dengan harga terendah daripada ${prices.total} kedai dengan harga terkini.`)}</p>
+{/if}
 <p class="store-results sr-only" role="status">{count} {t(count === 1 ? 'store' : 'stores', 'kedai')}{#if search.trim()} {t(count === 1 ? 'matches your search' : 'match your search', 'sepadan dengan carian anda')}{/if}</p>
 
 {#if filtered.length === 0}

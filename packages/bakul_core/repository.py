@@ -5,7 +5,7 @@ from datetime import date
 from functools import cache
 from pathlib import Path
 
-from sqlalchemy import String, and_, case, cast, func, or_, select, tuple_
+from sqlalchemy import Numeric, String, and_, case, cast, func, or_, select, tuple_
 
 from bakul_core.database import (
     active_release,
@@ -78,24 +78,43 @@ class PriceRepository:
             .all()
         )
 
-    def history(self, release_id, item_code, district_id, start, end):
-        return (
-            self.connection.execute(
-                select(daily_summaries)
-                .where(
-                    daily_summaries.c.release_id == release_id,
-                    daily_summaries.c.item_code == item_code,
-                    daily_summaries.c.district_id == district_id,
-                    daily_summaries.c.date.between(start, end),
-                )
-                .order_by(daily_summaries.c.date)
+    def history(self, release_id, item_code, district_ids, start, end):
+        if len(district_ids) == 1:
+            query = select(daily_summaries).where(
+                daily_summaries.c.release_id == release_id,
+                daily_summaries.c.item_code == item_code,
+                daily_summaries.c.district_id == district_ids[0],
+                daily_summaries.c.date.between(start, end),
             )
-            .mappings()
-            .all()
-        )
+        else:
+            # A state's median comes from its individual observations.
+            query = (
+                select(
+                    observations.c.date,
+                    cast(
+                        func.percentile_cont(0.5).within_group(observations.c.price), Numeric(14, 3)
+                    ).label("median_price"),
+                    func.count().label("premise_count"),
+                )
+                .join(
+                    premises,
+                    and_(
+                        premises.c.release_id == observations.c.release_id,
+                        premises.c.premise_code == observations.c.premise_code,
+                    ),
+                )
+                .where(
+                    observations.c.release_id == release_id,
+                    observations.c.item_code == item_code,
+                    observations.c.date.between(start, end),
+                    premises.c.district_id.in_(district_ids),
+                )
+                .group_by(observations.c.date)
+            )
+        return self.connection.execute(query.order_by("date")).mappings().all()
 
-    def basket_prices(self, release_id, district_id, as_of, max_age_days, codes):
-        eligible = self.eligible_prices(release_id, district_id, as_of, max_age_days).subquery()
+    def basket_prices(self, release_id, district_ids, as_of, max_age_days, codes):
+        eligible = self.eligible_prices(release_id, district_ids, as_of, max_age_days).subquery()
         rows = (
             self.connection.execute(select(eligible).where(eligible.c.item_code.in_(codes)))
             .mappings()
@@ -104,12 +123,12 @@ class PriceRepository:
         count = self.connection.execute(
             select(func.count())
             .select_from(premises)
-            .where(premises.c.release_id == release_id, premises.c.district_id == district_id)
+            .where(premises.c.release_id == release_id, premises.c.district_id.in_(district_ids))
         ).scalar_one()
         return rows, count
 
-    def prices(self, release_id, item_code, district_id, as_of, max_age_days, limit, offset):
-        eligible = self.eligible_prices(release_id, district_id, as_of, max_age_days, item_code)
+    def prices(self, release_id, item_code, district_ids, as_of, max_age_days, limit, offset):
+        eligible = self.eligible_prices(release_id, district_ids, as_of, max_age_days, item_code)
         total = self.connection.execute(
             select(func.count()).select_from(eligible.subquery())
         ).scalar_one()
@@ -122,7 +141,7 @@ class PriceRepository:
         )
         return result, total
 
-    def eligible_prices(self, release_id, district_id, as_of, max_age_days, item_code=None):
+    def eligible_prices(self, release_id, district_ids, as_of, max_age_days, item_code=None):
         """One latest eligible observation per exact item/premise, shared by discovery."""
         earliest = date.fromordinal(max(1, as_of.toordinal() - max_age_days))
         latest = select(
@@ -163,14 +182,14 @@ class PriceRepository:
             .where(
                 latest.c.position == 1,
                 latest.c.observed_on >= earliest,
-                premises.c.district_id == district_id,
+                premises.c.district_id.in_(district_ids),
             )
         )
 
     def catalogue(
         self,
         release_id,
-        district_id,
+        district_ids,
         as_of,
         max_age_days,
         q,
@@ -180,7 +199,7 @@ class PriceRepository:
         *,
         item_code=None,
     ):
-        eligible = self.eligible_prices(release_id, district_id, as_of, max_age_days).subquery()
+        eligible = self.eligible_prices(release_id, district_ids, as_of, max_age_days).subquery()
         fresh = (
             select(
                 eligible.c.item_code,
@@ -204,7 +223,7 @@ class PriceRepository:
             .where(
                 observations.c.release_id == release_id,
                 observations.c.date <= as_of,
-                premises.c.district_id == district_id,
+                premises.c.district_id.in_(district_ids),
             )
             .group_by(observations.c.item_code)
             .subquery()

@@ -1,5 +1,6 @@
 // Dedicated localhost fixtures for UI tests; the user's preview uses the real API.
 import { createServer } from 'node:http';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { Catalogue, DataStatus, History, HistoryPoint, Locations, Prices } from '../src/lib/contracts.ts';
 import {itemSchema} from '../src/lib/contracts.ts';
@@ -30,6 +31,15 @@ const catalogues: Record<string, Catalogue> = {
   'pilot-district-1': recorded('pilot-district-1'),
   'pilot-district-2': recorded('pilot-district-2'),
 };
+const stateAreas = locations.districts.map(({district_id, state}) => {
+  const id = 'state-' + createHash('sha256').update(state).digest('hex').slice(0, 20);
+  const district = {district_id: id, state, district: state};
+  catalogues[id] = {...catalogues[district_id], district};
+  prices[id] = {...prices[district_id], district};
+  histories[id] = {...histories[district_id], district};
+  return district;
+});
+locations.state_areas = status.state_areas = stateAreas;
 const englishNames = new Map<number, {item: string; unit: string; en: string}>(
   (JSON.parse(readFileSync(new URL('../../../configs/item_translations.json', import.meta.url), 'utf8')) as
     {item_code: number; item: string; unit: string; en: string}[]).map(entry => [entry.item_code, entry]),

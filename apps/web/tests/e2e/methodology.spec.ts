@@ -52,7 +52,7 @@ test('source outage and evaluation error/unpublished/invalid states remain indep
 });
 test('source filters update exact pinned coverage while unfiltered evaluation remains explicitly labelled', async ({page}) => {
   await page.goto('/about-data'); await ready(page);
-  await page.getByLabel('Coverage district').selectOption('pilot-district-2'); await page.getByRole('button', {name: 'Update coverage'}).click();
+  await page.getByLabel('Coverage area').selectOption('pilot-district-2'); await page.getByRole('button', {name: 'Update coverage'}).click();
   await expect(page).toHaveURL(/district=pilot-district-2/); await expect(page.getByRole('heading', {name: 'Kinta', exact: true})).toBeVisible();
   await expect(page.locator('#model-performance')).toContainText('all evaluated items and districts');
   await expect(page.locator('#model-performance')).toContainText('2 common scored targets out of 8 archived tasks per method in this report');

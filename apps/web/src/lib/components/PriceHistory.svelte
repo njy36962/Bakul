@@ -1,18 +1,21 @@
 <script lang="ts">
   import type { ECharts, EChartsCoreOption } from 'echarts/core';
-  import type { History, HistoryPoint } from '#lib/contracts.ts';
+  import { isStateArea, type History, type HistoryPoint } from '#lib/contracts.ts';
   import { formatMoney } from '#lib/format.ts';
   import { useLanguage } from '#lib/language.ts';
   const { t, date } = useLanguage();
 
   let { history }: { history: History } = $props();
   let chartFailed = $state(false);
+  const medianLabel = $derived(isStateArea(history.district.district_id)
+    ? t('Observed state median', 'Median harga negeri')
+    : t('Observed district median', 'Median harga daerah'));
 
   function options(points: HistoryPoint[]): EChartsCoreOption {
     return {
       animation: false,
       textStyle: { fontFamily: 'Albert Sans Variable, sans-serif' },
-      aria: { enabled: true, description: t(`Observed district median prices. ${history.observed_days} days recorded and ${history.missing_days} days missing. Missing dates are not connected.`, `Median harga daerah. ${history.observed_days} hari dengan rekod dan ${history.missing_days} hari tanpa rekod. Tarikh tanpa rekod tidak disambungkan.`) },
+      aria: { enabled: true, description: t(`${medianLabel}. ${history.observed_days} days recorded and ${history.missing_days} days missing.`, `${medianLabel}. ${history.observed_days} hari dengan rekod dan ${history.missing_days} hari tanpa rekod.`) },
       grid: { left: 56, right: 18, top: 22, bottom: 44 },
       tooltip: {
         trigger: 'axis', renderMode: 'richText', backgroundColor: '#FFFFFF',
@@ -38,7 +41,7 @@
         splitLine: { lineStyle: { color: '#E9EEF5', type: 'dashed' } },
       },
       series: [{
-        name: t('Observed district median', 'Median harga daerah'), type: 'line',
+        name: medianLabel, type: 'line',
         data: points.map((point) => point.median_price === null ? null : Number(point.median_price)),
         connectNulls: false, smooth: false, symbol: 'circle', symbolSize: 6,
         lineStyle: { width: 3, color: '#16365D' },
@@ -65,13 +68,13 @@
 
 <div class="history-content">
   <div class="chart-context">
-    <span class="chart-key"><span></span>{t('Observed district median', 'Median harga daerah')}</span>
+    <span class="chart-key"><span></span>{medianLabel}</span>
     <span>{t(`${history.observed_days} of ${history.points.length} days recorded`, `${history.observed_days} daripada ${history.points.length} hari direkod`)}</span>
   </div>
   {#if history.observed_days === 0}
     <div class="empty-state history-empty">
       <h3>{t("No recorded prices for these dates", "Tiada rekod harga bagi tarikh ini")}</h3>
-      <p>{t("Try another date or district. Missing observations are unknown, not RM0.", "Cuba tarikh atau daerah lain. Harga tanpa rekod tidak diketahui.")}</p>
+      <p>{t("Try another date or area. Missing observations are unknown.", "Cuba tarikh atau kawasan lain. Harga tanpa rekod tidak diketahui.")}</p>
     </div>
   {:else if chartFailed}
     <div class="empty-state history-empty">
@@ -87,7 +90,7 @@
     <summary>{t('View daily records', 'Lihat rekod harian')} <span>{history.points.length} {t('days', 'hari')}</span></summary>
     <div class="table-wrap">
       <table>
-        <caption class="sr-only">{t("Daily observed district medians and contributing premises, including missing dates", "Median harga harian daerah dan bilangan kedai, termasuk tarikh tanpa rekod")}</caption>
+        <caption class="sr-only">{t("Daily observed medians and contributing stores, including missing dates", "Median harga harian dan bilangan kedai, termasuk tarikh tanpa rekod")}</caption>
         <thead><tr><th scope="col">{t("Date", "Tarikh")}</th><th scope="col">{t("Median price", "Harga median")}</th><th scope="col">{t("Stores recorded", "Kedai dengan rekod")}</th></tr></thead>
         <tbody>
           {#each history.points as point (point.date)}

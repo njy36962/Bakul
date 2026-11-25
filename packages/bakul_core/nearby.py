@@ -30,13 +30,13 @@ def distance_km(latitude, longitude, target_latitude, target_longitude):
     return 6371.0088 * 2 * math.asin(math.sqrt(min(1.0, max(0.0, a))))
 
 
-def locations_for_release(connection, release_id, district_id, today):
+def locations_for_release(connection, release_id, district_ids, today):
     branches = (
         connection.execute(
             select(premises)
             .where(
                 premises.c.release_id == release_id,
-                premises.c.district_id == district_id,
+                premises.c.district_id.in_(district_ids),
             )
             .order_by(premises.c.premise_code)
         )

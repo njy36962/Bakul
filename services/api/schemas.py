@@ -79,6 +79,7 @@ class Context(BaseModel):
 class LocationsResponse(Context):
     states: list[str]
     districts: list[District]
+    state_areas: list[District]
 
 
 class CatalogueItem(Item):
@@ -209,6 +210,7 @@ class StatusResponse(Context):
     missing_observation_dates: list[date]
     forecast_enabled: Literal[False]
     districts: list[DistrictCoverage]
+    state_areas: list[District]
     last_successful_job_at: datetime | None
     last_attempt: JobAttempt | None
     sources: list[Source]

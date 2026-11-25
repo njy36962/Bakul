@@ -13,7 +13,7 @@
   import StoreDirections from '#lib/components/StoreDirections.svelte';
   import DistrictSelect from '#lib/components/DistrictSelect.svelte';
   import { getBasketContext } from '#lib/basket-context.svelte.ts';
-  import { basketComparisonSchema, basketItemsSchema, isoDate, type BasketComparison, type CatalogueScreenData, type Item, type NearbyRequest } from '#lib/contracts.ts';
+  import { basketComparisonSchema, basketItemsSchema, comparisonAreas, isoDate, type BasketComparison, type CatalogueScreenData, type Item, type NearbyRequest } from '#lib/contracts.ts';
   import { contextNavigationUrl, formatMoney } from '#lib/format.ts';
   import { useLanguage } from '#lib/language.ts';
   const { t, name, date, message } = useLanguage();
@@ -38,7 +38,7 @@
   let disposed = false;
   let resultsHeading = $state<HTMLHeadingElement>();
   let controller: AbortController | null = null;
-  const districts = $derived(data.locations?.districts ?? data.status?.districts ?? []);
+  const districts = $derived(comparisonAreas(data.locations ?? data.status));
   const releaseId = $derived(data.status?.release_id ?? null);
   const browseUrl = $derived(contextNavigationUrl('/', page.url.searchParams));
   const lookupQuery = $derived.by(() => {
@@ -215,16 +215,16 @@
 {#snippet comparisonSettings()}
   <details class="shop-settings basket-settings" open={settingsOpen ?? Boolean(data.invalidQuery)}
     ontoggle={(event) => settingsOpen = event.currentTarget.open}>
-    <summary class="basket-settings-summary">{t('Comparison settings', 'Tetapan perbandingan')} <span>{districts.find(place => place.district_id === data.districtId)?.district ?? t('Choose a district', 'Pilih daerah')} · {comparisonDateLabel}</span></summary>
+    <summary class="basket-settings-summary">{t('Comparison settings', 'Tetapan perbandingan')} <span>{districts.find(place => place.district_id === data.districtId)?.district ?? t('Choose an area', 'Pilih kawasan')} · {comparisonDateLabel}</span></summary>
     <form method="GET" action="/basket" class="comparison-controls basket-context-controls" data-enhanced={enhanced} oninput={applySettings} onsubmit={applySettings}>
-      <div><label for="basket-district">{t("Compare in", "Daerah perbandingan")}</label>
+      <div><label for="basket-district">{t("Compare in", "Kawasan perbandingan")}</label>
         <DistrictSelect id="basket-district" {districts} value={displayedSettings[0]} />
       </div>
       <div><label for="basket-date">{t("Comparison date", "Tarikh perbandingan")}</label><input id="basket-date" name="as_of" type="date" value={displayedSettings[1]} max={data.today} required /></div>
       {#if releaseId}<input type="hidden" name="release_id" value={releaseId} />{/if}
       {#if !enhanced}<button class="button secondary" type="submit">{t("Apply settings", "Gunakan tetapan")}</button>{/if}
     </form>
-    {#if filtersUnapplied && navigating.to === null}<p class="basket-validation" role="status">{t("Choose a valid district and date.", "Pilih daerah dan tarikh yang sah.")}</p>{/if}
+    {#if filtersUnapplied && navigating.to === null}<p class="basket-validation" role="status">{t("Choose a valid area and date.", "Pilih kawasan dan tarikh yang sah.")}</p>{/if}
   </details>
 {/snippet}
 
@@ -331,7 +331,7 @@
             {t(result.nearby.estimated_within_radius_count === 1 ? 'One store has an estimated location.' : `${result.nearby.estimated_within_radius_count} stores have estimated locations.`, `${result.nearby.estimated_within_radius_count} kedai mempunyai lokasi anggaran.`)}
           {/if}
           {#if result.nearby.excluded_location_count}
-            {t(`${result.nearby.excluded_location_count} district ${result.nearby.excluded_location_count === 1 ? 'store lacks' : 'stores lack'} a usable location.`, `${result.nearby.excluded_location_count} kedai di daerah ini tiada lokasi yang layak.`)}
+            {t(`${result.nearby.excluded_location_count} ${result.nearby.excluded_location_count === 1 ? 'store lacks' : 'stores lack'} a usable location in this area.`, `${result.nearby.excluded_location_count} kedai di kawasan ini tiada lokasi yang layak.`)}
           {/if}
         </p>
         {#if result.nearby.within_radius_count === 0}<p>{t("No stores are inside this radius. Choose a larger radius, another starting point, or turn Nearby stores off.", "Tiada kedai dalam radius ini. Pilih radius lebih besar, lokasi lain, atau matikan Kedai berdekatan.")}</p>{/if}

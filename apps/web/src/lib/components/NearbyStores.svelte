@@ -101,7 +101,7 @@
   <label class="nearby-toggle"><input type="checkbox" checked={enabled} onchange={toggle} /><span id="nearby-heading">{t("Nearby stores", "Kedai berdekatan")} <span class="nearby-optional">{t("Optional", "Pilihan")}</span></span></label>
   {#if enabled}
     <div class="nearby-options">
-      <p class="nearby-explanation">{t("Choose a starting point in your selected district. Your location stays in this tab and is sent only when you compare; it is not saved in your basket.", "Pilih lokasi permulaan dalam daerah pilihan anda. Lokasi kekal dalam tab ini dan hanya dihantar ketika anda membandingkan harga. Lokasi tidak disimpan dalam bakul.")}</p>
+      <p class="nearby-explanation">{t("Choose a starting point in your selected area. Your location stays in this tab and is sent only when you compare; it is not saved in your basket.", "Pilih lokasi permulaan dalam kawasan pilihan anda. Lokasi kekal dalam tab ini dan hanya dihantar ketika anda membandingkan harga. Lokasi tidak disimpan dalam bakul.")}</p>
       <button class="button secondary nearby-device-button" type="button" onclick={useDevice}>{geoPending ? t("Find my location again", "Cari semula lokasi saya") : t("Use my location", "Guna lokasi saya")}</button>
       {#if geoMessage}<p class="nearby-feedback" role="status">{geoMessage}</p>{/if}
       <div><label for="nearby-starting-store">{t("Or choose a starting store", "Atau pilih kedai permulaan")}</label><select id="nearby-starting-store" value={manualCode} onchange={chooseStore} disabled={listPending || !locations?.locations.length}>
@@ -112,18 +112,18 @@
       {:else if listProblem}<div class="nearby-list-error" role="alert"><p>{listProblem}</p><button class="button secondary" type="button" onclick={() => loadLocations()}>{t("Retry reviewed stores", "Cuba muatkan semula kedai")}</button></div>
       {:else if locations}
         <p class="nearby-coverage">
-          {t(`${locations.locations.length} of ${locations.total_stores} district stores have locations.`, `${locations.locations.length} daripada ${locations.total_stores} kedai dalam daerah ini mempunyai lokasi.`)}
+          {t(`${locations.locations.length} of ${locations.total_stores} stores in this area have locations.`, `${locations.locations.length} daripada ${locations.total_stores} kedai dalam kawasan ini mempunyai lokasi.`)}
           {#if locations.estimated_count}
             {t(locations.estimated_count === 1 ? 'One store has an estimated location.' : `${locations.estimated_count} stores have estimated locations.`, `${locations.estimated_count} kedai mempunyai lokasi anggaran.`)}
           {:else if !locations.locations.length}
-            {t('Use your device location, or turn Nearby stores off to compare the whole district.', 'Gunakan lokasi peranti atau matikan Kedai berdekatan untuk membandingkan seluruh daerah.')}
+            {t('Use your device location, or turn Nearby stores off to compare the whole area.', 'Gunakan lokasi peranti atau matikan Kedai berdekatan untuk membandingkan seluruh kawasan.')}
           {/if}
         </p>
       {/if}
       {#if locationLabel}<p class="nearby-selected" role="status">{locationLabel}</p>{/if}
       {#if selected}<details class="nearby-location-source"><summary>{t('Starting-store location source', 'Sumber lokasi kedai permulaan')}</summary><p>{selected.address ?? t('Address not supplied', 'Alamat tidak tersedia')}</p><p>{date(selected.reviewed_on, true)} · {selected.precision === 'approximate' ? t('Estimated location', 'Lokasi anggaran') : selected.precision === 'entrance' ? t('Entrance location', 'Lokasi pintu masuk') : t('Building location', 'Lokasi bangunan')}.</p><a href={selected.source_url} target="_blank" rel="noreferrer">{selected.source_name}<span class="sr-only">{t(' (opens in a new tab)', ' (dibuka dalam tab baharu)')}</span></a></details>{/if}
       <fieldset class="nearby-radius"><legend>{t("Search radius", "Radius carian")}</legend>{#each [3, 5, 10] as distance (distance)}<label><input type="radio" name="nearby-radius" value={distance} checked={radius === distance} onchange={changeRadius} /><span>{distance} km</span></label>{/each}</fieldset>
-      <p class="nearby-explanation">{t("Compare stores in this district using straight-line distance. Estimated locations can affect which stores appear.", "Bandingkan kedai dalam daerah ini berdasarkan jarak garis lurus. Lokasi anggaran boleh mempengaruhi kedai yang dipaparkan.")}</p>
+      <p class="nearby-explanation">{t("Compare stores in this area using straight-line distance. Estimated locations can affect which stores appear.", "Bandingkan kedai dalam kawasan ini berdasarkan jarak garis lurus. Lokasi anggaran boleh mempengaruhi kedai yang dipaparkan.")}</p>
     </div>
   {/if}
 </section>

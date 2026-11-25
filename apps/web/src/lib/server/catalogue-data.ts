@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { catalogueSchema, dataStatusSchema, isoDate, locationsSchema,
+import { catalogueSchema, comparisonAreas, dataStatusSchema, isoDate, locationsSchema,
   type CatalogueScreenData } from '../contracts';
 import { catalogueUrl, malaysiaToday } from '../format';
 
@@ -41,8 +41,8 @@ export async function loadCatalogue(
     data.locations = await request(`/api/v1/locations?${new URLSearchParams({ release_id: pinned })}`, locationsSchema);
     if (data.locations.release_id !== pinned || data.locations.as_of !== data.today)
       throw new Error('Location context mismatch');
-    if (!data.locations.districts.some((place) => place.district_id === data.districtId)) {
-      data.invalidQuery = 'Choose a district from the pilot catalogue.';
+    if (!comparisonAreas(data.locations).some((place) => place.district_id === data.districtId)) {
+      data.invalidQuery = 'Choose a state or district from the catalogue.';
       return data;
     }
     if (!includeItems) return data;

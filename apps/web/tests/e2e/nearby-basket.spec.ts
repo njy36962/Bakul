@@ -52,7 +52,7 @@ test('denied geolocation keeps reviewed-store fallback usable, with loading, err
   await expect(page.getByText('Loading reviewed starting stores…')).toBeVisible(); await manual(page); await compare(page);
   await request.post('http://127.0.0.1:18181/test-state', {data: {mode: 'nearby-no-locations'}});
   await page.reload(); await ready(page); await enable(page);
-  await expect(page.locator('.nearby-coverage')).toContainText('0 of 3 district stores');
+  await expect(page.locator('.nearby-coverage')).toContainText('0 of 3 stores in this area');
   await expect(page.getByLabel('Or choose a starting store')).toBeDisabled();
   await page.getByRole('checkbox', {name: 'Nearby stores Optional'}).uncheck(); await compare(page);
   await expect(page.locator('.nearby-result-coverage')).toHaveCount(0);

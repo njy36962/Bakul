@@ -115,6 +115,7 @@ export const dataStatusSchema = context.extend({
   last_successful_job_at: z.iso.datetime({offset: true}).nullable().optional(),
   pilot_quarantined: z.number().int().min(0), unresolved_item_rows: z.number().int().min(0),
   forecast_enabled: z.literal(false), districts: z.array(districtSchema).min(1),
+  state_areas: z.array(districtSchema).optional(),
 });
 
 export type Item = z.infer<typeof itemSchema>;
@@ -152,7 +153,14 @@ export type ItemScreenData = {
 
 export const locationsSchema = context.extend({
   states: z.array(z.string()), districts: z.array(districtSchema).min(1),
+  state_areas: z.array(districtSchema).optional(),
 });
+
+export function comparisonAreas(source: Pick<DataStatus, 'districts' | 'state_areas'> | null): District[] {
+  return source ? [...source.districts, ...(source.state_areas ?? [])] : [];
+}
+
+export const isStateArea = (id: string) => id.startsWith('state-');
 export const catalogueItemSchema = itemSchema.extend({
   lowest_price: money(2).nullable(), fresh_premise_count: z.number().int().nonnegative(),
   last_observed_on: isoDate.nullable(), status: z.enum(['available', 'unavailable']),

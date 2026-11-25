@@ -424,9 +424,92 @@ def test_locations_use_published_native_labels_and_optional_state_filter(discove
     result = client.get("/api/v1/locations").json()
     assert result["release_id"] == path.name
     assert result["states"] == ["Johor", "Perak"]
+    assert [area["state"] for area in result["state_areas"]] == result["states"]
     filtered = client.get("/api/v1/locations", params={"state": "Perak"}).json()
     assert [d["district"] for d in filtered["districts"]] == ["Kinta"]
+    assert filtered["state_areas"] == [result["state_areas"][1]]
     assert client.get("/api/v1/locations", params={"state": "Other"}).json()["districts"] == []
+
+
+def test_state_comparison_uses_stores_across_the_state_and_exact_history_median(api):
+    from sqlalchemy import insert, select
+
+    from bakul_core.database import districts, observations, premises
+
+    client, path, _, engine = api
+    with engine.begin() as connection:
+        snapshot = connection.execute(select(observations.c.snapshot_id).limit(1)).scalar_one()
+        connection.execute(
+            insert(districts),
+            dict(release_id=path.name, district_id="muar", state="Johor", district="Muar"),
+        )
+        connection.execute(
+            insert(premises),
+            [
+                dict(
+                    release_id=path.name,
+                    district_id="muar",
+                    premise_code=code,
+                    premise=f"Store {code}",
+                )
+                for code in (3, 4, 5)
+            ],
+        )
+        connection.execute(
+            insert(observations),
+            [
+                dict(
+                    release_id=path.name,
+                    snapshot_id=snapshot,
+                    date=date(2026, 10, 8),
+                    premise_code=code,
+                    item_code=1,
+                    price=Decimal(price),
+                )
+                for code, price in [(3, "8.01"), (4, "8.03"), (5, "9.00")]
+            ],
+        )
+
+    area = client.get("/api/v1/locations", params={"state": "Johor"}).json()["state_areas"][0]
+    assert area in client.get("/api/v1/data-status").json()["state_areas"]
+    scope = {"district": area["district_id"], "release_id": path.name}
+    current = {**scope, "as_of": "2026-10-11"}
+    catalogue = client.get("/api/v1/items", params=current).json()
+    assert catalogue["district"] == area
+    assert catalogue["items"][0]["lowest_price"] == "8.01"
+    assert catalogue["items"][0]["fresh_premise_count"] == 4
+    prices = client.get("/api/v1/items/1/prices", params=current).json()
+    assert [row["premise_code"] for row in prices["prices"]] == [3, 4, 5, 1]
+    assert all(row["age_days"] == 3 for row in prices["prices"])
+    assert client.get("/api/v1/items/1/prices", params=scope).json()["prices"] == []
+    history = client.get(
+        "/api/v1/items/1/history",
+        params={
+            **scope,
+            "start": "2026-10-08",
+            "end": "2026-10-09",
+        },
+    ).json()
+    assert history["points"] == [
+        {"date": "2026-10-08", "median_price": "8.515", "premise_count": 4},
+        {"date": "2026-10-09", "median_price": None, "premise_count": 0},
+    ]
+    body = {**current, "items": [{"item_code": 1, "quantity": "1"}]}
+    basket = client.post("/api/v1/basket/compare", json=body).json()
+    assert basket["complete_count"] == 4
+    assert basket["complete_stores"][0]["total"] == "8.01"
+    assert client.get("/api/v1/store-locations", params=scope).json()["total_stores"] == 4
+    nearby = client.post(
+        "/api/v1/basket/compare",
+        json={
+            **body,
+            "nearby": {"latitude": 1.5, "longitude": 103.7, "radius_km": 5},
+        },
+    ).json()
+    assert nearby["nearby"]["district_store_count"] == 4
+    assert nearby["nearby"]["excluded_location_count"] == 4
+    assert client.get("/api/v1/items/1/forecast", params=scope).json()["forecast_enabled"] is False
+    assert client.get("/api/v1/items", params={"district": "state-unknown"}).status_code == 404
 
 
 def test_english_search_matches_exact_source_identity_and_retains_malay_response(api):

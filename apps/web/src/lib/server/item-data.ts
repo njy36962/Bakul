@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { dataStatusSchema, forecastSchema, historySchema, isoDate, pricesSchema, type ItemScreenData } from '../contracts';
+import { comparisonAreas, dataStatusSchema, forecastSchema, historySchema, isoDate, pricesSchema, type ItemScreenData } from '../contracts';
 import { addDays, catalogueUrl, malaysiaToday } from '../format';
 
 const pilotDistricts = [
@@ -58,13 +58,13 @@ export async function loadItemScreen(
     if (data.releaseId && data.status.release_id !== data.releaseId) throw new Error('Release mismatch');
     data.today = data.status.as_of;
     data.asOf = requestedDate || data.today;
-    data.districts = data.status.districts;
+    data.districts = comparisonAreas(data.status);
   } catch {
     data.problems.status = 'The recorded prices cannot be loaded right now. Please try again.';
     return data;
   }
   if (!data.districts.some((district) => district.district_id === data.districtId)) {
-    data.invalidQuery = 'Choose Johor Bahru or Kinta to compare prices in this pilot.';
+    data.invalidQuery = 'Choose a state or district from the catalogue.';
     return data;
   }
   if (data.asOf > data.today) {

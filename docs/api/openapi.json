@@ -240,8 +240,10 @@
               "minLength": 1,
               "maxLength": 80,
               "pattern": "^[a-zA-Z0-9-]+$",
+              "description": "District or whole-state ID from the locations response.",
               "title": "District"
-            }
+            },
+            "description": "District or whole-state ID from the locations response."
           },
           {
             "name": "release_id",
@@ -471,8 +473,10 @@
               "minLength": 1,
               "maxLength": 80,
               "pattern": "^[a-zA-Z0-9-]+$",
+              "description": "District or whole-state ID from the locations response.",
               "title": "District"
-            }
+            },
+            "description": "District or whole-state ID from the locations response."
           },
           {
             "name": "q",
@@ -636,8 +640,10 @@
               "minLength": 1,
               "maxLength": 80,
               "pattern": "^[a-zA-Z0-9-]+$",
+              "description": "District or whole-state ID from the locations response.",
               "title": "District"
-            }
+            },
+            "description": "District or whole-state ID from the locations response."
           },
           {
             "name": "as_of",
@@ -742,8 +748,10 @@
               "minLength": 1,
               "maxLength": 80,
               "pattern": "^[a-zA-Z0-9-]+$",
+              "description": "District or whole-state ID from the locations response.",
               "title": "District"
-            }
+            },
+            "description": "District or whole-state ID from the locations response."
           },
           {
             "name": "as_of",
@@ -848,8 +856,10 @@
               "minLength": 1,
               "maxLength": 80,
               "pattern": "^[a-zA-Z0-9-]+$",
+              "description": "District or whole-state ID from the locations response.",
               "title": "District"
-            }
+            },
+            "description": "District or whole-state ID from the locations response."
           },
           {
             "name": "start",
@@ -982,8 +992,10 @@
               "minLength": 1,
               "maxLength": 80,
               "pattern": "^[a-zA-Z0-9-]+$",
+              "description": "District or whole-state ID from the locations response.",
               "title": "District"
-            }
+            },
+            "description": "District or whole-state ID from the locations response."
           },
           {
             "name": "as_of",
@@ -1766,6 +1778,11 @@
               }
             ],
             "title": "Distance Km"
+          },
+          "estimated_location": {
+            "type": "boolean",
+            "title": "Estimated Location",
+            "default": false
           },
           "directions": {
             "anyOf": [
@@ -3130,6 +3147,13 @@
             },
             "type": "array",
             "title": "Districts"
+          },
+          "state_areas": {
+            "items": {
+              "$ref": "#/components/schemas/District"
+            },
+            "type": "array",
+            "title": "State Areas"
           }
         },
         "type": "object",
@@ -3138,7 +3162,8 @@
           "as_of",
           "rules_version",
           "states",
-          "districts"
+          "districts",
+          "state_areas"
         ],
         "title": "LocationsResponse"
       },
@@ -3336,6 +3361,18 @@
             "type": "integer",
             "minimum": 0.0,
             "title": "Verified Location Count"
+          },
+          "estimated_location_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Estimated Location Count",
+            "default": 0
+          },
+          "estimated_within_radius_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Estimated Within Radius Count",
+            "default": 0
           },
           "excluded_location_count": {
             "type": "integer",
@@ -3924,6 +3961,13 @@
             "type": "array",
             "title": "Districts"
           },
+          "state_areas": {
+            "items": {
+              "$ref": "#/components/schemas/District"
+            },
+            "type": "array",
+            "title": "State Areas"
+          },
           "last_successful_job_at": {
             "anyOf": [
               {
@@ -3973,6 +4017,7 @@
           "missing_observation_dates",
           "forecast_enabled",
           "districts",
+          "state_areas",
           "last_successful_job_at",
           "last_attempt",
           "sources"
@@ -4035,7 +4080,8 @@
             "type": "string",
             "enum": [
               "building",
-              "entrance"
+              "entrance",
+              "approximate"
             ],
             "title": "Precision"
           },
@@ -4090,6 +4136,12 @@
             "type": "integer",
             "minimum": 0.0,
             "title": "Verified Count"
+          },
+          "estimated_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Estimated Count",
+            "default": 0
           },
           "excluded_count": {
             "type": "integer",

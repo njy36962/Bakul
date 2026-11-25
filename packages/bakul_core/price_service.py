@@ -21,6 +21,17 @@ class ReadError(Exception):
         self.code, self.message, self.status_code = code, message, status_code
 
 
+def state_areas(districts):
+    return [
+        {
+            "district_id": "state-" + hashlib.sha256(state.encode()).hexdigest()[:20],
+            "state": state,
+            "district": state,
+        }
+        for state in sorted({district["state"] for district in districts})
+    ]
+
+
 class PriceService:
     def __init__(self, repository: PriceRepository, settings: Settings, today=malaysia_today):
         self.repository, self.settings = repository, settings
@@ -34,15 +45,27 @@ class PriceService:
             raise ReadError("dataset_unavailable", "No published dataset is available", 503)
         return release
 
+    def comparison_area(self, release_id, district_id):
+        if district_id.startswith("state-"):
+            districts = self.repository.district_list(release_id)
+            for area in state_areas(districts):
+                if area["district_id"] == district_id:
+                    return area, [
+                        d["district_id"] for d in districts if d["state"] == area["state"]
+                    ]
+        else:
+            district = self.repository.district(release_id, district_id)
+            if district is not None:
+                return district, [district_id]
+        raise ReadError("unknown_district", "Unknown state or district in this release", 404)
+
     def context(self, item_code, district_id, release_id=None):
         release = self.release(release_id)
         item = self.repository.item(release["id"], item_code)
-        district = self.repository.district(release["id"], district_id)
         if item is None:
             raise ReadError("unknown_item", "Unknown item in this pilot release", 404)
-        if district is None:
-            raise ReadError("unknown_district", "Unknown pilot district", 404)
-        return release, self.with_images([item])[0], district
+        district, district_ids = self.comparison_area(release["id"], district_id)
+        return release, self.with_images([item])[0], district, district_ids
 
     def with_images(self, records):
         images = read_media(self.repository.connection, records, self.settings.media_base_url)
@@ -62,7 +85,7 @@ class PriceService:
         No public forecast artifact has passed the evaluation/calibration gates.
         Approval and artifact publication require a separate reviewed milestone.
         """
-        release, item, district = self.context(item_code, district_id, release_id)
+        release, item, district, _ = self.context(item_code, district_id, release_id)
         as_of = as_of or self.current_day
         if as_of > self.current_day:
             raise ReadError("future_forecast_date", "Forecast date cannot be in the future", 422)
@@ -85,13 +108,11 @@ class PriceService:
 
     def store_locations(self, district_id, *, release_id=None):
         release = self.release(release_id)
-        district = self.repository.district(release["id"], district_id)
-        if district is None:
-            raise ReadError("unknown_district", "Unknown pilot district", 404)
+        district, district_ids = self.comparison_area(release["id"], district_id)
         points, total = locations_for_release(
             self.repository.connection,
             release["id"],
-            district_id,
+            district_ids,
             self.current_day,
         )
         fields = [
@@ -124,9 +145,7 @@ class PriceService:
         self, district_id, raw_items, *, as_of=None, release_id=None, limit=25, nearby=None
     ):
         release = self.release(release_id)
-        district = self.repository.district(release["id"], district_id)
-        if district is None:
-            raise ReadError("unknown_district", "Unknown pilot district", 404)
+        district, district_ids = self.comparison_area(release["id"], district_id)
         as_of = as_of or self.current_day
         if as_of > self.current_day:
             raise ReadError(
@@ -142,7 +161,7 @@ class PriceService:
         items = [{**line, "item": item} for line, item in zip(items, metadata, strict=True)]
         rows, count = self.repository.basket_prices(
             release["id"],
-            district_id,
+            district_ids,
             as_of,
             self.settings.freshness_days,
             [line["item"]["item_code"] for line in items],
@@ -152,7 +171,7 @@ class PriceService:
             points, total = locations_for_release(
                 self.repository.connection,
                 release["id"],
-                district_id,
+                district_ids,
                 self.current_day,
             )
             for p in points:
@@ -225,10 +244,12 @@ class PriceService:
     def locations(self, *, state=None, release_id=None):
         release = self.release(release_id)
         districts = self.repository.district_list(release["id"])
+        selected = [dict(d) for d in districts if state is None or d["state"] == state]
         return {
             **self.common(release, self.current_day),
             "states": sorted({d["state"] for d in districts}),
-            "districts": [dict(d) for d in districts if state is None or d["state"] == state],
+            "districts": selected,
+            "state_areas": state_areas(selected),
         }
 
     def catalogue(
@@ -243,9 +264,7 @@ class PriceService:
         release_id=None,
     ):
         release = self.release(release_id)
-        district = self.repository.district(release["id"], district_id)
-        if district is None:
-            raise ReadError("unknown_district", "Unknown pilot district", 404)
+        district, district_ids = self.comparison_area(release["id"], district_id)
         as_of = as_of or self.current_day
         if as_of > self.current_day:
             raise ReadError(
@@ -288,7 +307,7 @@ class PriceService:
                 ) from None
         rows, total, categories = self.repository.catalogue(
             release["id"],
-            district_id,
+            district_ids,
             as_of,
             self.settings.freshness_days,
             q,
@@ -332,7 +351,7 @@ class PriceService:
         }
 
     def item_details(self, item_code, district_id, *, as_of=None, release_id=None):
-        release, _, district = self.context(item_code, district_id, release_id)
+        release, _, district, district_ids = self.context(item_code, district_id, release_id)
         as_of = as_of or self.current_day
         if as_of > self.current_day:
             raise ReadError(
@@ -340,7 +359,7 @@ class PriceService:
             )
         rows, _, _ = self.repository.catalogue(
             release["id"],
-            district_id,
+            district_ids,
             as_of,
             self.settings.freshness_days,
             "",
@@ -372,7 +391,7 @@ class PriceService:
         offset=0,
         release_id=None,
     ):
-        release, item, district = self.context(item_code, district_id, release_id)
+        release, item, district, district_ids = self.context(item_code, district_id, release_id)
         as_of = as_of or self.current_day
         if as_of > self.current_day:
             raise ReadError(
@@ -384,7 +403,7 @@ class PriceService:
                 "invalid_freshness", "Freshness may only tighten the configured limit", 422
             )
         result, total = self.repository.prices(
-            release["id"], item_code, district_id, as_of, age, limit, offset
+            release["id"], item_code, district_ids, as_of, age, limit, offset
         )
         chains = read_chains(
             self.repository.connection,
@@ -422,7 +441,7 @@ class PriceService:
         series_kind="observed_median",
         release_id=None,
     ):
-        release, item, district = self.context(item_code, district_id, release_id)
+        release, item, district, district_ids = self.context(item_code, district_id, release_id)
         if series_kind != "observed_median":
             raise ReadError("unsupported_series", "Forecast panel history is not available", 422)
         end = end or self.current_day
@@ -443,7 +462,7 @@ class PriceService:
             )
         records = {
             r["date"]: r
-            for r in self.repository.history(release["id"], item_code, district_id, start, end)
+            for r in self.repository.history(release["id"], item_code, district_ids, start, end)
         }
         points = []
         for n in range((end - start).days + 1):
@@ -513,6 +532,7 @@ class PriceService:
             "missing_observation_dates": manifest["missing_observation_dates"],
             "forecast_enabled": False,
             "districts": coverage,
+            "state_areas": state_areas(coverage),
             "last_successful_job_at": successful["finished_at"] if successful else None,
             "last_attempt": (
                 {

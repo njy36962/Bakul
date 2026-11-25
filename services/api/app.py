@@ -53,7 +53,15 @@ def get_service(request: Request):
 
 
 Service = Annotated[PriceService, Depends(get_service)]
-DistrictQuery = Annotated[str, Query(min_length=1, max_length=80, pattern=r"^[a-zA-Z0-9-]+$")]
+DistrictQuery = Annotated[
+    str,
+    Query(
+        min_length=1,
+        max_length=80,
+        pattern=r"^[a-zA-Z0-9-]+$",
+        description="District or whole-state ID from the locations response.",
+    ),
+]
 ItemCode = Annotated[int, Path(gt=0)]
 BasketItemCode = Annotated[int, Field(gt=0, le=9007199254740991)]
 
