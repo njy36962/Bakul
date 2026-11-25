@@ -4,13 +4,12 @@ import {expect, test, type Page} from '@playwright/test';
 
 const saved = [{item_code: 1, item: 'AYAM BERSIH - STANDARD', unit: '1kg', quantity: '0.5'},
   {item_code: 1110, item: 'TELUR AYAM GRED B', unit: '30 biji', quantity: '1'}];
-const out = resolve('../../.cache/browser-captures/nearby-basket/2026-11-17');
 async function seed(page: Page) { await page.addInitScript(lines => localStorage.setItem('bakul.basket.v1', JSON.stringify({version: 1, lines})), saved); }
 async function ready(page: Page) { await expect(page.locator('.basket-context-controls')).toHaveAttribute('data-enhanced', 'true'); }
 const compareButton = (page: Page) => page.getByRole('button', {name: 'Compare recorded prices', exact: true});
 async function compare(page: Page) { await expect(compareButton(page)).toBeEnabled(); await compareButton(page).click(); await expect(page.locator('.basket-results')).toBeVisible(); }
 async function enable(page: Page) { await page.getByRole('checkbox', {name: 'Nearby stores Optional'}).check(); }
-async function manual(page: Page) { await expect(page.getByLabel('Or choose a reviewed starting store')).toBeEnabled(); await page.getByLabel('Or choose a reviewed starting store').selectOption('1'); await expect(page.getByLabel('Or choose a reviewed starting store')).toHaveValue('1'); }
+async function manual(page: Page) { await expect(page.getByLabel('Or choose a starting store')).toBeEnabled(); await page.getByLabel('Or choose a starting store').selectOption('1'); await expect(page.getByLabel('Or choose a starting store')).toHaveValue('1'); }
 async function fit(page: Page) { expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true); }
 test.beforeEach(async ({request}) => { await request.post('http://127.0.0.1:18181/test-state', {data: {mode: 'nearby'}}); });
 
@@ -25,16 +24,16 @@ test('nearby is opt-in, limits comparisons before ranking, and keeps origin out 
   await page.getByRole('radio', {name: '3 km', exact: true}).check();
   const request = page.waitForRequest(request => request.url().endsWith('/basket/compare'));
   await compare(page); expect((await request).postDataJSON().nearby).toEqual({latitude: 1.5, longitude: 103.7, radius_km: 3});
-  await expect(page.locator('.nearby-result-coverage')).toContainText('1 reviewed store within 3 km');
+  await expect(page.locator('.nearby-result-coverage')).toContainText('1 store within 3 km');
   await expect(page.locator('.basket-store')).toHaveCount(1); await expect(page.locator('.basket-store-distance')).toContainText('0.00 km');
   await page.locator('.basket-store summary').click();
   const maps = page.locator('.basket-store .store-directions').getByRole('link', {name: /Google Maps/});
   await expect(maps).toHaveAttribute('href', 'https://www.google.com/maps/dir/?api=1&destination=1.5,103.7');
   await page.getByRole('radio', {name: '5 km', exact: true}).check(); await compare(page);
-  await expect(page.locator('.nearby-result-coverage')).toContainText('2 reviewed stores within 5 km');
+  await expect(page.locator('.nearby-result-coverage')).toContainText('2 stores within 5 km');
   await expect(page.locator('.basket-store').first()).toContainText('RM 17.00');
   await page.getByRole('radio', {name: '10 km', exact: true}).check(); await compare(page);
-  await expect(page.locator('.nearby-result-coverage')).toContainText('3 reviewed stores within 10 km');
+  await expect(page.locator('.nearby-result-coverage')).toContainText('3 stores within 10 km');
   expect(urls.filter(url => url.includes('latitude=') || url.includes('longitude=') || url.includes('1.5%2C103.7'))).toEqual([]);
   expect(new URL(page.url()).search).not.toMatch(/latitude|longitude|nearby/);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('bakul.basket.v1')!))).toEqual({version: 1, lines: saved});
@@ -54,7 +53,7 @@ test('denied geolocation keeps reviewed-store fallback usable, with loading, err
   await request.post('http://127.0.0.1:18181/test-state', {data: {mode: 'nearby-no-locations'}});
   await page.reload(); await ready(page); await enable(page);
   await expect(page.locator('.nearby-coverage')).toContainText('0 of 3 district stores');
-  await expect(page.getByLabel('Or choose a reviewed starting store')).toBeDisabled();
+  await expect(page.getByLabel('Or choose a starting store')).toBeDisabled();
   await page.getByRole('checkbox', {name: 'Nearby stores Optional'}).uncheck(); await compare(page);
   await expect(page.locator('.nearby-result-coverage')).toHaveCount(0);
 });
@@ -63,8 +62,12 @@ test('device location has no radius stores, partial prices stay separate, and hi
   await context.grantPermissions(['geolocation']); await context.setGeolocation({latitude: 70, longitude: 70});
   await seed(page); await page.goto('/basket'); await ready(page); await enable(page);
   await page.getByRole('button', {name: 'Use my location', exact: true}).click(); await expect(page.getByText('Using your device location')).toBeVisible(); await compare(page);
-  await expect(page.locator('.nearby-result-coverage')).toContainText('No reviewed stores are inside this radius');
+  await expect(page.locator('.nearby-result-coverage')).toContainText('No stores are inside this radius');
   await expect(page.locator('.basket-store')).toHaveCount(0); await expect(page.locator('.basket-theory')).toContainText('total is unknown');
+  await context.setGeolocation({latitude: 1.5, longitude: 103.7});
+  await page.getByRole('button', {name: 'Use my location', exact: true}).click();
+  await expect(page.getByText('Using your device location')).toBeVisible(); await compare(page);
+  await expect(page.locator('.nearby-result-coverage')).toContainText('2 stores within 5 km');
   await manual(page);
   await request.post('http://127.0.0.1:18181/test-state', {data: {mode: 'nearby-partial'}}); await compare(page);
   await expect(page.locator('.basket-partial')).toHaveCount(2); await page.locator('.basket-partial summary').first().click();
@@ -124,27 +127,32 @@ test('unsupported, unavailable and timed-out device location always leave the ma
   }
 });
 
-test('nearby controls and long results remain usable at phone widths, touch, keyboard, landscape and reflow', async ({browser}) => {
-  mkdirSync(out, {recursive: true});
+test('nearby controls and long results remain usable at phone widths, touch, keyboard, landscape and reflow', async ({browser, request}) => {
+  const estimatedOut = resolve('../../data/locations/google-estimates-2026-11-25/screenshots');
+  mkdirSync(estimatedOut, {recursive: true});
+  await request.post('http://127.0.0.1:18181/test-state', {data: {mode: 'nearby-estimated'}});
   const context = await browser.newContext({hasTouch: true, isMobile: true, viewport: {width: 320, height: 844}});
   const page = await context.newPage(); const errors: string[] = []; page.on('pageerror', error => errors.push(error.message)); await seed(page);
   await page.route('**/media/items/**/*.webp', route => route.abort('failed'));
   for (const width of [320, 360, 390, 430]) {
     await page.setViewportSize({width, height: 844}); await page.goto('/basket'); await ready(page);
     await page.locator('.nearby-toggle').tap(); await manual(page); await fit(page);
+    await expect(page.locator('.nearby-selected')).toContainText('estimated location');
     if ([320, 390].includes(width)) {
-      await page.screenshot({path: resolve(out, `fixture-${width}-editor.png`), fullPage: true});
-      await page.locator('.nearby-panel').scrollIntoViewIfNeeded(); await page.screenshot({path: resolve(out, `fixture-${width}-nearby.png`)});
+      await page.screenshot({path: resolve(estimatedOut, `fixture-${width}-editor.png`), fullPage: true});
+      await page.locator('.nearby-panel').scrollIntoViewIfNeeded(); await page.screenshot({path: resolve(estimatedOut, `fixture-${width}-nearby.png`)});
     }
     for (const label of await page.locator('.nearby-radius > label').all()) { const box = await label.boundingBox(); expect(box!.height).toBeGreaterThanOrEqual(44); }
     await compare(page); const store = page.locator('.basket-store').first(); await store.scrollIntoViewIfNeeded(); await fit(page);
-    if ([320, 390].includes(width)) await page.screenshot({path: resolve(out, `fixture-${width}-results.png`)});
+    await expect(store.locator('.basket-store-distance')).toContainText('estimated location');
+    if ([320, 390].includes(width)) await page.screenshot({path: resolve(estimatedOut, `fixture-${width}-results.png`)});
     await store.locator('summary').tap(); await fit(page);
-    if ([320, 390].includes(width)) await page.screenshot({path: resolve(out, `fixture-${width}-expanded.png`)});
+    await expect(store.getByRole('link', {name: /Google Maps/})).toHaveCount(0);
+    if ([320, 390].includes(width)) await page.screenshot({path: resolve(estimatedOut, `fixture-${width}-expanded.png`)});
     await store.locator('summary').tap();
   }
   for (const viewport of [{width: 844, height: 390}, {width: 1440, height: 1000}]) { await page.setViewportSize(viewport); await fit(page); }
-  await page.screenshot({path: resolve(out, 'fixture-desktop.png')});
+  await page.screenshot({path: resolve(estimatedOut, 'fixture-desktop.png')});
   await page.setViewportSize({width: 780, height: 1000}); await page.evaluate(() => {document.documentElement.style.zoom = '2';}); await fit(page);
   await page.evaluate(() => {document.documentElement.style.zoom = '';});
   await page.getByRole('radio', {name: '10 km', exact: true}).focus(); await page.keyboard.press('Space');

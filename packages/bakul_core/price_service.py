@@ -109,7 +109,8 @@ class PriceService:
             **self.common(release, self.current_day),
             "district": dict(district),
             "total_stores": total,
-            "verified_count": len(points),
+            "verified_count": sum(p["status"] == "verified" for p in points),
+            "estimated_count": sum(p["status"] == "estimated" for p in points),
             "excluded_count": total - len(points),
             "locations": [{k: p[k] for k in fields} for p in points],
         }
@@ -170,7 +171,11 @@ class PriceService:
                 "origin_longitude": nearby["longitude"],
                 "radius_km": nearby["radius_km"],
                 "district_store_count": total,
-                "verified_location_count": len(points),
+                "verified_location_count": sum(p["status"] == "verified" for p in points),
+                "estimated_location_count": sum(p["status"] == "estimated" for p in points),
+                "estimated_within_radius_count": sum(
+                    p["status"] == "estimated" for p in point_map.values()
+                ),
                 "excluded_location_count": total - len(points),
                 "within_radius_count": len(distances),
                 "outside_radius_count": len(points) - len(distances),
@@ -191,10 +196,12 @@ class PriceService:
         for store in stores:
             store["chain"] = chains.get(store["premise_code"])
             code = store["premise_code"]
+            point = point_map.get(code)
+            store["estimated_location"] = bool(point and point["status"] == "estimated")
             store["distance_km"] = round(distances[code], 3) if code in distances else None
             store["directions"] = (
-                directions(point_map[code]["latitude"], point_map[code]["longitude"])
-                if coverage and coverage["navigation_available"]
+                directions(point["latitude"], point["longitude"])
+                if point and point["status"] == "verified" and coverage["navigation_available"]
                 else None
             )
         for line in chosen:

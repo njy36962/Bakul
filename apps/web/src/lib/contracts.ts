@@ -229,13 +229,15 @@ export const directionsSchema = z.object({google_maps: z.string(), waze: z.strin
 export const storeLocationsSchema = context.extend({
   district: districtSchema, total_stores: z.number().int().nonnegative(),
   verified_count: z.number().int().nonnegative(), excluded_count: z.number().int().nonnegative(),
+  estimated_count: z.number().int().nonnegative().default(0),
   locations: z.array(z.object({
     premise_code: z.number().int().positive(), premise: z.string().min(1), address: z.string().nullable(),
-    latitude, longitude, reviewed_on: isoDate, precision: z.enum(['building', 'entrance']),
+    latitude, longitude, reviewed_on: isoDate, precision: z.enum(['building', 'entrance', 'approximate']),
     source_name: z.string().min(1), source_url: creditUrl,
   })),
-}).refine((value) => value.verified_count === value.locations.length &&
-  value.total_stores === value.verified_count + value.excluded_count &&
+}).refine((value) => value.estimated_count === value.locations.filter(location => location.precision === 'approximate').length &&
+  value.verified_count + value.estimated_count === value.locations.length &&
+  value.total_stores === value.locations.length + value.excluded_count &&
   new Set(value.locations.map((location) => location.premise_code)).size === value.locations.length,
   'Inconsistent reviewed-store coverage');
 export type StoreLocations = z.infer<typeof storeLocationsSchema>;
@@ -243,14 +245,18 @@ const nearbyCoverageSchema = z.object({
   origin_latitude: latitude, origin_longitude: longitude,
   radius_km: nearbyRequestSchema.shape.radius_km,
   district_store_count: z.number().int().nonnegative(), verified_location_count: z.number().int().nonnegative(),
+  estimated_location_count: z.number().int().nonnegative().default(0),
+  estimated_within_radius_count: z.number().int().nonnegative().default(0),
   excluded_location_count: z.number().int().nonnegative(), within_radius_count: z.number().int().nonnegative(),
   outside_radius_count: z.number().int().nonnegative(), distance_method: z.literal('great_circle'),
   navigation_available: z.boolean(),
-}).refine((value) => value.district_store_count === value.verified_location_count + value.excluded_location_count &&
-  value.verified_location_count === value.within_radius_count + value.outside_radius_count,
+}).refine((value) => value.district_store_count === value.verified_location_count + value.estimated_location_count + value.excluded_location_count &&
+  value.verified_location_count + value.estimated_location_count === value.within_radius_count + value.outside_radius_count &&
+  value.estimated_within_radius_count <= Math.min(value.estimated_location_count, value.within_radius_count),
   'Inconsistent nearby coverage');
 const navigationFields = {
   distance_km: z.number().finite().min(0).max(21_000).nullable().optional().default(null),
+  estimated_location: z.boolean().default(false),
   directions: directionsSchema.nullable().optional().default(null),
 };
 const basketSummary = z.object({
@@ -294,6 +300,7 @@ export const basketComparisonSchema = context.extend({
   const destinations = [...value.complete_stores, ...value.partial_stores];
   if (destinations.some((store) => (!value.nearby && (store.distance_km !== null || store.directions !== null)) ||
       (value.nearby && store.distance_km !== null && store.distance_km > value.nearby.radius_km) ||
+      (store.estimated_location && (!value.nearby || store.distance_km === null || store.directions !== null)) ||
       (store.directions !== null && (!value.nearby?.navigation_available || store.distance_km === null))))
     ctx.addIssue({code: 'custom', message: 'Invalid nearby navigation context'});
   if (value.nearby && (value.complete_count + value.partial_count + value.unavailable_count !== value.nearby.within_radius_count ||

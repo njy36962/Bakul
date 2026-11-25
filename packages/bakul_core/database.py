@@ -232,15 +232,16 @@ premise_location_reviews = Table(
     ForeignKeyConstraint(
         ["reviewed_release_id", "premise_code"], ["premises.release_id", "premises.premise_code"]
     ),
-    CheckConstraint("status IN ('pending','verified','rejected')", name="known_status"),
+    CheckConstraint("status IN ('pending','verified','estimated','rejected')", name="known_status"),
     CheckConstraint("(latitude IS NULL) = (longitude IS NULL)", name="coordinate_pair"),
     CheckConstraint(
         "latitude IS NULL OR (latitude BETWEEN 0 AND 8 AND longitude BETWEEN 99 AND 120)",
         name="malaysia_envelope",
     ),
     CheckConstraint(
-        "status <> 'verified' OR (latitude IS NOT NULL AND reviewed_on IS NOT NULL)",
-        name="verified_coordinates",
+        "status NOT IN ('verified','estimated') "
+        "OR (latitude IS NOT NULL AND reviewed_on IS NOT NULL)",
+        name="usable_coordinates",
     ),
 )
 

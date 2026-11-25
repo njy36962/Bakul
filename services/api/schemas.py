@@ -284,6 +284,7 @@ class BasketStore(BasketSummary):
     rank: int | None
     chain: RetailChain | None = None
     distance_km: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    estimated_location: bool = False
     directions: "StoreDirections | None" = None
 
 
@@ -298,6 +299,8 @@ class NearbyCoverage(BaseModel):
     radius_km: Literal[3, 5, 10]
     district_store_count: int = Field(ge=0)
     verified_location_count: int = Field(ge=0)
+    estimated_location_count: int = Field(default=0, ge=0)
+    estimated_within_radius_count: int = Field(default=0, ge=0)
     excluded_location_count: int = Field(ge=0)
     within_radius_count: int = Field(ge=0)
     outside_radius_count: int = Field(ge=0)
@@ -312,7 +315,7 @@ class StoreLocation(BaseModel):
     latitude: float
     longitude: float
     reviewed_on: date
-    precision: Literal["building", "entrance"]
+    precision: Literal["building", "entrance", "approximate"]
     source_name: str
     source_url: str
 
@@ -321,6 +324,7 @@ class StoreLocationsResponse(Context):
     district: District
     total_stores: int = Field(ge=0)
     verified_count: int = Field(ge=0)
+    estimated_count: int = Field(default=0, ge=0)
     excluded_count: int = Field(ge=0)
     locations: list[StoreLocation]
 

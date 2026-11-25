@@ -40,6 +40,8 @@ describe('nearby trust boundary', () => {
     expect(storeLocationsSchema.safeParse({...value, verified_count: 2}).success).toBe(false);
     expect(storeLocationsSchema.safeParse({...value, locations: [...value.locations, ...value.locations], verified_count: 2, excluded_count: 0}).success).toBe(false);
     expect(storeLocationsSchema.safeParse({...value, locations: [{...value.locations[0], source_url: 'http://example.com/branch'}]}).success).toBe(false);
+    expect(storeLocationsSchema.safeParse({...value, verified_count: 0, estimated_count: 1,
+      locations: [{...value.locations[0], precision: 'approximate'}]}).success).toBe(true);
   });
   it('preserves old district responses but requires matching nearby echo and historical navigation restrictions', () => {
     const result = basketComparisonSchema.parse(example());
@@ -47,7 +49,8 @@ describe('nearby trust boundary', () => {
     expect(() => validateNearbyEcho(undefined, result)).not.toThrow();
     expect(() => validateNearbyEcho(origin, result)).toThrow(/context/);
     result.nearby = {origin_latitude: 1.5, origin_longitude: 103.7, radius_km: 5, district_store_count: 3,
-      verified_location_count: 2, excluded_location_count: 1, within_radius_count: 1, outside_radius_count: 1,
+      verified_location_count: 2, estimated_location_count: 0, estimated_within_radius_count: 0,
+      excluded_location_count: 1, within_radius_count: 1, outside_radius_count: 1,
       distance_method: 'great_circle', navigation_available: false};
     expect(() => validateNearbyEcho(origin, result, '2026-11-17')).not.toThrow();
     expect(() => validateNearbyEcho({...origin, latitude: 2}, result)).toThrow(/context/);

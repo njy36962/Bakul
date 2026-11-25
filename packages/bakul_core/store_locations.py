@@ -28,6 +28,7 @@ from bakul_core.database import (
 
 REVIEW_DAYS = 180
 IMPORT_LOCK = 2047032219
+USABLE_STATUSES = {"verified", "estimated"}
 
 
 class LocationReview(BaseModel):
@@ -38,14 +39,16 @@ class LocationReview(BaseModel):
     expected_address: str | None = Field(max_length=2000)
     expected_district_id: str = Field(min_length=1, max_length=80)
     supersedes_review_id: UUID | None = None
-    status: Literal["pending", "verified", "rejected"]
+    status: Literal["pending", "verified", "estimated", "rejected"]
     latitude: Decimal | None = Field(
         default=None, ge=0, le=8, decimal_places=6, allow_inf_nan=False
     )
     longitude: Decimal | None = Field(
         default=None, ge=99, le=120, decimal_places=6, allow_inf_nan=False
     )
-    precision: Literal["unknown", "postcode", "street", "building", "entrance"] = "unknown"
+    precision: Literal["unknown", "postcode", "street", "building", "entrance", "approximate"] = (
+        "unknown"
+    )
     source_name: str | None = Field(default=None, min_length=1, max_length=200)
     source_url: str | None = Field(default=None, max_length=2000)
     evidence_sha256: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
@@ -82,20 +85,25 @@ class LocationReview(BaseModel):
             raise ValueError("Review date cannot be in the future")
         if bool(self.reviewed_by) != bool(self.reviewed_on):
             raise ValueError("Reviewer and review date must be provided together")
-        if self.status in {"verified", "rejected"} and not self.reviewed_by:
+        if self.status in USABLE_STATUSES | {"rejected"} and not self.reviewed_by:
             raise ValueError("A review decision needs a reviewer and date")
         if self.evidence_sha256 and not (self.source_name and self.source_url):
             raise ValueError("Evidence hash needs source identity")
-        if self.status == "verified" and not (
+        if self.status in USABLE_STATUSES and not (
             self.latitude is not None
-            and self.precision in {"building", "entrance"}
             and self.source_name
             and self.source_url
             and self.evidence_sha256
             and self.expected_address
             and self.expected_address.strip()
         ):
-            raise ValueError("Verified locations need branch-level evidence and an exact address")
+            raise ValueError(
+                "Usable locations need coordinate evidence and an exact source address"
+            )
+        if self.status == "verified" and self.precision not in {"building", "entrance"}:
+            raise ValueError("Verified locations need building or entrance precision")
+        if self.status == "estimated" and self.precision != "approximate":
+            raise ValueError("Estimated locations must have approximate precision")
         return self
 
     @property
@@ -202,7 +210,7 @@ def import_reviews(engine, manifest_path: Path, evidence_root=Path("data/locatio
 
 
 def location_states(connection, release_id, codes=None, *, today=None):
-    """Every requested known branch gets an explicit state; only verified is usable."""
+    """Return the location decision and eligible point for each requested branch."""
     today = today or malaysia_today()
     query = (
         select(
@@ -241,21 +249,22 @@ def location_states(connection, release_id, codes=None, *, today=None):
                 status = review.status
                 if _expected(review) != _identity(row):
                     status = "identity_changed"
-                elif status == "verified" and today > review.reviewed_on + timedelta(
+                elif status in USABLE_STATUSES and today > review.reviewed_on + timedelta(
                     days=REVIEW_DAYS
                 ):
                     status = "expired"
             except (ValidationError, ValueError, TypeError):
                 status = "invalid_review"
+        usable = status in USABLE_STATUSES
         result[row["premise_code"]] = {
             "status": status,
             "review_id": row["review_id"],
-            "latitude": review.latitude if status == "verified" else None,
-            "longitude": review.longitude if status == "verified" else None,
-            "reviewed_on": review.reviewed_on if status == "verified" else None,
-            "precision": review.precision if status == "verified" else None,
-            "source_name": review.source_name if status == "verified" else None,
-            "source_url": review.source_url if status == "verified" else None,
+            "latitude": review.latitude if usable else None,
+            "longitude": review.longitude if usable else None,
+            "reviewed_on": review.reviewed_on if usable else None,
+            "precision": review.precision if usable else None,
+            "source_name": review.source_name if usable else None,
+            "source_url": review.source_url if usable else None,
         }
     return result
 
@@ -264,7 +273,7 @@ def read_locations(connection, release_id, codes, *, today=None):
     return {
         code: r
         for code, r in location_states(connection, release_id, codes, today=today).items()
-        if r["status"] == "verified"
+        if r["status"] in USABLE_STATUSES
     }
 
 

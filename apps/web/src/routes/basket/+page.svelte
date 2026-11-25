@@ -295,7 +295,7 @@
           {#if missing.length}<strong class="basket-missing-badge">{t(`Missing ${missing.length}`, `${missing.length} tanpa harga`)}</strong>{/if}
           <span>{t(`${store.covered_count} of ${itemCount} items covered`, `${store.covered_count} daripada ${itemCount} barang mempunyai harga`)}</span>
           <span>{recordedDates(pricedLines)}</span>
-          {#if store.distance_km !== null}<span class="basket-store-distance">{store.distance_km.toFixed(2)} {t('km away · straight line', 'km · garis lurus')}</span>{/if}
+          {#if store.distance_km !== null}<span class="basket-store-distance">{store.estimated_location ? `≈ ${store.distance_km.toFixed(1)} ${t('km · estimated location', 'km · lokasi anggaran')}` : `${store.distance_km.toFixed(2)} ${t('km away · straight line', 'km · garis lurus')}`}</span>{/if}
         </span>
         <BasketPhotoStrip items={pricedItems} />
         <span class="basket-store-total">
@@ -325,8 +325,16 @@
 
   {#if result}
     <section class="basket-results" aria-labelledby="basket-results-heading" aria-live="polite"><h2 id="basket-results-heading" class="basket-results-heading" tabindex="-1" bind:this={resultsHeading}>{t('Recorded basket estimates', 'Anggaran kos bakul')}</h2><p class="basket-results-context">{result.district.district} · {date(result.as_of, true)} · {t(`observations up to ${result.max_age_days} days old.`, `rekod dalam tempoh ${result.max_age_days} hari.`)}</p>
-      {#if result.nearby}<div class="nearby-result-coverage"><p><strong>{t(`${result.nearby.within_radius_count} reviewed ${result.nearby.within_radius_count === 1 ? 'store' : 'stores'} within ${result.nearby.radius_km} km`, `${result.nearby.within_radius_count} kedai disemak dalam radius ${result.nearby.radius_km} km`)}</strong> {t('in', 'di')} {result.district.district}. {t(`${result.nearby.excluded_location_count} district stores have no eligible reviewed location; ${result.nearby.outside_radius_count} reviewed ${result.nearby.outside_radius_count === 1 ? 'store is' : 'stores are'} outside the radius.`, `${result.nearby.excluded_location_count} kedai di daerah ini tiada lokasi yang layak. ${result.nearby.outside_radius_count} kedai yang disemak berada di luar radius.`)}</p>
-        {#if result.nearby.within_radius_count === 0}<p>{t("No reviewed stores are inside this radius. Choose a larger radius, another starting point, or turn Nearby stores off.", "Tiada kedai yang disemak dalam radius ini. Pilih radius lebih besar, lokasi lain, atau matikan Kedai berdekatan.")}</p>{/if}
+      {#if result.nearby}<div class="nearby-result-coverage">
+        <p><strong>{t(`${result.nearby.within_radius_count} ${result.nearby.within_radius_count === 1 ? 'store' : 'stores'} within ${result.nearby.radius_km} km`, `${result.nearby.within_radius_count} kedai dalam radius ${result.nearby.radius_km} km`)}</strong> {t('in', 'di')} {result.district.district}.
+          {#if result.nearby.estimated_within_radius_count}
+            {t(result.nearby.estimated_within_radius_count === 1 ? 'One store has an estimated location.' : `${result.nearby.estimated_within_radius_count} stores have estimated locations.`, `${result.nearby.estimated_within_radius_count} kedai mempunyai lokasi anggaran.`)}
+          {/if}
+          {#if result.nearby.excluded_location_count}
+            {t(`${result.nearby.excluded_location_count} district ${result.nearby.excluded_location_count === 1 ? 'store lacks' : 'stores lack'} a usable location.`, `${result.nearby.excluded_location_count} kedai di daerah ini tiada lokasi yang layak.`)}
+          {/if}
+        </p>
+        {#if result.nearby.within_radius_count === 0}<p>{t("No stores are inside this radius. Choose a larger radius, another starting point, or turn Nearby stores off.", "Tiada kedai dalam radius ini. Pilih radius lebih besar, lokasi lain, atau matikan Kedai berdekatan.")}</p>{/if}
         {#if !result.nearby.navigation_available}<p>{t("Directions are available only for today's comparison against the active data release.", "Panduan arah tersedia untuk perbandingan hari ini bagi keluaran data aktif sahaja.")}</p>{/if}
         <p>{t("Distances are straight-line estimates, not driving distance or time.", "Jarak dianggarkan dalam garis lurus. Jarak dan masa pemanduan boleh berbeza.")}</p></div>{/if}
       <section class="basket-result-section" aria-labelledby="complete-heading"><h3 id="complete-heading">{t('Complete store estimates', 'Anggaran kedai lengkap')} <span>({result.complete_count})</span></h3><p>{t('Every requested item has an eligible recorded price. Ranked by full basket total.', 'Semua barang mempunyai rekod harga yang layak. Susunan mengikut jumlah penuh bakul.')}</p>

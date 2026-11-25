@@ -84,7 +84,7 @@
     stopDeviceRequest(); manualCode = event.currentTarget.value; geoMessage = '';
     const store = locations?.locations.find((location) => String(location.premise_code) === manualCode);
     point = store ? {latitude: store.latitude, longitude: store.longitude} : null;
-    locationLabel = store ? `${t('Starting from', 'Bermula dari')} ${store.premise}` : '';
+    locationLabel = store ? `${t('Starting from', 'Bermula dari')} ${store.premise}${store.precision === 'approximate' ? t(' (estimated location)', ' (lokasi anggaran)') : ''}` : '';
     publish();
   }
 
@@ -104,17 +104,26 @@
       <p class="nearby-explanation">{t("Choose a starting point in your selected district. Your location stays in this tab and is sent only when you compare; it is not saved in your basket.", "Pilih lokasi permulaan dalam daerah pilihan anda. Lokasi kekal dalam tab ini dan hanya dihantar ketika anda membandingkan harga. Lokasi tidak disimpan dalam bakul.")}</p>
       <button class="button secondary nearby-device-button" type="button" onclick={useDevice}>{geoPending ? t("Find my location again", "Cari semula lokasi saya") : t("Use my location", "Guna lokasi saya")}</button>
       {#if geoMessage}<p class="nearby-feedback" role="status">{geoMessage}</p>{/if}
-      <div><label for="nearby-starting-store">{t("Or choose a reviewed starting store", "Atau pilih kedai permulaan yang telah disemak")}</label><select id="nearby-starting-store" value={manualCode} onchange={chooseStore} disabled={listPending || !locations?.locations.length}>
+      <div><label for="nearby-starting-store">{t("Or choose a starting store", "Atau pilih kedai permulaan")}</label><select id="nearby-starting-store" value={manualCode} onchange={chooseStore} disabled={listPending || !locations?.locations.length}>
         <option value="">{listPending ? t("Loading reviewed stores…", "Memuatkan kedai yang disemak…") : t("Choose a starting store", "Pilih kedai permulaan")}</option>
-        {#each locations?.locations ?? [] as store (store.premise_code)}<option value={String(store.premise_code)}>{store.premise}</option>{/each}
+        {#each locations?.locations ?? [] as store (store.premise_code)}<option value={String(store.premise_code)}>{store.premise}{store.precision === 'approximate' ? t(' (estimated)', ' (anggaran)') : ''}</option>{/each}
       </select></div>
       {#if listPending}<p class="nearby-feedback" role="status">{t("Loading reviewed starting stores…", "Memuatkan kedai permulaan yang disemak…")}</p>
       {:else if listProblem}<div class="nearby-list-error" role="alert"><p>{listProblem}</p><button class="button secondary" type="button" onclick={() => loadLocations()}>{t("Retry reviewed stores", "Cuba muatkan semula kedai")}</button></div>
-      {:else if locations}<p class="nearby-coverage">{t(`${locations.verified_count} of ${locations.total_stores} district stores have reviewed locations; ${locations.excluded_count} are excluded from nearby comparisons.`, `Lokasi ${locations.verified_count} daripada ${locations.total_stores} kedai di daerah ini telah disemak. ${locations.excluded_count} kedai tidak disertakan dalam perbandingan berdekatan.`)}{locations.verified_count === 0 ? t(' Use your device location, or turn Nearby stores off to compare the whole district.', ' Gunakan lokasi peranti atau matikan Kedai berdekatan untuk membandingkan seluruh daerah.') : ''}</p>{/if}
+      {:else if locations}
+        <p class="nearby-coverage">
+          {t(`${locations.locations.length} of ${locations.total_stores} district stores have locations.`, `${locations.locations.length} daripada ${locations.total_stores} kedai dalam daerah ini mempunyai lokasi.`)}
+          {#if locations.estimated_count}
+            {t(locations.estimated_count === 1 ? 'One store has an estimated location.' : `${locations.estimated_count} stores have estimated locations.`, `${locations.estimated_count} kedai mempunyai lokasi anggaran.`)}
+          {:else if !locations.locations.length}
+            {t('Use your device location, or turn Nearby stores off to compare the whole district.', 'Gunakan lokasi peranti atau matikan Kedai berdekatan untuk membandingkan seluruh daerah.')}
+          {/if}
+        </p>
+      {/if}
       {#if locationLabel}<p class="nearby-selected" role="status">{locationLabel}</p>{/if}
-      {#if selected}<details class="nearby-location-source"><summary>{t('Starting-store location source', 'Sumber lokasi kedai permulaan')}</summary><p>{selected.address ?? t('Address not supplied', 'Alamat tidak tersedia')}</p><p>{t('Reviewed', 'Disemak pada')} {date(selected.reviewed_on, true)} · {selected.precision === 'entrance' ? t('Entrance location', 'Lokasi pintu masuk') : t('Building location', 'Lokasi bangunan')}.</p><a href={selected.source_url} target="_blank" rel="noreferrer">{selected.source_name}<span class="sr-only">{t(' (opens in a new tab)', ' (dibuka dalam tab baharu)')}</span></a></details>{/if}
+      {#if selected}<details class="nearby-location-source"><summary>{t('Starting-store location source', 'Sumber lokasi kedai permulaan')}</summary><p>{selected.address ?? t('Address not supplied', 'Alamat tidak tersedia')}</p><p>{date(selected.reviewed_on, true)} · {selected.precision === 'approximate' ? t('Estimated location', 'Lokasi anggaran') : selected.precision === 'entrance' ? t('Entrance location', 'Lokasi pintu masuk') : t('Building location', 'Lokasi bangunan')}.</p><a href={selected.source_url} target="_blank" rel="noreferrer">{selected.source_name}<span class="sr-only">{t(' (opens in a new tab)', ' (dibuka dalam tab baharu)')}</span></a></details>{/if}
       <fieldset class="nearby-radius"><legend>{t("Search radius", "Radius carian")}</legend>{#each [3, 5, 10] as distance (distance)}<label><input type="radio" name="nearby-radius" value={distance} checked={radius === distance} onchange={changeRadius} /><span>{distance} km</span></label>{/each}</fieldset>
-      <p class="nearby-explanation">{t("Only reviewed stores inside this district and radius are compared. Straight-line distance excludes driving time, tolls, delivery costs and stock availability.", "Perbandingan hanya melibatkan kedai yang disemak dalam daerah dan radius ini. Jarak garis lurus tidak mengambil kira masa pemanduan, tol, penghantaran atau stok.")}</p>
+      <p class="nearby-explanation">{t("Compare stores in this district using straight-line distance. Estimated locations can affect which stores appear.", "Bandingkan kedai dalam daerah ini berdasarkan jarak garis lurus. Lokasi anggaran boleh mempengaruhi kedai yang dipaparkan.")}</p>
     </div>
   {/if}
 </section>

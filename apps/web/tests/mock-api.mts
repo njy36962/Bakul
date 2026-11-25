@@ -142,9 +142,11 @@ createServer(async (req, res) => {
     if (mode === 'nearby-locations-error') return respond({error: {message: 'Fixture locations unavailable'}}, 503);
     if (mode === 'nearby-locations-slow') await new Promise(resolve => setTimeout(resolve, 650));
     const district = url.searchParams.get('district') ?? 'pilot-district-1';
-    const entries = mode === 'nearby-no-locations' ? [] : reviewedStores;
+    const entries = mode === 'nearby-no-locations' ? [] : reviewedStores.map(store =>
+      mode === 'nearby-estimated' && store.premise_code === 1 ? {...store, precision: 'approximate'} : store);
+    const estimated = entries.filter(store => store.precision === 'approximate').length;
     return respond({release_id: status.release_id, rules_version: status.rules_version, as_of: mode.startsWith('nearby') || mode.startsWith('methodology') ? today() : mode === 'stale' ? '2026-11-20' : status.as_of,
-      district: catalogues[district].district, total_stores: 3, verified_count: entries.length, excluded_count: 3 - entries.length, locations: entries});
+      district: catalogues[district].district, total_stores: 3, verified_count: entries.length - estimated, estimated_count: estimated, excluded_count: 3 - entries.length, locations: entries});
   }
   if (mode === 'slow') await new Promise((resolve) => setTimeout(resolve, 650));
   if (url.pathname === '/api/v1/basket/items') {
@@ -168,6 +170,7 @@ createServer(async (req, res) => {
     }).sort((a: {item: {item_code: number}}, b: {item: {item_code: number}}) => a.item.item_code - b.item.item_code);
     const absent = ['stale', 'empty', 'nearby-stale'].includes(mode);
     const partialOnly = ['partial','brands-partial','brands-expansion-partial', 'nearby-partial'].includes(mode);
+    const estimated = mode === 'nearby-estimated';
     const eligible = body.nearby ? reviewedStores.filter(store => mode !== 'nearby-no-locations' && distance(body.nearby, store) <= body.nearby.radius_km) : reviewedStores;
     const stores = [1, 2, 3].filter(code => !body.nearby || eligible.some(store => store.premise_code === code)).map(store => {
       const lines = items.map((entry: {item: {item_code: number}; quantity: string}, index: number) => {
@@ -182,7 +185,8 @@ createServer(async (req, res) => {
       const subtotal = known.length ? known.reduce((sum: number, line: {line_total: string}) => sum + Number(line.line_total), 0).toFixed(2) : null;
       return {premise_code: store, premise: store === 1 ? 'Pasaraya Johor Bahru Long Store Name for Wrapped Mobile Results' : `Store ${store}`,
         distance_km: body.nearby ? Number(distance(body.nearby, reviewedStores[store - 1]).toFixed(3)) : null,
-        directions: body.nearby && body.as_of === today() ? navigation(reviewedStores[store - 1]) : null,
+        estimated_location: Boolean(body.nearby && estimated && store === 1),
+        directions: body.nearby && body.as_of === today() && !(estimated && store === 1) ? navigation(reviewedStores[store - 1]) : null,
         chain:null,...(mode.startsWith('brands')?brandScenario(store-1):{}),
         address: 'Jalan Pasar, Taman Perumahan, Johor Bahru, Johor. A long address that must wrap without page overflow.', premise_type: 'Supermarket',
         covered_count: known.length, missing_item_codes: lines.filter((line: {unit_price: string | null}) => line.unit_price === null).map((line: {item_code: number}) => line.item_code),
@@ -203,7 +207,8 @@ createServer(async (req, res) => {
     const multiSubtotal = missing.length < items.length ? multiLines.reduce((sum: number, line: {line_total: string | null}) => sum + Number(line.line_total ?? 0), 0).toFixed(2) : null;
     return respond({release_id: body.release_id, as_of: body.as_of, rules_version: base.rules_version,
       nearby: body.nearby ? {origin_latitude: body.nearby.latitude, origin_longitude: body.nearby.longitude,
-        radius_km: body.nearby.radius_km, district_store_count: 3, verified_location_count: mode === 'nearby-no-locations' ? 0 : 3,
+        radius_km: body.nearby.radius_km, district_store_count: 3, verified_location_count: mode === 'nearby-no-locations' ? 0 : estimated ? 2 : 3,
+        estimated_location_count: estimated ? 1 : 0, estimated_within_radius_count: estimated && eligible.some(store => store.premise_code === 1) ? 1 : 0,
         excluded_location_count: mode === 'nearby-no-locations' ? 3 : 0, within_radius_count: eligible.length,
         outside_radius_count: mode === 'nearby-no-locations' ? 0 : 3 - eligible.length,
         distance_method: 'great_circle', navigation_available: body.as_of === today()} : null,

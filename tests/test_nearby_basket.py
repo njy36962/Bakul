@@ -12,7 +12,7 @@ from sqlalchemy import delete, update
 from bakul_core.database import active_release, premises
 from bakul_core.nearby import distance_km
 from bakul_core.publication import publish_release
-from bakul_core.store_locations import import_reviews
+from bakul_core.store_locations import LocationReview, import_reviews
 from pipelines.download import digest
 from pipelines.ingest import build_release
 from pipelines.serving_ingest import correct_release
@@ -127,6 +127,8 @@ def test_filter_precedes_limit_rank_and_item_minimum(nearby_api):
         radius_km=3,
         district_store_count=5,
         verified_location_count=4,
+        estimated_location_count=0,
+        estimated_within_radius_count=0,
         excluded_location_count=1,
         within_radius_count=2,
         outside_radius_count=2,
@@ -153,6 +155,47 @@ def test_filter_precedes_limit_rank_and_item_minimum(nearby_api):
     assert five["complete_count"] == 3 and five["multi_store"]["total"] == "8.50"
     baseline = client.post("/api/v1/basket/compare", json=request(nearby=None)).json()
     assert baseline["complete_count"] == 5 and baseline["nearby"] is None
+
+
+def test_estimated_location_enters_radius_without_navigation(nearby_api, tmp_path):
+    client, release, engine, _ = nearby_api
+    path = tmp_path / "reviews.json"
+    manifest = json.loads(path.read_text())
+    pending = LocationReview.model_validate(
+        next(review for review in manifest["reviews"] if review["premise_code"] == 5)
+    )
+    assert pending.premise_code == 5 and pending.status == "pending"
+    manifest["reviews"] = [
+        dict(
+            pending.model_dump(mode="json"),
+            status="estimated",
+            precision="approximate",
+            supersedes_review_id=pending.review_id,
+        )
+    ]
+    path.write_text(json.dumps(manifest))
+    assert import_reviews(engine, path, tmp_path / "evidence")["added_reviews"] == 1
+    locations = client.get(
+        "/api/v1/store-locations", params={"district": "pilot-district-1"}
+    ).json()
+    assert (
+        locations["verified_count"],
+        locations["estimated_count"],
+        locations["excluded_count"],
+    ) == (4, 1, 0)
+    assert (
+        next(p for p in locations["locations"] if p["premise_code"] == 5)["precision"]
+        == "approximate"
+    )
+    response = client.post("/api/v1/basket/compare", json=request(release_id=release.name, limit=5))
+    assert response.status_code == 200
+    result = response.json()
+    assert result["nearby"]["estimated_within_radius_count"] == 1
+    assert result["nearby"]["within_radius_count"] == 3
+    estimated, verified, *_ = result["complete_stores"]
+    assert estimated["premise_code"] == 5 and estimated["estimated_location"]
+    assert estimated["distance_km"] == 0.111 and estimated["directions"] is None
+    assert verified["directions"] and not verified["estimated_location"]
 
 
 def test_location_list_coverage_empty_radius_stale_and_district_scope(nearby_api):

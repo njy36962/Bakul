@@ -26,8 +26,8 @@ test('real reviewed locations preserve stale today prices and historical navigat
       await expect(page.locator('.basket-context-controls')).toHaveAttribute('data-enhanced', 'true');
       await expect(page.getByText('Source observations are older than three days.')).toBeVisible();
       await page.getByRole('checkbox', {name: 'Nearby stores Optional'}).check();
-      await expect(page.getByLabel('Or choose a reviewed starting store')).toBeEnabled();
-      await page.getByLabel('Or choose a reviewed starting store').selectOption(start);
+      await expect(page.getByLabel('Or choose a starting store')).toBeEnabled();
+      await page.getByLabel('Or choose a starting store').selectOption(start);
       const response = page.waitForResponse(response => response.url().endsWith('/basket/compare') && response.request().method() === 'POST');
       await page.getByRole('button', {name: 'Compare recorded prices', exact: true}).click();
       const received = await response; expect(received.status()).toBe(200); expect(received.headers()['cache-control']).toBe('no-store');
