@@ -1,3 +1,9 @@
 # Bakul web application
 
-SvelteKit interface for recorded grocery prices.
+The SvelteKit frontend serves the catalogue, price histories and shopping basket.
+It reads FastAPI from the server using `BAKUL_API_ORIGIN`, which defaults to
+`http://127.0.0.1:8000`.
+
+Follow the [project quick start](../../README.md#run-locally) to load data and
+start both services. From the repository root, `pnpm check` checks types,
+`pnpm test` runs unit tests, and `pnpm test:e2e` runs Chrome against the fixture API.
