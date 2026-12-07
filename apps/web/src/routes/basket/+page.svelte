@@ -228,7 +228,7 @@
   </details>
 {/snippet}
 
-<svelte:head><title>{t('My basket', 'Bakul saya')} | Bakul</title><meta name="description" content={t('Save items and quantities, then compare recorded store estimates.', 'Simpan barang dan kuantiti, kemudian bandingkan anggaran berdasarkan rekod harga kedai.')} /></svelte:head>
+<svelte:head><title>{t('My basket', 'Bakul saya')} | Bakul Bijak</title><meta name="description" content={t('Save items and quantities, then compare recorded store estimates.', 'Simpan barang dan kuantiti, kemudian bandingkan anggaran berdasarkan rekod harga kedai.')} /></svelte:head>
 <a href="#basket-content" class="skip-link">{t("Skip to basket", "Langkau ke bakul")}</a>
 <AppHeader />
 
@@ -373,7 +373,7 @@
   {/if}
   <details class="shop-settings price-methodology">
     <summary>{t("About these estimates", "Tentang anggaran ini")}</summary>
-    <p>{t("Estimates use recorded prices. Shelf prices and stock may differ. Each line is rounded to sen before it is added to the total. Bakul saves your items and quantities and fetches prices each time you compare.", "Anggaran menggunakan rekod harga. Harga di rak dan stok mungkin berbeza. Kos setiap barang dibundarkan kepada sen sebelum dijumlahkan. Bakul menyimpan barang dan kuantiti anda dan mendapatkan harga setiap kali anda membuat perbandingan.")}</p>
+    <p>{t("Estimates use recorded prices. Shelf prices and stock may differ. Each line is rounded to sen before it is added to the total. Bakul Bijak saves your items and quantities and fetches prices each time you compare.", "Anggaran menggunakan rekod harga. Harga di rak dan stok mungkin berbeza. Kos setiap barang dibundarkan kepada sen sebelum dijumlahkan. Bakul Bijak menyimpan barang dan kuantiti anda dan mendapatkan harga setiap kali anda membuat perbandingan.")}</p>
   </details>
 </main>
 <ShopFooter />

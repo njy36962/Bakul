@@ -1,5 +1,5 @@
 [project]
-name = "bakul"
+name = "bakul-bijak"
 version = "0.1.0"
 description = "Versioned Malaysian grocery prices: ingestion and read API"
 requires-python = ">=3.12,<3.13"
@@ -20,7 +20,7 @@ requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["packages/bakul_core", "pipelines", "services"]
+packages = ["packages/bakul_bijak", "packages/bakul_core", "pipelines", "services"]
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.14,<1", "httpx>=0.28,<1"]
@@ -43,4 +43,4 @@ line-length = 100
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["bakul_core", "pipelines", "services"]
+known-first-party = ["bakul_bijak", "bakul_core", "pipelines", "services"]

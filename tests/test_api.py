@@ -5,9 +5,9 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text
 
-from bakul_core.price_service import PriceService
-from bakul_core.publication import publish_release
-from bakul_core.repository import PriceRepository
+from bakul_bijak.price_service import PriceService
+from bakul_bijak.publication import publish_release
+from bakul_bijak.repository import PriceRepository
 from pipelines.ingest import build_release
 from services.api.app import create_app
 
@@ -85,7 +85,7 @@ def test_basket_api_latest_freshness_release_and_input_boundaries(api):
 def test_basket_items_resolve_exact_codes_on_the_requested_release(api, release_fixture):
     from sqlalchemy import insert
 
-    from bakul_core.database import items
+    from bakul_bijak.database import items
 
     client, first, settings, engine = api
     with engine.begin() as connection:
@@ -133,7 +133,7 @@ def test_basket_items_resolve_exact_codes_on_the_requested_release(api, release_
 def test_basket_api_complete_partial_multi_and_future_rows_share_snapshot(api):
     from sqlalchemy import insert, select
 
-    from bakul_core.database import items, observations, premises
+    from bakul_bijak.database import items, observations, premises
 
     client, path, _, engine = api
     with engine.begin() as connection:
@@ -307,7 +307,7 @@ def test_empty_database_returns_503_without_breaking_liveness(postgres_engine):
 
 
 def test_database_failure_returns_safe_503_and_liveness_stays_available():
-    from bakul_core.config import Settings
+    from bakul_bijak.config import Settings
 
     settings = Settings(database_url="postgresql+psycopg://invalid:invalid@127.0.0.1:1/invalid")
     with TestClient(create_app(settings)) as client:
@@ -363,7 +363,7 @@ def discovery(api):
     """Add varied identities only inside the disposable integration-test schema."""
     from sqlalchemy import insert, select
 
-    from bakul_core.database import items, observations, premises
+    from bakul_bijak.database import items, observations, premises
 
     client, path, _, engine = api
     with engine.begin() as c:
@@ -434,7 +434,7 @@ def test_locations_use_published_native_labels_and_optional_state_filter(discove
 def test_state_comparison_uses_stores_across_the_state_and_exact_history_median(api):
     from sqlalchemy import insert, select
 
-    from bakul_core.database import districts, observations, premises
+    from bakul_bijak.database import districts, observations, premises
 
     client, path, _, engine = api
     with engine.begin() as connection:
@@ -515,7 +515,7 @@ def test_state_comparison_uses_stores_across_the_state_and_exact_history_median(
 def test_english_search_matches_exact_source_identity_and_retains_malay_response(api):
     from sqlalchemy import insert
 
-    from bakul_core.database import items
+    from bakul_bijak.database import items
 
     client, path, _, engine = api
     with engine.begin() as connection:
@@ -676,7 +676,7 @@ def test_discovery_rejects_invalid_requests(discovery, params, status):
 def test_discovery_cursor_can_pin_original_after_active_release_changes(api, release_fixture):
     from sqlalchemy import insert
 
-    from bakul_core.database import items
+    from bakul_bijak.database import items
 
     client, original, settings, engine = api
     with engine.begin() as connection:

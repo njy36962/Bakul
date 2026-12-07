@@ -7,9 +7,9 @@ import pytest
 from pydantic import ValidationError
 from sqlalchemy import update
 
-from bakul_core.database import premises
-from bakul_core.publication import publish_release
-from bakul_core.store_locations import LocationManifest
+from bakul_bijak.database import premises
+from bakul_bijak.publication import publish_release
+from bakul_bijak.store_locations import LocationManifest
 from pipelines.ingest import build_release
 from pipelines.store_location_candidates import (
     Point,

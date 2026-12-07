@@ -3,11 +3,11 @@ import { resolve } from 'node:path';
 import { expect, test } from '@playwright/test';
 
 test('real pilot photos render, retain credits and keep exact price identities', async ({ page, request }) => {
-  const api = process.env.BAKUL_LIVE_API_ORIGIN ?? 'http://127.0.0.1:8000';
+  const api = process.env.BAKUL_BIJAK_LIVE_API_ORIGIN ?? process.env.BAKUL_LIVE_API_ORIGIN ?? 'http://127.0.0.1:8000';
   const statusResponse = await request.get(`${api}/api/v1/data-status`);
   expect(statusResponse.ok()).toBe(true);
   const status = await statusResponse.json();
-  const output = resolve(process.env.BAKUL_LAYOUT_CAPTURES ?? '../../.cache/browser-captures/media');
+  const output = resolve(process.env.BAKUL_BIJAK_LAYOUT_CAPTURES ?? process.env.BAKUL_LAYOUT_CAPTURES ?? '../../.cache/browser-captures/media');
   mkdirSync(output, { recursive: true });
   const errors: string[] = [];
   const externalRequests: string[] = [];

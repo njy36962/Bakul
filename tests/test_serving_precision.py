@@ -9,8 +9,8 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
-from bakul_core.database import active_release, daily_summaries, data_releases
-from bakul_core.publication import (
+from bakul_bijak.database import active_release, daily_summaries, data_releases
+from bakul_bijak.publication import (
     PublicationError,
     publish_release,
     rollback_release,

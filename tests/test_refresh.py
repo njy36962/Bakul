@@ -4,8 +4,8 @@ from datetime import date
 import pytest
 from sqlalchemy import select, text
 
-from bakul_core.database import active_release, job_runs
-from bakul_core.publication import publish_release
+from bakul_bijak.database import active_release, job_runs
+from bakul_bijak.publication import publish_release
 from pipelines.ingest import build_release
 from pipelines.refresh import REFRESH_LOCK, refresh
 

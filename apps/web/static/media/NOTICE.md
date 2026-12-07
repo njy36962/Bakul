@@ -2,7 +2,7 @@
 
 These photographs are illustrative, not evidence of brand, variety, grade, origin, pack count, size, stock or current price. Each web variant remains available under the source licence listed below. Application code has separate terms.
 
-Bakul resized, normalised orientation, stripped metadata and converted the downloaded renditions to WebP. No subject retouching or additional cropping was applied.
+Bakul Bijak resized, normalised orientation, stripped metadata and converted the downloaded renditions to WebP. No subject retouching or additional cropping was applied.
 
 | Item code | Photo and creator | Licence |
 |---|---|---|
@@ -32,4 +32,4 @@ Bakul resized, normalised orientation, stripped metadata and converted the downl
 | 2047 | [Euthynnus affinis (USNM-443207)](https://commons.wikimedia.org/wiki/File:Euthynnus_affinis_(USNM-443207).jpg) by Jeff Williams / U.S. FDA, BFAR-NFRDI and Smithsonian collaboration | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
 | 2087 | [Daikon radish - Minowase](https://commons.wikimedia.org/wiki/File:Daikon_radish_-_Minowase.jpg) by Eric Polk | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
-Exact item mappings, review records, source hashes and content-addressed variant paths are retained in `configs/media_sources.json` and `configs/media_manifest.json`. The original photo pages provide further creator and source information. No author or institution endorses Bakul.
+Exact item mappings, review records, source hashes and content-addressed variant paths are retained in `configs/media_sources.json` and `configs/media_manifest.json`. The original photo pages provide further creator and source information. No author or institution endorses Bakul Bijak.

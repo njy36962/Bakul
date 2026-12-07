@@ -48,7 +48,7 @@ if ($Action -eq 'Run') {
     }
     Write-Receipt $receiptPath $receipt
     Write-Receipt $latestPath $receipt
-    [IO.File]::WriteAllText($logPath, "Bakul serving refresh started: $($receipt.started_at_utc)`r`n")
+    [IO.File]::WriteAllText($logPath, "Bakul Bijak serving refresh started: $($receipt.started_at_utc)`r`n")
     $runExit = 1
     try {
         if (-not (Test-Path -LiteralPath $pythonPath)) {
@@ -59,8 +59,8 @@ if ($Action -eq 'Run') {
 from pathlib import Path
 from sys import argv
 from sqlalchemy.engine import make_url
-from bakul_core.config import Settings
-from bakul_core.publication import NATIONWIDE_STAGING_DATABASE
+from bakul_bijak.config import Settings
+from bakul_bijak.publication import NATIONWIDE_STAGING_DATABASE
 from pipelines.refresh import nationwide_settings
 settings = Settings()
 nationwide = '--nationwide' in argv
@@ -145,5 +145,5 @@ $taskAction = New-ScheduledTaskAction -Execute $powershellPath -Argument $argume
 $principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 45) -RestartCount 2 -RestartInterval (New-TimeSpan -Minutes 20) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 $settings.Hidden = $true
-Register-ScheduledTask -TaskName $taskName -TaskPath '\' -Action $taskAction -Trigger $trigger -Principal $principal -Settings $settings -Description 'Daily Bakul serving price download, validation and atomic publication. Retains snapshots and prior releases; no model training.' -Force | Select-Object TaskName, State
+Register-ScheduledTask -TaskName $taskName -TaskPath '\' -Action $taskAction -Trigger $trigger -Principal $principal -Settings $settings -Description 'Daily Bakul Bijak serving price download, validation and atomic publication. Retains snapshots and prior releases; no model training.' -Force | Select-Object TaskName, State
 Write-Output ("Daily at $At Malaysia time while logged in; two failure retries, 20 minutes apart.")

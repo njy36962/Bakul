@@ -19,8 +19,8 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from uuid import UUID
 
-from bakul_core.config import malaysia_today
-from bakul_core.store_locations import LocationManifest
+from bakul_bijak.config import malaysia_today
+from bakul_bijak.store_locations import LocationManifest
 from pipelines.store_location_candidates import retain
 
 ENDPOINT = "https://geocode.googleapis.com/v4/geocode/address"
@@ -286,7 +286,7 @@ def main():
 
     queue = json.loads(args.queue.read_text(encoding="utf-8-sig"))
     if queue.get("kind") != "premise_location_queue" or queue.get("version") != 1:
-        parser.error("Use an export from bakul_core.store_locations")
+        parser.error("Use an export from bakul_bijak.store_locations")
     release = str(UUID(queue["release_id"]))
     branches = [
         row

@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Bakul price API",
+    "title": "Bakul Bijak price API",
     "description": "Recorded exact-item prices from KPDN/DOSM via data.gov.my, CC BY 4.0. Independent transformations; prices do not guarantee stock or live quotes.",
     "version": "0.1.0"
   },

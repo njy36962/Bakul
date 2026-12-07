@@ -1,4 +1,4 @@
-# Bakul read API
+# Bakul Bijak read API
 
 FastAPI serves catalogue items, dated price histories, store comparisons, basket
 estimates and data status. Responses pin one published price release so a

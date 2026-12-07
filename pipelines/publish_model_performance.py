@@ -11,7 +11,7 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
 
-from bakul_core.config import load_pilot, malaysia_today
+from bakul_bijak.config import load_pilot, malaysia_today
 from pipelines.download import digest
 from pipelines.forecast_io import verify_artifacts, writer
 from pipelines.ingest import canonical

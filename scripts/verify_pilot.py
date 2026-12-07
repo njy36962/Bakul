@@ -11,9 +11,9 @@ from pathlib import Path
 import duckdb
 import httpx
 
-from bakul_core.config import Settings, malaysia_today
-from bakul_core.database import make_engine
-from bakul_core.publication import rollback_release
+from bakul_bijak.config import Settings, malaysia_today
+from bakul_bijak.database import make_engine
+from bakul_bijak.publication import rollback_release
 
 
 def main():
@@ -119,7 +119,7 @@ def main():
             engine = make_engine(settings.database_url)
             from sqlalchemy import select
 
-            from bakul_core.database import data_releases
+            from bakul_bijak.database import data_releases
 
             try:
                 with engine.connect() as connection:

@@ -8,10 +8,10 @@ from pathlib import Path
 from sqlalchemy import select, text, update
 from sqlalchemy.engine import make_url
 
-from bakul_core.config import Settings, malaysia_today
-from bakul_core.database import active_release, data_releases, job_runs, make_engine
-from bakul_core.logging_config import configure_logging
-from bakul_core.publication import (
+from bakul_bijak.config import Settings, malaysia_today
+from bakul_bijak.database import active_release, data_releases, job_runs, make_engine
+from bakul_bijak.logging_config import configure_logging
+from bakul_bijak.publication import (
     NATIONWIDE_STAGING_DATABASE,
     NATIONWIDE_STAGING_RULE,
     begin_job,

@@ -1,4 +1,4 @@
-import { BAKUL_API_ORIGIN } from '$app/env/private';
+import { apiOrigin } from '#lib/api-origin.server.ts';
 import { loadCatalogue } from '#lib/server/catalogue-data.ts';
 import type { PageServerLoad } from './$types';
 
@@ -6,5 +6,5 @@ export const load: PageServerLoad = ({fetch, url, setHeaders}) => {
   setHeaders({'cache-control': 'no-store'});
   const context = new URL(url);
   for (const field of ['q', 'category', 'cursor']) context.searchParams.delete(field);
-  return loadCatalogue(fetch, BAKUL_API_ORIGIN, context, {includeItems: false});
+  return loadCatalogue(fetch, apiOrigin, context, {includeItems: false});
 };

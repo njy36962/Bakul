@@ -9,9 +9,9 @@ from typing import Annotated, Literal, Self
 from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from bakul_core.price_service import ReadError
+from bakul_bijak.config import BakulBijakSettings, env_names
+from bakul_bijak.price_service import ReadError
 
 MAX_BYTES = 2 * 1024 * 1024
 Count = Annotated[int, Field(strict=True, ge=0, le=9007199254740991)]
@@ -19,9 +19,11 @@ Metric = Annotated[Decimal, Field(ge=0, allow_inf_nan=False)]
 Identity = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 
 
-class PerformanceSettings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="BAKUL_", env_file=".env", extra="ignore")
-    model_performance_path: Path = Path("data/public/model-performance.json")
+class PerformanceSettings(BakulBijakSettings):
+    model_performance_path: Path = Field(
+        Path("data/public/model-performance.json"),
+        validation_alias=env_names("MODEL_PERFORMANCE_PATH"),
+    )
 
 
 class StrictModel(BaseModel):

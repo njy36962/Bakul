@@ -16,8 +16,8 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy import distinct, func, select
 
-from bakul_core.config import Settings, malaysia_today
-from bakul_core.database import (
+from bakul_bijak.config import Settings, malaysia_today
+from bakul_bijak.database import (
     active_release,
     districts,
     items,
@@ -25,8 +25,8 @@ from bakul_core.database import (
     observations,
     premises,
 )
-from bakul_core.nearby import distance_km
-from bakul_core.store_locations import LocationReview, location_states
+from bakul_bijak.nearby import distance_km
+from bakul_bijak.store_locations import LocationReview, location_states
 
 STAPLES = (1, 1110, 109, 113, 114)
 GENERIC = {

@@ -115,7 +115,7 @@
 </script>
 
 <svelte:head>
-  <title>{t('Find an item', 'Cari barang dapur')} | Bakul</title>
+  <title>{t('Find an item', 'Cari barang dapur')} | Bakul Bijak</title>
   <meta name="description" content={t('Find a PriceCatcher grocery item and compare recorded store prices by state or district.', 'Cari barang dapur daripada PriceCatcher dan bandingkan rekod harga mengikut negeri atau daerah.')} />
 </svelte:head>
 

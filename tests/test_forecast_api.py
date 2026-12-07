@@ -7,8 +7,8 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 from sqlalchemy import func, select
 
-from bakul_core.database import active_release, job_runs, observations
-from bakul_core.publication import publish_release
+from bakul_bijak.database import active_release, job_runs, observations
+from bakul_bijak.publication import publish_release
 from pipelines.ingest import build_release
 from services.api.app import create_app
 from services.api.schemas import ForecastResponse

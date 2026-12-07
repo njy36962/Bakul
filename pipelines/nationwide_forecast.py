@@ -12,8 +12,8 @@ from tempfile import TemporaryDirectory
 
 import duckdb
 
-from bakul_core import config as core_config
-from bakul_core.config import District, load_pilot, malaysia_today
+from bakul_bijak import config as core_config
+from bakul_bijak.config import District, load_pilot, malaysia_today
 from pipelines import audit, baseline_panels, baselines, forecast_readiness, ingest
 from pipelines.download import digest
 from pipelines.forecast_io import Resources, complete, verify_artifacts, write_json, writer

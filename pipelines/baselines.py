@@ -12,8 +12,8 @@ from pathlib import Path
 
 import duckdb
 
-from bakul_core import config as core_config
-from bakul_core.config import load_pilot
+from bakul_bijak import config as core_config
+from bakul_bijak.config import load_pilot
 from pipelines import audit, baseline_panels, forecast_readiness, ingest
 from pipelines.audit import rows
 from pipelines.download import digest

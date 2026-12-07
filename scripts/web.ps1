@@ -23,9 +23,9 @@ try {
     }
     [string[]]$taskArguments = switch ($Action) {
         'install' { @('install', '--frozen-lockfile') }
-        'e2e' { @('--filter', '@bakul/web', 'test:e2e') }
-        'live' { @('--filter', '@bakul/web', 'test:live') }
-        'preview' { @('--filter', '@bakul/web', 'preview', '--port', '4173') }
+        'e2e' { @('--filter', '@bakul-bijak/web', 'test:e2e') }
+        'live' { @('--filter', '@bakul-bijak/web', 'test:live') }
+        'preview' { @('--filter', '@bakul-bijak/web', 'preview', '--port', '4173') }
         default { @($Action) }
     }
     & $node $pnpmEntry @taskArguments

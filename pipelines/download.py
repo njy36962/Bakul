@@ -71,7 +71,9 @@ def acquire(dataset: str, month: str, root: Path) -> dict:
     partial = destination / f"download-{uuid4().hex}.part"
     for attempt in range(3):
         try:
-            request = urllib.request.Request(url, headers={"User-Agent": "Bakul-feasibility/0.1"})
+            request = urllib.request.Request(
+                url, headers={"User-Agent": "Bakul-Bijak/0.1 (feasibility)"}
+            )
             opener = urllib.request.build_opener(OfficialRedirects())
             with opener.open(request, timeout=90) as response:
                 target = urlparse(response.url)

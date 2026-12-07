@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
-from bakul_core.config import malaysia_today
+from bakul_bijak.config import malaysia_today
 from pipelines.download import acquire, atomic_json, validate_month
 
 

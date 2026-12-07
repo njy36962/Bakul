@@ -3,8 +3,8 @@ from decimal import Decimal
 
 import pytest
 
-from bakul_core.basket import compare, load_quantity_rules, normalize_lines, quantity_rule
-from bakul_core.price_service import ReadError
+from bakul_bijak.basket import compare, load_quantity_rules, normalize_lines, quantity_rule
+from bakul_bijak.price_service import ReadError
 
 ITEMS = {
     1: {"item_code": 1, "item": "Chicken", "unit": "1kg"},
@@ -106,7 +106,7 @@ def test_missing_all_is_unknown_partial_cannot_rank_and_multi_can_complete_acros
 def test_reviewed_pilot_rules_match_exact_identities():
     from pathlib import Path
 
-    from bakul_core.config import load_pilot
+    from bakul_bijak.config import load_pilot
 
     rules, version = load_quantity_rules(Path("configs/basket_quantities.json"))
     assert version.startswith("basket-v1-")

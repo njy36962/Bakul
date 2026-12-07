@@ -11,8 +11,8 @@ import duckdb
 import psycopg
 from sqlalchemy.engine import make_url
 
-from bakul_core.config import District, Settings
-from bakul_core.publication import NATIONWIDE_STAGING_RULE
+from bakul_bijak.config import District, Settings
+from bakul_bijak.publication import NATIONWIDE_STAGING_RULE
 from pipelines import audit, ingest, nationwide_stage
 from pipelines.download import digest
 

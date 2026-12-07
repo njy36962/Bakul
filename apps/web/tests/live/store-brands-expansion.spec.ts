@@ -3,7 +3,7 @@ import {resolve} from 'node:path';
 import {expect,test} from '@playwright/test';
 
 test('real Maslee Express and TF badges preserve prices and exact source fascia',async({page,request})=>{
-  const api=process.env.BAKUL_LIVE_API_ORIGIN??'http://127.0.0.1:8000';
+  const api=process.env.BAKUL_BIJAK_LIVE_API_ORIGIN ?? process.env.BAKUL_LIVE_API_ORIGIN??'http://127.0.0.1:8000';
   const out=resolve('../../.cache/browser-captures/store-brands-expansion');mkdirSync(out,{recursive:true});
   const baseline=JSON.parse(readFileSync(resolve(out,'before-publication.json'),'utf8'));
   const status=await(await request.get(`${api}/api/v1/data-status`)).json();

@@ -1,7 +1,7 @@
 from alembic import context
 
-from bakul_core.config import Settings
-from bakul_core.database import make_engine, metadata
+from bakul_bijak.config import Settings
+from bakul_bijak.database import make_engine, metadata
 
 if context.is_offline_mode():
     context.configure(url=Settings().database_url, target_metadata=metadata, literal_binds=True)

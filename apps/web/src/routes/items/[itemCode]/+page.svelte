@@ -30,7 +30,7 @@
 </script>
 
 <svelte:head>
-  <title>{title} · {t('Recorded prices in', 'Rekod harga di')} {district?.district ?? t('your area', 'kawasan anda')} | Bakul</title>
+  <title>{title} · {t('Recorded prices in', 'Rekod harga di')} {district?.district ?? t('your area', 'kawasan anda')} | Bakul Bijak</title>
   <meta name="description" content={t('Compare recorded grocery prices and see price history in your area.', 'Bandingkan rekod harga barang dapur dan lihat sejarah harga di kawasan anda.')} />
 </svelte:head>
 

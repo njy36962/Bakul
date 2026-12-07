@@ -12,7 +12,7 @@ from alembic.config import Config
 from sqlalchemy import text
 from sqlalchemy.engine import make_url
 
-from bakul_core.config import Settings
+from bakul_bijak.config import Settings
 from pipelines.download import digest
 
 
@@ -87,12 +87,14 @@ def release_fixture(tmp_path):
 
 @pytest.fixture
 def postgres_engine():
-    from bakul_core.database import make_engine
+    from bakul_bijak.database import make_engine
 
-    url = os.environ.get("BAKUL_TEST_DATABASE_URL")
+    url = os.environ.get("BAKUL_BIJAK_TEST_DATABASE_URL") or os.environ.get(
+        "BAKUL_TEST_DATABASE_URL"
+    )
     if not url:
-        pytest.skip("Set BAKUL_TEST_DATABASE_URL for real PostgreSQL integration checks")
-    schema = "bakul_test_" + uuid4().hex
+        pytest.skip("Set BAKUL_BIJAK_TEST_DATABASE_URL for real PostgreSQL integration checks")
+    schema = "bakul_bijak_test_" + uuid4().hex
     admin = make_engine(url)
     with admin.begin() as connection:
         connection.execute(text(f'CREATE SCHEMA "{schema}"'))

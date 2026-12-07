@@ -8,11 +8,11 @@ from uuid import UUID
 
 from sqlalchemy import select
 
-from bakul_core.brands import Branch, BrandManifest, publish_brands
-from bakul_core.config import Settings
-from bakul_core.database import active_release, data_releases, items, make_engine, premises
-from bakul_core.media import Binding, Manifest, publish_media
-from bakul_core.publication import NATIONWIDE_STAGING_RULE, require_nationwide_staging_database
+from bakul_bijak.brands import Branch, BrandManifest, publish_brands
+from bakul_bijak.config import Settings
+from bakul_bijak.database import active_release, data_releases, items, make_engine, premises
+from bakul_bijak.media import Binding, Manifest, publish_media
+from bakul_bijak.publication import NATIONWIDE_STAGING_RULE, require_nationwide_staging_database
 
 
 def main():
@@ -103,7 +103,7 @@ def main():
         chain_ids = {branch.chain_id for branch in branches}
         chains = [chain for chain in reviewed_brands.chains if chain.chain_id in chain_ids]
 
-        with TemporaryDirectory(prefix="bakul-staging-media-") as temporary:
+        with TemporaryDirectory(prefix="bakul-bijak-staging-media-") as temporary:
             root = Path(temporary)
             photo_path = root / "photos.json"
             brand_path = root / "brands.json"

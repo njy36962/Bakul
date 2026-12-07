@@ -5,10 +5,10 @@ import json
 from pathlib import Path
 from uuid import UUID
 
-from bakul_core.config import Settings
-from bakul_core.database import make_engine
-from bakul_core.logging_config import configure_logging
-from bakul_core.publication import publish_release, rollback_release
+from bakul_bijak.config import Settings
+from bakul_bijak.database import make_engine
+from bakul_bijak.logging_config import configure_logging
+from bakul_bijak.publication import publish_release, rollback_release
 
 
 def main():

@@ -7,7 +7,7 @@ import duckdb
 import pytest
 import yaml
 
-from bakul_core.config import Pilot
+from bakul_bijak.config import Pilot
 from pipelines.baseline_panels import build_origin, index_history, predictions
 from pipelines.baselines import metrics, origins, run, select_method, write_csv
 from pipelines.download import digest

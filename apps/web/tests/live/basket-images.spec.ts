@@ -3,7 +3,7 @@ import {resolve} from 'node:path';
 import {expect,test} from '@playwright/test';
 
 test('reviewed photos appear in the real saved basket and recorded comparisons',async({page,request})=>{
-  const api=process.env.BAKUL_LIVE_API_ORIGIN??'http://127.0.0.1:8000';
+  const api=process.env.BAKUL_BIJAK_LIVE_API_ORIGIN ?? process.env.BAKUL_LIVE_API_ORIGIN??'http://127.0.0.1:8000';
   const statusResponse=await request.get(`${api}/api/v1/data-status`);expect(statusResponse.ok()).toBe(true);
   const status=await statusResponse.json();
   const params={district:'pilot-district-1',as_of:status.as_of,release_id:status.release_id};

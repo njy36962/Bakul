@@ -64,7 +64,7 @@ def main():
         request = Request(
             item["source_download_url"],
             headers={
-                "User-Agent": "BakulPilotMedia/0.1 (reviewed local photo restoration)",
+                "User-Agent": "Bakul-Bijak/0.1 (reviewed local photo restoration)",
             },
         )
         with urlopen(request, timeout=40) as response:

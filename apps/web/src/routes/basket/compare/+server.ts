@@ -1,4 +1,4 @@
-import { BAKUL_API_ORIGIN } from '$app/env/private';
+import { apiOrigin } from '#lib/api-origin.server.ts';
 import { json } from '@sveltejs/kit';
 import { basketRequestSchema, basketComparisonSchema } from '#lib/contracts.ts';
 import { validateNearbyEcho } from '#lib/server/nearby-validation.ts';
@@ -26,7 +26,7 @@ export const POST: RequestHandler = async ({request, fetch, url}) => {
     body = basketRequestSchema.parse(JSON.parse(new TextDecoder().decode(bytes)));
   } catch { return fail('Check your basket quantities and comparison date.'); }
   try {
-    const response = await fetch(new URL('/api/v1/basket/compare', BAKUL_API_ORIGIN), {
+    const response = await fetch(new URL('/api/v1/basket/compare', apiOrigin), {
       method: 'POST', headers: {'content-type': 'application/json', accept: 'application/json'},
       body: JSON.stringify(body), signal: AbortSignal.timeout(10_000),
     });

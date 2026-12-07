@@ -18,7 +18,7 @@ export default defineConfig({
     {
       command: 'pnpm exec vite --host 127.0.0.1 --port 4174 --strictPort',
       url: 'http://127.0.0.1:4174/items/1', reuseExistingServer: false,
-      env: { BAKUL_API_ORIGIN: 'http://127.0.0.1:18181' },
+      env: { BAKUL_BIJAK_API_ORIGIN: 'http://127.0.0.1:18181' },
     },
   ],
 });

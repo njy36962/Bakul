@@ -10,7 +10,7 @@ from time import perf_counter
 
 import httpx
 
-from bakul_core.publication import NATIONWIDE_STAGING_RULE
+from bakul_bijak.publication import NATIONWIDE_STAGING_RULE
 
 
 def benchmark(client, district, as_of, samples):

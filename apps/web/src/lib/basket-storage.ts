@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { Item } from './contracts.ts';
 
+// Keep saved baskets accessible to both old and new versions.
 export const BASKET_KEY = 'bakul.basket.v1';
 export const quantitySchema = z.string().regex(/^(?:0|[1-9][0-9]{0,2})(?:\.[0-9]{1,2})?$/)
   .refine(value => Number(value) > 0 && Number(value) <= 100, 'Use a quantity from 0.01 to 100');

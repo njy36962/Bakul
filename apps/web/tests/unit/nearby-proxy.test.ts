@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {expect, it, vi} from 'vitest';
-vi.mock('$app/env/private', () => ({BAKUL_API_ORIGIN: 'http://api.test'}));
+vi.mock('$app/env/private', () => ({BAKUL_BIJAK_API_ORIGIN: 'http://api.test', BAKUL_API_ORIGIN: 'http://legacy.test'}));
 import {POST} from '../../src/routes/basket/compare/+server.ts';
 import {GET} from '../../src/routes/basket/store-locations/+server.ts';
 

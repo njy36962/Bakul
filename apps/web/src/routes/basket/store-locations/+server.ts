@@ -1,4 +1,4 @@
-import { BAKUL_API_ORIGIN } from '$app/env/private';
+import { apiOrigin } from '#lib/api-origin.server.ts';
 import { json } from '@sveltejs/kit';
 import { z } from 'zod';
 import { storeLocationsSchema } from '#lib/contracts.ts';
@@ -13,7 +13,7 @@ export const GET: RequestHandler = async ({url, fetch}) => {
       [...url.searchParams.keys()].some((key) => !['district', 'release_id'].includes(key)))
     return fail('Choose a valid district and data release.', 422);
   try {
-    const target = new URL('/api/v1/store-locations', BAKUL_API_ORIGIN);
+    const target = new URL('/api/v1/store-locations', apiOrigin);
     target.searchParams.set('district', district);
     target.searchParams.set('release_id', release);
     const response = await fetch(target, {headers: {accept: 'application/json'}, signal: AbortSignal.timeout(10_000)});

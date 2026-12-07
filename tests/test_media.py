@@ -8,10 +8,10 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 from sqlalchemy import func, select, update
 
-from bakul_core.config import Settings
-from bakul_core.database import active_release, item_media, media_assets, observations
-from bakul_core.media import Asset, Manifest, publish_media
-from bakul_core.publication import publish_release
+from bakul_bijak.config import Settings
+from bakul_bijak.database import active_release, item_media, media_assets, observations
+from bakul_bijak.media import Asset, Manifest, publish_media
+from bakul_bijak.publication import publish_release
 from pipelines.ingest import build_release
 from services.api.app import create_app
 

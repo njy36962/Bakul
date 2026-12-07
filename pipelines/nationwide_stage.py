@@ -15,9 +15,9 @@ from uuid import NAMESPACE_URL, uuid5
 import duckdb
 from sqlalchemy import text
 
-from bakul_core.config import Settings, load_pilot, malaysia_today
-from bakul_core.database import make_engine
-from bakul_core.publication import (
+from bakul_bijak.config import Settings, load_pilot, malaysia_today
+from bakul_bijak.database import make_engine
+from bakul_bijak.publication import (
     NATIONWIDE_STAGING_RULE,
     publish_release,
     require_nationwide_staging_database,

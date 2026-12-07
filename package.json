@@ -1,16 +1,16 @@
 {
-  "name": "bakul-workspace",
+  "name": "bakul-bijak-workspace",
   "private": true,
   "packageManager": "pnpm@10.34.9",
   "engines": {
     "node": ">=24.11.1 <25"
   },
   "scripts": {
-    "dev": "pnpm --filter @bakul/web dev",
-    "check": "pnpm --filter @bakul/web check",
-    "build": "pnpm --filter @bakul/web build",
-    "test": "pnpm --filter @bakul/web test",
-    "test:e2e": "pnpm --filter @bakul/web test:e2e"
+    "dev": "pnpm --filter @bakul-bijak/web dev",
+    "check": "pnpm --filter @bakul-bijak/web check",
+    "build": "pnpm --filter @bakul-bijak/web build",
+    "test": "pnpm --filter @bakul-bijak/web test",
+    "test:e2e": "pnpm --filter @bakul-bijak/web test:e2e"
   },
   "devDependencies": {
     "sharp": "0.35.5"

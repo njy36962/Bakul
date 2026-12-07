@@ -5,6 +5,15 @@ const api = 'http://127.0.0.1:18181/test-state';
 const stateOption = {label: 'All of Johor'};
 
 async function verifyLayout(page: Page) {
+  const brand = page.getByRole('link', {name: 'Bakul Bijak home', exact: true});
+  const nav = page.getByRole('navigation', {name: 'Main navigation'});
+  await expect(brand).toBeVisible();
+  await expect(nav).toBeVisible();
+  const brandBox = (await brand.boundingBox())!;
+  const navBox = (await nav.boundingBox())!;
+  expect(brandBox.x + brandBox.width <= navBox.x || brandBox.y + brandBox.height <= navBox.y).toBe(true);
+  await expect(page).toHaveTitle(/ \| Bakul Bijak$/);
+  await expect(page.locator('meta[name="application-name"]')).toHaveAttribute('content', 'Bakul Bijak');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
     await page.evaluate(() => window.innerWidth),
   );
@@ -14,8 +23,9 @@ async function verifyLayout(page: Page) {
 }
 
 async function capture(page: Page, name: string, width: number) {
-  if (process.env.BAKUL_STATE_CAPTURES && [320, 390, 1440].includes(width)) {
-    await page.screenshot({path: resolve(process.env.BAKUL_STATE_CAPTURES, `${name}-${width}.png`)});
+  const directory = process.env.BAKUL_BIJAK_STATE_CAPTURES ?? process.env.BAKUL_STATE_CAPTURES;
+  if (directory && [320, 390, 1440].includes(width)) {
+    await page.screenshot({path: resolve(directory, `${name}-${width}.png`)});
   }
 }
 
@@ -57,6 +67,8 @@ for (const [width, height] of [[320, 800], [360, 800], [390, 844], [430, 900], [
         await page.setViewportSize({width: 780, height});
         await page.evaluate(() => { document.documentElement.style.zoom = '2'; });
         await verifyLayout(page);
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await capture(page, 'item-zoom-200', width);
         await page.evaluate(() => { document.documentElement.style.zoom = ''; });
         await page.setViewportSize({width, height});
       }

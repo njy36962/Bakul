@@ -4,6 +4,7 @@ import type { Item } from './contracts';
 import { formatDate } from './format';
 
 export type Language = 'en' | 'ms';
+// Preserve the language preference from earlier installations.
 export const languageCookie = 'bakul-language';
 export const preferredLanguage = (value: string | undefined): Language => value === 'ms' ? 'ms' : 'en';
 export const languageTag = (language: Language) => language === 'ms' ? 'ms-MY' : 'en-MY';

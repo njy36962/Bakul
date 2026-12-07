@@ -11,7 +11,7 @@ from uuid import NAMESPACE_URL, uuid4, uuid5
 
 import duckdb
 
-from bakul_core.config import Settings
+from bakul_bijak.config import Settings
 from pipelines import ingest
 from pipelines.download import digest
 

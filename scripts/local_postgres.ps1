@@ -36,7 +36,7 @@ if ($Action -eq 'start') {
             if ($LASTEXITCODE -ne 0) { throw 'createdb failed' }
         }
     } finally { Remove-Item Env:PGPASSWORD }
-    Write-Output 'Project PostgreSQL ready at 127.0.0.1:55432/bakul'
+    Write-Output 'Bakul Bijak PostgreSQL ready at 127.0.0.1:55432/bakul'
 } elseif ($Action -eq 'stop') {
     & (Join-Path $Bin 'pg_ctl.exe') -D $cluster -m fast -w stop
     exit $LASTEXITCODE

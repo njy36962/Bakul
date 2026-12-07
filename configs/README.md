@@ -1,4 +1,4 @@
-# Bakul configuration
+# Bakul Bijak configuration
 
 The pilot configuration pins exact PriceCatcher districts, item codes and quoted
 units. Other files define basket quantities, translations, asset credits,

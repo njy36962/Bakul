@@ -30,7 +30,7 @@ if ($Action -eq 'Run') {
 }
 $existing = Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue
 if ($Action -eq 'Status') {
-    if (-not $existing) { Write-Output 'Bakul shadow task is not installed'; exit 0 }
+    if (-not $existing) { Write-Output 'Bakul Bijak shadow task is not installed'; exit 0 }
     $status = Get-ScheduledTaskInfo -TaskName $taskName
     [pscustomobject]@{
         TaskName = $existing.TaskName
@@ -49,7 +49,7 @@ if ($existing -and -not ($existing.Actions.Arguments -like ('*' + $scriptPath + 
 }
 if ($Action -eq 'Uninstall') {
     if ($existing) { Unregister-ScheduledTask -TaskName $taskName -Confirm:$false }
-    Write-Output 'Bakul shadow task removed; forecast archives are retained'
+    Write-Output 'Bakul Bijak shadow task removed; forecast archives are retained'
     exit 0
 }
 if ((Get-TimeZone).Id -ne 'Singapore Standard Time') {
@@ -63,5 +63,5 @@ $arguments = '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + 
 $taskAction = New-ScheduledTaskAction -Execute $powershellPath -Argument $arguments -WorkingDirectory $workspace
 $principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 45) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
-Register-ScheduledTask -TaskName $taskName -Action $taskAction -Trigger $trigger -Principal $principal -Settings $settings -Description 'Frozen Bakul shadow forecasts and versioned scoring; no model training or application publication.' -Force | Select-Object TaskName,State
+Register-ScheduledTask -TaskName $taskName -Action $taskAction -Trigger $trigger -Principal $principal -Settings $settings -Description 'Frozen Bakul Bijak shadow forecasts and versioned scoring; no model training or application publication.' -Force | Select-Object TaskName,State
 Write-Output ('Daily at ' + $campaign.issue_time_local + ' Malaysia time, while logged in; schedule expires ' + $trigger.EndBoundary)

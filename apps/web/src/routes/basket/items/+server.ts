@@ -1,4 +1,4 @@
-import { BAKUL_API_ORIGIN } from '$app/env/private';
+import { apiOrigin } from '#lib/api-origin.server.ts';
 import { json } from '@sveltejs/kit';
 import { z } from 'zod';
 import { basketItemsSchema } from '#lib/contracts.ts';
@@ -18,7 +18,7 @@ export const GET: RequestHandler = async ({ url, fetch, request }) => {
   }
 
   try {
-    const target = new URL('/api/v1/basket/items', BAKUL_API_ORIGIN);
+    const target = new URL('/api/v1/basket/items', apiOrigin);
     const expected = new Set(codes.data);
     target.searchParams.set('release_id', release);
     for (const code of expected) target.searchParams.append('item_code', String(code));

@@ -9,10 +9,10 @@ import yaml
 from fastapi.testclient import TestClient
 from sqlalchemy import delete, update
 
-from bakul_core.database import active_release, premises
-from bakul_core.nearby import distance_km
-from bakul_core.publication import publish_release
-from bakul_core.store_locations import LocationReview, import_reviews
+from bakul_bijak.database import active_release, premises
+from bakul_bijak.nearby import distance_km
+from bakul_bijak.publication import publish_release
+from bakul_bijak.store_locations import LocationReview, import_reviews
 from pipelines.download import digest
 from pipelines.ingest import build_release
 from pipelines.serving_ingest import correct_release

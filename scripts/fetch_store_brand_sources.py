@@ -80,7 +80,7 @@ def main():
         if data is None:
             request = Request(
                 source["download_url"],
-                headers={"User-Agent": "BakulPilot/0.1 reviewed-logo-restoration"},
+                headers={"User-Agent": "Bakul-Bijak/0.1 (reviewed logo restoration)"},
             )
             with build_opener(ReviewedRedirect()).open(request, timeout=40) as response:
                 reviewed_url(response.url)

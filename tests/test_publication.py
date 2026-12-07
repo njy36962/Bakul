@@ -6,8 +6,8 @@ from alembic.config import Config
 from sqlalchemy import func, select, text
 from sqlalchemy.exc import DataError, IntegrityError
 
-from bakul_core.database import active_release, data_releases, job_runs, observations
-from bakul_core.publication import (
+from bakul_bijak.database import active_release, data_releases, job_runs, observations
+from bakul_bijak.publication import (
     PUBLICATION_LOCK,
     PublicationError,
     publish_release,

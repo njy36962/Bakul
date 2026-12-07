@@ -2,7 +2,7 @@ import { getContext, setContext } from 'svelte';
 import type { Item } from '#lib/contracts.ts';
 import { addLine, readBasket, setQuantity, writeBasket, type SavedLine } from '#lib/basket-storage.ts';
 
-const basketKey = Symbol('bakul-basket');
+const basketKey = Symbol('bakul-bijak-basket');
 
 export class BasketState {
   lines = $state<SavedLine[]>([]);

@@ -7,7 +7,7 @@ const lines=[
   {item_code:1110,item:'TELUR AYAM GRED B',unit:'30 biji',quantity:'1'},
   {item_code:47,item:'IKAN CENCARU (ANTARA 4 HINGGA 6 EKOR SEKILOGRAM)',unit:'1kg',quantity:'1'},
 ];
-const output=resolve(process.env.BAKUL_LAYOUT_CAPTURES ?? '../../.cache/browser-captures/store-brands');
+const output=resolve(process.env.BAKUL_BIJAK_LAYOUT_CAPTURES ?? process.env.BAKUL_LAYOUT_CAPTURES ?? '../../.cache/browser-captures/store-brands');
 async function seed(page:Page,saved=lines) {
   await page.addInitScript(lines=>localStorage.setItem('bakul.basket.v1',JSON.stringify({version:1,lines})),saved);
   await page.goto('/basket');

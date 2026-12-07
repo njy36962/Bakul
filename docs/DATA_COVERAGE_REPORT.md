@@ -1,6 +1,6 @@
 # Data methodology
 
-Bakul uses [PriceCatcher](https://data.gov.my/data-catalogue/pricecatcher) price
+Bakul Bijak uses [PriceCatcher](https://data.gov.my/data-catalogue/pricecatcher) price
 observations and the associated item and premise catalogues. Every displayed
 price retains its source item code, quoted unit and observation date.
 

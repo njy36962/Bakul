@@ -14,11 +14,11 @@ from pydantic import Field
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
-from bakul_core.config import Settings, malaysia_today
-from bakul_core.database import make_engine
-from bakul_core.logging_config import configure_logging
-from bakul_core.price_service import PriceService, ReadError
-from bakul_core.repository import PriceRepository
+from bakul_bijak.config import Settings, malaysia_today
+from bakul_bijak.database import make_engine
+from bakul_bijak.logging_config import configure_logging
+from bakul_bijak.price_service import PriceService, ReadError
+from bakul_bijak.repository import PriceRepository
 from services.api.model_performance import (
     PerformanceResponse,
     PerformanceSettings,
@@ -79,7 +79,7 @@ def create_app(settings=None, *, engine=None, today=malaysia_today, performance_
             engine.dispose()
 
     app = FastAPI(
-        title="Bakul price API",
+        title="Bakul Bijak price API",
         version="0.1.0",
         lifespan=lifespan,
         description="Recorded exact-item prices from KPDN/DOSM via data.gov.my, CC BY 4.0. "

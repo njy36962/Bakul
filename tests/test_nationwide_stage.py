@@ -5,9 +5,9 @@ import duckdb
 import pytest
 from sqlalchemy import select, text
 
-from bakul_core import publication
-from bakul_core.database import active_release, data_releases, job_runs
-from bakul_core.publication import PublicationError, publish_release
+from bakul_bijak import publication
+from bakul_bijak.database import active_release, data_releases, job_runs
+from bakul_bijak.publication import PublicationError, publish_release
 from pipelines.download import digest
 from pipelines.ingest import verify_release
 from pipelines.nationwide_stage import build_release

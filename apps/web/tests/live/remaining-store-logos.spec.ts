@@ -5,7 +5,7 @@ import {expect,test} from '@playwright/test';
 test('remaining published logos render with unchanged recorded comparisons',async({page,request})=>{
   const out=resolve('../../.cache/browser-captures/remaining-store-logos');mkdirSync(out,{recursive:true});
   const baseline=JSON.parse(readFileSync(resolve(out,'before-publication.json'),'utf8'));
-  const api=process.env.BAKUL_LIVE_API_ORIGIN??'http://127.0.0.1:8000';
+  const api=process.env.BAKUL_BIJAK_LIVE_API_ORIGIN ?? process.env.BAKUL_LIVE_API_ORIGIN??'http://127.0.0.1:8000';
   const status=await(await request.get(`${api}/api/v1/data-status`)).json();expect(status).toEqual(baseline.status);
   const strip=(value:unknown):unknown=>Array.isArray(value)?value.map(strip):value&&typeof value==='object'?
     Object.fromEntries(Object.entries(value).filter(([key])=>key!=='chain').map(([key,value])=>[key,strip(value)])):value;
