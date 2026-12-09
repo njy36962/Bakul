@@ -9,6 +9,7 @@
   import StorePrices from '#lib/components/StorePrices.svelte';
   import ForecastPanel from '#lib/components/ForecastPanel.svelte';
   import DistrictSelect from '#lib/components/DistrictSelect.svelte';
+  import Icon from '#lib/components/Icon.svelte';
   import type { ItemScreenData } from '#lib/contracts.ts';
   import { formatMoney, itemUrl } from '#lib/format.ts';
   import { useLanguage } from '#lib/language.ts';
@@ -71,7 +72,7 @@
         <div class="item-quick-actions">
           <div class="detail-basket-action"><AddToBasket {item} /></div>
           {#if lowest && data.prices}
-            <a class="text-link" href="#store-prices">{t('Compare', 'Bandingkan')} {data.prices.total} {t(data.prices.total === 1 ? 'store' : 'stores', 'kedai')}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5V19M6 13L12 19L18 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="text-link" href="#store-prices">{t('Compare', 'Bandingkan')} {data.prices.total} {t(data.prices.total === 1 ? 'store' : 'stores', 'kedai')}<Icon name="arrow-down" /></a>
           {/if}
         </div>
       {/if}

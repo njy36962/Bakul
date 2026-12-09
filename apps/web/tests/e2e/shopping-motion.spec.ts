@@ -34,6 +34,7 @@ test('add confirmation is immediate for keyboard and preserves the distinct coun
   await page.goto('/?q=1110');
   const add = page.getByRole('button', { name: 'Add Grade B chicken eggs to basket' });
   const added = add.locator('.add-basket-confirmation');
+  const check = added.locator('.confirmation-check');
   const status = page.locator('.add-basket-control').getByRole('status');
   const badge = page.locator('.basket-count');
 
@@ -43,6 +44,8 @@ test('add confirmation is immediate for keyboard and preserves the distinct coun
   await expect(add).toHaveAttribute('data-confirmed', 'true');
   await expect(added).toHaveCSS('opacity', '1');
   await expect(added).toHaveCSS('transition-duration', '0s');
+  await expect(check).toHaveCSS('transform', 'none');
+  await expect(check).toHaveCSS('transition-duration', '0s');
   await expect(status).toHaveText('Added to basket. Quantity 1.');
   await expect(page.getByRole('link', { name: 'Basket 1 item', exact: true })).toBeVisible();
   await expect(badge).toHaveAttribute('data-highlighted', 'false');
@@ -53,6 +56,9 @@ test('add confirmation is immediate for keyboard and preserves the distinct coun
   await add.click();
   await expect(status).toHaveText('Added to basket. Quantity 2.');
   await expect(added).toHaveCSS('transition-duration', '0.15s');
+  await expect(check).toHaveCSS('transition-property', 'transform');
+  await expect(check).toHaveCSS('transition-duration', '0.15s');
+  await expect(check).toHaveCSS('transform', 'none');
   await expect(badge).toHaveAttribute('data-highlighted', 'true');
   await expect(badge).toHaveText('1');
   await expect(add).toHaveAttribute('data-confirmed', 'false');
@@ -111,6 +117,8 @@ test('rapid touch adds keep button and badge dimensions stable and respect reduc
   await expect(add).toBeEnabled();
   await add.tap();
   await expect(add.locator('.add-basket-confirmation')).toHaveCSS('transition-duration', '0.125s');
+  await expect(add.locator('.confirmation-check')).toHaveCSS('transform', 'none');
+  await expect(add.locator('.confirmation-check')).toHaveCSS('transition-duration', '0s');
   expect(await style()).toMatchObject({ transform: 'none', transition: 'opacity' });
 
   await page.setViewportSize({ width: 780, height: 1000 });

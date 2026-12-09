@@ -1,5 +1,5 @@
 <script lang="ts">
-  import BasketMark from '#lib/components/BasketMark.svelte';
+  import Icon from './Icon.svelte';
   import type { ItemMedia } from '#lib/contracts.ts';
   import { useLanguage } from '#lib/language.ts';
   const { t } = useLanguage();
@@ -40,7 +40,7 @@
       {/key}
     {:else}
       <span class="item-photo-fallback" role="img" aria-label={t(`No photo available for ${itemName}`, `Tiada foto bagi ${itemName}`)} data-testid="item-photo-fallback">
-        <BasketMark size={size === 'compact' ? 22 : size === 'detail' ? 54 : 34} />
+        <Icon name="image" size={size === 'compact' ? 22 : size === 'detail' ? 54 : 34} />
       </span>
     {/if}
   </span>
@@ -48,5 +48,5 @@
 </svelte:element>
 
 <style>
-  .item-photo-frame > img.reference-photo { object-fit: contain; background: #fff; }
+  .item-photo-frame > img.reference-photo { object-fit: contain; background: var(--paper); }
 </style>

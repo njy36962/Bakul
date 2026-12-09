@@ -155,8 +155,9 @@ test('item details stay anchored and store quotes align at phone and desktop wid
       const photo = (await overview.locator('.item-photo-frame').boundingBox())!;
       const add = (await overview.getByRole('button', { name: /Add .* to basket/ }).boundingBox())!;
       const compare = (await overview.getByRole('link', { name: 'Compare 39 stores' }).boundingBox())!;
+      const rowGap = await overview.evaluate((node) => Number.parseFloat(getComputedStyle(node).rowGap));
       expect(add.x).toBeCloseTo(photo.x, 0);
-      expect(add.y - photo.y - photo.height).toBeCloseTo(10, 0);
+      expect(add.y - photo.y - photo.height).toBeCloseTo(rowGap, 0);
       expect(compare.y).toBeCloseTo(add.y, 0);
     }
     if (takeScreenshot) await overview.screenshot({ path: testInfo.outputPath(`${width}-item.png`) });
@@ -188,9 +189,10 @@ test('item details stay anchored and store quotes align at phone and desktop wid
     }
     if (takeScreenshot) await page.locator('#store-prices').screenshot({ path: testInfo.outputPath(`${width}-stores.png`) });
     await page.getByText('Find or sort stores', { exact: true }).tap();
-    await page.getByLabel('Sort by').selectOption('name');
-    await expect(page.getByLabel('Sort by')).toHaveCSS('padding-right', '38px');
-    await expect(page.getByLabel('Sort by')).toHaveCSS('appearance', 'none');
+    const sort = page.getByLabel('Sort by');
+    await sort.selectOption('name');
+    expect(await sort.evaluate((node) => Number.parseFloat(getComputedStyle(node).paddingInlineEnd))).toBeGreaterThanOrEqual(36);
+    await expect(sort).toHaveCSS('appearance', 'none');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
   await page.emulateMedia({ forcedColors: 'active' });

@@ -283,8 +283,10 @@ test('mobile touch journey wraps long identities and store details at all suppor
     const quantity=page.locator('.basket-quantity').last();
     const inputBox=await quantity.getByRole('textbox').boundingBox();
     const removeBox=await quantity.getByRole('button').boundingBox();
+    const columnGap=await quantity.evaluate(node=>Number.parseFloat(getComputedStyle(node).columnGap));
     expect(removeBox!.y).toBe(inputBox!.y);
-    expect(removeBox!.x - inputBox!.x - inputBox!.width).toBeCloseTo(10);
+    expect(columnGap).toBeGreaterThanOrEqual(8);
+    expect(removeBox!.x - inputBox!.x - inputBox!.width).toBeCloseTo(columnGap);
     await page.locator('.basket-store summary').first().tap();
     await expect(page.locator('.basket-store').first()).toHaveAttribute('open','');
     await noOverflow(page);

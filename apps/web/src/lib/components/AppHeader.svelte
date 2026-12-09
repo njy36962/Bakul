@@ -1,6 +1,6 @@
 <script lang="ts">
+  import { asset } from '$app/paths';
   import { page } from '$app/state';
-  import BasketMark from './BasketMark.svelte';
   import BasketNavigation from './BasketNavigation.svelte';
   import { useLanguage } from '#lib/language.ts';
 
@@ -11,7 +11,7 @@
 <header class="site-header">
   <div class="header-inner translated-header">
     <a class="brand" href="/" aria-label={t('Bakul Bijak home', 'Laman utama Bakul Bijak')} onclick={onhome}>
-      <BasketMark /><span>Bakul Bijak<span class="brand-note">{t('A clearer grocery shop.', 'Banding harga barang dapur.')}</span></span>
+      <img class="brand-lockup" src={asset('brand/anyam-horizontal.svg')} width="176" height="32" alt="" />
     </a>
     <div class="translated-navigation"><BasketNavigation /></div>
     <form class="language-switch" method="POST" action="/language" aria-label={t('Language', 'Bahasa')}>
@@ -26,14 +26,64 @@
 
 <style>
   .site-header { container-type: inline-size; }
-  .translated-header { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 16px; }
-  .language-switch { display: flex; justify-self: end; border: 1px solid var(--line); border-radius: 8px; }
-  .language-switch button { min-width: 44px; min-height: 44px; padding-inline: 8px; border-radius: 7px; font-size: 14px; font-weight: 650; color: var(--blue); cursor: pointer; }
-  .language-switch button[aria-pressed='true'] { background: #edf2f8; cursor: default; }
-  @container (max-width: 700px) {
-    .translated-header { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'brand language' 'navigation navigation'; }
-    .brand { grid-area: brand; }
-    .language-switch { grid-area: language; }
-    .translated-navigation { grid-area: navigation; }
+  .translated-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'brand language' 'navigation navigation';
+    align-items: center;
+    gap: var(--space-05) var(--space-3);
+    padding-block: var(--space-1);
+  }
+  .brand {
+    grid-area: brand;
+    display: flex;
+    align-items: center;
+    justify-self: start;
+    min-height: var(--tap-target);
+    max-width: 100%;
+  }
+  .brand-lockup { display: block; width: 165px; max-width: 100%; height: auto; }
+  .translated-navigation { grid-area: navigation; }
+  .translated-navigation :global(.basket-navigation) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-05);
+  }
+  .translated-navigation :global(.basket-navigation a) { padding-inline: var(--space-1); }
+  .language-switch {
+    grid-area: language;
+    display: flex;
+    justify-self: end;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-md);
+  }
+  .language-switch button {
+    min-width: var(--tap-target);
+    min-height: var(--tap-target);
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-strong);
+    color: var(--brand-green);
+    cursor: pointer;
+  }
+  .language-switch button[aria-pressed='true'] {
+    background: var(--surface-selected);
+    text-decoration: underline;
+    text-underline-offset: var(--space-05);
+    cursor: default;
+  }
+  @container (width > 700px) {
+    .translated-header {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-areas: 'brand navigation language';
+      gap: var(--space-4);
+      padding-block: var(--space-4);
+    }
+    .brand-lockup { width: 176px; }
+    .translated-navigation :global(.basket-navigation) { gap: var(--space-2); }
+    .translated-navigation :global(.basket-navigation a) { padding-inline: var(--space-3); }
   }
 </style>

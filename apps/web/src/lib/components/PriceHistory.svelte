@@ -11,15 +11,22 @@
     ? t('Observed state median', 'Median harga negeri')
     : t('Observed district median', 'Median harga daerah'));
 
-  function options(points: HistoryPoint[]): EChartsCoreOption {
+  function options(points: HistoryPoint[], style: CSSStyleDeclaration): EChartsCoreOption {
+    const token = (name: string) => style.getPropertyValue(name).trim();
+    const paper = token('--paper');
+    const label = token('--chart-label');
+    const axis = token('--chart-axis');
+    const observed = token('--chart-observed');
+
     return {
       animation: false,
-      textStyle: { fontFamily: 'Albert Sans Variable, sans-serif' },
+      textStyle: { fontFamily: style.fontFamily },
       aria: { enabled: true, description: t(`${medianLabel}. ${history.observed_days} days recorded and ${history.missing_days} days missing.`, `${medianLabel}. ${history.observed_days} hari dengan rekod dan ${history.missing_days} hari tanpa rekod.`) },
       grid: { left: 56, right: 18, top: 22, bottom: 44 },
       tooltip: {
-        trigger: 'axis', renderMode: 'richText', backgroundColor: '#FFFFFF',
-        borderColor: '#D8E2ED', textStyle: { color: '#16243A', fontSize: 13 },
+        trigger: 'axis', renderMode: 'richText', backgroundColor: paper,
+        borderColor: axis, textStyle: { color: token('--ink'), fontSize: 13 },
+        axisPointer: { lineStyle: { color: axis } },
         formatter: (params: unknown) => {
           const first = Array.isArray(params) ? params[0] : null;
           const index = first && typeof first.dataIndex === 'number' ? first.dataIndex : -1;
@@ -30,29 +37,29 @@
       },
       xAxis: {
         type: 'category', boundaryGap: false, data: points.map((point) => point.date),
-        axisLine: { lineStyle: { color: '#D8E2ED' } }, axisTick: { show: false },
-        axisLabel: { color: '#5F7086', fontSize: 12, margin: 14,
+        axisLine: { lineStyle: { color: axis } }, axisTick: { show: false },
+        axisLabel: { color: label, fontSize: 12, margin: 14,
           formatter: (value: string) => date(value), hideOverlap: true },
       },
       yAxis: {
         type: 'value', scale: true, minInterval: 0.01,
-        axisLabel: { color: '#5F7086', fontSize: 12,
+        axisLabel: { color: label, fontSize: 12,
           formatter: (value: number) => `RM${value.toFixed(2)}` },
-        splitLine: { lineStyle: { color: '#E9EEF5', type: 'dashed' } },
+        splitLine: { lineStyle: { color: token('--chart-grid'), type: 'dashed' } },
       },
       series: [{
         name: medianLabel, type: 'line',
         data: points.map((point) => point.median_price === null ? null : Number(point.median_price)),
         connectNulls: false, smooth: false, symbol: 'circle', symbolSize: 6,
-        lineStyle: { width: 3, color: '#16365D' },
-        itemStyle: { color: '#16365D', borderColor: '#FFFFFF', borderWidth: 2 },
+        lineStyle: { width: 3, color: observed },
+        itemStyle: { color: observed, borderColor: paper, borderWidth: 2 },
         emphasis: { scale: 1.6 },
       }],
     };
   }
 
   function drawChart(container: HTMLDivElement) {
-    const chartOptions = options(history.points);
+    const chartOptions = options(history.points, getComputedStyle(container));
     let disposed = false;
     let chart: ECharts | undefined;
     let resize: ResizeObserver | undefined;

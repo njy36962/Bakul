@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Bakul Bijak basket</title>
+  <g id="symbol" fill="#FFFFFF" transform="translate(0 -4) scale(4)">
+    <rect x="5" y="13.25" width="54" height="5.5" rx="2.75"/>
+    <path fill-rule="evenodd" d="M18.31 24.18L8.77 24.18L8.14 24.81L12.91 29.58ZM36.69 24.18L27.15 24.18L26.52 24.81L31.29 29.58ZM55.08 24.18L45.54 24.18L44.91 24.81L49.68 29.58ZM44.73 38.77L49.5 34L40.49 24.99L35.71 29.76ZM31.11 34L22.1 24.99L17.33 29.76L26.34 38.77ZM13.12 38.21L15.92 44.94L21.92 38.95L17.15 34.18ZM35.54 34.18L26.52 43.19L31.29 47.96L40.31 38.95ZM51.59 36.51L44.91 43.19L47.66 45.94ZM40.39 52.82L41.93 52.82L45.93 48.82L40.49 43.37L35.71 48.14ZM17.36 48.11L22.07 52.82L30.67 52.82L31.11 52.38L22.1 43.37Z"/>
+  </g>
+</svg>

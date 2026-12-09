@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" rx="12" fill="#16365D"/>
-  <path d="M11 22h26l-3 15H14z" fill="#F4D44E"/>
-  <path d="m17 22 7-12 7 12" fill="none" stroke="#F4D44E" stroke-width="3" stroke-linecap="round"/>
-  <path d="M20 27v5m8-5v5" stroke="#16365D" stroke-width="2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Bakul Bijak</title>
+  <rect width="256" height="256" rx="54" fill="#174A36"/>
+  <g id="symbol" fill="#F4CA4E" transform="translate(15.36 15.36) scale(3.52)">
+    <rect x="5" y="12" width="54" height="8" rx="4"/>
+    <path fill-rule="evenodd" d="M8 27L16 45L20 49L26 43L29.5 46.5L24 52L40 52L15 27ZM22 27L44 49L48 45L56 27L52 27L42 37L38.5 33.5L45 27Z"/>
+  </g>
 </svg>

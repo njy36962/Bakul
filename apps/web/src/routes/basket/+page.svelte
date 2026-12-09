@@ -12,6 +12,7 @@
   import NearbyStores from '#lib/components/NearbyStores.svelte';
   import StoreDirections from '#lib/components/StoreDirections.svelte';
   import DistrictSelect from '#lib/components/DistrictSelect.svelte';
+  import Icon from '#lib/components/Icon.svelte';
   import { getBasketContext } from '#lib/basket-context.svelte.ts';
   import { basketComparisonSchema, basketItemsSchema, comparisonAreas, isoDate, type BasketComparison, type CatalogueScreenData, type Item, type NearbyRequest } from '#lib/contracts.ts';
   import { contextNavigationUrl, formatMoney } from '#lib/format.ts';
@@ -256,7 +257,7 @@
             <label for={`quantity-${entry.line.item_code}`}>{t('Quantity of', 'Kuantiti bagi')} {entry.line.unit}</label>
             <input id={`quantity-${entry.line.item_code}`} type="text" inputmode="decimal" value={drafts[entry.line.item_code] ?? entry.line.quantity} oninput={(event) => quantityChanged(entry.line.item_code, entry.item, event)} disabled={!entry.item || entry.changed} aria-invalid={Boolean(draftErrors[entry.line.item_code])} aria-describedby={draftErrors[entry.line.item_code] ? `quantity-note-${entry.line.item_code}` : undefined} />
             <button type="button" class="button secondary basket-remove" onclick={() => remove(entry.line.item_code)} aria-label={`${t('Remove', 'Keluarkan')} ${label}`}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5" /></svg>
+              <Icon name="remove" />
               {t('Remove', 'Keluarkan')}
             </button>
             {#if draftErrors[entry.line.item_code]}<p id={`quantity-note-${entry.line.item_code}`} class="basket-validation" role="alert">{draftErrors[entry.line.item_code]}</p>{/if}
@@ -302,7 +303,11 @@
           {#if missing.length}<small>{t("Subtotal", "Subjumlah")}</small>{/if}
           {amount !== null ? formatMoney(amount) : t('Unknown', 'Tidak diketahui')}
         </span>
-        <span class="basket-store-disclosure"><span class="sr-only">{t("View breakdown", "Lihat perincian")}</span></span>
+        <span class="basket-store-disclosure">
+          <span class="sr-only">{t("View breakdown", "Lihat perincian")}</span>
+          <Icon name="plus" size={20} class="disclosure-plus" />
+          <Icon name="minus" size={20} class="disclosure-minus" />
+        </span>
       </summary>
       <div class="basket-store-details">
         {#if missing.length}
@@ -377,3 +382,9 @@
   </details>
 </main>
 <ShopFooter />
+
+<style>
+  .basket-store-disclosure :global(.disclosure-minus),
+  .basket-store[open] .basket-store-disclosure :global(.disclosure-plus) { display: none; }
+  .basket-store[open] .basket-store-disclosure :global(.disclosure-minus) { display: block; }
+</style>

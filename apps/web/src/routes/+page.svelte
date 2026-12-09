@@ -9,6 +9,7 @@
   import AddToBasket from '#lib/components/AddToBasket.svelte';
   import CategorySelect from '#lib/components/CategorySelect.svelte';
   import DistrictSelect from '#lib/components/DistrictSelect.svelte';
+  import Icon from '#lib/components/Icon.svelte';
   import { comparisonAreas, type CatalogueItem, type CatalogueScreenData } from '#lib/contracts.ts';
   import { catalogueUrl, formatMoney, itemUrl } from '#lib/format.ts';
   import { useLanguage } from '#lib/language.ts';
@@ -129,7 +130,7 @@
     <div class="catalogue-search-controls">
       <div class="catalogue-search-row">
         <div class="catalogue-search-field"><label for="item-search">{t('Item name or code', 'Nama atau kod barang')}</label>
-          <div class="catalogue-search-input"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 16L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <div class="catalogue-search-input"><Icon name="search" size={18} />
             <input id="item-search" name="q" type="search" value={displayedFilters.q} oninput={searchChanged} placeholder={t('e.g. tomato', 'cth. ayam')} maxlength="120" autocomplete="off" />
           </div>
         </div>

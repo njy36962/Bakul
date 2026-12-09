@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from './Icon.svelte';
   import { getBasketContext } from '#lib/basket-context.svelte.ts';
   import type { Item } from '#lib/contracts.ts';
   import { useLanguage } from '#lib/language.ts';
@@ -24,10 +25,20 @@
     data-confirmed={confirmation?.active === true} data-pointer-feedback={confirmation?.pointer === true}>
     <span class="add-basket-label" aria-hidden="true">{t('Add to basket', 'Tambah ke bakul')}</span>
     <span class="add-basket-confirmation" aria-hidden="true">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6" /></svg>
+      <Icon name="check" class="confirmation-check" />
       {t('Added', 'Ditambah')}
     </span>
   </button>
   <p class="sr-only" role="status">{announcement}</p>
   {#if message}<p class="basket-feedback" aria-hidden="true">{message}</p>{/if}
 </div>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .add-basket-confirmation :global(.confirmation-check) { transform: translateY(1px); }
+    .button[data-confirmed='true'] .add-basket-confirmation :global(.confirmation-check) { transform: none; }
+    .button[data-pointer-feedback='true'] .add-basket-confirmation :global(.confirmation-check) {
+      transition: transform var(--feedback-duration) var(--ease-out);
+    }
+  }
+</style>
