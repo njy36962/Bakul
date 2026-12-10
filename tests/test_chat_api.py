@@ -545,3 +545,51 @@ def test_gemini_primary_planning_and_automatic_429_failover_to_ollama() -> None:
         ).json()
         assert res["kind"] == "cited_answer"
         assert res["meta"]["model"] == "qwen3:1.7b"
+
+
+def test_short_data_queries_and_multi_citation_normalization() -> None:
+    """Short 'about the data' queries and '[S1, S2]' multi-citations both verify cleanly."""
+    manifest, chunks = build_chunks(MANIFEST_PATH, REPO_ROOT, strategy="heading_aware")
+    index = RagIndex.build(
+        corpus_id=manifest.corpus_id,
+        strategy="heading_aware",
+        chunks=chunks,
+        embedder=_FakeEmbedder(),
+    )
+    retriever = RagRetriever(
+        index=index,
+        embedder=_FakeEmbedder(),
+        reranker=_FakeReranker(fixed_score=0.02),
+    )
+    hits = retriever.retrieve(
+        "Bakul Bijak PriceCatcher data sources",
+        method="hybrid_rerank",
+        top_k=3,
+    )
+
+    cleaned, citations, had_invalid = verify_citations(
+        "Bakul Bijak uses official KPDN/DOSM PriceCatcher data [S1, S2].",
+        hits,
+    )
+    assert had_invalid is False
+    assert "[S1] [S2]" in cleaned
+    assert [c.id for c in citations] == ["S1", "S2"]
+
+    # With a compressed cross-encoder score (0.02), short data queries still answer while
+    # unrelated non-data queries remain out_of_scope.
+    with _make_test_client(
+        fixed_rerank_score=0.02,
+        chat_client=_FakeChatClient(reply="Bakul Bijak uses official PriceCatcher data [S1, S2]."),
+    ) as client:
+        about_data = client.post(
+            "/api/v1/chat",
+            json={"message": "tell me about the data"},
+        ).json()
+        assert about_data["kind"] == "cited_answer"
+        assert [c["id"] for c in about_data["citations"]] == ["S1", "S2"]
+
+        oos = client.post(
+            "/api/v1/chat",
+            json={"message": "What is the capital of France?"},
+        ).json()
+        assert oos["kind"] == "out_of_scope"

@@ -76,6 +76,7 @@ ChatKind = Literal[
 ]
 
 _CITATION_RE = re.compile(r"\[S(\d+)\]")
+_MULTI_CITATION_RE = re.compile(r"\[(S\d+(?:\s*,\s*S\d+)+)\]")
 
 # Deterministic guardrails (fast-path before any LLM call).
 _INJECTION_PATTERNS: tuple[re.Pattern[str], ...] = (
@@ -90,6 +91,12 @@ _GREETING_RE = re.compile(
     r"selamat\s+(?:pagi|tengahari|petang|malam)|"
     r"who\s+are\s+you|siapa\s+(?:anda|kamu|awak)|what\s+can\s+you\s+do|apa\s+yang\s+boleh\s+anda\s+buat|"
     r"help|bantuan|tolong)\s*[!?.]*\s*$",
+    re.IGNORECASE,
+)
+
+_DATA_ABOUT_CUES = re.compile(
+    r"\b(data|dataset|source|sources|sumber|pricecatcher|kpdn|dosm|bakul|fresh|freshness|"
+    r"methodology|metodologi|coverage|liputan|updated|kemas\s+kini)\b",
     re.IGNORECASE,
 )
 
@@ -542,17 +549,22 @@ def verify_citations(
     retrieved: list[RetrievedChunk],
 ) -> tuple[str, list[ChatCitation], bool]:
     """Verify that emitted [S#] markers belong strictly to retrieved chunks 1..len(retrieved)."""
+    # Normalize multi-citation groups like "[S1, S2]" into "[S1] [S2]" before verification.
+    normalized_text = _MULTI_CITATION_RE.sub(
+        lambda m: " ".join(f"[{tok.strip()}]" for tok in m.group(1).split(",")),
+        answer_text,
+    )
     valid_map = {idx: hit for idx, hit in enumerate(retrieved, start=1)}
-    found_nums = [int(match) for match in _CITATION_RE.findall(answer_text)]
+    found_nums = [int(match) for match in _CITATION_RE.findall(normalized_text)]
     invalid_nums = {n for n in found_nums if n not in valid_map}
 
-    cleaned = answer_text
+    cleaned = normalized_text
     if invalid_nums:
         def _strip_invalid(match: re.Match[str]) -> str:
             num = int(match.group(1))
             return match.group(0) if num in valid_map else ""
 
-        cleaned = _CITATION_RE.sub(_strip_invalid, answer_text)
+        cleaned = _CITATION_RE.sub(_strip_invalid, normalized_text)
         cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
 
     seen: set[int] = set()
@@ -958,10 +970,12 @@ class ChatService:
             )
 
         return self._handle_methodology(
-            message=plan.corrected_query or message,
+            message=message,
+            search_query=plan.corrected_query or message,
             language=reply_lang,
             history=history,
             started=started,
+            planned_by_llm=planner_model is not None,
         )
 
     def _plan_route(
@@ -1438,9 +1452,11 @@ class ChatService:
         self,
         *,
         message: str,
+        search_query: str,
         language: ChatLanguage,
         history: list[ChatTurn],
         started: float,
+        planned_by_llm: bool = False,
     ) -> ChatOutcome:
         if self.index is None or self.retriever is None:
             return ChatOutcome(
@@ -1460,12 +1476,12 @@ class ChatService:
         used_method: str = self.retrieval_method
         try:
             hits = self.retriever.retrieve(
-                message,
+                search_query,
                 method=self.retrieval_method,
                 top_k=self.top_k,
             )
         except (httpx.HTTPError, RuntimeError):
-            bm25_hits = self.retriever.retrieve(message, method="bm25", top_k=3)
+            bm25_hits = self.retriever.retrieve(search_query, method="bm25", top_k=3)
             fallback_citations = [_to_citation(i, h) for i, h in enumerate(bm25_hits, start=1)]
             return ChatOutcome(
                 kind="unavailable",
@@ -1486,8 +1502,15 @@ class ChatService:
                 ),
             )
 
+        # Short conversational data questions ("tell me about the data") score lower on the
+        # cross-encoder than long specific questions. Use a softer floor when the LLM planner
+        # or explicit Bakul/data cues already confirmed methodology intent.
+        has_data_cue = bool(_DATA_ABOUT_CUES.search(message))
+        effective_min_top1 = (
+            0.005 if (planned_by_llm or has_data_cue) else self.min_top1_score
+        )
         if not hits or (
-            self.retrieval_method == "hybrid_rerank" and hits[0].score < self.min_top1_score
+            self.retrieval_method == "hybrid_rerank" and hits[0].score < effective_min_top1
         ):
             return self._out_of_scope(
                 reason="insufficient_evidence",
@@ -1505,11 +1528,14 @@ class ChatService:
                 retrieval_method=used_method,
             )
 
-        context_hits = (
-            [hits[0], *[h for h in hits[1:] if h.score >= self.min_context_score]]
-            if self.retrieval_method == "hybrid_rerank"
-            else hits
-        )
+        if self.retrieval_method == "hybrid_rerank":
+            if hits[0].score >= self.min_context_score:
+                kept = [h for h in hits[1:] if h.score >= self.min_context_score]
+                context_hits = [hits[0], *kept]
+            else:
+                context_hits = hits[:3]
+        else:
+            context_hits = hits
         messages = _build_messages(
             query=message,
             language=language,

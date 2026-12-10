@@ -110,10 +110,13 @@ _PLANNER_SYSTEM_PROMPT = (
     '3. "compare_areas": comparing ONE item across 2+ districts/states (put both in '
     "area_queries) OR asking which district in a state is cheapest/most expensive for an item "
     "(put state in scope_state and item in item_query).\n"
-    '4. "answer_methodology": asking how Bakul Bijak works (3-day freshness rule, missing '
-    "prices unknown/never RM0, complete vs partial baskets, item-by-item minimum, daily "
-    "medians/chart gaps, nearby distance, photos/logos, CC BY 4.0 source, privacy, retired "
-    "forecasting).\n"
+    '4. "answer_methodology": asking how Bakul Bijak works or about its data (data sources, '
+    "KPDN/DOSM PriceCatcher, coverage, 3-day freshness rule, missing prices unknown/never RM0, "
+    "complete vs partial baskets, item-by-item minimum, daily medians/chart gaps, nearby "
+    "distance, photos/logos, CC BY 4.0 license, privacy, retired forecasting). Set "
+    "corrected_query to a clear Bakul Bijak / PriceCatcher search phrase that expands short "
+    'questions (e.g. "tell me about the data" -> "Bakul Bijak official PriceCatcher data '
+    'sources, coverage, freshness rule and methodology").\n'
     '5. "greeting_help": friendly greeting ("hello", "hi", "salam", "hey") or asking who '
     "Ask Bakul is / what it can do.\n"
     '6. "out_of_scope": future price forecasts, live store stock/hours/promos, multi-item '
