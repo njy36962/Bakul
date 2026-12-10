@@ -51,3 +51,20 @@ class Settings(_FrozenSettings, BakulBijakSettings):
         Path("configs/basket_quantities.json"), validation_alias=env_names("QUANTITY_RULES_PATH")
     )
     media_base_url: str = Field("/media/", validation_alias=env_names("MEDIA_BASE_URL"))
+    ollama_origin: str = Field(
+        "http://127.0.0.1:11434", validation_alias=env_names("OLLAMA_ORIGIN")
+    )
+    chat_model: str = Field("qwen3:1.7b", validation_alias=env_names("CHAT_MODEL"))
+    chat_think: bool = Field(True, validation_alias=env_names("CHAT_THINK"))
+    chat_timeout_seconds: float = Field(
+        25.0, gt=0, le=120.0, validation_alias=env_names("CHAT_TIMEOUT_SECONDS")
+    )
+    rag_config_path: Path = Field(
+        Path("configs/rag/retrieval.yaml"), validation_alias=env_names("RAG_CONFIG_PATH")
+    )
+    rag_index_root: Path = Field(
+        Path("data/rag/index"), validation_alias=env_names("RAG_INDEX_ROOT")
+    )
+    rag_cache_dir: Path = Field(
+        Path(".cache/hf"), validation_alias=env_names("RAG_CACHE_DIR")
+    )

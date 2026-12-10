@@ -23,6 +23,7 @@ reranker:
   max_length: 512
 abstention:
   min_top1_rerank_score: 0.35
+  min_context_rerank_score: 0.20
   calibration_note: >
     Calibrated on bakul-rag-gold-v1 (20261210T133110Z): lowest methodology top-1 score
     is 0.5743 (m-ms-04), highest non-injection OOS top-1 score is 0.1624 (oos-06).

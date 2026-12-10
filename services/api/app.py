@@ -18,12 +18,16 @@ from bakul_bijak.config import Settings, malaysia_today
 from bakul_bijak.database import make_engine
 from bakul_bijak.logging_config import configure_logging
 from bakul_bijak.price_service import PriceService, ReadError
+from bakul_bijak.rag.chat_service import ChatService
 from bakul_bijak.repository import PriceRepository
 from services.api.schemas import (
     BasketItemsResponse,
     BasketRequest,
     BasketResponse,
     CatalogueResponse,
+    ChatRequest,
+    ChatResponse,
+    ChatStatusResponse,
     ErrorResponse,
     HistoryResponse,
     ItemDetailsResponse,
@@ -46,7 +50,25 @@ def get_service(request: Request):
             )
 
 
+def get_chat_service(request: Request) -> ChatService:
+    chat_service = request.app.state.chat_service
+    if chat_service is None:
+        settings = request.app.state.settings
+        chat_service = ChatService.from_settings(
+            ollama_origin=settings.ollama_origin,
+            chat_model=settings.chat_model,
+            think=settings.chat_think,
+            read_timeout=settings.chat_timeout_seconds,
+            config_path=settings.rag_config_path,
+            index_root=settings.rag_index_root,
+            cache_dir=settings.rag_cache_dir,
+        )
+        request.app.state.chat_service = chat_service
+    return chat_service
+
+
 Service = Annotated[PriceService, Depends(get_service)]
+Chat = Annotated[ChatService, Depends(get_chat_service)]
 DistrictQuery = Annotated[
     str,
     Query(
@@ -60,7 +82,7 @@ ItemCode = Annotated[int, Path(gt=0)]
 BasketItemCode = Annotated[int, Field(gt=0, le=9007199254740991)]
 
 
-def create_app(settings=None, *, engine=None, today=malaysia_today):
+def create_app(settings=None, *, engine=None, today=malaysia_today, chat_service=None):
     configure_logging()
     settings = settings or Settings()
     owned_engine = engine is None
@@ -80,6 +102,7 @@ def create_app(settings=None, *, engine=None, today=malaysia_today):
         "Independent transformations; prices do not guarantee stock or live quotes.",
     )
     app.state.engine, app.state.settings, app.state.today = engine, settings, today
+    app.state.chat_service = chat_service
 
     @app.middleware("http")
     async def request_context(request, call_next):
@@ -248,6 +271,23 @@ def create_app(settings=None, *, engine=None, today=malaysia_today):
             offset=offset,
             release_id=str(release_id) if release_id else None,
         )
+
+    @app.post("/api/v1/chat", response_model=ChatResponse, responses=errors)
+    def ask_bakul(body: ChatRequest, service: Service, chat: Chat):
+        return chat.handle(
+            message=body.message,
+            language=body.language,
+            price_service=service,
+            district_id=body.district_id,
+            history=body.history,
+            selection=body.selection,
+            release_id=body.release_id,
+            as_of=body.as_of,
+        )
+
+    @app.get("/api/v1/chat/status", response_model=ChatStatusResponse)
+    def ask_bakul_status(chat: Chat):
+        return chat.status()
 
     @app.get("/api/v1/health/live")
     def live():

@@ -924,6 +924,82 @@
         }
       }
     },
+    "/api/v1/chat": {
+      "post": {
+        "summary": "Ask Bakul",
+        "operationId": "ask_bakul_api_v1_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatOutcome"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat/status": {
+      "get": {
+        "summary": "Ask Bakul Status",
+        "operationId": "ask_bakul_status_api_v1_chat_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/health/live": {
       "get": {
         "summary": "Live",
@@ -1737,6 +1813,459 @@
         ],
         "title": "ChainLogo"
       },
+      "ChatCitation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^S\\d+$",
+            "title": "Id"
+          },
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id"
+          },
+          "section_id": {
+            "type": "string",
+            "title": "Section Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "heading": {
+            "type": "string",
+            "title": "Heading"
+          },
+          "public_url": {
+            "type": "string",
+            "title": "Public Url"
+          },
+          "excerpt": {
+            "type": "string",
+            "title": "Excerpt"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "doc_id",
+          "section_id",
+          "title",
+          "heading",
+          "public_url",
+          "excerpt",
+          "score"
+        ],
+        "title": "ChatCitation",
+        "description": "Verified public corpus citation linked to a retrieved chunk."
+      },
+      "ChatClarification": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "clarify_item",
+              "clarify_location",
+              "item_not_found"
+            ],
+            "title": "Kind"
+          },
+          "resolved_item": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ItemChoice"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resolved_district": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DistrictChoice"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "item_candidates": {
+            "items": {
+              "$ref": "#/components/schemas/ItemChoice"
+            },
+            "type": "array",
+            "title": "Item Candidates"
+          },
+          "location_candidates": {
+            "items": {
+              "$ref": "#/components/schemas/DistrictChoice"
+            },
+            "type": "array",
+            "title": "Location Candidates"
+          },
+          "browse_url": {
+            "type": "string",
+            "title": "Browse Url",
+            "default": "/"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "title": "ChatClarification",
+        "description": "Typed clarification prompt with tappable exact item or area choices."
+      },
+      "ChatMeta": {
+        "properties": {
+          "release_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Id"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "retrieval_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retrieval Method"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "latency_ms": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Latency Ms"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "latency_ms"
+        ],
+        "title": "ChatMeta",
+        "description": "Operational metadata returned with every chat response."
+      },
+      "ChatOutcome": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "cited_answer",
+              "price_result",
+              "clarification",
+              "out_of_scope",
+              "unavailable"
+            ],
+            "title": "Kind"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/ChatCitation"
+            },
+            "type": "array",
+            "title": "Citations"
+          },
+          "price_card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RecordedPriceCard"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "clarification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ChatClarification"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ChatMeta"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "answer",
+          "meta"
+        ],
+        "title": "ChatOutcome",
+        "description": "Typed discriminated chat outcome returned by ChatService."
+      },
+      "ChatRequest": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Message",
+            "default": ""
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "ms"
+            ],
+            "title": "Language",
+            "default": "en"
+          },
+          "district_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District Id"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/ChatTurn"
+            },
+            "type": "array",
+            "maxItems": 4,
+            "title": "History"
+          },
+          "selection": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ChatSelection"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "release_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Id"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ChatRequest"
+      },
+      "ChatSelection": {
+        "properties": {
+          "item_code": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Item Code"
+          },
+          "district_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1,
+                "pattern": "^[a-zA-Z0-9-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District Id"
+          },
+          "original_query": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Query"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ChatSelection",
+        "description": "Structured clarification chip click payload avoiding fuzzy re-parsing."
+      },
+      "ChatStatus": {
+        "properties": {
+          "ready": {
+            "type": "boolean",
+            "title": "Ready"
+          },
+          "index_loaded": {
+            "type": "boolean",
+            "title": "Index Loaded"
+          },
+          "corpus_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Corpus Id"
+          },
+          "index_build_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Index Build Id"
+          },
+          "retrieval_method": {
+            "type": "string",
+            "title": "Retrieval Method"
+          },
+          "chat_model": {
+            "type": "string",
+            "title": "Chat Model"
+          },
+          "embed_model": {
+            "type": "string",
+            "title": "Embed Model"
+          },
+          "ollama_reachable": {
+            "type": "boolean",
+            "title": "Ollama Reachable"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ready",
+          "index_loaded",
+          "retrieval_method",
+          "chat_model",
+          "embed_model",
+          "ollama_reachable"
+        ],
+        "title": "ChatStatus",
+        "description": "Health/readiness status for Ask Bakul, independent of /api/v1/health/ready."
+      },
+      "ChatTurn": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 600,
+            "minLength": 1,
+            "title": "Content"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "ChatTurn",
+        "description": "Single bounded prior turn supplied by the browser session (never stored on server)."
+      },
       "DailyCoverage": {
         "properties": {
           "date": {
@@ -1783,6 +2312,36 @@
           "district"
         ],
         "title": "District"
+      },
+      "DistrictChoice": {
+        "properties": {
+          "district_id": {
+            "type": "string",
+            "title": "District Id"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "district": {
+            "type": "string",
+            "title": "District"
+          },
+          "is_state_area": {
+            "type": "boolean",
+            "title": "Is State Area",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "district_id",
+          "state",
+          "district"
+        ],
+        "title": "DistrictChoice",
+        "description": "Exact district or whole-state comparison area in the active release."
       },
       "DistrictCoverage": {
         "properties": {
@@ -2051,6 +2610,65 @@
           "quantity_rule"
         ],
         "title": "Item"
+      },
+      "ItemChoice": {
+        "properties": {
+          "item_code": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Item Code"
+          },
+          "item": {
+            "type": "string",
+            "title": "Item"
+          },
+          "en_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "En Name"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "item_group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Item Group"
+          },
+          "item_category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Item Category"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "item_code",
+          "item",
+          "unit"
+        ],
+        "title": "ItemChoice",
+        "description": "Exact catalog item choice shown in clarification chips or resolved lookups."
       },
       "ItemDetailsResponse": {
         "properties": {
@@ -2533,6 +3151,65 @@
         ],
         "title": "NearbyInput"
       },
+      "PriceCardItem": {
+        "properties": {
+          "item_code": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Item Code"
+          },
+          "item": {
+            "type": "string",
+            "title": "Item"
+          },
+          "en_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "En Name"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "item_group": {
+            "type": "string",
+            "title": "Item Group"
+          },
+          "item_category": {
+            "type": "string",
+            "title": "Item Category"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "item_code",
+          "item",
+          "unit",
+          "item_group",
+          "item_category"
+        ],
+        "title": "PriceCardItem",
+        "description": "Exact item identity rendered on a RecordedPriceCard."
+      },
       "PricesResponse": {
         "properties": {
           "release_id": {
@@ -2642,6 +3319,193 @@
           "reviewed"
         ],
         "title": "QuantityRule"
+      },
+      "RecordedPriceCard": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "no_fresh_price"
+            ],
+            "title": "Status"
+          },
+          "release_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Release Id"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "max_age_days": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Max Age Days"
+          },
+          "used_default_area": {
+            "type": "boolean",
+            "title": "Used Default Area",
+            "default": false
+          },
+          "item": {
+            "$ref": "#/components/schemas/PriceCardItem"
+          },
+          "district": {
+            "$ref": "#/components/schemas/DistrictChoice"
+          },
+          "lowest_price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lowest Price"
+          },
+          "premise": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Premise"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "premise_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Premise Type"
+          },
+          "chain": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chain"
+          },
+          "observed_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed On"
+          },
+          "age_days": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age Days"
+          },
+          "fresh_premise_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Fresh Premise Count",
+            "default": 0
+          },
+          "other_lowest_offers": {
+            "items": {
+              "$ref": "#/components/schemas/StoreOfferSummary"
+            },
+            "type": "array",
+            "title": "Other Lowest Offers"
+          },
+          "has_older_history": {
+            "type": "boolean",
+            "title": "Has Older History",
+            "default": false
+          },
+          "latest_history_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest History Date"
+          },
+          "latest_history_median": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest History Median"
+          },
+          "history_observed_days": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "History Observed Days",
+            "default": 0
+          },
+          "item_url": {
+            "type": "string",
+            "title": "Item Url"
+          },
+          "history_url": {
+            "type": "string",
+            "title": "History Url"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "release_id",
+          "as_of",
+          "max_age_days",
+          "item",
+          "district",
+          "item_url",
+          "history_url"
+        ],
+        "title": "RecordedPriceCard",
+        "description": "Zero-hallucination price card populated exclusively from PriceService."
       },
       "RetailChain": {
         "properties": {
@@ -3002,6 +3866,77 @@
           "locations"
         ],
         "title": "StoreLocationsResponse"
+      },
+      "StoreOfferSummary": {
+        "properties": {
+          "premise_code": {
+            "type": "integer",
+            "title": "Premise Code"
+          },
+          "premise": {
+            "type": "string",
+            "title": "Premise"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "premise_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Premise Type"
+          },
+          "price": {
+            "type": "string",
+            "title": "Price"
+          },
+          "observed_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Observed On"
+          },
+          "age_days": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Age Days"
+          },
+          "chain": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chain"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "premise_code",
+          "premise",
+          "price",
+          "observed_on",
+          "age_days"
+        ],
+        "title": "StoreOfferSummary",
+        "description": "Single validated store observation from PriceService.prices()."
       },
       "StorePrice": {
         "properties": {

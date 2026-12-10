@@ -1,5 +1,19 @@
 """Public RAG corpus, chunking, retrieval, price resolution, and evaluation helpers."""
 
+from bakul_bijak.rag.chat_service import (
+    ChatCitation,
+    ChatClarification,
+    ChatKind,
+    ChatLanguage,
+    ChatMeta,
+    ChatOutcome,
+    ChatSelection,
+    ChatService,
+    ChatStatus,
+    ChatTurn,
+    classify_guardrail_or_route,
+    verify_citations,
+)
 from bakul_bijak.rag.chunking import (
     ChunkRecord,
     ChunkStrategy,
@@ -19,6 +33,12 @@ from bakul_bijak.rag.corpus import (
     load_corpus_manifest,
     load_eval_set,
     slugify_heading,
+)
+from bakul_bijak.rag.llm import (
+    ChatGeneration,
+    ChatModelClient,
+    OllamaChatClient,
+    OllamaUnavailableError,
 )
 from bakul_bijak.rag.resolver import (
     LOCATION_ALIASES,
@@ -53,6 +73,18 @@ from bakul_bijak.rag.retrieval import (
 __all__ = [
     "BM25Index",
     "BilingualItemIndex",
+    "ChatCitation",
+    "ChatClarification",
+    "ChatGeneration",
+    "ChatKind",
+    "ChatLanguage",
+    "ChatMeta",
+    "ChatModelClient",
+    "ChatOutcome",
+    "ChatSelection",
+    "ChatService",
+    "ChatStatus",
+    "ChatTurn",
     "ChunkRecord",
     "ChunkStrategy",
     "CorpusDocument",
@@ -69,7 +101,9 @@ __all__ = [
     "LOCATION_ALIASES",
     "LocationResolution",
     "LocationResolver",
+    "OllamaChatClient",
     "OllamaEmbedder",
+    "OllamaUnavailableError",
     "OnnxCrossEncoderReranker",
     "PriceCardItem",
     "PriceLookupEngine",
@@ -84,6 +118,7 @@ __all__ = [
     "build_chunks",
     "chunk_fixed_window",
     "chunk_heading_aware",
+    "classify_guardrail_or_route",
     "count_tokens",
     "extract_sections",
     "load_corpus_manifest",
@@ -92,4 +127,5 @@ __all__ = [
     "slugify_heading",
     "tokenize_bilingual",
     "validate_loopback_origin",
+    "verify_citations",
 ]

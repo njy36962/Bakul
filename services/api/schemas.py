@@ -5,7 +5,15 @@ from decimal import Decimal
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, model_validator
+
+from bakul_bijak.rag.chat_service import (
+    ChatLanguage,
+    ChatOutcome,
+    ChatSelection,
+    ChatStatus,
+    ChatTurn,
+)
 
 
 class ImageVariant(BaseModel):
@@ -346,3 +354,32 @@ class BasketResponse(Context):
     has_more_complete: bool
     has_more_partial: bool
     multi_store: MultiStoreSummary
+
+
+class ChatRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    message: StrictStr = Field(default="", max_length=400)
+    language: ChatLanguage = "en"
+    district_id: StrictStr | None = Field(
+        default=None, min_length=1, max_length=80, pattern=r"^[a-zA-Z0-9-]+$"
+    )
+    history: list[ChatTurn] = Field(default_factory=list, max_length=4)
+    selection: ChatSelection | None = None
+    release_id: UUID | None = None
+    as_of: date | None = None
+
+    @model_validator(mode="after")
+    def require_message_or_selection(self) -> "ChatRequest":
+        has_msg = bool(self.message.strip())
+        has_sel = bool(
+            self.selection
+            and (self.selection.item_code is not None or self.selection.district_id is not None)
+        )
+        if not has_msg and not has_sel:
+            raise ValueError("Provide a non-empty message or a clarification selection")
+        return self
+
+
+ChatResponse = ChatOutcome
+ChatStatusResponse = ChatStatus
