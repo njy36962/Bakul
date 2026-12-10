@@ -56,6 +56,10 @@ class PriceRepository:
         )
         return self.connection.execute(query).mappings().all()
 
+    def all_items(self, release_id):
+        query = select(items).where(items.c.release_id == release_id).order_by(items.c.item_code)
+        return self.connection.execute(query).mappings().all()
+
     def district(self, release_id, district_id):
         return (
             self.connection.execute(

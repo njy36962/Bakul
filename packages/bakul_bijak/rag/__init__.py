@@ -1,4 +1,4 @@
-"""Public RAG corpus, chunking, retrieval, and evaluation helpers for Ask Bakul."""
+"""Public RAG corpus, chunking, retrieval, price resolution, and evaluation helpers."""
 
 from bakul_bijak.rag.chunking import (
     ChunkRecord,
@@ -20,6 +20,21 @@ from bakul_bijak.rag.corpus import (
     load_eval_set,
     slugify_heading,
 )
+from bakul_bijak.rag.resolver import (
+    LOCATION_ALIASES,
+    BilingualItemIndex,
+    DistrictChoice,
+    ItemChoice,
+    ItemResolution,
+    LocationResolution,
+    LocationResolver,
+    PriceCardItem,
+    PriceLookupEngine,
+    PriceLookupOutcome,
+    RecordedPriceCard,
+    StoreOfferSummary,
+    load_item_translations,
+)
 from bakul_bijak.rag.retrieval import (
     BM25Index,
     CrossEncoderReranker,
@@ -37,6 +52,7 @@ from bakul_bijak.rag.retrieval import (
 
 __all__ = [
     "BM25Index",
+    "BilingualItemIndex",
     "ChunkRecord",
     "ChunkStrategy",
     "CorpusDocument",
@@ -44,15 +60,26 @@ __all__ = [
     "CorpusManifest",
     "CorpusSection",
     "CrossEncoderReranker",
+    "DistrictChoice",
     "EvalCase",
     "EvalSet",
     "IndexManifest",
+    "ItemChoice",
+    "ItemResolution",
+    "LOCATION_ALIASES",
+    "LocationResolution",
+    "LocationResolver",
     "OllamaEmbedder",
     "OnnxCrossEncoderReranker",
+    "PriceCardItem",
+    "PriceLookupEngine",
+    "PriceLookupOutcome",
     "RagIndex",
     "RagRetriever",
+    "RecordedPriceCard",
     "RetrievalMethod",
     "RetrievedChunk",
+    "StoreOfferSummary",
     "TextEmbedder",
     "build_chunks",
     "chunk_fixed_window",
@@ -61,6 +88,7 @@ __all__ = [
     "extract_sections",
     "load_corpus_manifest",
     "load_eval_set",
+    "load_item_translations",
     "slugify_heading",
     "tokenize_bilingual",
     "validate_loopback_origin",
