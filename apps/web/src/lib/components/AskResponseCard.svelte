@@ -226,12 +226,11 @@
     font-size: var(--text-base);
     line-height: 1.55;
     color: var(--ink);
-    max-width: 65ch;
     overflow-wrap: anywhere;
   }
 
   .ask-prose strong {
-    font-weight: var(--weight-strong);
+    font-weight: 650;
     color: var(--ink);
   }
 
@@ -248,7 +247,20 @@
     margin: 0;
     padding-inline-start: 1.35rem;
     display: grid;
-    gap: var(--space-1);
+    gap: var(--space-15);
+  }
+
+  ul.ask-list {
+    list-style: disc;
+  }
+
+  ol.ask-list {
+    list-style: decimal;
+  }
+
+  .ask-list li::marker {
+    color: var(--brand-green);
+    font-weight: var(--weight-strong);
   }
 
   .ask-chip-group {

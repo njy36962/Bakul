@@ -105,7 +105,7 @@ _METHODOLOGY_CUES = re.compile(
     r"\b("
     r"why|how\s+does|how\s+do|how\s+to|how\s+is|how\s+old|how\s+many|what\s+happens|"
     r"what\s+is\s+the\s+item|what\s+is\s+bakul|apa\s+itu\s+bakul|macam\s+mana|cara|"
-    r"explain|rule|rules|freshness|stale|partial|complete|gap|gaps|nearby|distance|"
+    r"explain|rule|rules|freshness|stale|partial|complete|gap|gaps|nearby\s+(?:store|filter|distance|radius|km)|distance|"
     r"straight[- ]line|directions|verified|estimated|photo|photos|logo|logos|license|licence|"
     r"attribution|cc\s*by|privacy|browser|storage|quarantine|release|retired|retire|ditamatkan|"
     r"kenapa|mengapa|bagaimana|terangkan|maksud|peraturan|sejarah|jarak|gambar|privasi|lesen|"
@@ -150,6 +150,12 @@ _HIGHEST_SORT_RE = re.compile(
     re.IGNORECASE,
 )
 _MEDIAN_SORT_RE = re.compile(r"\b(median|average|purata)\b", re.IGNORECASE)
+
+_ALL_STATES_RE = re.compile(
+    r"\b(every\s+state|each\s+state|all\s+states|across\s+(?:all\s+)?states|nationwide|"
+    r"across\s+malaysia|semua\s+negeri|setiap\s+negeri|seluruh\s+malaysia|seluruh\s+negara)\b",
+    re.IGNORECASE,
+)
 
 _COMPARE_AREAS_RE = re.compile(
     r"\b(compare|banding|bandingkan|versus|vs\.?|which\s+district|daerah\s+mana|"
@@ -475,12 +481,14 @@ def deterministic_plan_route(message: str, *, ui_language: ChatLanguage) -> Rout
     elif _MEDIAN_SORT_RE.search(text):
         sort_order = "median"
 
-    if _COMPARE_AREAS_RE.search(text) and not is_methodology:
+    if (_COMPARE_AREAS_RE.search(text) or _ALL_STATES_RE.search(text)) and not is_methodology:
+        scope_state = "ALL_STATES" if _ALL_STATES_RE.search(text) else None
         return RoutePlan(
             intent="compare_areas",
             reply_language=reply_lang,
             item_query=text,
-            area_queries=[text],
+            area_queries=[] if scope_state else [text],
+            scope_state=scope_state,
             sort_order=sort_order,
         )
 
@@ -638,7 +646,9 @@ def _build_system_prompt(language: ChatLanguage) -> str:
         "You are Ask Bakul, the shopping assistant for Bakul Bijak (Malaysian grocery price "
         "comparisons using KPDN/DOSM PriceCatcher data).\n"
         "Strict rules:\n"
-        f"1. Answer directly and concisely in {lang_label} using ONLY the numbered [S#] excerpts.\n"
+        f"1. Answer directly and concisely in {lang_label} using ONLY the numbered [S#] excerpts. "
+        "Use **bold** for key terms, page names, or button labels, and bullet or numbered lists "
+        "when listing steps or features.\n"
         "2. Cite every factual statement with its exact source ID such as [S1] or [S2]. "
         "Do not output any other bracketed tags or prefixes.\n"
         "3. Never invent source IDs outside the provided list.\n"
@@ -925,7 +935,11 @@ class ChatService:
             )
 
         if plan.intent == "browse_category":
-            area_text = " ".join(plan.area_queries) if plan.area_queries else message
+            area_text = (
+                " ".join(plan.area_queries)
+                if plan.area_queries
+                else ("" if planner_model is not None else message)
+            )
             return self._handle_category_browse(
                 category_query=plan.category_query or message,
                 area_query=area_text,
@@ -941,9 +955,14 @@ class ChatService:
             )
 
         if plan.intent == "compare_areas":
+            resolved_areas = (
+                plan.area_queries
+                if (plan.area_queries or plan.scope_state)
+                else ([] if planner_model is not None else [message])
+            )
             return self._handle_area_comparison(
                 item_query=plan.item_query or message,
-                area_queries=plan.area_queries or [message],
+                area_queries=resolved_areas,
                 scope_state=plan.scope_state,
                 selected_item_code=None,
                 sort_mode="highest" if plan.sort_order == "highest" else "lowest",
@@ -956,7 +975,11 @@ class ChatService:
             )
 
         if plan.intent == "lookup_item_price":
-            area_text = " ".join(plan.area_queries) if plan.area_queries else message
+            area_text = (
+                " ".join(plan.area_queries)
+                if plan.area_queries
+                else ("" if planner_model is not None else message)
+            )
             return self._handle_price_lookup(
                 message=plan.item_query or message,
                 area_query=area_text,

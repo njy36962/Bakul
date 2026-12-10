@@ -606,3 +606,60 @@ def test_short_data_queries_and_multi_citation_normalization() -> None:
             json={"message": "how do I add something to the cart?"},
         ).json()
         assert how_cart["kind"] == "cited_answer"
+
+
+def test_all_states_comparison_and_conversational_item_lookup() -> None:
+    """'compare ... for every state' and 'look up the price of eggs nearby' resolve gracefully."""
+    with _make_test_client() as client:
+        # 1. Nationwide all-states comparison routes to compare_areas with scope_state='ALL_STATES'
+        #    and preserves scope_state across item clarification chips.
+        all_eggs = client.post(
+            "/api/v1/chat",
+            json={"message": "compare eggs prices for every state"},
+        ).json()
+        assert all_eggs["kind"] == "clarification"
+        assert all_eggs["clarification"]["kind"] == "clarify_item"
+        assert all_eggs["clarification"]["scope_state"] == "ALL_STATES"
+
+        # Selecting one exact item compares all available state areas dynamically.
+        picked = client.post(
+            "/api/v1/chat",
+            json={
+                "message": "",
+                "selection": {
+                    "item_code": 1,
+                    "scope_state": "ALL_STATES",
+                },
+            },
+        ).json()
+        assert picked["kind"] == "area_comparison"
+        assert picked["comparison_card"]["scope_label"] == "All states"
+        assert len(picked["comparison_card"]["rows"]) == 2
+        assert all(r["district"]["is_state_area"] for r in picked["comparison_card"]["rows"])
+
+        # 2. Conversational framing ('look up the price of eggs nearby') still resolves eggs.
+        nearby_eggs = client.post(
+            "/api/v1/chat",
+            json={"message": "look up the price of eggs nearby"},
+        ).json()
+        assert nearby_eggs["kind"] == "clarification"
+        assert nearby_eggs["clarification"]["kind"] == "clarify_item"
+        assert len(nearby_eggs["clarification"]["item_candidates"]) >= 2
+
+    # 3. When Gemini extracts clean item_query with empty area_queries, raw message is NOT
+    #    concatenated back onto item_query.
+    gemini_eggs = _FakeGeminiClient(
+        plan=RoutePlan(
+            intent="lookup_item_price",
+            reply_language="en",
+            item_query="eggs",
+            area_queries=[],
+        )
+    )
+    with _make_test_client(gemini_client=gemini_eggs) as client:
+        res = client.post(
+            "/api/v1/chat",
+            json={"message": "could you kindly fetch me egg rates around my place"},
+        ).json()
+        assert res["kind"] == "clarification"
+        assert res["clarification"]["kind"] == "clarify_item"

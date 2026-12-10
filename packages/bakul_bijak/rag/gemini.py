@@ -99,8 +99,10 @@ _PLANNER_SYSTEM_PROMPT = (
     "using KPDN/DOSM PriceCatcher data.\n\n"
     "Classify the shopper's message into ONE intent and extract clean, typo-corrected slots:\n"
     '1. "lookup_item_price": asking for the price of ONE specific grocery item '
-    "(lowest/cheapest, highest/most expensive/termahal, or median/average). Fix obvious "
-    'spelling typos in item_query (e.g. "chiken" -> "chicken", "telor" -> "telur"). '
+    "(lowest/cheapest, highest/most expensive/termahal, or median/average). Put ONLY the clean, "
+    "typo-corrected product name in item_query (strip conversational verbs/modifiers like "
+    '"look up", "price of", "nearby", "check", "find"; e.g. "look up the price of eggs nearby" '
+    '-> item_query="eggs", "chiken" -> "chicken", "telor" -> "telur"). '
     "Put any mentioned Malaysian district/state/abbreviation into area_queries.\n"
     '2. "browse_category": asking to list or check prices for a whole product CATEGORY '
     "(e.g. vegetables/sayur, fruits/buah, seafood/ikan, chicken/ayam list, meat/daging, "
@@ -108,8 +110,13 @@ _PLANNER_SYSTEM_PROMPT = (
     'noodles). Fix typos (e.g. "vegatables" -> "vegetables"). Put the category word in '
     "category_query and optional area in area_queries.\n"
     '3. "compare_areas": comparing ONE item across 2+ districts/states (put both in '
-    "area_queries) OR asking which district in a state is cheapest/most expensive for an item "
-    "(put state in scope_state and item in item_query).\n"
+    "area_queries), asking which district in a state is cheapest/most expensive for an item "
+    "(put the state name in scope_state and ONLY the item name in item_query), OR comparing "
+    'one item across ALL Malaysian states / every state / nationwide / semua negeri (set '
+    'scope_state="ALL_STATES" and put ONLY the item name in item_query, e.g. "compare eggs '
+    'prices for every state" -> intent="compare_areas", item_query="eggs", '
+    'scope_state="ALL_STATES"). Always prefer "compare_areas" over "browse_category" when the '
+    "shopper asks to compare prices across states or districts.\n"
     '4. "answer_methodology": asking what Bakul Bijak is, how to use the app (Browse, Basket/'
     "cart, adding/editing/removing items in the basket, comparing stores, nearby filtering, "
     "switching BM/EN language, Ask Bakul), or how Bakul Bijak's data works (data sources, "

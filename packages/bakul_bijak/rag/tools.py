@@ -463,11 +463,28 @@ class AreaComparisonEngine:
         target_areas: list[DistrictChoice] = []
         scope_label = ""
 
+        all_states_sentinels = {
+            "all states",
+            "all_states",
+            "all",
+            "every state",
+            "each state",
+            "malaysia",
+            "nationwide",
+            "semua negeri",
+            "seluruh malaysia",
+            "seluruh negara",
+        }
         if scope_state:
-            canon_state, state_districts = loc_resolver.districts_in_state(scope_state)
-            if canon_state and state_districts:
-                target_areas = state_districts[:12]
-                scope_label = canon_state
+            norm_scope = normalize_phrase(scope_state)
+            if norm_scope in all_states_sentinels or scope_state.strip().lower() == "all_states":
+                target_areas = list(loc_resolver.state_areas)
+                scope_label = "All states"
+            else:
+                canon_state, state_districts = loc_resolver.districts_in_state(scope_state)
+                if canon_state and state_districts:
+                    target_areas = state_districts[:12]
+                    scope_label = canon_state
 
         if not target_areas and area_queries:
             seen_ids: set[str] = set()
