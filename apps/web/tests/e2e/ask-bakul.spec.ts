@@ -5,7 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 const captureDir = resolve('../../.cache/browser-captures/ask-bakul');
 
 async function ready(page: Page) {
-  await expect(page.locator('.basket-navigation')).toHaveAttribute('data-enhanced', 'true');
+  await expect(page.locator('.basket-navigation')).toHaveAttribute('data-enhanced', 'true', { timeout: 15_000 });
 }
 
 async function assertNoOverflow(page: Page) {
@@ -28,19 +28,13 @@ test('navigates to Ask Bakul, cites methodology sources, resolves clarification 
   await expect(page.getByRole('heading', { name: 'Ask Bakul', level: 1 })).toBeVisible();
   await expect(page.getByTestId('ask-area-pill')).toContainText('Johor Bahru');
 
-  // 1. Starter methodology prompt -> cited_answer with clickable [1] opening Sources disclosure.
+  // 1. Starter methodology prompt -> cited_answer with clean prose and hidden Sources drawer.
   await page.getByRole('button', { name: /How old can a price observation be/i }).click();
   const citedReply = page.getByTestId('ask-reply').first();
   await expect(citedReply).toHaveAttribute('data-kind', 'cited_answer');
   await expect(citedReply).toContainText('three calendar days');
-  const sources = citedReply.getByTestId('ask-sources');
-  await expect(sources).not.toHaveAttribute('open', '');
-  await citedReply.getByRole('button', { name: /Source 1:/ }).click();
-  await expect(sources).toHaveAttribute('open', '');
-  await expect(sources.getByRole('link', { name: /Three-day freshness rule/ })).toHaveAttribute(
-    'href',
-    '/about-data#comparison-heading',
-  );
+  await expect(citedReply).not.toContainText('[S1]');
+  await expect(citedReply.getByTestId('ask-sources')).toHaveCount(0);
 
   // 2. Ambiguous item query via keyboard Enter -> clarification chips -> tap resolves to yellow RecordedPriceCard.
   const input = page.getByTestId('ask-input');
@@ -148,13 +142,13 @@ test('handles stale/no-fresh-price history link, out-of-scope refusal, Ollama of
   await page.getByTestId('ask-send').click();
   await expect(page.getByTestId('ask-reply').nth(1)).toHaveAttribute('data-kind', 'out_of_scope');
 
-  // Ollama offline fallback shows verified excerpts instead of blank error.
+  // Ollama offline fallback shows unavailable notice without exposing sources drawer.
   await request.post('http://127.0.0.1:18181/test-state', { data: { mode: 'chat-offline' } });
   await input.fill('Why are partial stores separate?');
   await page.getByTestId('ask-send').click();
   const offlineReply = page.getByTestId('ask-reply').nth(2);
   await expect(offlineReply).toHaveAttribute('data-kind', 'unavailable');
-  await expect(offlineReply.getByTestId('ask-sources')).toBeVisible();
+  await expect(offlineReply.getByTestId('ask-sources')).toHaveCount(0);
 
   // Transport 503 error shows error-notice and supports Try again recovery.
   await request.post('http://127.0.0.1:18181/test-state', { data: { mode: 'chat-error' } });

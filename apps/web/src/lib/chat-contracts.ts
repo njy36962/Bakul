@@ -231,6 +231,100 @@ export const chatResponseSchema = z.object({
 });
 export type ChatResponse = z.infer<typeof chatResponseSchema>;
 
+export type InlineToken =
+  | { type: 'text'; value: string }
+  | { type: 'bold'; value: string }
+  | { type: 'italic'; value: string }
+  | { type: 'code'; value: string };
+
+export type AnswerBlock =
+  | { type: 'paragraph'; tokens: InlineToken[] }
+  | { type: 'list'; ordered: boolean; items: InlineToken[][] };
+
+/** Strip internal [S#] citation markers and tidy spacing before punctuation. */
+export function stripCitationMarkers(answer: string): string {
+  return answer
+    .replace(/\s*\[S\d+(?:\s*,\s*S\d+)*\]/g, '')
+    .replace(/[ \t]+([.,;:!?])/g, '$1')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
+}
+
+/** Parse inline **bold**, *italic*, and `code` spans safely without innerHTML. */
+export function parseInlineMarkdown(text: string): InlineToken[] {
+  const tokens: InlineToken[] = [];
+  const pattern = /(\*\*([^*\n]+)\*\*|`([^`\n]+)`|\*([^*\n]+)\*)/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      tokens.push({ type: 'text', value: text.slice(lastIndex, match.index) });
+    }
+    if (match[2] !== undefined) {
+      tokens.push({ type: 'bold', value: match[2] });
+    } else if (match[3] !== undefined) {
+      tokens.push({ type: 'code', value: match[3] });
+    } else if (match[4] !== undefined) {
+      tokens.push({ type: 'italic', value: match[4] });
+    }
+    lastIndex = match.index + match[0].length;
+  }
+  if (lastIndex < text.length) {
+    tokens.push({ type: 'text', value: text.slice(lastIndex) });
+  }
+  return tokens;
+}
+
+/** Parse a model answer into paragraphs and ordered/unordered lists with safe inline formatting. */
+export function parseAnswerBlocks(answer: string): AnswerBlock[] {
+  const cleaned = stripCitationMarkers(answer);
+  if (!cleaned) return [];
+  const lines = cleaned.split(/\r?\n/);
+  const blocks: AnswerBlock[] = [];
+  let paragraphLines: string[] = [];
+  let activeList: { ordered: boolean; items: InlineToken[][] } | null = null;
+
+  const flushParagraph = () => {
+    if (paragraphLines.length === 0) return;
+    blocks.push({ type: 'paragraph', tokens: parseInlineMarkdown(paragraphLines.join(' ')) });
+    paragraphLines = [];
+  };
+
+  const flushList = () => {
+    if (!activeList) return;
+    blocks.push({ type: 'list', ordered: activeList.ordered, items: activeList.items });
+    activeList = null;
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      flushParagraph();
+      flushList();
+      continue;
+    }
+    const orderedMatch = line.match(/^\d+[.)]\s+(.+)$/);
+    const bulletMatch = line.match(/^[-*•]\s+(.+)$/);
+    if (orderedMatch || bulletMatch) {
+      flushParagraph();
+      const ordered = Boolean(orderedMatch);
+      const itemText = (orderedMatch ? orderedMatch[1] : bulletMatch![1]).trim();
+      if (!activeList || activeList.ordered !== ordered) {
+        flushList();
+        activeList = { ordered, items: [] };
+      }
+      activeList.items.push(parseInlineMarkdown(itemText));
+    } else {
+      flushList();
+      paragraphLines.push(line);
+    }
+  }
+
+  flushParagraph();
+  flushList();
+  return blocks;
+}
+
 export type AnswerSegment =
   | { type: 'text'; value: string }
   | { type: 'citation'; id: string; index: number; citation: ChatCitation };

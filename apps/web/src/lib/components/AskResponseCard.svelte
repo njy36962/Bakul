@@ -3,11 +3,12 @@
   import CategoryListCard from './CategoryListCard.svelte';
   import RecordedPriceCard from './RecordedPriceCard.svelte';
   import {
-    parseCitationSegments,
+    parseAnswerBlocks,
     type ChatClarification,
     type ChatLanguage,
     type ChatResponse,
     type DistrictChoice,
+    type InlineToken,
     type ItemChoice,
   } from '#lib/chat-contracts.ts';
   import { useLanguage } from '#lib/language.ts';
@@ -29,11 +30,10 @@
   } = $props();
 
   const { current } = useLanguage();
-  let sourcesOpen = $state(false);
 
   const lang = $derived<ChatLanguage>(response.reply_language ?? current());
   const say = (en: string, ms: string) => (lang === 'ms' ? ms : en);
-  const segments = $derived(parseCitationSegments(response.answer, response.citations));
+  const blocks = $derived(parseAnswerBlocks(response.answer));
 
   const greetingSuggestions = $derived(
     lang === 'ms'
@@ -51,14 +51,6 @@
         ],
   );
 
-  function openSource(sourceId: string) {
-    sourcesOpen = true;
-    queueMicrotask(() => {
-      const target = document.getElementById(`source-${turnId}-${sourceId}`);
-      target?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    });
-  }
-
   function itemChipLabel(choice: ItemChoice): string {
     const label = lang === 'en' && choice.en_name ? choice.en_name : choice.item;
     return `${label} (${choice.unit})`;
@@ -71,6 +63,20 @@
     return choice.district === choice.state ? choice.district : `${choice.district}, ${choice.state}`;
   }
 </script>
+
+{#snippet inlineTokens(tokens: InlineToken[], keyPrefix: string)}
+  {#each tokens as token, idx (`${keyPrefix}-${idx}`)}
+    {#if token.type === 'bold'}
+      <strong>{token.value}</strong>
+    {:else if token.type === 'italic'}
+      <em>{token.value}</em>
+    {:else if token.type === 'code'}
+      <code class="ask-inline-code">{token.value}</code>
+    {:else}
+      {token.value}
+    {/if}
+  {/each}
+{/snippet}
 
 <div
   class={[
@@ -90,25 +96,25 @@
     <p class="ask-status-tag">{say('Outside Ask Bakul scope', 'Di luar skop Tanya Bakul')}</p>
   {/if}
 
-  <p class="ask-prose">
-    {#each segments as seg, idx (`${turnId}-${idx}`)}
-      {#if seg.type === 'text'}
-        {seg.value}
+  <div class="ask-prose">
+    {#each blocks as block, bIdx (`${turnId}-b${bIdx}`)}
+      {#if block.type === 'paragraph'}
+        <p>{@render inlineTokens(block.tokens, `${turnId}-p${bIdx}`)}</p>
+      {:else if block.ordered}
+        <ol class="ask-list">
+          {#each block.items as itemTokens, iIdx (`${turnId}-ol${bIdx}-${iIdx}`)}
+            <li>{@render inlineTokens(itemTokens, `${turnId}-oli${bIdx}-${iIdx}`)}</li>
+          {/each}
+        </ol>
       {:else}
-        <button
-          type="button"
-          class="ask-cite-pill"
-          aria-label={say(
-            `Source ${seg.index}: ${seg.citation.heading}`,
-            `Sumber ${seg.index}: ${seg.citation.heading}`,
-          )}
-          onclick={() => openSource(seg.id)}
-        >
-          [{seg.index}]
-        </button>
+        <ul class="ask-list">
+          {#each block.items as itemTokens, iIdx (`${turnId}-ul${bIdx}-${iIdx}`)}
+            <li>{@render inlineTokens(itemTokens, `${turnId}-uli${bIdx}-${iIdx}`)}</li>
+          {/each}
+        </ul>
       {/if}
     {/each}
-  </p>
+  </div>
 
   {#if response.kind === 'greeting'}
     <div class="ask-chip-group" role="group" aria-label={say('Try asking', 'Cuba tanya')}>
@@ -184,34 +190,6 @@
       {/if}
     </div>
   {/if}
-
-  {#if response.citations.length > 0}
-    <details
-      class="ask-sources"
-      bind:open={sourcesOpen}
-      data-testid="ask-sources"
-    >
-      <summary>
-        {say(
-          `Sources (${response.citations.length})`,
-          `Sumber (${response.citations.length})`,
-        )}
-      </summary>
-      <ol class="ask-source-list">
-        {#each response.citations as cit, idx (cit.id)}
-          <li id={`source-${turnId}-${cit.id}`}>
-            <div class="ask-source-head">
-              <span class="ask-source-num">[{idx + 1}]</span>
-              <a class="text-link ask-source-link" href={cit.public_url}>
-                {cit.title} — {cit.heading}
-              </a>
-            </div>
-            <p class="ask-source-excerpt">{cit.excerpt}</p>
-          </li>
-        {/each}
-      </ol>
-    </details>
-  {/if}
 </div>
 
 <style>
@@ -243,6 +221,8 @@
   }
 
   .ask-prose {
+    display: grid;
+    gap: var(--space-2);
     font-size: var(--text-base);
     line-height: 1.55;
     color: var(--ink);
@@ -250,41 +230,25 @@
     overflow-wrap: anywhere;
   }
 
-  .ask-cite-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 1.625rem;
-    min-height: 1.625rem;
-    padding: 0 var(--space-1);
-    margin-inline: 0.125rem 0.0625rem;
+  .ask-prose strong {
+    font-weight: var(--weight-strong);
+    color: var(--ink);
+  }
+
+  .ask-inline-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    padding: 0.0625rem 0.3125rem;
+    background: var(--canvas);
     border: 1px solid var(--line);
     border-radius: var(--radius-xs);
-    background: var(--surface-selected);
-    color: var(--brand-green);
-    font-size: var(--text-xs);
-    font-weight: var(--weight-strong);
-    font-variant-numeric: tabular-nums;
-    vertical-align: baseline;
-    transition: background-color 120ms var(--ease-out), transform 100ms var(--ease-out);
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .ask-cite-pill:hover {
-      background: var(--brand-yellow);
-      border-color: var(--control-border);
-    }
-  }
-
-  .ask-cite-pill:active {
-    transform: scale(0.95);
-    background: var(--brand-yellow);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .ask-cite-pill:active {
-      transform: none;
-    }
+  .ask-list {
+    margin: 0;
+    padding-inline-start: 1.35rem;
+    display: grid;
+    gap: var(--space-1);
   }
 
   .ask-chip-group {
@@ -321,71 +285,5 @@
 
   .ask-nav-action {
     padding: var(--space-2) var(--space-4);
-  }
-
-  .ask-sources {
-    margin-top: var(--space-3);
-    padding-top: var(--space-2);
-    border-top: 1px solid var(--line);
-  }
-
-  .ask-reply-unavailable .ask-sources {
-    border-top-color: color-mix(in srgb, var(--warning-ink) 35%, transparent);
-  }
-
-  .ask-sources > summary {
-    min-height: var(--tap-target);
-    display: flex;
-    align-items: center;
-    width: fit-content;
-    font-size: var(--text-sm);
-    font-weight: var(--weight-strong);
-    color: var(--brand-green);
-  }
-
-  .ask-source-list {
-    margin: var(--space-2) 0 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: var(--space-3);
-  }
-
-  .ask-source-list > li {
-    padding: var(--space-2) var(--space-3);
-    background: var(--canvas);
-    border: 1px solid var(--line);
-  }
-
-  .ask-reply-unavailable .ask-source-list > li {
-    background: var(--paper);
-  }
-
-  .ask-source-head {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-2);
-  }
-
-  .ask-source-num {
-    font-size: var(--text-xs);
-    font-weight: var(--weight-strong);
-    color: var(--brand-green);
-    font-variant-numeric: tabular-nums;
-    flex-shrink: 0;
-  }
-
-  .ask-source-link {
-    font-size: var(--text-sm);
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-  }
-
-  .ask-source-excerpt {
-    margin-top: var(--space-1);
-    font-size: var(--text-xs);
-    line-height: 1.55;
-    color: var(--muted);
-    overflow-wrap: anywhere;
   }
 </style>

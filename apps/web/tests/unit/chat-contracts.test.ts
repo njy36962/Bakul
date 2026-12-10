@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   chatRequestSchema,
   chatResponseSchema,
+  parseAnswerBlocks,
   parseCitationSegments,
+  stripCitationMarkers,
   type ChatCitation,
 } from '#lib/chat-contracts.ts';
 
@@ -77,6 +79,46 @@ describe('chat contracts', () => {
       { type: 'text', value: '. Missing stays unknown ' },
       { type: 'citation', id: 'S2', index: 2, citation: citations[1] },
       { type: 'text', value: ' and [S99].' },
+    ]);
+  });
+
+  it('strips [S#] citation markers and parses bold, code, and numbered lists safely', () => {
+    expect(stripCitationMarkers('Use **Basket** [S1, S2].')).toBe('Use **Basket**.');
+
+    const blocks = parseAnswerBlocks(
+      'Bakul Bijak calls your cart a **Basket** [S1].\n1. Open **Browse** (`/`) and tap **Add** [S1].\n2. Open **Basket** (`/basket`) [S2].',
+    );
+    expect(blocks).toEqual([
+      {
+        type: 'paragraph',
+        tokens: [
+          { type: 'text', value: 'Bakul Bijak calls your cart a ' },
+          { type: 'bold', value: 'Basket' },
+          { type: 'text', value: '.' },
+        ],
+      },
+      {
+        type: 'list',
+        ordered: true,
+        items: [
+          [
+            { type: 'text', value: 'Open ' },
+            { type: 'bold', value: 'Browse' },
+            { type: 'text', value: ' (' },
+            { type: 'code', value: '/' },
+            { type: 'text', value: ') and tap ' },
+            { type: 'bold', value: 'Add' },
+            { type: 'text', value: '.' },
+          ],
+          [
+            { type: 'text', value: 'Open ' },
+            { type: 'bold', value: 'Basket' },
+            { type: 'text', value: ' (' },
+            { type: 'code', value: '/basket' },
+            { type: 'text', value: ').' },
+          ],
+        ],
+      },
     ]);
   });
 });
