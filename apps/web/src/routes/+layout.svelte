@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '@fontsource-variable/albert-sans';
+  import '@fontsource-variable/work-sans';
   import '../app.css';
   import { onMount } from 'svelte';
   import { createBasketContext } from '#lib/basket-context.svelte.ts';

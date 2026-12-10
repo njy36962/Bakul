@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 :root {
-  --font-sans: 'Albert Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Work Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ink: #172e24;
   --muted: #4e6357;
   --paper: #fff;

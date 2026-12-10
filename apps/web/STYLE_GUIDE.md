@@ -24,7 +24,7 @@ Give statuses and selections an accompanying label or shape. For example, a part
 
 ## Typography and layout
 
-Use the self-hosted Albert Sans Variable with system sans-serif fallbacks. Use light weights around 350–400 for large headings, regular 400 for body copy, and 500–650 for labels, controls and prices. Use tabular numerals for amounts and comparison dates. For example, show **RM 6.79** beside **per 1kg**, followed by **Recorded 11 Nov 2026**. Keep main body and form text at a readable 16 px and supporting text at 12 px or above. [Albert Sans licence](static/brand/Albert-Sans-OFL.txt)
+Use self-hosted Work Sans Variable with system sans-serif fallbacks. Use light weights around 350–400 for large headings, regular 400 for body copy, and 500–650 for labels, controls and prices. Use tabular numerals for amounts and comparison dates. For example, show **RM 6.79** beside **per 1kg**, followed by **Recorded 11 Nov 2026**. Keep main body and form text at a readable 16 px and supporting text at 12 px or above. [Work Sans licence](static/brand/Work-Sans-OFL.txt)
 
 Build from a 4 px rhythm, with smaller steps for closely related labels. For example, use `--space-2` for an 8 px control gap and `--section-gap` between page sections. The mobile header places brand and language above navigation. Lead with the task, then keep the exact item name, price, quoted unit, and observation date together. Use the next spacing step to separate store coverage, optional filters and disclosures. Widen page gutters and add columns as space permits. Primary controls and navigation need a 44 px touch target. [Shared stylesheet](src/app.css)
 

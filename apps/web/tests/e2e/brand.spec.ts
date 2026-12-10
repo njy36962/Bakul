@@ -104,9 +104,16 @@ test('wraps the full Malay item name beside its quote on phones', async ({ brows
 test('keeps prices, chart marks and status copy readable on the shared surfaces', async ({ page, request }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/items/1');
+  const price = page.locator('.hero-price');
+  await expect(price).toHaveCSS('font-family', /Work Sans Variable/);
+  const loadedWorkSans = await page.evaluate(async () => {
+    const faces = await document.fonts.load('650 40px "Work Sans Variable"', 'RM 6.79');
+    return faces.some((face) => face.status === 'loaded');
+  });
+  expect(loadedWorkSans).toBe(true);
   await expect(page.locator('.price-unit')).toHaveText('per 1kg');
   await expect(page.locator('.label-date')).toContainText('11 Nov 2026');
-  expect(await contrast(page.locator('.hero-price'))).toBeGreaterThanOrEqual(3);
+  expect(await contrast(price)).toBeGreaterThanOrEqual(3);
   expect(await contrast(page.locator('.price-unit'))).toBeGreaterThanOrEqual(4.5);
   expect(await contrast(page.locator('.label-date'))).toBeGreaterThanOrEqual(4.5);
 
@@ -114,6 +121,7 @@ test('keeps prices, chart marks and status copy readable on the shared surfaces'
   const tick = page.locator('.price-chart svg text').filter({ hasText: /^RM/ }).first();
   await expect(series).toBeVisible();
   await expect(tick).toBeVisible();
+  await expect(tick).toHaveCSS('font-family', /Work Sans Variable/);
   expect(await contrast(series, 'stroke')).toBeGreaterThanOrEqual(3);
   expect(await contrast(tick, 'fill')).toBeGreaterThanOrEqual(4.5);
 
