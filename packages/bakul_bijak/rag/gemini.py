@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from bakul_bijak.rag.llm import ChatGeneration
 
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash-lite"
+DEFAULT_GEMINI_MODEL = "gemini-flash-lite-latest"
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 
 PlannerIntent = Literal[

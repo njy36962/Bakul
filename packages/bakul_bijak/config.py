@@ -72,7 +72,7 @@ class Settings(_FrozenSettings, BakulBijakSettings):
         default=None, repr=False, validation_alias=env_names("GEMINI_API_KEY")
     )
     gemini_model: str = Field(
-        "gemini-2.5-flash-lite", validation_alias=env_names("GEMINI_MODEL")
+        "gemini-flash-lite-latest", validation_alias=env_names("GEMINI_MODEL")
     )
     gemini_timeout_seconds: float = Field(
         12.0, gt=0, le=60.0, validation_alias=env_names("GEMINI_TIMEOUT_SECONDS")
