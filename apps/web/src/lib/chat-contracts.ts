@@ -13,6 +13,9 @@ const siteRelativeUrl = z.string().refine(
 export const chatLanguageSchema = z.enum(['en', 'ms']);
 export type ChatLanguage = z.infer<typeof chatLanguageSchema>;
 
+export const priceSortOrderSchema = z.enum(['lowest', 'highest', 'median']);
+export type PriceSortOrder = z.infer<typeof priceSortOrderSchema>;
+
 export const chatTurnSchema = z.object({
   role: z.enum(['user', 'assistant']),
   content: z.string().min(1).max(600),
@@ -23,6 +26,10 @@ export const chatSelectionSchema = z.object({
   item_code: z.number().int().positive().nullable().optional(),
   district_id: z.string().regex(/^[a-zA-Z0-9-]{1,80}$/).nullable().optional(),
   original_query: z.string().max(400).nullable().optional(),
+  sort_mode: priceSortOrderSchema.nullable().optional(),
+  category_query: z.string().max(120).nullable().optional(),
+  compare_areas: z.array(z.string().max(100)).max(5).optional().default([]),
+  scope_state: z.string().max(100).nullable().optional(),
 });
 export type ChatSelection = z.infer<typeof chatSelectionSchema>;
 
@@ -36,7 +43,12 @@ export const chatRequestSchema = z.object({
   as_of: isoDate.nullable().optional(),
 }).refine((body) => {
   const hasMessage = body.message.trim().length > 0;
-  const hasSelection = Boolean(body.selection && (body.selection.item_code != null || body.selection.district_id != null));
+  const hasSelection = Boolean(
+    body.selection &&
+      (body.selection.item_code != null ||
+        body.selection.district_id != null ||
+        body.selection.category_query != null),
+  );
   return hasMessage || hasSelection;
 }, 'Provide a question or choose an option');
 export type ChatRequest = z.infer<typeof chatRequestSchema>;
@@ -83,6 +95,7 @@ export const priceCardItemSchema = z.object({
 
 export const recordedPriceCardSchema = z.object({
   status: z.enum(['available', 'no_fresh_price']),
+  sort_mode: priceSortOrderSchema.optional().default('lowest'),
   release_id: z.uuid(),
   as_of: isoDate,
   max_age_days: z.number().int().min(0),
@@ -90,6 +103,7 @@ export const recordedPriceCardSchema = z.object({
   item: priceCardItemSchema,
   district: districtChoiceSchema,
   lowest_price: positiveMoney(2).nullable().optional().default(null),
+  median_price: positiveMoney(3).nullable().optional().default(null),
   premise: z.string().nullable().optional().default(null),
   address: z.string().nullable().optional().default(null),
   premise_type: z.string().nullable().optional().default(null),
@@ -106,6 +120,59 @@ export const recordedPriceCardSchema = z.object({
   history_url: siteRelativeUrl,
 });
 export type RecordedPriceCard = z.infer<typeof recordedPriceCardSchema>;
+
+export const categoryItemSummarySchema = z.object({
+  item_code: z.number().int().positive(),
+  item: z.string().min(1),
+  en_name: z.string().nullable().optional().default(null),
+  unit: z.string().min(1),
+  status: z.enum(['available', 'unavailable']),
+  lowest_price: positiveMoney(2).nullable().optional().default(null),
+  fresh_premise_count: z.number().int().min(0).default(0),
+  last_observed_on: isoDate.nullable().optional().default(null),
+  image: itemMediaSchema.nullable().optional().catch(null),
+  item_url: siteRelativeUrl,
+});
+export type CategoryItemSummary = z.infer<typeof categoryItemSummarySchema>;
+
+export const categoryListCardSchema = z.object({
+  category_code: z.string().min(1),
+  category_en: z.string().min(1),
+  district: districtChoiceSchema,
+  release_id: z.uuid(),
+  as_of: isoDate,
+  max_age_days: z.number().int().min(0),
+  used_default_area: z.boolean().default(false),
+  sort_mode: z.enum(['lowest', 'highest', 'name']).default('lowest'),
+  total_items: z.number().int().min(0),
+  available_count: z.number().int().min(0),
+  items: z.array(categoryItemSummarySchema).default([]),
+  browse_url: siteRelativeUrl,
+});
+export type CategoryListCard = z.infer<typeof categoryListCardSchema>;
+
+export const areaComparisonRowSchema = z.object({
+  district: districtChoiceSchema,
+  status: z.enum(['available', 'no_fresh_price']),
+  price: positiveMoney(2).nullable().optional().default(null),
+  premise: z.string().nullable().optional().default(null),
+  observed_on: isoDate.nullable().optional().default(null),
+  fresh_premise_count: z.number().int().min(0).default(0),
+  item_url: siteRelativeUrl,
+});
+export type AreaComparisonRow = z.infer<typeof areaComparisonRowSchema>;
+
+export const areaComparisonCardSchema = z.object({
+  item: priceCardItemSchema,
+  sort_mode: z.enum(['lowest', 'highest']).default('lowest'),
+  scope_label: z.string().min(1),
+  release_id: z.uuid(),
+  as_of: isoDate,
+  max_age_days: z.number().int().min(0),
+  best_district_id: z.string().nullable().optional().default(null),
+  rows: z.array(areaComparisonRowSchema).default([]),
+});
+export type AreaComparisonCard = z.infer<typeof areaComparisonCardSchema>;
 
 export const chatCitationSchema = z.object({
   id: z.string().regex(/^S\d+$/),
@@ -126,6 +193,10 @@ export const chatClarificationSchema = z.object({
   item_candidates: z.array(itemChoiceSchema).default([]),
   location_candidates: z.array(districtChoiceSchema).default([]),
   browse_url: siteRelativeUrl.default('/'),
+  sort_mode: priceSortOrderSchema.nullable().optional().default(null),
+  category_query: z.string().nullable().optional().default(null),
+  compare_areas: z.array(z.string()).default([]),
+  scope_state: z.string().nullable().optional().default(null),
 });
 export type ChatClarification = z.infer<typeof chatClarificationSchema>;
 
@@ -138,11 +209,23 @@ export const chatMetaSchema = z.object({
 });
 
 export const chatResponseSchema = z.object({
-  kind: z.enum(['cited_answer', 'price_result', 'clarification', 'out_of_scope', 'unavailable']),
+  kind: z.enum([
+    'cited_answer',
+    'price_result',
+    'category_list',
+    'area_comparison',
+    'clarification',
+    'greeting',
+    'out_of_scope',
+    'unavailable',
+  ]),
+  reply_language: chatLanguageSchema.optional().default('en'),
   reason: z.string().nullable().optional().default(null),
   answer: z.string(),
   citations: z.array(chatCitationSchema).default([]),
   price_card: recordedPriceCardSchema.nullable().optional().default(null),
+  category_card: categoryListCardSchema.nullable().optional().default(null),
+  comparison_card: areaComparisonCardSchema.nullable().optional().default(null),
   clarification: chatClarificationSchema.nullable().optional().default(null),
   meta: chatMetaSchema,
 });

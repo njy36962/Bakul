@@ -248,6 +248,7 @@ createServer(async (req, res) => {
     if (mode === 'chat-offline') {
       return respond({
         kind: 'unavailable',
+        reply_language: lang,
         reason: 'model_unavailable',
         answer: lang === 'ms'
           ? 'Model bahasa tempatan Tanya Bakul sedang luar talian. Berikut ialah petikan disahkan:'
@@ -265,8 +266,201 @@ createServer(async (req, res) => {
           },
         ],
         price_card: null,
+        category_card: null,
+        comparison_card: null,
         clarification: null,
         meta: { release_id: null, as_of: null, retrieval_method: 'bm25_fallback', model: 'qwen3:1.7b', latency_ms: 4.2 },
+      });
+    }
+
+    if (/^(hi|hello|who are you)/.test(msg)) {
+      return respond({
+        kind: 'greeting',
+        reply_language: lang,
+        reason: null,
+        answer: lang === 'ms'
+          ? 'Hai! Saya Tanya Bakul, pembantu harga runcit Bakul Bijak.'
+          : "Hi! I'm Ask Bakul, your Bakul Bijak grocery price assistant.",
+        citations: [],
+        price_card: null,
+        category_card: null,
+        comparison_card: null,
+        clarification: null,
+        meta: { release_id: null, as_of: null, retrieval_method: 'greeting_help', model: 'gemini-2.5-flash-lite', latency_ms: 1.0 },
+      });
+    }
+
+    if (msg.includes('vegetables') || msg.includes('vegatables') || msg.includes('sayur')) {
+      const catItems = catalogues[dist.district_id]?.items.slice(0, 10) ?? catalogues['pilot-district-1'].items.slice(0, 10);
+      return respond({
+        kind: 'category_list',
+        reply_language: msg.includes('sayur') ? 'ms' : lang,
+        reason: null,
+        answer: msg.includes('sayur')
+          ? `Senarai sayur-sayuran di ${dist.district} (${catItems.length} daripada ${catItems.length} barang ada rekod terkini).`
+          : `Recorded vegetables in ${dist.district} (${catItems.length} of ${catItems.length} items with fresh prices).`,
+        citations: [],
+        price_card: null,
+        category_card: {
+          category_code: 'SAYUR-SAYURAN',
+          category_en: 'Vegetables',
+          district: { ...dist, is_state_area: false },
+          release_id: status.release_id,
+          as_of: status.as_of,
+          max_age_days: 3,
+          used_default_area: false,
+          sort_mode: 'lowest',
+          total_items: catItems.length,
+          available_count: catItems.length,
+          items: catItems.map((it) => ({
+            item_code: it.item_code,
+            item: it.item,
+            en_name: englishNames.get(it.item_code)?.en ?? null,
+            unit: it.unit,
+            status: it.status,
+            lowest_price: it.lowest_price,
+            fresh_premise_count: it.fresh_premise_count,
+            last_observed_on: addDays(status.as_of, -1),
+            image: imageFor(it),
+            item_url: `/items/${it.item_code}?district=${dist.district_id}`,
+          })),
+          browse_url: `/?district=${dist.district_id}&category=SAYUR-SAYURAN`,
+        },
+        comparison_card: null,
+        clarification: null,
+        meta: { release_id: status.release_id, as_of: status.as_of, retrieval_method: 'deterministic_category_browser', model: 'gemini-2.5-flash-lite', latency_ms: 11.2 },
+      });
+    }
+
+    if (msg.includes('compare') || msg.includes('banding')) {
+      const jb = locations.districts[0];
+      const kinta = locations.districts[1] ?? jb;
+      return respond({
+        kind: 'area_comparison',
+        reply_language: msg.includes('banding') ? 'ms' : lang,
+        reason: null,
+        answer: msg.includes('banding')
+          ? `Perbandingan antara kawasan bagi ${chicken.item} (${chicken.unit}).`
+          : `Cross-area comparison for Standard chicken (${chicken.unit}) across ${jb.district} vs ${kinta.district}, ranked by lowest recorded price.`,
+        citations: [],
+        price_card: null,
+        category_card: null,
+        comparison_card: {
+          item: {
+            item_code: chicken.item_code,
+            item: chicken.item,
+            en_name: englishNames.get(chicken.item_code)?.en ?? 'Standard chicken',
+            unit: chicken.unit,
+            item_group: chicken.item_group,
+            item_category: chicken.item_category,
+            image: imageFor(chicken),
+          },
+          sort_mode: 'lowest',
+          scope_label: `${jb.district} vs ${kinta.district}`,
+          release_id: status.release_id,
+          as_of: status.as_of,
+          max_age_days: 3,
+          best_district_id: kinta.district_id,
+          rows: [
+            {
+              district: { ...kinta, is_state_area: false },
+              status: 'available',
+              price: '6.40',
+              premise: 'TF VALUE MART TAMBUN',
+              observed_on: addDays(status.as_of, -1),
+              fresh_premise_count: 14,
+              item_url: `/items/${chicken.item_code}?district=${kinta.district_id}`,
+            },
+            {
+              district: { ...jb, is_state_area: false },
+              status: 'available',
+              price: '6.79',
+              premise: 'MYDIN HYPERMARKET MUTIARA RINI',
+              observed_on: addDays(status.as_of, -1),
+              fresh_premise_count: 39,
+              item_url: `/items/${chicken.item_code}?district=${jb.district_id}`,
+            },
+          ],
+        },
+        clarification: null,
+        meta: { release_id: status.release_id, as_of: status.as_of, retrieval_method: 'deterministic_area_comparator', model: 'gemini-2.5-flash-lite', latency_ms: 14.5 },
+      });
+    }
+
+    if (msg.includes('apakah harga ayam')) {
+      return respond({
+        kind: 'clarification',
+        reply_language: 'ms',
+        reason: 'clarify_item',
+        answer: 'Beberapa barang sepadan dengan carian tersebut. Pilih produk dan saiz pek yang tepat di bawah:',
+        citations: [],
+        price_card: null,
+        category_card: null,
+        comparison_card: null,
+        clarification: {
+          kind: 'clarify_item',
+          resolved_item: null,
+          resolved_district: { ...dist, is_state_area: false },
+          item_candidates: [
+            { item_code: 1, item: 'AYAM BERSIH - STANDARD', en_name: 'Standard chicken', unit: '1kg', item_group: 'BARANGAN SEGAR', item_category: 'AYAM' },
+            { item_code: 2, item: 'AYAM BERSIH - SUPER', en_name: 'Super-grade chicken', unit: '1kg', item_group: 'BARANGAN SEGAR', item_category: 'AYAM' },
+          ],
+          location_candidates: [],
+          browse_url: '/',
+          sort_mode: 'lowest',
+          category_query: null,
+          compare_areas: [],
+          scope_state: null,
+        },
+        meta: { release_id: status.release_id, as_of: status.as_of, retrieval_method: 'deterministic_price_resolver', model: null, latency_ms: 5.0 },
+      });
+    }
+
+    if (msg.includes('most expensive')) {
+      return respond({
+        kind: 'price_result',
+        reply_language: lang,
+        reason: null,
+        answer: `Highest recorded price for Standard chicken (${chicken.unit}) in ${dist.district}.`,
+        citations: [],
+        price_card: {
+          status: 'available',
+          sort_mode: 'highest',
+          release_id: status.release_id,
+          as_of: status.as_of,
+          max_age_days: 3,
+          used_default_area: false,
+          item: {
+            item_code: chicken.item_code,
+            item: chicken.item,
+            en_name: englishNames.get(chicken.item_code)?.en ?? 'Standard chicken',
+            unit: chicken.unit,
+            item_group: chicken.item_group,
+            item_category: chicken.item_category,
+            image: imageFor(chicken),
+          },
+          district: { ...dist, is_state_area: false },
+          lowest_price: '10.90',
+          median_price: null,
+          premise: 'PREMIUM GROCER JOHOR BAHRU',
+          address: '10 Jalan Wong Ah Fook, Johor Bahru',
+          premise_type: 'Pasar Raya',
+          chain: null,
+          observed_on: addDays(status.as_of, -1),
+          age_days: 1,
+          fresh_premise_count: basePrices.total,
+          other_lowest_offers: [],
+          has_older_history: false,
+          latest_history_date: null,
+          latest_history_median: null,
+          history_observed_days: 0,
+          item_url: `/items/${chicken.item_code}?district=${dist.district_id}`,
+          history_url: `/items/${chicken.item_code}?district=${dist.district_id}#price-history`,
+        },
+        category_card: null,
+        comparison_card: null,
+        clarification: null,
+        meta: { release_id: status.release_id, as_of: status.as_of, retrieval_method: 'deterministic_price_resolver', model: 'gemini-2.5-flash-lite', latency_ms: 8.5 },
       });
     }
 

@@ -363,6 +363,7 @@ class PriceService:
         limit=25,
         offset=0,
         release_id=None,
+        sort="lowest",
     ):
         release, item, district, district_ids = self.context(item_code, district_id, release_id)
         as_of = as_of or self.current_day
@@ -376,7 +377,7 @@ class PriceService:
                 "invalid_freshness", "Freshness may only tighten the configured limit", 422
             )
         result, total = self.repository.prices(
-            release["id"], item_code, district_ids, as_of, age, limit, offset
+            release["id"], item_code, district_ids, as_of, age, limit, offset, sort=sort
         )
         chains = read_chains(
             self.repository.connection,
@@ -403,6 +404,18 @@ class PriceService:
                 for row in result
             ],
         }
+
+    def price_median(
+        self, item_code, district_id, *, as_of=None, max_age_days=None, release_id=None
+    ):
+        release, _, _, district_ids = self.context(item_code, district_id, release_id)
+        as_of = as_of or self.current_day
+        if as_of > self.current_day:
+            raise ReadError(
+                "future_comparison_date", "Comparison date cannot be in the future", 422
+            )
+        age = self.settings.freshness_days if max_age_days is None else max_age_days
+        return self.repository.price_median(release["id"], item_code, district_ids, as_of, age)
 
     def history(
         self,

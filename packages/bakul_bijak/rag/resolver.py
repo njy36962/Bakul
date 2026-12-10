@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import difflib
 import json
 import re
 from collections.abc import Iterable
@@ -73,6 +74,12 @@ _QUERY_STOPWORDS: frozenset[str] = frozenset(
         "lowest",
         "cheapest",
         "cheap",
+        "highest",
+        "most",
+        "expensive",
+        "priciest",
+        "median",
+        "average",
         "recorded",
         "current",
         "latest",
@@ -84,6 +91,12 @@ _QUERY_STOPWORDS: frozenset[str] = frozenset(
         "find",
         "check",
         "show",
+        "list",
+        "available",
+        "compare",
+        "between",
+        "versus",
+        "vs",
         "tell",
         "me",
         "get",
@@ -103,11 +116,22 @@ _QUERY_STOPWORDS: frozenset[str] = frozenset(
         "harga",
         "terendah",
         "termurah",
+        "tertinggi",
+        "termahal",
+        "mahal",
+        "purata",
         "paling",
         "murah",
         "rekod",
         "semak",
         "cari",
+        "senarai",
+        "senaraikan",
+        "tersedia",
+        "banding",
+        "bandingkan",
+        "antara",
+        "dengan",
         "tunjuk",
         "tunjukkan",
         "bagitahu",
@@ -197,6 +221,7 @@ class RecordedPriceCard(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     status: Literal["available", "no_fresh_price"]
+    sort_mode: Literal["lowest", "highest", "median"] = "lowest"
     release_id: UUID
     as_of: date
     max_age_days: int = Field(ge=0)
@@ -204,6 +229,7 @@ class RecordedPriceCard(BaseModel):
     item: PriceCardItem
     district: DistrictChoice
     lowest_price: Decimal | None = Field(default=None, gt=0, max_digits=12, decimal_places=2)
+    median_price: Decimal | None = Field(default=None, gt=0, max_digits=14, decimal_places=3)
     premise: str | None = None
     address: str | None = None
     premise_type: str | None = None
@@ -352,10 +378,29 @@ class BilingualItemIndex:
     def __init__(self, entries: Iterable[ItemChoice]) -> None:
         self._by_code: dict[int, _IndexedItem] = {}
         self._items: list[_IndexedItem] = []
+        vocab: set[str] = set()
         for entry in sorted(entries, key=lambda c: c.item_code):
             indexed = _IndexedItem(entry)
             self._by_code[entry.item_code] = indexed
             self._items.append(indexed)
+            vocab.update(indexed.all_tokens)
+        self._vocab = sorted(vocab)
+
+    def _fuzzy_correct_tokens(self, tokens: list[str]) -> list[str] | None:
+        """Correct genuine spelling typos (len >= 4, cutoff >= 0.80) against catalog vocabulary."""
+        changed = False
+        corrected: list[str] = []
+        for tok in tokens:
+            if tok in self._vocab or len(tok) < 4 or tok.isdigit():
+                corrected.append(tok)
+                continue
+            matches = difflib.get_close_matches(tok, self._vocab, n=1, cutoff=0.80)
+            if matches:
+                corrected.append(matches[0])
+                changed = True
+            else:
+                corrected.append(tok)
+        return corrected if changed else None
 
     @classmethod
     def from_translations_file(
@@ -444,6 +489,23 @@ class BilingualItemIndex:
         if not query_tokens:
             return ItemResolution(status="item_not_found", extracted_query=extracted)
 
+        return self._resolve_tokens(
+            query_tokens=query_tokens,
+            extracted=extracted,
+            unit_filters=unit_filters,
+            max_candidates=max_candidates,
+            allow_fuzzy=True,
+        )
+
+    def _resolve_tokens(
+        self,
+        *,
+        query_tokens: list[str],
+        extracted: str,
+        unit_filters: set[str],
+        max_candidates: int,
+        allow_fuzzy: bool,
+    ) -> ItemResolution:
         query_norm = " ".join(query_tokens)
 
         # Tier 1a: Exact normalized full-name match (respecting unit filter if given).
@@ -483,6 +545,17 @@ class BilingualItemIndex:
                 full_matches.append(idx_item)
 
         if not full_matches:
+            # Tier 3: Bounded fuzzy typo correction as final fallback only.
+            if allow_fuzzy:
+                corrected = self._fuzzy_correct_tokens(query_tokens)
+                if corrected is not None:
+                    return self._resolve_tokens(
+                        query_tokens=corrected,
+                        extracted=" ".join(corrected),
+                        unit_filters=unit_filters,
+                        max_candidates=max_candidates,
+                        allow_fuzzy=False,
+                    )
             return ItemResolution(status="item_not_found", extracted_query=extracted)
 
         if len(full_matches) == 1:
@@ -651,6 +724,16 @@ class LocationResolver:
                     matched_span=phrase,
                 )
 
+        # Final bounded fuzzy fallback for minor location typos (e.g. 'jhor bahru').
+        fuzzy_hit = self._fuzzy_resolve_location(raw_query)
+        if fuzzy_hit is not None:
+            return LocationResolution(
+                status="resolved",
+                district=fuzzy_hit[0],
+                used_default_area=False,
+                matched_span=fuzzy_hit[1],
+            )
+
         if default_district_id:
             default_area = self.get(default_district_id)
             if default_area is not None:
@@ -664,6 +747,49 @@ class LocationResolver:
             status="clarify_location",
             candidates=self.default_suggestions(),
         )
+
+    def _fuzzy_resolve_location(self, raw_query: str) -> tuple[DistrictChoice, str] | None:
+        tokens = normalize_phrase(raw_query).split()
+        if not tokens:
+            return None
+        phrase_map = {
+            phrase: area
+            for phrase, area, _ in self._phrase_targets
+            if len(phrase) >= 5 and not phrase.startswith(("seluruh ", "all of ", "negeri "))
+        }
+        phrases = list(phrase_map.keys())
+        for n_gram in (2, 1):
+            for i in range(len(tokens) - n_gram + 1):
+                candidate = " ".join(tokens[i : i + n_gram])
+                if len(candidate) < 5 or candidate in _QUERY_STOPWORDS:
+                    continue
+                close = difflib.get_close_matches(candidate, phrases, n=1, cutoff=0.82)
+                if close:
+                    return phrase_map[close[0]], candidate
+        return None
+
+    def resolve_all(self, raw_query: str, *, max_areas: int = 5) -> list[DistrictChoice]:
+        """Extract up to max_areas distinct non-overlapping districts/states mentioned in query."""
+        remaining = f" {normalize_phrase(raw_query)} "
+        found: list[DistrictChoice] = []
+        seen_ids: set[str] = set()
+        for phrase, area, _ in self._phrase_targets:
+            padded = f" {phrase} "
+            if padded in remaining and area.district_id not in seen_ids:
+                found.append(area)
+                seen_ids.add(area.district_id)
+                remaining = remaining.replace(padded, " ", 1)
+                if len(found) >= max_areas:
+                    break
+        return found
+
+    def districts_in_state(self, state_query: str) -> tuple[str | None, list[DistrictChoice]]:
+        """Return canonical state name and all represented districts in that state."""
+        res = self.resolve(state_query)
+        if res.status != "resolved" or res.district is None:
+            return None, []
+        canonical_state = res.district.state
+        return canonical_state, [d for d in self.districts if d.state == canonical_state]
 
     def strip_matched_location(self, raw_query: str, matched_span: str | None) -> str:
         """Remove the matched location phrase from raw_query before item resolution."""
@@ -696,6 +822,7 @@ class PriceLookupEngine:
         selected_item_code: int | None = None,
         selected_district_id: str | None = None,
         default_district_id: str | None = None,
+        sort_mode: Literal["lowest", "highest", "median"] = "lowest",
         as_of: date | None = None,
         release_id: UUID | None = None,
         price_limit: int = 5,
@@ -755,6 +882,7 @@ class PriceLookupEngine:
             item_choice=item_res.item,
             district_choice=loc_res.district,
             used_default_area=loc_res.used_default_area,
+            sort_mode=sort_mode,
             as_of=effective_as_of,
             release_id=pinned_release_id,
             limit=price_limit,
@@ -775,17 +903,29 @@ class PriceLookupEngine:
         item_choice: ItemChoice,
         district_choice: DistrictChoice,
         used_default_area: bool,
+        sort_mode: Literal["lowest", "highest", "median"],
         as_of: date,
         release_id: UUID,
         limit: int,
     ) -> RecordedPriceCard:
-        prices_resp = self.price_service.prices(
-            item_choice.item_code,
-            district_choice.district_id,
-            as_of=as_of,
-            release_id=release_id,
-            limit=limit,
-        )
+        sort_dir = "highest" if sort_mode == "highest" else "lowest"
+        try:
+            prices_resp = self.price_service.prices(
+                item_choice.item_code,
+                district_choice.district_id,
+                as_of=as_of,
+                release_id=release_id,
+                limit=limit,
+                sort=sort_dir,
+            )
+        except TypeError:
+            prices_resp = self.price_service.prices(
+                item_choice.item_code,
+                district_choice.district_id,
+                as_of=as_of,
+                release_id=release_id,
+                limit=limit,
+            )
         item_row = prices_resp["item"]
         card_item = PriceCardItem(
             item_code=int(item_row["item_code"]),
@@ -804,6 +944,17 @@ class PriceLookupEngine:
         rows = prices_resp["prices"]
         if rows:
             best = rows[0]
+            median_val: Decimal | None = None
+            if sort_mode == "median" and hasattr(self.price_service, "price_median"):
+                median_val = self.price_service.price_median(
+                    item_choice.item_code,
+                    district_choice.district_id,
+                    as_of=as_of,
+                    release_id=release_id,
+                )
+            elif sort_mode == "median":
+                sorted_p = sorted(r["price"] for r in rows)
+                median_val = sorted_p[len(sorted_p) // 2]
             others = [
                 StoreOfferSummary(
                     premise_code=int(r["premise_code"]),
@@ -819,6 +970,7 @@ class PriceLookupEngine:
             ]
             return RecordedPriceCard(
                 status="available",
+                sort_mode=sort_mode,
                 release_id=prices_resp["release_id"],
                 as_of=prices_resp["as_of"],
                 max_age_days=int(prices_resp["max_age_days"]),
@@ -826,6 +978,7 @@ class PriceLookupEngine:
                 item=card_item,
                 district=district_choice,
                 lowest_price=best["price"],
+                median_price=median_val,
                 premise=str(best["premise"]),
                 address=best.get("address"),
                 premise_type=best.get("premise_type"),
@@ -862,6 +1015,7 @@ class PriceLookupEngine:
 
         return RecordedPriceCard(
             status="no_fresh_price",
+            sort_mode=sort_mode,
             release_id=prices_resp["release_id"],
             as_of=prices_resp["as_of"],
             max_age_days=int(prices_resp["max_age_days"]),

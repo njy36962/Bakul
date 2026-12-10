@@ -374,7 +374,11 @@ class ChatRequest(BaseModel):
         has_msg = bool(self.message.strip())
         has_sel = bool(
             self.selection
-            and (self.selection.item_code is not None or self.selection.district_id is not None)
+            and (
+                self.selection.item_code is not None
+                or self.selection.district_id is not None
+                or self.selection.category_query is not None
+            )
         )
         if not has_msg and not has_sel:
             raise ValueError("Provide a non-empty message or a clarification selection")

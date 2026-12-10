@@ -6,6 +6,7 @@
   import ShopFooter from '#lib/components/ShopFooter.svelte';
   import {
     chatResponseSchema,
+    type ChatClarification,
     type ChatResponse,
     type ChatSelection,
     type ChatTurn,
@@ -58,16 +59,16 @@
             text: 'Berapa hari rekod harga dikira terkini?',
           },
           {
-            kind: 'methodology' as const,
-            text: 'Kenapa kedai separa tidak dibandingkan terus dengan kedai lengkap?',
+            kind: 'category' as const,
+            text: 'Senaraikan semua sayur di Johor',
           },
           {
             kind: 'price' as const,
             text: 'Berapakah harga terendah ayam bersih standard di Johor Bahru?',
           },
           {
-            kind: 'price' as const,
-            text: 'Berapa harga ayam di Kinta?',
+            kind: 'compare' as const,
+            text: 'Bandingkan ayam bersih standard di Johor Bahru vs Kinta',
           },
         ]
       : [
@@ -76,16 +77,16 @@
             text: 'How old can a price observation be to count as fresh?',
           },
           {
-            kind: 'methodology' as const,
-            text: 'What happens when a store is missing an item in my basket?',
+            kind: 'category' as const,
+            text: 'List all vegetables available in Johor',
           },
           {
             kind: 'price' as const,
             text: 'What is the lowest recorded price for standard chicken in Johor Bahru?',
           },
           {
-            kind: 'price' as const,
-            text: 'How much are chicken eggs in Johor Bahru?',
+            kind: 'compare' as const,
+            text: 'Compare standard chicken in Johor Bahru vs Kinta',
           },
         ],
   );
@@ -240,19 +241,22 @@
     void sendTurn({ userLabel: promptText, message: promptText });
   }
 
-  function handlePickItem(item: ItemChoice, districtId: string | null) {
+  function handlePickItem(item: ItemChoice, clarification: ChatClarification) {
     const label = current() === 'en' && item.en_name ? item.en_name : item.item;
     void sendTurn({
       userLabel: `${label} (${item.unit})`,
       message: '',
       selection: {
         item_code: item.item_code,
-        district_id: districtId,
+        district_id: clarification.resolved_district?.district_id ?? null,
+        sort_mode: clarification.sort_mode ?? null,
+        compare_areas: clarification.compare_areas ?? [],
+        scope_state: clarification.scope_state ?? null,
       },
     });
   }
 
-  function handlePickLocation(district: DistrictChoice, itemCode: number | null) {
+  function handlePickLocation(district: DistrictChoice, clarification: ChatClarification) {
     const label = district.is_state_area
       ? t(`All of ${district.state}`, `Seluruh ${district.state}`)
       : district.district;
@@ -260,8 +264,11 @@
       userLabel: label,
       message: '',
       selection: {
-        item_code: itemCode,
+        item_code: clarification.resolved_item?.item_code ?? null,
         district_id: district.district_id,
+        sort_mode: clarification.sort_mode ?? null,
+        category_query: clarification.category_query ?? null,
+        compare_areas: [],
       },
     });
   }
@@ -303,8 +310,8 @@
         <h1 id="ask-heading">{t('Ask Bakul', 'Tanya Bakul')}</h1>
         <p class="ask-scope-note">
           {t(
-            'Ask how Bakul compares prices, or find the lowest recorded price for one item.',
-            'Tanya cara Bakul membandingkan harga, atau cari harga rekod terendah bagi satu barang.',
+            'Check lowest or highest prices, list categories by area, compare districts, or ask how Bakul works.',
+            'Semak harga terendah atau tertinggi, senaraikan kategori ikut kawasan, bandingkan daerah, atau tanya cara Bakul berfungsi.',
           )}
         </p>
       </div>
@@ -348,9 +355,15 @@
               onclick={() => handleStarter(starter.text)}
             >
               <span class="ask-starter-tag">
-                {starter.kind === 'price'
-                  ? t('Recorded price', 'Rekod harga')
-                  : t('How Bakul works', 'Cara Bakul berfungsi')}
+                {#if starter.kind === 'price'}
+                  {t('Recorded price', 'Rekod harga')}
+                {:else if starter.kind === 'category'}
+                  {t('Category list', 'Senarai kategori')}
+                {:else if starter.kind === 'compare'}
+                  {t('Compare areas', 'Banding kawasan')}
+                {:else}
+                  {t('How Bakul works', 'Cara Bakul berfungsi')}
+                {/if}
               </span>
               <span class="ask-starter-text">{starter.text}</span>
             </button>
@@ -372,6 +385,7 @@
                 disabled={pendingId !== null}
                 onpickitem={handlePickItem}
                 onpicklocation={handlePickLocation}
+                onprompt={handleStarter}
               />
             {:else if entry.error}
               <div class="notice error-notice ask-error-box" role="alert" data-testid="ask-error">

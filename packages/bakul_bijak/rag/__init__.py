@@ -12,6 +12,8 @@ from bakul_bijak.rag.chat_service import (
     ChatStatus,
     ChatTurn,
     classify_guardrail_or_route,
+    detect_message_language,
+    deterministic_plan_route,
     verify_citations,
 )
 from bakul_bijak.rag.chunking import (
@@ -33,6 +35,12 @@ from bakul_bijak.rag.corpus import (
     load_corpus_manifest,
     load_eval_set,
     slugify_heading,
+)
+from bakul_bijak.rag.gemini import (
+    GeminiChatClient,
+    GeminiUnavailableError,
+    RoutePlan,
+    RoutePlannerClient,
 )
 from bakul_bijak.rag.llm import (
     ChatGeneration,
@@ -69,10 +77,26 @@ from bakul_bijak.rag.retrieval import (
     tokenize_bilingual,
     validate_loopback_origin,
 )
+from bakul_bijak.rag.tools import (
+    AreaComparisonCard,
+    AreaComparisonEngine,
+    AreaComparisonRow,
+    BilingualCategoryIndex,
+    CategoryItemSummary,
+    CategoryListCard,
+    CategoryLookupEngine,
+)
 
 __all__ = [
+    "AreaComparisonCard",
+    "AreaComparisonEngine",
+    "AreaComparisonRow",
     "BM25Index",
+    "BilingualCategoryIndex",
     "BilingualItemIndex",
+    "CategoryItemSummary",
+    "CategoryListCard",
+    "CategoryLookupEngine",
     "ChatCitation",
     "ChatClarification",
     "ChatGeneration",
@@ -95,6 +119,8 @@ __all__ = [
     "DistrictChoice",
     "EvalCase",
     "EvalSet",
+    "GeminiChatClient",
+    "GeminiUnavailableError",
     "IndexManifest",
     "ItemChoice",
     "ItemResolution",
@@ -113,6 +139,8 @@ __all__ = [
     "RecordedPriceCard",
     "RetrievalMethod",
     "RetrievedChunk",
+    "RoutePlan",
+    "RoutePlannerClient",
     "StoreOfferSummary",
     "TextEmbedder",
     "build_chunks",
@@ -120,6 +148,8 @@ __all__ = [
     "chunk_heading_aware",
     "classify_guardrail_or_route",
     "count_tokens",
+    "detect_message_language",
+    "deterministic_plan_route",
     "extract_sections",
     "load_corpus_manifest",
     "load_eval_set",

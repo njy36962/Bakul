@@ -131,19 +131,47 @@ class PriceRepository:
         ).scalar_one()
         return rows, count
 
-    def prices(self, release_id, item_code, district_ids, as_of, max_age_days, limit, offset):
-        eligible = self.eligible_prices(release_id, district_ids, as_of, max_age_days, item_code)
-        total = self.connection.execute(
-            select(func.count()).select_from(eligible.subquery())
-        ).scalar_one()
+    def prices(
+        self,
+        release_id,
+        item_code,
+        district_ids,
+        as_of,
+        max_age_days,
+        limit,
+        offset,
+        *,
+        sort="lowest",
+    ):
+        eligible = self.eligible_prices(
+            release_id, district_ids, as_of, max_age_days, item_code
+        ).subquery()
+        total = self.connection.execute(select(func.count()).select_from(eligible)).scalar_one()
+        price_order = eligible.c.price.desc() if sort == "highest" else eligible.c.price.asc()
         result = (
             self.connection.execute(
-                eligible.order_by("price", "premise_code").limit(limit).offset(offset)
+                select(eligible)
+                .order_by(price_order, eligible.c.premise_code.asc())
+                .limit(limit)
+                .offset(offset)
             )
             .mappings()
             .all()
         )
         return result, total
+
+    def price_median(self, release_id, item_code, district_ids, as_of, max_age_days):
+        eligible = self.eligible_prices(
+            release_id, district_ids, as_of, max_age_days, item_code
+        ).subquery()
+        return self.connection.execute(
+            select(
+                cast(
+                    func.percentile_cont(0.5).within_group(eligible.c.price),
+                    Numeric(14, 3),
+                ).label("median_price")
+            )
+        ).scalar_one_or_none()
 
     def eligible_prices(self, release_id, district_ids, as_of, max_age_days, item_code=None):
         """One latest eligible observation per exact item/premise, shared by discovery."""

@@ -14,6 +14,7 @@ from fastapi.testclient import TestClient
 from bakul_bijak.price_service import state_areas
 from bakul_bijak.rag.chat_service import ChatService, verify_citations
 from bakul_bijak.rag.chunking import build_chunks
+from bakul_bijak.rag.gemini import GeminiUnavailableError, RoutePlan
 from bakul_bijak.rag.llm import ChatGeneration, OllamaUnavailableError
 from bakul_bijak.rag.resolver import load_item_translations
 from bakul_bijak.rag.retrieval import RagIndex, RagRetriever, tokenize_bilingual
@@ -104,7 +105,11 @@ class _FakeRepo:
                 "item": row["item"],
                 "unit": row["unit"],
                 "item_group": "BARANGAN SEGAR",
-                "item_category": "AYAM" if code in {1, 2} else "SAYUR-SAYURAN",
+                "item_category": (
+                    "AYAM"
+                    if code in {1, 2}
+                    else ("TELUR" if code in {118, 119, 120, 1109, 1110, 1111} else "SAYUR-SAYURAN")
+                ),
             }
             for code, row in translations.items()
         ]
@@ -129,7 +134,9 @@ class _FakePriceService:
             "state_areas": state_areas(_SAMPLE_DISTRICTS),
         }
 
-    def prices(self, item_code, district_id, *, as_of=None, release_id=None, limit=5):
+    def prices(
+        self, item_code, district_id, *, as_of=None, release_id=None, limit=5, sort="lowest"
+    ):
         item_row = next(
             r for r in self.repository.all_items(self.release_id) if r["item_code"] == item_code
         )
@@ -138,6 +145,32 @@ class _FakePriceService:
             for d in (*_SAMPLE_DISTRICTS, *state_areas(_SAMPLE_DISTRICTS))
             if d["district_id"] == district_id
         )
+        base_low = Decimal("8.90") if district_id != "perak-kinta" else Decimal("8.40")
+        base_high = Decimal("10.50") if district_id != "perak-kinta" else Decimal("9.80")
+        offers = [
+            {
+                "premise_code": 1001,
+                "premise": "PASAR RAYA ECO",
+                "address": "12 Jalan Skudai",
+                "premise_type": "Pasar Raya",
+                "price": base_low,
+                "observed_on": date(2026, 12, 9),
+                "age_days": 1,
+                "chain": None,
+            },
+            {
+                "premise_code": 1002,
+                "premise": "PASAR RAYA PREMIUM",
+                "address": "88 Jalan Ampang",
+                "premise_type": "Pasar Raya",
+                "price": base_high,
+                "observed_on": date(2026, 12, 10),
+                "age_days": 0,
+                "chain": None,
+            },
+        ]
+        if sort == "highest":
+            offers = list(reversed(offers))
         return {
             "release_id": release_id or self.release_id,
             "as_of": as_of or self.today,
@@ -147,27 +180,49 @@ class _FakePriceService:
             "status": "available",
             "reason": None,
             "max_age_days": 3,
-            "total": 2,
+            "total": len(offers),
             "limit": limit,
             "offset": 0,
-            "prices": [
-                {
-                    "premise_code": 1001,
-                    "premise": "PASAR RAYA ECO",
-                    "address": "12 Jalan Skudai",
-                    "premise_type": "Pasar Raya",
-                    "price": Decimal("8.90"),
-                    "observed_on": date(2026, 12, 9),
-                    "age_days": 1,
-                    "chain": None,
-                }
-            ],
+            "prices": offers[:limit],
+        }
+
+    def catalogue(self, district_id, *, category=None, as_of=None, limit=50, release_id=None):
+        district = next(
+            d
+            for d in (*_SAMPLE_DISTRICTS, *state_areas(_SAMPLE_DISTRICTS))
+            if d["district_id"] == district_id
+        )
+        matched = [
+            r
+            for r in self.repository.all_items(self.release_id)
+            if category is None or r["item_category"] == category
+        ]
+        items_out = [
+            {
+                **row,
+                "image": None,
+                "status": "available",
+                "lowest_price": Decimal("3.50") + Decimal(idx) * Decimal("0.20"),
+                "fresh_premise_count": 4,
+                "last_observed_on": date(2026, 12, 9),
+            }
+            for idx, row in enumerate(matched[:limit])
+        ]
+        return {
+            "release_id": release_id or self.release_id,
+            "as_of": as_of or self.today,
+            "rules_version": "v1",
+            "district": district,
+            "max_age_days": 3,
+            "total": len(matched),
+            "items": items_out,
         }
 
 
 def _make_test_client(
     *,
     chat_client: _FakeChatClient | None = None,
+    gemini_client: object | None = None,
     embed_fail: bool = False,
     fixed_rerank_score: float | None = None,
 ) -> TestClient:
@@ -189,6 +244,7 @@ def _make_test_client(
         index=index,
         retriever=retriever,
         chat_client=chat_client or _FakeChatClient(),
+        gemini_client=gemini_client,  # type: ignore[arg-type]
         retrieval_method="hybrid_rerank",
         top_k=4,
         min_top1_score=0.35,
@@ -365,3 +421,127 @@ def test_chat_validation_rejects_empty_or_oversized_requests() -> None:
             },
         )
         assert too_many_turns.status_code == 422
+
+
+class _FakeGeminiClient:
+    model = "gemini-2.5-flash-lite"
+
+    def __init__(self, *, plan: RoutePlan | None = None, fail_rate_limit: bool = False) -> None:
+        self._plan = plan
+        self._fail = fail_rate_limit
+
+    def is_configured(self) -> bool:
+        return True
+
+    def plan_route(self, *, message, ui_language, history) -> RoutePlan:
+        if self._fail:
+            raise GeminiUnavailableError("Gemini API rate limit exceeded (429)")
+        assert self._plan is not None
+        return self._plan
+
+    def generate(self, messages) -> ChatGeneration:
+        if self._fail:
+            raise GeminiUnavailableError("Gemini API rate limit exceeded (429)")
+        return ChatGeneration(
+            content="Fresh comparisons allow up to 3 calendar days [S1].",
+            model=self.model,
+        )
+
+
+def test_dynamic_v2_prompts_greetings_categories_highest_compare_and_auto_bm() -> None:
+    """All 5 real user failure cases + cross-area comparison work deterministically even offline."""
+    with _make_test_client() as client:
+        # 1. Greetings & self-intro
+        hi = client.post("/api/v1/chat", json={"message": "hello"}).json()
+        assert hi["kind"] == "greeting"
+        who = client.post("/api/v1/chat", json={"message": "who are you?"}).json()
+        assert who["kind"] == "greeting"
+
+        # 2. Category browsing with typo ('vegatables')
+        veg = client.post(
+            "/api/v1/chat",
+            json={"message": "list me all the vegatables available in johor"},
+        ).json()
+        assert veg["kind"] == "category_list"
+        assert veg["category_card"]["category_code"] == "SAYUR-SAYURAN"
+        assert veg["category_card"]["district"]["state"] == "Johor"
+        assert len(veg["category_card"]["items"]) >= 1
+
+        # 3. 'price of vegetables in johor' auto-routes to category list
+        veg2 = client.post(
+            "/api/v1/chat",
+            json={"message": "price of vegetables in johor"},
+        ).json()
+        assert veg2["kind"] == "category_list"
+        assert veg2["category_card"]["category_code"] == "SAYUR-SAYURAN"
+
+        # 4. 'apakah harga ayam' while UI is EN -> auto-replies in BM with clarify_item
+        bm = client.post(
+            "/api/v1/chat",
+            json={"message": "apakah harga ayam", "language": "en"},
+        ).json()
+        assert bm["kind"] == "clarification"
+        assert bm["reply_language"] == "ms"
+        assert bm["clarification"]["kind"] == "clarify_item"
+
+        # 5. 'most expensive egg' -> clarify_item carrying sort_mode='highest'.
+        exp = client.post(
+            "/api/v1/chat",
+            json={"message": "most expensive egg in Johor Bahru"},
+        ).json()
+        assert exp["kind"] == "clarification"
+        assert exp["clarification"]["sort_mode"] == "highest"
+        picked = client.post(
+            "/api/v1/chat",
+            json={
+                "message": "",
+                "selection": {
+                    "item_code": 1110,
+                    "district_id": "johor-johor-bahru",
+                    "sort_mode": "highest",
+                },
+            },
+        ).json()
+        assert picked["kind"] == "price_result"
+        assert picked["price_card"]["sort_mode"] == "highest"
+        assert picked["price_card"]["lowest_price"] == "10.50"
+
+        # 6. Cross-area comparison ('Johor Bahru vs Kinta')
+        cmp_resp = client.post(
+            "/api/v1/chat",
+            json={"message": "compare standard chicken in Johor Bahru vs Kinta"},
+        ).json()
+        assert cmp_resp["kind"] == "area_comparison"
+        assert cmp_resp["comparison_card"]["item"]["item_code"] == 1
+        assert len(cmp_resp["comparison_card"]["rows"]) == 2
+        assert cmp_resp["comparison_card"]["rows"][0]["district"]["district"] == "Kinta"
+        assert cmp_resp["comparison_card"]["rows"][0]["price"] == "8.40"
+
+
+def test_gemini_primary_planning_and_automatic_429_failover_to_ollama() -> None:
+    gemini_ok = _FakeGeminiClient(
+        plan=RoutePlan(
+            intent="browse_category",
+            reply_language="en",
+            category_query="vegetables",
+            area_queries=["Johor Bahru"],
+        )
+    )
+    with _make_test_client(gemini_client=gemini_ok) as client:
+        st = client.get("/api/v1/chat/status").json()
+        assert st["active_provider"] == "gemini"
+        assert st["gemini_configured"] is True
+
+        res = client.post("/api/v1/chat", json={"message": "show veg in jb"}).json()
+        assert res["kind"] == "category_list"
+        assert res["meta"]["model"] == "gemini-2.5-flash-lite"
+
+    # When Gemini hits 429, ChatService fails over seamlessly to local Ollama + fallback router.
+    gemini_429 = _FakeGeminiClient(fail_rate_limit=True)
+    with _make_test_client(gemini_client=gemini_429) as client:
+        res = client.post(
+            "/api/v1/chat",
+            json={"message": "How old can a price observation be under freshness rules?"},
+        ).json()
+        assert res["kind"] == "cited_answer"
+        assert res["meta"]["model"] == "qwen3:1.7b"

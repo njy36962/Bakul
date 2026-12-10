@@ -1065,6 +1065,138 @@
   },
   "components": {
     "schemas": {
+      "AreaComparisonCard": {
+        "properties": {
+          "item": {
+            "$ref": "#/components/schemas/PriceCardItem"
+          },
+          "sort_mode": {
+            "type": "string",
+            "enum": [
+              "lowest",
+              "highest"
+            ],
+            "title": "Sort Mode",
+            "default": "lowest"
+          },
+          "scope_label": {
+            "type": "string",
+            "title": "Scope Label"
+          },
+          "release_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Release Id"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "max_age_days": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Max Age Days"
+          },
+          "best_district_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best District Id"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/AreaComparisonRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "item",
+          "scope_label",
+          "release_id",
+          "as_of",
+          "max_age_days"
+        ],
+        "title": "AreaComparisonCard",
+        "description": "Typed cross-area price comparison card populated directly from PriceService.prices()."
+      },
+      "AreaComparisonRow": {
+        "properties": {
+          "district": {
+            "$ref": "#/components/schemas/DistrictChoice"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "no_fresh_price"
+            ],
+            "title": "Status"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price"
+          },
+          "premise": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Premise"
+          },
+          "observed_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed On"
+          },
+          "fresh_premise_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Fresh Premise Count",
+            "default": 0
+          },
+          "item_url": {
+            "type": "string",
+            "title": "Item Url"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "district",
+          "status",
+          "item_url"
+        ],
+        "title": "AreaComparisonRow",
+        "description": "Single district or state row inside an AreaComparisonCard."
+      },
       "BasketInputLine": {
         "properties": {
           "item_code": {
@@ -1745,6 +1877,179 @@
         ],
         "title": "Category"
       },
+      "CategoryItemSummary": {
+        "properties": {
+          "item_code": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Item Code"
+          },
+          "item": {
+            "type": "string",
+            "title": "Item"
+          },
+          "en_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "En Name"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "lowest_price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lowest Price"
+          },
+          "fresh_premise_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Fresh Premise Count",
+            "default": 0
+          },
+          "last_observed_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Observed On"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image"
+          },
+          "item_url": {
+            "type": "string",
+            "title": "Item Url"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "item_code",
+          "item",
+          "unit",
+          "status",
+          "item_url"
+        ],
+        "title": "CategoryItemSummary",
+        "description": "Single item row rendered inside a CategoryListCard."
+      },
+      "CategoryListCard": {
+        "properties": {
+          "category_code": {
+            "type": "string",
+            "title": "Category Code"
+          },
+          "category_en": {
+            "type": "string",
+            "title": "Category En"
+          },
+          "district": {
+            "$ref": "#/components/schemas/DistrictChoice"
+          },
+          "release_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Release Id"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "max_age_days": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Max Age Days"
+          },
+          "used_default_area": {
+            "type": "boolean",
+            "title": "Used Default Area",
+            "default": false
+          },
+          "sort_mode": {
+            "type": "string",
+            "enum": [
+              "lowest",
+              "highest",
+              "name"
+            ],
+            "title": "Sort Mode",
+            "default": "lowest"
+          },
+          "total_items": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Items"
+          },
+          "available_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Available Count"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryItemSummary"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "browse_url": {
+            "type": "string",
+            "title": "Browse Url"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "category_code",
+          "category_en",
+          "district",
+          "release_id",
+          "as_of",
+          "max_age_days",
+          "total_items",
+          "available_count",
+          "browse_url"
+        ],
+        "title": "CategoryListCard",
+        "description": "Typed category-and-area browsing card populated directly from PriceService.catalogue()."
+      },
       "ChainLogo": {
         "properties": {
           "asset_id": {
@@ -1913,6 +2218,51 @@
             "type": "string",
             "title": "Browse Url",
             "default": "/"
+          },
+          "sort_mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "lowest",
+                  "highest",
+                  "median"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sort Mode"
+          },
+          "category_query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Query"
+          },
+          "compare_areas": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Compare Areas"
+          },
+          "scope_state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scope State"
           }
         },
         "additionalProperties": false,
@@ -1992,11 +2342,23 @@
             "enum": [
               "cited_answer",
               "price_result",
+              "category_list",
+              "area_comparison",
               "clarification",
+              "greeting",
               "out_of_scope",
               "unavailable"
             ],
             "title": "Kind"
+          },
+          "reply_language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "ms"
+            ],
+            "title": "Reply Language",
+            "default": "en"
           },
           "reason": {
             "anyOf": [
@@ -2024,6 +2386,26 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/RecordedPriceCard"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "category_card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CategoryListCard"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "comparison_card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AreaComparisonCard"
               },
               {
                 "type": "null"
@@ -2171,6 +2553,54 @@
               }
             ],
             "title": "Original Query"
+          },
+          "sort_mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "lowest",
+                  "highest",
+                  "median"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sort Mode"
+          },
+          "category_query": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Query"
+          },
+          "compare_areas": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "title": "Compare Areas"
+          },
+          "scope_state": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scope State"
           }
         },
         "additionalProperties": false,
@@ -2187,6 +2617,21 @@
           "index_loaded": {
             "type": "boolean",
             "title": "Index Loaded"
+          },
+          "active_provider": {
+            "type": "string",
+            "enum": [
+              "gemini",
+              "ollama",
+              "fallback"
+            ],
+            "title": "Active Provider",
+            "default": "ollama"
+          },
+          "gemini_configured": {
+            "type": "boolean",
+            "title": "Gemini Configured",
+            "default": false
           },
           "corpus_id": {
             "anyOf": [
@@ -3330,6 +3775,16 @@
             ],
             "title": "Status"
           },
+          "sort_mode": {
+            "type": "string",
+            "enum": [
+              "lowest",
+              "highest",
+              "median"
+            ],
+            "title": "Sort Mode",
+            "default": "lowest"
+          },
           "release_id": {
             "type": "string",
             "format": "uuid",
@@ -3366,6 +3821,17 @@
               }
             ],
             "title": "Lowest Price"
+          },
+          "median_price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Price"
           },
           "premise": {
             "anyOf": [

@@ -1,7 +1,11 @@
 <script lang="ts">
+  import AreaComparisonCard from './AreaComparisonCard.svelte';
+  import CategoryListCard from './CategoryListCard.svelte';
   import RecordedPriceCard from './RecordedPriceCard.svelte';
   import {
     parseCitationSegments,
+    type ChatClarification,
+    type ChatLanguage,
     type ChatResponse,
     type DistrictChoice,
     type ItemChoice,
@@ -14,18 +18,38 @@
     disabled = false,
     onpickitem,
     onpicklocation,
+    onprompt,
   }: {
     response: ChatResponse;
     turnId: string;
     disabled?: boolean;
-    onpickitem?: (item: ItemChoice, districtId: string | null) => void;
-    onpicklocation?: (district: DistrictChoice, itemCode: number | null) => void;
+    onpickitem?: (item: ItemChoice, clarification: ChatClarification) => void;
+    onpicklocation?: (district: DistrictChoice, clarification: ChatClarification) => void;
+    onprompt?: (promptText: string) => void;
   } = $props();
 
-  const { current, t } = useLanguage();
+  const { current } = useLanguage();
   let sourcesOpen = $state(false);
 
+  const lang = $derived<ChatLanguage>(response.reply_language ?? current());
+  const say = (en: string, ms: string) => (lang === 'ms' ? ms : en);
   const segments = $derived(parseCitationSegments(response.answer, response.citations));
+
+  const greetingSuggestions = $derived(
+    lang === 'ms'
+      ? [
+          'Senaraikan semua sayur di Johor',
+          'Bandingkan ayam bersih standard di Johor Bahru vs Kinta',
+          'Harga telur paling mahal di Johor Bahru',
+          'Berapa hari rekod harga dikira terkini?',
+        ]
+      : [
+          'List all vegetables available in Johor',
+          'Compare standard chicken in Johor Bahru vs Kinta',
+          'Most expensive egg in Johor Bahru',
+          'How old can a price observation be to count as fresh?',
+        ],
+  );
 
   function openSource(sourceId: string) {
     sourcesOpen = true;
@@ -36,13 +60,13 @@
   }
 
   function itemChipLabel(choice: ItemChoice): string {
-    const label = current() === 'en' && choice.en_name ? choice.en_name : choice.item;
+    const label = lang === 'en' && choice.en_name ? choice.en_name : choice.item;
     return `${label} (${choice.unit})`;
   }
 
   function locationChipLabel(choice: DistrictChoice): string {
     if (choice.is_state_area) {
-      return t(`All of ${choice.state}`, `Seluruh ${choice.state}`);
+      return say(`All of ${choice.state}`, `Seluruh ${choice.state}`);
     }
     return choice.district === choice.state ? choice.district : `${choice.district}, ${choice.state}`;
   }
@@ -56,13 +80,14 @@
   ]}
   data-testid="ask-reply"
   data-kind={response.kind}
+  data-reply-lang={lang}
 >
   {#if response.kind === 'unavailable'}
     <p class="ask-status-tag">
-      {t('Model offline — verified excerpts', 'Model luar talian — petikan disahkan')}
+      {say('Model offline — verified excerpts', 'Model luar talian — petikan disahkan')}
     </p>
   {:else if response.kind === 'out_of_scope'}
-    <p class="ask-status-tag">{t('Outside Ask Bakul scope', 'Di luar skop Tanya Bakul')}</p>
+    <p class="ask-status-tag">{say('Outside Ask Bakul scope', 'Di luar skop Tanya Bakul')}</p>
   {/if}
 
   <p class="ask-prose">
@@ -73,7 +98,7 @@
         <button
           type="button"
           class="ask-cite-pill"
-          aria-label={t(
+          aria-label={say(
             `Source ${seg.index}: ${seg.citation.heading}`,
             `Sumber ${seg.index}: ${seg.citation.heading}`,
           )}
@@ -85,41 +110,65 @@
     {/each}
   </p>
 
+  {#if response.kind === 'greeting'}
+    <div class="ask-chip-group" role="group" aria-label={say('Try asking', 'Cuba tanya')}>
+      {#each greetingSuggestions as suggestion (suggestion)}
+        <button
+          type="button"
+          class="button secondary ask-choice-chip"
+          {disabled}
+          onclick={() => onprompt?.(suggestion)}
+        >
+          <span>{suggestion}</span>
+        </button>
+      {/each}
+    </div>
+  {/if}
+
   {#if response.kind === 'price_result' && response.price_card}
-    <RecordedPriceCard card={response.price_card} />
+    <RecordedPriceCard card={response.price_card} replyLanguage={lang} />
+  {/if}
+
+  {#if response.kind === 'category_list' && response.category_card}
+    <CategoryListCard card={response.category_card} replyLanguage={lang} />
+  {/if}
+
+  {#if response.kind === 'area_comparison' && response.comparison_card}
+    <AreaComparisonCard card={response.comparison_card} replyLanguage={lang} />
   {/if}
 
   {#if response.kind === 'clarification' && response.clarification}
-    {#if response.clarification.kind === 'clarify_item' && response.clarification.item_candidates.length > 0}
-      <div class="ask-chip-group" role="group" aria-label={t('Matching items', 'Barang sepadan')}>
-        {#each response.clarification.item_candidates as item (item.item_code)}
+    {@const clar = response.clarification}
+    {#if clar.kind === 'clarify_item' && clar.item_candidates.length > 0}
+      <div class="ask-chip-group" role="group" aria-label={say('Matching items', 'Barang sepadan')}>
+        {#each clar.item_candidates as item (item.item_code)}
           <button
             type="button"
             class="button secondary ask-choice-chip"
             {disabled}
-            onclick={() => onpickitem?.(item, response.clarification?.resolved_district?.district_id ?? null)}
+            onclick={() => onpickitem?.(item, clar)}
           >
             <span>{itemChipLabel(item)}</span>
           </button>
         {/each}
       </div>
-    {:else if response.clarification.kind === 'clarify_location' && response.clarification.location_candidates.length > 0}
-      <div class="ask-chip-group" role="group" aria-label={t('Available areas', 'Kawasan tersedia')}>
-        {#each response.clarification.location_candidates as loc (loc.district_id)}
+    {:else if clar.kind === 'clarify_location' && clar.location_candidates.length > 0}
+      <div class="ask-chip-group" role="group" aria-label={say('Available areas', 'Kawasan tersedia')}>
+        {#each clar.location_candidates as loc (loc.district_id)}
           <button
             type="button"
             class="button secondary ask-choice-chip"
             {disabled}
-            onclick={() => onpicklocation?.(loc, response.clarification?.resolved_item?.item_code ?? null)}
+            onclick={() => onpicklocation?.(loc, clar)}
           >
             <span>{locationChipLabel(loc)}</span>
           </button>
         {/each}
       </div>
-    {:else if response.clarification.kind === 'item_not_found'}
+    {:else if clar.kind === 'item_not_found'}
       <div class="ask-inline-links">
-        <a class="button secondary ask-nav-action" href={response.clarification.browse_url}>
-          {t('Browse recorded items', 'Semak barang direkod')}
+        <a class="button secondary ask-nav-action" href={clar.browse_url}>
+          {say('Browse recorded items', 'Semak barang direkod')}
         </a>
       </div>
     {/if}
@@ -128,10 +177,10 @@
   {#if response.kind === 'out_of_scope'}
     <div class="ask-inline-links">
       {#if response.reason === 'multi_item_basket'}
-        <a class="text-link" href="/basket">{t('Open Basket comparison', 'Buka perbandingan Bakul')}</a>
+        <a class="text-link" href="/basket">{say('Open Basket comparison', 'Buka perbandingan Bakul')}</a>
       {:else}
-        <a class="text-link" href="/about-data">{t('Read About data', 'Baca Tentang data')}</a>
-        <a class="text-link" href="/">{t('Browse prices', 'Cari harga')}</a>
+        <a class="text-link" href="/about-data">{say('Read About data', 'Baca Tentang data')}</a>
+        <a class="text-link" href="/">{say('Browse prices', 'Cari harga')}</a>
       {/if}
     </div>
   {/if}
@@ -143,7 +192,7 @@
       data-testid="ask-sources"
     >
       <summary>
-        {t(
+        {say(
           `Sources (${response.citations.length})`,
           `Sumber (${response.citations.length})`,
         )}

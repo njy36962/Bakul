@@ -1,27 +1,58 @@
 <script lang="ts">
   import ItemPhoto from './ItemPhoto.svelte';
   import StoreLogo from './StoreLogo.svelte';
-  import type { RecordedPriceCard } from '#lib/chat-contracts.ts';
-  import { formatMoney } from '#lib/format.ts';
-  import { useLanguage } from '#lib/language.ts';
+  import type { ChatLanguage, RecordedPriceCard } from '#lib/chat-contracts.ts';
+  import { formatDate, formatMoney } from '#lib/format.ts';
+  import { languageTag, useLanguage } from '#lib/language.ts';
 
-  let { card }: { card: RecordedPriceCard } = $props();
-  const { current, date, t } = useLanguage();
+  let { card, replyLanguage }: { card: RecordedPriceCard; replyLanguage?: ChatLanguage } = $props();
+  const { current } = useLanguage();
+
+  const lang = $derived<ChatLanguage>(replyLanguage ?? current());
+  const say = (en: string, ms: string) => (lang === 'ms' ? ms : en);
+  const fmtDate = (value: string, includeYear = false) =>
+    formatDate(value, includeYear, languageTag(lang));
 
   const primaryName = $derived(
-    current() === 'en' && card.item.en_name ? card.item.en_name : card.item.item,
+    lang === 'en' && card.item.en_name ? card.item.en_name : card.item.item,
   );
   const showSourceName = $derived(
-    current() === 'en' && Boolean(card.item.en_name) && card.item.en_name !== card.item.item,
+    lang === 'en' && Boolean(card.item.en_name) && card.item.en_name !== card.item.item,
   );
   const areaDisplay = $derived(
     card.district.is_state_area
-      ? t(`All of ${card.district.state}`, `Seluruh ${card.district.state}`)
+      ? say(`All of ${card.district.state}`, `Seluruh ${card.district.state}`)
       : `${card.district.district}, ${card.district.state}`,
+  );
+  const quoteLabel = $derived(
+    card.sort_mode === 'highest'
+      ? say('Highest recorded price', 'Harga rekod tertinggi')
+      : card.sort_mode === 'median'
+        ? say('Median recorded price', 'Harga rekod median')
+        : say('Lowest recorded price', 'Harga rekod terendah'),
+  );
+  const displayPrice = $derived(
+    card.sort_mode === 'median' && card.median_price ? card.median_price : card.lowest_price,
+  );
+  const moreStoresLabel = $derived(
+    card.sort_mode === 'highest'
+      ? say(
+          `Other highest stores (${card.other_lowest_offers.length})`,
+          `Kedai tertinggi lain (${card.other_lowest_offers.length})`,
+        )
+      : say(
+          `Other lowest stores (${card.other_lowest_offers.length})`,
+          `Kedai terendah lain (${card.other_lowest_offers.length})`,
+        ),
   );
 </script>
 
-<article class="recorded-price-card" data-testid="recorded-price-card" data-status={card.status}>
+<article
+  class="recorded-price-card"
+  data-testid="recorded-price-card"
+  data-status={card.status}
+  data-sort={card.sort_mode}
+>
   <div class="rpc-identity">
     <div class="rpc-photo">
       <ItemPhoto media={card.item.image ?? null} itemName={primaryName} size="compact" />
@@ -33,12 +64,12 @@
       {/if}
       <p class="rpc-facts">
         <span class="rpc-unit">{card.item.unit}</span>
-        <span class="rpc-code">{t(`Code ${card.item.item_code}`, `Kod ${card.item.item_code}`)}</span>
+        <span class="rpc-code">{say(`Code ${card.item.item_code}`, `Kod ${card.item.item_code}`)}</span>
         <span class="rpc-area">{areaDisplay}</span>
       </p>
       {#if card.used_default_area}
         <p class="rpc-default-area-note">
-          {t(
+          {say(
             `Using your selected area (${card.district.district}). Mention another district or state to switch.`,
             `Menggunakan kawasan pilihan anda (${card.district.district}). Nyatakan daerah atau negeri lain untuk menukar.`,
           )}
@@ -47,14 +78,14 @@
     </div>
   </div>
 
-  {#if card.status === 'available' && card.lowest_price}
+  {#if card.status === 'available' && displayPrice}
     <div class="rpc-quote rpc-quote-available">
-      <span class="rpc-quote-label">{t('Lowest recorded price', 'Harga rekod terendah')}</span>
+      <span class="rpc-quote-label">{quoteLabel}</span>
       <div class="rpc-price-row">
-        <strong class="rpc-price">{formatMoney(card.lowest_price)}</strong>
+        <strong class="rpc-price">{formatMoney(displayPrice, card.sort_mode === 'median')}</strong>
         <span class="rpc-price-unit">/ {card.item.unit}</span>
       </div>
-      {#if card.premise}
+      {#if card.premise && card.sort_mode !== 'median'}
         <div class="rpc-store">
           <StoreLogo chain={card.chain ?? null} />
           <div class="rpc-store-copy">
@@ -68,12 +99,12 @@
       <p class="rpc-observation">
         {#if card.observed_on}
           <span>
-            {t('Observed', 'Direkod')}
-            <time datetime={card.observed_on}>{date(card.observed_on, true)}</time>
+            {say('Observed', 'Direkod')}
+            <time datetime={card.observed_on}>{fmtDate(card.observed_on, true)}</time>
           </span>
         {/if}
         <span>
-          {t(
+          {say(
             `${card.fresh_premise_count} ${card.fresh_premise_count === 1 ? 'store' : 'stores'} within ${card.max_age_days} days`,
             `${card.fresh_premise_count} kedai dalam ${card.max_age_days} hari`,
           )}
@@ -82,18 +113,18 @@
     </div>
   {:else}
     <div class="rpc-quote rpc-quote-unavailable">
-      <span class="rpc-quote-label">{t('No recent price', 'Tiada harga terkini')}</span>
+      <span class="rpc-quote-label">{say('No recent price', 'Tiada harga terkini')}</span>
       <p class="rpc-unavailable-copy">
-        {t(
-          `No store observation was recorded within ${card.max_age_days} days of ${date(card.as_of, true)}. Missing prices remain unknown.`,
-          `Tiada rekod kedai dicatatkan dalam tempoh ${card.max_age_days} hari dari ${date(card.as_of, true)}. Harga yang tiada kekal tidak diketahui.`,
+        {say(
+          `No store observation was recorded within ${card.max_age_days} days of ${fmtDate(card.as_of, true)}. Missing prices remain unknown.`,
+          `Tiada rekod kedai dicatatkan dalam tempoh ${card.max_age_days} hari dari ${fmtDate(card.as_of, true)}. Harga yang tiada kekal tidak diketahui.`,
         )}
       </p>
       {#if card.has_older_history && card.latest_history_date}
         <p class="rpc-history-hint">
-          {t(
-            `Earlier observed median available (latest: ${date(card.latest_history_date, true)}${card.latest_history_median ? `, ${formatMoney(card.latest_history_median, true)}` : ''}).`,
-            `Median rekod terdahulu tersedia (terkini: ${date(card.latest_history_date, true)}${card.latest_history_median ? `, ${formatMoney(card.latest_history_median, true)}` : ''}).`,
+          {say(
+            `Earlier observed median available (latest: ${fmtDate(card.latest_history_date, true)}${card.latest_history_median ? `, ${formatMoney(card.latest_history_median, true)}` : ''}).`,
+            `Median rekod terdahulu tersedia (terkini: ${fmtDate(card.latest_history_date, true)}${card.latest_history_median ? `, ${formatMoney(card.latest_history_median, true)}` : ''}).`,
           )}
         </p>
       {/if}
@@ -102,20 +133,13 @@
 
   {#if card.other_lowest_offers.length > 0}
     <details class="rpc-more-stores">
-      <summary>
-        {t(
-          `Other lowest stores (${card.other_lowest_offers.length})`,
-          `Kedai terendah lain (${card.other_lowest_offers.length})`,
-        )}
-      </summary>
+      <summary>{moreStoresLabel}</summary>
       <ul class="rpc-offer-list">
         {#each card.other_lowest_offers as offer (`${offer.premise_code}-${offer.observed_on}`)}
           <li>
             <div class="rpc-offer-store">
               <span class="rpc-offer-name">{offer.premise}</span>
-              <span class="rpc-offer-date">
-                {date(offer.observed_on, false)}
-              </span>
+              <span class="rpc-offer-date">{fmtDate(offer.observed_on, false)}</span>
             </div>
             <strong class="rpc-offer-price">{formatMoney(offer.price)}</strong>
           </li>
@@ -126,10 +150,10 @@
 
   <div class="rpc-actions">
     <a class="button primary rpc-primary-link" href={card.item_url}>
-      {t('View all stores', 'Lihat semua kedai')}
+      {say('View all stores', 'Lihat semua kedai')}
     </a>
     <a class="button secondary rpc-secondary-link" href={card.history_url}>
-      {t('Price history', 'Sejarah harga')}
+      {say('Price history', 'Sejarah harga')}
     </a>
   </div>
 </article>

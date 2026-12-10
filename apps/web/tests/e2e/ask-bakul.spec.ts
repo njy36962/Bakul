@@ -71,6 +71,64 @@ test('navigates to Ask Bakul, cites methodology sources, resolves clarification 
   await expect(page.getByTestId('ask-empty')).toBeVisible();
 });
 
+test('renders dynamic v2 cards: greeting, category list, cross-area comparison, highest price, and seamless BM reply', async ({ page }) => {
+  mkdirSync(captureDir, { recursive: true });
+  await page.goto('/ask?district=pilot-district-1');
+  await ready(page);
+  const input = page.getByTestId('ask-input');
+
+  // 1. Friendly greeting with clickable capability chips.
+  await input.fill('hello');
+  await input.press('Enter');
+  await expect(page.getByTestId('ask-reply').first()).toHaveAttribute('data-kind', 'greeting');
+
+  // 2. Category browsing with typo ('vegatables') -> CategoryListCard.
+  await input.fill('list me all the vegatables available in johor');
+  await input.press('Enter');
+  const catCard = page.getByTestId('category-list-card').first();
+  await expect(catCard).toBeVisible();
+  await expect(catCard).toContainText('Vegetables');
+  await expect(catCard.getByRole('link', { name: 'Open full category in Browse' })).toHaveAttribute(
+    'href',
+    '/?district=pilot-district-1&category=SAYUR-SAYURAN',
+  );
+
+  // 3. Cross-area comparison -> AreaComparisonCard with yellow lowest highlight.
+  await input.fill('compare standard chicken in Johor Bahru vs Kinta');
+  await input.press('Enter');
+  const cmpCard = page.getByTestId('area-comparison-card').first();
+  await expect(cmpCard).toBeVisible();
+  await expect(cmpCard).toContainText('Kinta');
+  await expect(cmpCard).toContainText('Johor Bahru');
+  await expect(cmpCard).toContainText('RM 6.40');
+
+  // 4. Highest recorded price sort -> RecordedPriceCard data-sort="highest".
+  await input.fill('most expensive chicken in Johor Bahru');
+  await input.press('Enter');
+  const highCard = page.getByTestId('recorded-price-card').first();
+  await expect(highCard).toHaveAttribute('data-sort', 'highest');
+  await expect(highCard).toContainText('Highest recorded price');
+  await expect(highCard).toContainText('RM 10.90');
+
+  // 5. Seamless per-message BM reply while global header stays in EN.
+  await input.fill('apakah harga ayam');
+  await input.press('Enter');
+  const bmReply = page.getByTestId('ask-reply').nth(4);
+  await expect(bmReply).toHaveAttribute('data-reply-lang', 'ms');
+  await expect(bmReply).toContainText('Pilih produk');
+
+  // Capture rendered v2 cards across 320, 390, and 1440px with zero overflow.
+  for (const vp of [
+    { name: '320', width: 320, height: 640 },
+    { name: '390', width: 390, height: 844 },
+    { name: '1440', width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize({ width: vp.width, height: vp.height });
+    await assertNoOverflow(page);
+    await page.screenshot({ path: resolve(captureDir, `ask-v2-cards-${vp.name}.png`), fullPage: true });
+  }
+});
+
 test('handles stale/no-fresh-price history link, out-of-scope refusal, Ollama offline excerpts, error retry, and BM switch', async ({ page, request }) => {
   await page.goto('/ask');
   await ready(page);
