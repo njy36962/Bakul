@@ -1,5 +1,13 @@
 """Public RAG corpus, chunking, retrieval, and evaluation helpers for Ask Bakul."""
 
+from bakul_bijak.rag.chunking import (
+    ChunkRecord,
+    ChunkStrategy,
+    build_chunks,
+    chunk_fixed_window,
+    chunk_heading_aware,
+    count_tokens,
+)
 from bakul_bijak.rag.corpus import (
     CorpusDocument,
     CorpusError,
@@ -12,16 +20,48 @@ from bakul_bijak.rag.corpus import (
     load_eval_set,
     slugify_heading,
 )
+from bakul_bijak.rag.retrieval import (
+    BM25Index,
+    CrossEncoderReranker,
+    IndexManifest,
+    OllamaEmbedder,
+    OnnxCrossEncoderReranker,
+    RagIndex,
+    RagRetriever,
+    RetrievalMethod,
+    RetrievedChunk,
+    TextEmbedder,
+    tokenize_bilingual,
+    validate_loopback_origin,
+)
 
 __all__ = [
+    "BM25Index",
+    "ChunkRecord",
+    "ChunkStrategy",
     "CorpusDocument",
     "CorpusError",
     "CorpusManifest",
     "CorpusSection",
+    "CrossEncoderReranker",
     "EvalCase",
     "EvalSet",
+    "IndexManifest",
+    "OllamaEmbedder",
+    "OnnxCrossEncoderReranker",
+    "RagIndex",
+    "RagRetriever",
+    "RetrievalMethod",
+    "RetrievedChunk",
+    "TextEmbedder",
+    "build_chunks",
+    "chunk_fixed_window",
+    "chunk_heading_aware",
+    "count_tokens",
     "extract_sections",
     "load_corpus_manifest",
     "load_eval_set",
     "slugify_heading",
+    "tokenize_bilingual",
+    "validate_loopback_origin",
 ]

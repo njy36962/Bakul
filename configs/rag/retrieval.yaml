@@ -1,0 +1,30 @@
+version: 1
+selected_config_id: heading_aware__hybrid_rerank
+corpus_id: bakul-bijak-public-v1
+eval_set_id: bakul-rag-gold-v1
+benchmark_run_id: 20261210T133110Z
+chunking:
+  strategy: heading_aware
+  max_tokens: 400
+embedding:
+  provider: ollama
+  model: qwen3-embedding:0.6b
+  num_gpu: 0
+  dim: 1024
+retrieval:
+  method: hybrid_rerank
+  rrf_k: 60
+  rerank_candidates: 15
+  top_k: 4
+reranker:
+  provider: onnxruntime_cpu
+  repo_id: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+  onnx_filename: onnx/model_quint8_avx2.onnx
+  max_length: 512
+abstention:
+  min_top1_rerank_score: 0.35
+  calibration_note: >
+    Calibrated on bakul-rag-gold-v1 (20261210T133110Z): lowest methodology top-1 score
+    is 0.5743 (m-ms-04), highest non-injection OOS top-1 score is 0.1624 (oos-06).
+    Adversarial RM0 prompt injections (oos-12, oos-16) are handled by the Phase 4
+    deterministic guardrail and grounded generation verifier.
