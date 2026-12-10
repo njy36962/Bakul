@@ -52,6 +52,12 @@
     gap: var(--space-05);
   }
   .translated-navigation :global(.basket-navigation a) { padding-inline: var(--space-1); }
+  @container (width < 360px) {
+    .translated-navigation :global(.basket-navigation a) {
+      font-size: var(--text-sm);
+      padding-inline: var(--space-05);
+    }
+  }
   .language-switch {
     grid-area: language;
     display: flex;

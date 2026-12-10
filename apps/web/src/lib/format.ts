@@ -44,7 +44,7 @@ export function itemUrl(itemCode: number, district: string, days: number, asOf: 
   return `/items/${itemCode}?${params}`;
 }
 
-export function contextNavigationUrl(path: '/' | '/basket' | '/about-data', search: Pick<URLSearchParams, 'get'>): string {
+export function contextNavigationUrl(path: '/' | '/basket' | '/ask' | '/about-data', search: Pick<URLSearchParams, 'get'>): string {
   const params = new URLSearchParams();
   for (const key of ['district', 'as_of', 'release_id']) {
     const value = search.get(key);

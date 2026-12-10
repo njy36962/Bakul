@@ -7,6 +7,7 @@
   const { t } = useLanguage();
   const browseUrl = $derived(contextNavigationUrl('/', page.url.searchParams));
   const basketUrl = $derived(contextNavigationUrl('/basket', page.url.searchParams));
+  const askUrl = $derived(contextNavigationUrl('/ask', page.url.searchParams));
   const methodologyUrl = $derived(contextNavigationUrl('/about-data', page.url.searchParams));
 </script>
 
@@ -18,5 +19,6 @@
       data-highlighted={basket.lastAdd?.active === true && basket.lastAdd.pointer}>{basket.ready ? basket.lines.length : '…'}</span>
     {#if basket.ready}<span class="sr-only">{basket.lines.length} {t(basket.lines.length === 1 ? 'item' : 'items', 'barang')}</span>{/if}
   </a>
+  <a href={askUrl} aria-current={page.url.pathname === '/ask' ? 'page' : undefined}>{t('Ask', 'Tanya')}</a>
   <a href={methodologyUrl} aria-current={page.url.pathname === '/about-data' ? 'page' : undefined}>{t('About data', 'Tentang data')}</a>
 </nav>

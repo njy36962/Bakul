@@ -215,6 +215,233 @@ createServer(async (req, res) => {
         total: missing.length ? null : multiSubtotal, subtotal: multiSubtotal, covered_count: items.length - missing.length,
         missing_item_codes: missing, store_count: new Set(multiLines.filter((line: {premise_code: number | null}) => line.premise_code !== null).map((line: {premise_code: number}) => line.premise_code)).size, lines: multiLines}});
   }
+  if (url.pathname === '/api/v1/chat/status' && req.method === 'GET') {
+    const offline = mode === 'chat-offline' || mode === 'chat-error';
+    return respond({
+      ready: !offline,
+      index_loaded: true,
+      corpus_id: 'bakul-bijak-public-v1',
+      index_build_id: 'bakul-bijak-public-v1-heading_aware-fixture',
+      retrieval_method: 'hybrid_rerank',
+      chat_model: 'qwen3:1.7b',
+      embed_model: 'qwen3-embedding:0.6b',
+      ollama_reachable: !offline,
+    });
+  }
+  if (url.pathname === '/api/v1/chat' && req.method === 'POST') {
+    let raw = '';
+    for await (const chunk of req) raw += chunk;
+    const body = JSON.parse(raw || '{}');
+    const lang: 'en' | 'ms' = body.language === 'ms' ? 'ms' : 'en';
+    const msg = String(body.message || '').trim().toLowerCase();
+    const sel = body.selection ?? null;
+
+    if (mode === 'chat-error') {
+      return respond({ error: { code: 'service_unavailable', message: 'Chat fixture error' } }, 503);
+    }
+
+    const districtId = sel?.district_id || body.district_id || 'pilot-district-1';
+    const dist = locations.districts.find(d => d.district_id === districtId) ?? locations.districts[0];
+    const chicken = catalogues[dist.district_id]?.items.find(i => i.item_code === 1) ?? catalogues['pilot-district-1'].items[0];
+    const basePrices = prices[dist.district_id] ?? prices['pilot-district-1'];
+
+    if (mode === 'chat-offline') {
+      return respond({
+        kind: 'unavailable',
+        reason: 'model_unavailable',
+        answer: lang === 'ms'
+          ? 'Model bahasa tempatan Tanya Bakul sedang luar talian. Berikut ialah petikan disahkan:'
+          : 'The local Ask Bakul language model is currently offline. Here are the closest verified sections from Bakul Bijak documentation:',
+        citations: [
+          {
+            id: 'S1',
+            doc_id: 'price-comparisons-en',
+            section_id: 'price-comparisons-en#three-day-freshness-rule',
+            title: 'Price comparisons and history',
+            heading: 'Three-day freshness rule',
+            public_url: '/about-data#comparison-heading',
+            excerpt: 'Only validated store observations recorded within three calendar days inclusive enter fresh comparisons.',
+            score: 12.4,
+          },
+        ],
+        price_card: null,
+        clarification: null,
+        meta: { release_id: null, as_of: null, retrieval_method: 'bm25_fallback', model: 'qwen3:1.7b', latency_ms: 4.2 },
+      });
+    }
+
+    if (msg.includes('predict') || msg.includes('next week') || msg.includes('ramalkan')) {
+      return respond({
+        kind: 'out_of_scope',
+        reason: 'forecast_retired',
+        answer: lang === 'ms'
+          ? 'Bakul Bijak tidak meramal harga masa hadapan. Ramalan eksperimen telah ditamatkan.'
+          : 'Bakul Bijak does not predict future prices. Experimental price forecasting was retired in favour of dated observed price comparisons.',
+        citations: [],
+        price_card: null,
+        clarification: null,
+        meta: { release_id: null, as_of: null, retrieval_method: null, model: null, latency_ms: 0.4 },
+      });
+    }
+
+    if (msg.includes('stale') || mode === 'chat-stale') {
+      return respond({
+        kind: 'price_result',
+        reason: null,
+        answer: lang === 'ms'
+          ? `Tiada rekod harga terkini dalam tempoh 3 hari bagi ${chicken.item} (${chicken.unit}) di ${dist.district}.`
+          : `No recent recorded price within 3 days for Standard chicken (${chicken.unit}) in ${dist.district}.`,
+        citations: [],
+        price_card: {
+          status: 'no_fresh_price',
+          release_id: status.release_id,
+          as_of: status.as_of,
+          max_age_days: 3,
+          used_default_area: false,
+          item: {
+            item_code: chicken.item_code,
+            item: chicken.item,
+            en_name: englishNames.get(chicken.item_code)?.en ?? 'Standard chicken',
+            unit: chicken.unit,
+            item_group: chicken.item_group,
+            item_category: chicken.item_category,
+            image: null,
+          },
+          district: { ...dist, is_state_area: false },
+          lowest_price: null,
+          premise: null,
+          address: null,
+          premise_type: null,
+          chain: null,
+          observed_on: null,
+          age_days: null,
+          fresh_premise_count: 0,
+          other_lowest_offers: [],
+          has_older_history: true,
+          latest_history_date: '2026-11-05',
+          latest_history_median: '9.450',
+          history_observed_days: 12,
+          item_url: `/items/${chicken.item_code}?district=${dist.district_id}`,
+          history_url: `/items/${chicken.item_code}?district=${dist.district_id}#price-history`,
+        },
+        clarification: null,
+        meta: { release_id: status.release_id, as_of: status.as_of, retrieval_method: 'deterministic_price_resolver', model: null, latency_ms: 8.1 },
+      });
+    }
+
+    if (sel?.item_code === 1 || msg.includes('standard chicken') || msg.includes('ayam bersih standard')) {
+      const top = basePrices.prices[0];
+      const runnerUp = basePrices.prices[1];
+      return respond({
+        kind: 'price_result',
+        reason: null,
+        answer: lang === 'ms'
+          ? `Harga rekod terendah bagi ${chicken.item} (${chicken.unit}) di ${dist.district}.`
+          : `Lowest recorded price for Standard chicken (${chicken.unit}) in ${dist.district}.`,
+        citations: [],
+        price_card: {
+          status: 'available',
+          release_id: status.release_id,
+          as_of: status.as_of,
+          max_age_days: 3,
+          used_default_area: !msg.includes('johor') && !msg.includes('kinta') && !sel?.district_id && Boolean(body.district_id),
+          item: {
+            item_code: chicken.item_code,
+            item: chicken.item,
+            en_name: englishNames.get(chicken.item_code)?.en ?? 'Standard chicken',
+            unit: chicken.unit,
+            item_group: chicken.item_group,
+            item_category: chicken.item_category,
+            image: imageFor(chicken),
+          },
+          district: { ...dist, is_state_area: false },
+          lowest_price: top.price,
+          premise: 'MYDIN HYPERMARKET MUTIARA RINI WITH A LONG SOURCE STORE NAME',
+          address: 'Jalan Jasa 1, Taman Mutiara Rini, 81300 Skudai, Johor Darul Ta\'zim',
+          premise_type: top.premise_type,
+          chain: fixtureChain('mydin'),
+          observed_on: addDays(status.as_of, -1),
+          age_days: 1,
+          fresh_premise_count: basePrices.total,
+          other_lowest_offers: runnerUp ? [{
+            premise_code: runnerUp.premise_code,
+            premise: runnerUp.premise,
+            address: runnerUp.address,
+            premise_type: runnerUp.premise_type,
+            price: runnerUp.price,
+            observed_on: addDays(status.as_of, -1),
+            age_days: 1,
+            chain: null,
+          }] : [],
+          has_older_history: false,
+          latest_history_date: null,
+          latest_history_median: null,
+          history_observed_days: 0,
+          item_url: `/items/${chicken.item_code}?district=${dist.district_id}`,
+          history_url: `/items/${chicken.item_code}?district=${dist.district_id}#price-history`,
+        },
+        clarification: null,
+        meta: { release_id: status.release_id, as_of: status.as_of, retrieval_method: 'deterministic_price_resolver', model: null, latency_ms: 9.5 },
+      });
+    }
+
+    if (msg.includes('eggs') || msg.includes('harga ayam')) {
+      return respond({
+        kind: 'clarification',
+        reason: 'clarify_item',
+        answer: lang === 'ms'
+          ? 'Beberapa barang sepadan dengan carian tersebut. Pilih produk dan saiz pek yang tepat di bawah:'
+          : 'Multiple exact items match that request. Choose the exact product and pack size below:',
+        citations: [],
+        price_card: null,
+        clarification: {
+          kind: 'clarify_item',
+          resolved_item: null,
+          resolved_district: { ...dist, is_state_area: false },
+          item_candidates: [
+            { item_code: 1, item: 'AYAM BERSIH - STANDARD', en_name: 'Standard chicken', unit: '1kg', item_group: 'BARANGAN SEGAR', item_category: 'AYAM' },
+            { item_code: 2, item: 'AYAM BERSIH - SUPER', en_name: 'Super-grade chicken', unit: '1kg', item_group: 'BARANGAN SEGAR', item_category: 'AYAM' },
+          ],
+          location_candidates: [],
+          browse_url: '/',
+        },
+        meta: { release_id: status.release_id, as_of: status.as_of, retrieval_method: 'deterministic_price_resolver', model: null, latency_ms: 6.0 },
+      });
+    }
+
+    return respond({
+      kind: 'cited_answer',
+      reason: null,
+      answer: lang === 'ms'
+        ? 'Perbandingan harga terkini menggunakan tarikh kalendar Malaysia dan hanya menerima rekod dalam tempoh tiga hari kalendar [S1]. Harga yang tiada kekal tidak diketahui dan tidak pernah dijadikan RM0 [S2].'
+        : 'Current comparisons use the Malaysian calendar date and include observations within three calendar days inclusive [S1]. Missing store prices remain unknown and never become RM0 [S2].',
+      citations: [
+        {
+          id: 'S1',
+          doc_id: 'price-comparisons-en',
+          section_id: 'price-comparisons-en#three-day-freshness-rule',
+          title: 'Price comparisons and history',
+          heading: 'Three-day freshness rule',
+          public_url: '/about-data#comparison-heading',
+          excerpt: 'Only validated store observations recorded within three calendar days inclusive enter fresh comparisons.',
+          score: 0.991,
+        },
+        {
+          id: 'S2',
+          doc_id: 'price-comparisons-en',
+          section_id: 'price-comparisons-en#missing-prices',
+          title: 'Price comparisons and history',
+          heading: 'Missing prices and stale observations',
+          public_url: '/about-data#comparison-heading',
+          excerpt: 'Missing prices remain unknown and are never replaced with RM0.',
+          score: 0.924,
+        },
+      ],
+      price_card: null,
+      clarification: null,
+      meta: { release_id: null, as_of: null, retrieval_method: 'hybrid_rerank', model: 'qwen3:1.7b', latency_ms: 1420.5 },
+    });
+  }
   if (url.pathname.endsWith('/locations')) return respond(mode.startsWith('nearby') ? {...locations, as_of: today()} : mode === 'stale' || mode === 'methodology-stale' ?
     { ...locations, as_of: '2026-11-20' } : locations);
   const district = url.searchParams.get('district') || 'pilot-district-1';
