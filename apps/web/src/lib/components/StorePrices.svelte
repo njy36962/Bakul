@@ -93,3 +93,7 @@
 {/if}
 
 <StoreLogoCredits chains={visible.map((store) => store.chain)} />
+
+<style>
+  .store-table thead th:first-child, .store-table thead th:last-child { border-radius: 0; }
+</style>

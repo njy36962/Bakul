@@ -4,7 +4,7 @@
   import type { Item } from '#lib/contracts.ts';
   import { useLanguage } from '#lib/language.ts';
   const { t, name, message: localMessage } = useLanguage();
-  let { item }: { item: Item } = $props();
+  let { item, compact = false }: { item: Item; compact?: boolean } = $props();
   const basket = getBasketContext();
   let message = $state('');
   let announcement = $state('');
@@ -23,7 +23,10 @@
 <div class="add-basket-control">
   <button type="button" class="button secondary" disabled={!basket.ready} onclick={add} aria-label={t(`Add ${name(item)} to basket`, `Tambah ${name(item)} ke bakul`)}
     data-confirmed={confirmation?.active === true} data-pointer-feedback={confirmation?.pointer === true}>
-    <span class="add-basket-label" aria-hidden="true">{t('Add to basket', 'Tambah ke bakul')}</span>
+    <span class="add-basket-label" aria-hidden="true">
+      {#if compact}<Icon name="plus" />{/if}
+      {compact ? t('Add', 'Tambah') : t('Add to basket', 'Tambah ke bakul')}
+    </span>
     <span class="add-basket-confirmation" aria-hidden="true">
       <Icon name="check" class="confirmation-check" />
       {t('Added', 'Ditambah')}
@@ -34,6 +37,8 @@
 </div>
 
 <style>
+  .add-basket-label { display: inline-flex; align-items: center; gap: var(--space-1); }
+
   @media (prefers-reduced-motion: no-preference) {
     .add-basket-confirmation :global(.confirmation-check) { transform: translateY(1px); }
     .button[data-confirmed='true'] .add-basket-confirmation :global(.confirmation-check) { transform: none; }

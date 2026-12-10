@@ -20,6 +20,10 @@ test('source dates and model support/MAE/MASE tradeoff are labelled and stay dis
   await expect(page.locator('.methodology-facts').first()).toContainText(formatDate(addDays(malaysiaToday(), -1), true));
   await expect(page.locator('.methodology-facts').first()).toContainText(formatDate(malaysiaToday(), true));
   await expect(page.locator('.methodology-source-note')).toContainText('does not mean a new observation');
+  await page.getByRole('navigation', {name: 'On this page'}).getByRole('link', {name: 'Comparisons'}).focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#comparison-heading$/);
+  await expect(page.getByRole('heading', {name: 'How comparisons work'})).toBeInViewport();
   const evaluation = page.locator('#model-performance');
   await expect(evaluation).toContainText('Persistence remains recommended'); await expect(evaluation).toContainText('2 common scored targets out of 8 archived tasks per method in this report');
   await expect(evaluation).toContainText('4 outcomes for these tasks have not elapsed'); await expect(evaluation).toContainText('2 elapsed tasks have no observed outcome');

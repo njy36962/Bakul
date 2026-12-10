@@ -234,141 +234,147 @@
 <AppHeader />
 
 <main id="basket-content" class="page-shell basket-shell">
-  <div class="basket-heading"><h1>{t("My basket", "Bakul saya")}</h1><p>{t("Compare recorded prices for your list.", "Bandingkan rekod harga bagi senarai anda.")}</p></div>
+  <div class="basket-heading"><h1>{t("My basket", "Bakul saya")}</h1></div>
   {#if data.invalidQuery}<div class="notice error-notice" role="alert"><h2>{t('Check the comparison filters', 'Semak penapis perbandingan')}</h2><p>{message(data.invalidQuery)}</p><a class="button secondary" href="/basket">{t('Reset filters', 'Tetapkan semula penapis')}</a></div>
   {:else if data.problem}<div class="notice error-notice" role="alert"><h2>{t('Item data is temporarily unavailable', 'Maklumat barang tidak tersedia buat sementara')}</h2><p>{message(data.problem)}</p><a class="button secondary" href={retryUrl} data-sveltekit-reload>{t('Try again', 'Cuba lagi')}</a></div>{/if}
   {#if data.status?.status === 'stale'}<div class="notice freshness-notice" role="status"><strong>{t('Source observations are older than three days.', 'Rekod sumber melebihi tiga hari.')}</strong><p>{t('Latest recorded date', 'Tarikh rekod terkini')}: {date(data.status.max_observed_on, true)}. {t('Nearby locations do not make stale prices eligible; missing basket prices remain unknown.', 'Harga lama tidak layak walaupun kedainya berdekatan. Harga barang tanpa rekod tidak diketahui.')}</p></div>{/if}
   {#if basket.notice}<p class="basket-storage-notice" role="status">{message(basket.notice)}</p>{/if}
   <noscript><div class="notice"><p>{t("Enable JavaScript to save and compare a basket in this browser. You can still browse recorded item prices.", "Dayakan JavaScript untuk menyimpan dan membandingkan bakul dalam pelayar ini. Anda masih boleh melihat rekod harga barang.")}</p><a href={browseUrl} class="text-link">{t("Browse items", "Cari barang")}</a></div></noscript>
 
-  {#if !basket.ready}<p class="basket-loading" role="status">{t("Loading your saved basket…", "Memuatkan bakul yang disimpan…")}</p>
-    {@render comparisonSettings()}
-  {:else if basket.lines.length === 0}<section class="basket-empty content-section"><h2>{t("Your basket is empty", "Bakul anda kosong")}</h2><p>{t("Add items to compare the cost of your list.", "Tambah barang untuk membandingkan jumlah harga.")}</p><a class="button primary" href={browseUrl}>{t("Browse items", "Cari barang")}</a></section>
-    {@render comparisonSettings()}
-  {:else}
-    <section class="basket-editor" aria-labelledby="basket-items-heading"><div class="basket-section-heading"><h2 id="basket-items-heading">{basket.lines.length} {t(basket.lines.length === 1 ? 'exact item' : 'exact items', 'barang')}</h2><a href={browseUrl} class="text-link">{t('Add more items', 'Tambah barang lain')}</a></div>
-      <ul class="basket-lines">
-        {#each identities as entry (entry.line.item_code)}
-          {@const label = name(entry.line)}
-          <li><div class="basket-saved-identity"><div class="basket-editor-photo" data-testid="basket-editor-photo"><ItemPhoto media={!entry.changed ? entry.item?.image : null} itemName={label} size="compact" /></div><div class="basket-saved-copy"><h3>{label}</h3>
-            {#if entry.changed}<p class="basket-validation">{t("This saved identity is missing or changed in this release. Remove it and add the current exact item from Browse.", "Maklumat barang yang disimpan tiada atau telah berubah. Keluarkannya dan tambah semula barang yang sepadan.")}</p>{/if}
-          </div></div>
-          <div class="basket-quantity">
-            <label for={`quantity-${entry.line.item_code}`}>{t('Quantity of', 'Kuantiti bagi')} {entry.line.unit}</label>
-            <input id={`quantity-${entry.line.item_code}`} type="text" inputmode="decimal" value={drafts[entry.line.item_code] ?? entry.line.quantity} oninput={(event) => quantityChanged(entry.line.item_code, entry.item, event)} disabled={!entry.item || entry.changed} aria-invalid={Boolean(draftErrors[entry.line.item_code])} aria-describedby={draftErrors[entry.line.item_code] ? `quantity-note-${entry.line.item_code}` : undefined} />
-            <button type="button" class="button secondary basket-remove" onclick={() => remove(entry.line.item_code)} aria-label={`${t('Remove', 'Keluarkan')} ${label}`}>
-              <Icon name="remove" />
-              {t('Remove', 'Keluarkan')}
-            </button>
-            {#if draftErrors[entry.line.item_code]}<p id={`quantity-note-${entry.line.item_code}`} class="basket-validation" role="alert">{draftErrors[entry.line.item_code]}</p>{/if}
-          </div></li>
-        {/each}
-      </ul>
-      {@render comparisonSettings()}
-      {#key comparisonContext}<NearbyStores district={data.districtId} {releaseId} onchange={nearbyChanged} />{/key}
-      <div class="basket-compare-action">
-        <button class="button primary" type="button" disabled={!canCompare} aria-busy={pending || checkingItems}
-          onclick={(event) => compare(25, event.detail > 0)}>{t("Compare recorded prices", "Bandingkan rekod harga")}</button>
-        {#if pending || filtersUnapplied && navigating.to !== null}
-          <p class="basket-comparison-feedback" role="status" data-pointer-feedback={pending && activeRequest?.pointer === true}>
-            {pending ? t('Checking complete and partial store coverage…', 'Menyemak liputan harga di kedai…') : t('Applying comparison settings…', 'Menggunakan tetapan perbandingan…')}
-          </p>
-        {:else if checkingItems}<p class="basket-comparison-feedback" role="status">{t('Checking saved items…', 'Menyemak barang yang disimpan…')}</p>{/if}
-        <p>{t("Uses observations up to three calendar days old.", "Menggunakan rekod dalam tempoh tiga hari kalendar.")}</p>
-      </div>
-      {#if checkedItems === null}
-        <div class="notice error-notice" role="alert"><p>{t('Saved items could not be checked.', 'Barang yang disimpan tidak dapat disemak.')}</p><button class="button secondary" type="button" onclick={() => lookupAttempt++}>{t('Try item check again', 'Cuba semak barang semula')}</button></div>
-      {:else if identityProblem}<p class="basket-validation" role="alert">{t("Resolve the saved item identities above before comparing.", "Semak padanan barang yang disimpan sebelum membandingkan.")}</p>{/if}
-    </section>
-    {#if problem}<div class="notice error-notice" role="alert"><h2>{t('Comparison could not be completed', 'Perbandingan tidak dapat diselesaikan')}</h2><p>{message(problem)}</p><button type="button" class="button secondary" onclick={(event) => compare(25, event.detail > 0)} disabled={!canCompare}>{t('Try comparison again', 'Cuba bandingkan semula')}</button></div>{/if}
-  {/if}
-
-  {#snippet storeCard(store: BasketComparison['complete_stores'][number], itemCount: number)}
-    {@const missing = store.missing_item_codes}
-    {@const amount = missing.length ? store.subtotal : store.total}
-    {@const pricedLines = store.lines.filter((line) => line.unit_price !== null)}
-    {@const pricedItems = pricedLines.flatMap((line) => comparedItems.get(line.item_code) ?? [])}
-    <details class={['basket-store', missing.length > 0 && 'basket-partial']}>
-      <summary class="basket-branded-summary">
-        <span class="basket-store-heading">{store.premise}</span>
-        <span class="basket-store-brand"><StoreLogo chain={store.chain} /></span>
-        <span class="basket-store-meta">
-          {#if missing.length}<strong class="basket-missing-badge">{t(`Missing ${missing.length}`, `${missing.length} tanpa harga`)}</strong>{/if}
-          <span>{t(`${store.covered_count} of ${itemCount} items covered`, `${store.covered_count} daripada ${itemCount} barang mempunyai harga`)}</span>
-          <span>{recordedDates(pricedLines)}</span>
-          {#if store.distance_km !== null}<span class="basket-store-distance">{store.estimated_location ? `≈ ${store.distance_km.toFixed(1)} ${t('km · estimated location', 'km · lokasi anggaran')}` : `${store.distance_km.toFixed(2)} ${t('km away · straight line', 'km · garis lurus')}`}</span>{/if}
-        </span>
-        <BasketPhotoStrip items={pricedItems} />
-        <span class="basket-store-total">
-          {#if missing.length}<small>{t("Subtotal", "Subjumlah")}</small>{/if}
-          {amount !== null ? formatMoney(amount) : t('Unknown', 'Tidak diketahui')}
-        </span>
-        <span class="basket-store-disclosure">
-          <span class="sr-only">{t("View breakdown", "Lihat perincian")}</span>
-          <Icon name="plus" size={20} class="disclosure-plus" />
-          <Icon name="minus" size={20} class="disclosure-minus" />
-        </span>
-      </summary>
-      <div class="basket-store-details">
-        {#if missing.length}
-          <div class="basket-missing">
-            <strong>{t("Missing items", "Barang tanpa harga")}</strong>
-            <ul>
-              {#each missing as code (code)}
-                {@const matched = comparedItems.get(code)}
-                <li>{matched ? name(matched.item) : `${t('Item', 'Barang')} ${code}`}</li>
-              {/each}
-            </ul>
+  <div class="basket-workspace" class:has-results={Boolean(result)}>
+    <div class="basket-entry">
+      {#if !basket.ready}<p class="basket-loading" role="status">{t("Loading your saved basket…", "Memuatkan bakul yang disimpan…")}</p>
+        {@render comparisonSettings()}
+      {:else if basket.lines.length === 0}<section class="basket-empty content-section"><h2>{t("Your basket is empty", "Bakul anda kosong")}</h2><p>{t("Add items to compare the cost of your list.", "Tambah barang untuk membandingkan jumlah harga.")}</p><a class="button primary" href={browseUrl}>{t("Browse items", "Cari barang")}</a></section>
+        {@render comparisonSettings()}
+      {:else}
+        <section class="basket-editor" aria-labelledby="basket-items-heading"><div class="basket-section-heading"><h2 id="basket-items-heading">{basket.lines.length} {t(basket.lines.length === 1 ? 'exact item' : 'exact items', 'barang')}</h2><a href={browseUrl} class="text-link">{t('Add more items', 'Tambah barang lain')}</a></div>
+          <ul class="basket-lines">
+            {#each identities as entry (entry.line.item_code)}
+              {@const label = name(entry.line)}
+              <li><div class="basket-saved-identity"><div class="basket-editor-photo" data-testid="basket-editor-photo"><ItemPhoto media={!entry.changed ? entry.item?.image : null} itemName={label} size="compact" /></div><div class="basket-saved-copy"><h3>{label}</h3>
+                {#if entry.changed}<p class="basket-validation">{t("This saved identity is missing or changed in this release. Remove it and add the current exact item from Browse.", "Maklumat barang yang disimpan tiada atau telah berubah. Keluarkannya dan tambah semula barang yang sepadan.")}</p>{/if}
+              </div></div>
+              <div class="basket-quantity">
+                <label for={`quantity-${entry.line.item_code}`}>{t('Quantity of', 'Kuantiti bagi')} {entry.line.unit}</label>
+                <input id={`quantity-${entry.line.item_code}`} type="text" inputmode="decimal" value={drafts[entry.line.item_code] ?? entry.line.quantity} oninput={(event) => quantityChanged(entry.line.item_code, entry.item, event)} disabled={!entry.item || entry.changed} aria-invalid={Boolean(draftErrors[entry.line.item_code])} aria-describedby={draftErrors[entry.line.item_code] ? `quantity-note-${entry.line.item_code}` : undefined} />
+                <button type="button" class="button secondary basket-remove" onclick={() => remove(entry.line.item_code)} aria-label={`${t('Remove', 'Keluarkan')} ${label}`}>
+                  <Icon name="remove" />
+                  {t('Remove', 'Keluarkan')}
+                </button>
+                {#if draftErrors[entry.line.item_code]}<p id={`quantity-note-${entry.line.item_code}`} class="basket-validation" role="alert">{draftErrors[entry.line.item_code]}</p>{/if}
+              </div></li>
+            {/each}
+          </ul>
+          <div class="basket-compare-panel">
+            {@render comparisonSettings()}
+            {#key comparisonContext}<NearbyStores district={data.districtId} {releaseId} onchange={nearbyChanged} />{/key}
+            <div class="basket-compare-action">
+              <button class="button primary" type="button" disabled={!canCompare} aria-busy={pending || checkingItems}
+                onclick={(event) => compare(25, event.detail > 0)}>{t("Compare recorded prices", "Bandingkan rekod harga")}</button>
+              {#if pending || filtersUnapplied && navigating.to !== null}
+                <p class="basket-comparison-feedback" role="status" data-pointer-feedback={pending && activeRequest?.pointer === true}>
+                  {pending ? t('Checking complete and partial store coverage…', 'Menyemak liputan harga di kedai…') : t('Applying comparison settings…', 'Menggunakan tetapan perbandingan…')}
+                </p>
+              {:else if checkingItems}<p class="basket-comparison-feedback" role="status">{t('Checking saved items…', 'Menyemak barang yang disimpan…')}</p>{/if}
+              <p>{t("Uses observations up to three calendar days old.", "Menggunakan rekod dalam tempoh tiga hari kalendar.")}</p>
+            </div>
           </div>
-        {/if}
-        <BasketBreakdown lines={pricedLines} items={pricedItems} />
-        <p class="basket-store-address">{store.address ?? t('Address not supplied', 'Alamat tidak tersedia')}{!missing.length && store.premise_type ? ` · ${store.premise_type}` : ''}</p>
-        <StoreDirections directions={store.directions} />
-      </div>
-    </details>
-  {/snippet}
+          {#if checkedItems === null}
+            <div class="notice error-notice" role="alert"><p>{t('Saved items could not be checked.', 'Barang yang disimpan tidak dapat disemak.')}</p><button class="button secondary" type="button" onclick={() => lookupAttempt++}>{t('Try item check again', 'Cuba semak barang semula')}</button></div>
+          {:else if identityProblem}<p class="basket-validation" role="alert">{t("Resolve the saved item identities above before comparing.", "Semak padanan barang yang disimpan sebelum membandingkan.")}</p>{/if}
+        </section>
+        {#if problem}<div class="notice error-notice" role="alert"><h2>{t('Comparison could not be completed', 'Perbandingan tidak dapat diselesaikan')}</h2><p>{message(problem)}</p><button type="button" class="button secondary" onclick={(event) => compare(25, event.detail > 0)} disabled={!canCompare}>{t('Try comparison again', 'Cuba bandingkan semula')}</button></div>{/if}
+      {/if}
+    </div>
 
-  {#if result}
-    <section class="basket-results" aria-labelledby="basket-results-heading" aria-live="polite"><h2 id="basket-results-heading" class="basket-results-heading" tabindex="-1" bind:this={resultsHeading}>{t('Recorded basket estimates', 'Anggaran kos bakul')}</h2><p class="basket-results-context">{result.district.district} · {date(result.as_of, true)} · {t(`observations up to ${result.max_age_days} days old.`, `rekod dalam tempoh ${result.max_age_days} hari.`)}</p>
-      {#if result.nearby}<div class="nearby-result-coverage">
-        <p><strong>{t(`${result.nearby.within_radius_count} ${result.nearby.within_radius_count === 1 ? 'store' : 'stores'} within ${result.nearby.radius_km} km`, `${result.nearby.within_radius_count} kedai dalam radius ${result.nearby.radius_km} km`)}</strong> {t('in', 'di')} {result.district.district}.
-          {#if result.nearby.estimated_within_radius_count}
-            {t(result.nearby.estimated_within_radius_count === 1 ? 'One store has an estimated location.' : `${result.nearby.estimated_within_radius_count} stores have estimated locations.`, `${result.nearby.estimated_within_radius_count} kedai mempunyai lokasi anggaran.`)}
+    {#snippet storeCard(store: BasketComparison['complete_stores'][number], itemCount: number)}
+      {@const missing = store.missing_item_codes}
+      {@const amount = missing.length ? store.subtotal : store.total}
+      {@const pricedLines = store.lines.filter((line) => line.unit_price !== null)}
+      {@const pricedItems = pricedLines.flatMap((line) => comparedItems.get(line.item_code) ?? [])}
+      <details class={['basket-store', missing.length > 0 && 'basket-partial']}>
+        <summary class="basket-branded-summary">
+          <span class="basket-store-heading">{store.premise}</span>
+          <span class="basket-store-brand"><StoreLogo chain={store.chain} /></span>
+          <span class="basket-store-meta">
+            {#if missing.length}<strong class="basket-missing-badge">{t(`Missing ${missing.length}`, `${missing.length} tanpa harga`)}</strong>{/if}
+            <span>{t(`${store.covered_count} of ${itemCount} items covered`, `${store.covered_count} daripada ${itemCount} barang mempunyai harga`)}</span>
+            <span>{recordedDates(pricedLines)}</span>
+            {#if store.distance_km !== null}<span class="basket-store-distance">{store.estimated_location ? `≈ ${store.distance_km.toFixed(1)} ${t('km · estimated location', 'km · lokasi anggaran')}` : `${store.distance_km.toFixed(2)} ${t('km away · straight line', 'km · garis lurus')}`}</span>{/if}
+          </span>
+          <BasketPhotoStrip items={pricedItems} />
+          <span class="basket-store-total" class:basket-estimate-known={!missing.length && amount !== null}>
+            <small>{missing.length ? t('Subtotal', 'Subjumlah') : t('Complete total', 'Jumlah lengkap')}</small>
+            <span class="basket-store-amount">{amount !== null ? formatMoney(amount) : t('Unknown', 'Tidak diketahui')}</span>
+          </span>
+          <span class="basket-store-disclosure">
+            <span class="sr-only">{t("View breakdown", "Lihat perincian")}</span>
+            <Icon name="plus" size={20} class="disclosure-plus" />
+            <Icon name="minus" size={20} class="disclosure-minus" />
+          </span>
+        </summary>
+        <div class="basket-store-details">
+          {#if missing.length}
+            <div class="basket-missing">
+              <strong>{t("Missing items", "Barang tanpa harga")}</strong>
+              <ul>
+                {#each missing as code (code)}
+                  {@const matched = comparedItems.get(code)}
+                  <li>{matched ? name(matched.item) : `${t('Item', 'Barang')} ${code}`}</li>
+                {/each}
+              </ul>
+            </div>
           {/if}
-          {#if result.nearby.excluded_location_count}
-            {t(`${result.nearby.excluded_location_count} ${result.nearby.excluded_location_count === 1 ? 'store lacks' : 'stores lack'} a usable location in this area.`, `${result.nearby.excluded_location_count} kedai di kawasan ini tiada lokasi yang layak.`)}
-          {/if}
-        </p>
-        {#if result.nearby.within_radius_count === 0}<p>{t("No stores are inside this radius. Choose a larger radius, another starting point, or turn Nearby stores off.", "Tiada kedai dalam radius ini. Pilih radius lebih besar, lokasi lain, atau matikan Kedai berdekatan.")}</p>{/if}
-        {#if !result.nearby.navigation_available}<p>{t("Directions are available only for today's comparison against the active data release.", "Panduan arah tersedia untuk perbandingan hari ini bagi keluaran data aktif sahaja.")}</p>{/if}
-        <p>{t("Distances are straight-line estimates, not driving distance or time.", "Jarak dianggarkan dalam garis lurus. Jarak dan masa pemanduan boleh berbeza.")}</p></div>{/if}
-      <section class="basket-result-section" aria-labelledby="complete-heading"><h3 id="complete-heading">{t('Complete store estimates', 'Anggaran kedai lengkap')} <span>({result.complete_count})</span></h3><p>{t('Every requested item has an eligible recorded price. Ranked by full basket total.', 'Semua barang mempunyai rekod harga yang layak. Susunan mengikut jumlah penuh bakul.')}</p>
-        {#if result.complete_stores.length === 0}<div class="basket-no-coverage">{t("No store has a fresh observation for every item. Partial coverage is listed separately below.", "Tiada kedai mempunyai rekod terkini bagi semua barang. Kedai dengan liputan separa disenaraikan di bawah.")}</div>{/if}
-        {#each result.complete_stores as store (store.premise_code)}
-          {@render storeCard(store, result.items.length)}
-        {/each}
+          <BasketBreakdown lines={pricedLines} items={pricedItems} />
+          <p class="basket-store-address">{store.address ?? t('Address not supplied', 'Alamat tidak tersedia')}{!missing.length && store.premise_type ? ` · ${store.premise_type}` : ''}</p>
+          <StoreDirections directions={store.directions} />
+        </div>
+      </details>
+    {/snippet}
+
+    {#if result}
+      <section class="basket-results" aria-labelledby="basket-results-heading" aria-live="polite"><h2 id="basket-results-heading" class="basket-results-heading" tabindex="-1" bind:this={resultsHeading}>{t('Recorded basket estimates', 'Anggaran kos bakul')}</h2><p class="basket-results-context">{result.district.district} · {date(result.as_of, true)} · {t(`observations up to ${result.max_age_days} days old.`, `rekod dalam tempoh ${result.max_age_days} hari.`)}</p>
+        {#if result.nearby}<div class="nearby-result-coverage">
+          <p><strong>{t(`${result.nearby.within_radius_count} ${result.nearby.within_radius_count === 1 ? 'store' : 'stores'} within ${result.nearby.radius_km} km`, `${result.nearby.within_radius_count} kedai dalam radius ${result.nearby.radius_km} km`)}</strong> {t('in', 'di')} {result.district.district}.
+            {#if result.nearby.estimated_within_radius_count}
+              {t(result.nearby.estimated_within_radius_count === 1 ? 'One store has an estimated location.' : `${result.nearby.estimated_within_radius_count} stores have estimated locations.`, `${result.nearby.estimated_within_radius_count} kedai mempunyai lokasi anggaran.`)}
+            {/if}
+            {#if result.nearby.excluded_location_count}
+              {t(`${result.nearby.excluded_location_count} ${result.nearby.excluded_location_count === 1 ? 'store lacks' : 'stores lack'} a usable location in this area.`, `${result.nearby.excluded_location_count} kedai di kawasan ini tiada lokasi yang layak.`)}
+            {/if}
+          </p>
+          {#if result.nearby.within_radius_count === 0}<p>{t("No stores are inside this radius. Choose a larger radius, another starting point, or turn Nearby stores off.", "Tiada kedai dalam radius ini. Pilih radius lebih besar, lokasi lain, atau matikan Kedai berdekatan.")}</p>{/if}
+          {#if !result.nearby.navigation_available}<p>{t("Directions are available only for today's comparison against the active data release.", "Panduan arah tersedia untuk perbandingan hari ini bagi keluaran data aktif sahaja.")}</p>{/if}
+          <p>{t("Distances are straight-line estimates, not driving distance or time.", "Jarak dianggarkan dalam garis lurus. Jarak dan masa pemanduan boleh berbeza.")}</p></div>{/if}
+        <section class="basket-result-section basket-results-complete" aria-labelledby="complete-heading"><h3 id="complete-heading">{t('Complete store estimates', 'Anggaran kedai lengkap')} <span>({result.complete_count})</span></h3><p>{t('Every requested item has an eligible recorded price. Ranked by full basket total.', 'Semua barang mempunyai rekod harga yang layak. Susunan mengikut jumlah penuh bakul.')}</p>
+          {#if result.complete_stores.length === 0}<div class="basket-no-coverage">{t("No store has a fresh observation for every item. Partial coverage is listed separately below.", "Tiada kedai mempunyai rekod terkini bagi semua barang. Kedai dengan liputan separa disenaraikan di bawah.")}</div>{/if}
+          {#each result.complete_stores as store (store.premise_code)}
+            {@render storeCard(store, result.items.length)}
+          {/each}
+        </section>
+        <section class="basket-result-section" aria-labelledby="partial-heading"><h3 id="partial-heading">{t('Stores with missing items', 'Kedai tanpa harga bagi sesetengah barang')} <span>({result.partial_count})</span></h3><p>{t('Listed by coverage. These subtotals cannot be compared with a complete basket total.', 'Disusun mengikut liputan. Subjumlah ini hanya meliputi sebahagian daripada bakul.')}</p>
+          {#if result.partial_stores.length === 0}<p class="basket-no-coverage">{t("No partially covered stores.", "Tiada kedai dengan liputan separa.")}</p>{/if}
+          {#each result.partial_stores as store (store.premise_code)}
+            {@render storeCard(store, result.items.length)}
+          {/each}
+        </section>
+        {#if result.has_more_complete || result.has_more_partial}<div class="basket-more"><p>{t(`Showing up to ${result.limit} stores per group.`, `Memaparkan sehingga ${result.limit} kedai bagi setiap kumpulan.`)}</p><button type="button" class="button secondary" onclick={() => compare(result!.limit < 50 ? 50 : 100)} disabled={result.limit >= 100} aria-busy={pending}>{t('Show more stores', 'Tunjukkan lebih banyak kedai')}</button></div>{/if}
+        <p class="basket-results-context">{result.unavailable_count} {t(`${result.unavailable_count === 1 ? 'store has' : 'stores have'} no eligible observations for this basket.`, 'kedai tiada rekod harga yang layak bagi bakul ini.')}</p>
+        <section class="basket-theory" aria-labelledby="theory-heading"><h3 id="theory-heading">{t("Item-by-item minimum", "Harga minimum setiap barang")}</h3><p>{t("A theoretical estimate using each item's cheapest eligible observation across stores. It excludes stock availability, travel, delivery fees and unrecorded promotions.", "Anggaran teori menggunakan harga terendah yang layak bagi setiap barang. Stok, perjalanan, kos penghantaran dan promosi tanpa rekod tidak diambil kira.")}</p>
+          {#if result.multi_store.status === 'complete'}<p class="basket-theory-amount"><strong>{formatMoney(result.multi_store.total!)}</strong><span>{t(`across ${result.multi_store.store_count} ${result.multi_store.store_count === 1 ? 'store' : 'stores'}`, `daripada ${result.multi_store.store_count} kedai`)}</span></p>
+          {:else if result.multi_store.status === 'partial'}<p class="basket-theory-amount"><strong>{result.multi_store.subtotal !== null ? formatMoney(result.multi_store.subtotal) : t('Unknown', 'Tidak diketahui')}</strong><span>{t(`Subtotal only · ${result.multi_store.covered_count} of ${result.items.length} items covered`, `Subjumlah sahaja · ${result.multi_store.covered_count} daripada ${result.items.length} barang`)}</span></p><p>{t('Missing observations prevent a complete theoretical total.', 'Jumlah penuh tidak tersedia kerana sebahagian harga tiada dalam rekod.')}</p>
+          {:else}<p class="basket-no-coverage">{t("No eligible observations are available for this basket. The total is unknown.", "Tiada rekod harga yang layak bagi bakul ini. Jumlahnya tidak diketahui.")}</p>{/if}
+          <details class="basket-theory-details"><summary>{t("Selected stores, item prices and dates", "Kedai terpilih, harga dan tarikh rekod")}</summary><BasketBreakdown lines={result.multi_store.lines} items={result.items} /></details>
+        </section>
+        <StoreLogoCredits id="basket-store-logo-credits" chains={[
+          ...result.complete_stores.map((store) => store.chain),
+          ...result.partial_stores.map((store) => store.chain),
+          ...result.multi_store.lines.map((line) => line.chain),
+        ]} />
       </section>
-      <section class="basket-result-section" aria-labelledby="partial-heading"><h3 id="partial-heading">{t('Stores with missing items', 'Kedai tanpa harga bagi sesetengah barang')} <span>({result.partial_count})</span></h3><p>{t('Listed by coverage. These subtotals cannot be compared with a complete basket total.', 'Disusun mengikut liputan. Subjumlah ini hanya meliputi sebahagian daripada bakul.')}</p>
-        {#if result.partial_stores.length === 0}<p class="basket-no-coverage">{t("No partially covered stores.", "Tiada kedai dengan liputan separa.")}</p>{/if}
-        {#each result.partial_stores as store (store.premise_code)}
-          {@render storeCard(store, result.items.length)}
-        {/each}
-      </section>
-      {#if result.has_more_complete || result.has_more_partial}<div class="basket-more"><p>{t(`Showing up to ${result.limit} stores per group.`, `Memaparkan sehingga ${result.limit} kedai bagi setiap kumpulan.`)}</p><button type="button" class="button secondary" onclick={() => compare(result!.limit < 50 ? 50 : 100)} disabled={result.limit >= 100} aria-busy={pending}>{t('Show more stores', 'Tunjukkan lebih banyak kedai')}</button></div>{/if}
-      <p class="basket-results-context">{result.unavailable_count} {t(`${result.unavailable_count === 1 ? 'store has' : 'stores have'} no eligible observations for this basket.`, 'kedai tiada rekod harga yang layak bagi bakul ini.')}</p>
-      <section class="basket-theory" aria-labelledby="theory-heading"><h3 id="theory-heading">{t("Item-by-item minimum", "Harga minimum setiap barang")}</h3><p>{t("A theoretical estimate using each item's cheapest eligible observation across stores. It excludes stock availability, travel, delivery fees and unrecorded promotions.", "Anggaran teori menggunakan harga terendah yang layak bagi setiap barang. Stok, perjalanan, kos penghantaran dan promosi tanpa rekod tidak diambil kira.")}</p>
-        {#if result.multi_store.status === 'complete'}<p class="basket-theory-amount"><strong>{formatMoney(result.multi_store.total!)}</strong><span>{t(`across ${result.multi_store.store_count} ${result.multi_store.store_count === 1 ? 'store' : 'stores'}`, `daripada ${result.multi_store.store_count} kedai`)}</span></p>
-        {:else if result.multi_store.status === 'partial'}<p class="basket-theory-amount"><strong>{result.multi_store.subtotal !== null ? formatMoney(result.multi_store.subtotal) : t('Unknown', 'Tidak diketahui')}</strong><span>{t(`Subtotal only · ${result.multi_store.covered_count} of ${result.items.length} items covered`, `Subjumlah sahaja · ${result.multi_store.covered_count} daripada ${result.items.length} barang`)}</span></p><p>{t('Missing observations prevent a complete theoretical total.', 'Jumlah penuh tidak tersedia kerana sebahagian harga tiada dalam rekod.')}</p>
-        {:else}<p class="basket-no-coverage">{t("No eligible observations are available for this basket. The total is unknown.", "Tiada rekod harga yang layak bagi bakul ini. Jumlahnya tidak diketahui.")}</p>{/if}
-        <details class="basket-theory-details"><summary>{t("Selected stores, item prices and dates", "Kedai terpilih, harga dan tarikh rekod")}</summary><BasketBreakdown lines={result.multi_store.lines} items={result.items} /></details>
-      </section>
-      <StoreLogoCredits id="basket-store-logo-credits" chains={[
-        ...result.complete_stores.map((store) => store.chain),
-        ...result.partial_stores.map((store) => store.chain),
-        ...result.multi_store.lines.map((line) => line.chain),
-      ]} />
-    </section>
-  {/if}
+    {/if}
+  </div>
   {#if basket.ready && basket.lines.length > 0}
     <div class="basket-photo-note">
       {#if photoCredits.length > 0}<details id="basket-photo-credits" class="image-credits basket-photo-credits"><summary>{t('Photo credits', 'Kredit foto')} <span>{photoCredits.length} {t(photoCredits.length === 1 ? 'image' : 'images', 'foto')}</span></summary><p>{t('Illustrative photos help you recognize items. Check the name and unit for the exact match.', 'Foto ilustrasi membantu anda mengenali barang. Semak nama dan unit untuk padanan tepat.')}</p><ul>
@@ -384,6 +390,147 @@
 <ShopFooter />
 
 <style>
+  .basket-shell {
+    max-width: 1184px;
+    container: basket / inline-size;
+  }
+  .basket-heading { margin: 0 0 var(--space-4); }
+  .basket-heading h1 {
+    font-size: var(--text-3xl);
+    font-weight: var(--weight-strong);
+    letter-spacing: -.025em;
+  }
+  .basket-entry {
+    min-width: 0;
+    max-width: 50rem;
+    container: basket-entry / inline-size;
+  }
+  .basket-editor { margin: 0; }
+  .basket-section-heading h2 { font-size: var(--text-xl); }
+  .basket-section-heading > a { font-size: var(--text-sm); }
+  .basket-lines {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    border: 0;
+  }
+  .basket-lines > li {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .basket-saved-identity h3 { line-height: 1.35; }
+  .basket-editor-photo :global(.item-photo-frame) { border-radius: 0; }
+  .basket-quantity {
+    grid-template-columns: minmax(0, 1fr) minmax(3rem, 4.5rem) auto;
+    align-items: center;
+  }
+  .basket-quantity > label { grid-column: auto; line-height: 1.35; overflow-wrap: anywhere; }
+  .basket-quantity input {
+    min-width: 0;
+    padding: var(--space-2);
+    border-radius: var(--radius-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  .basket-remove { border-radius: var(--radius-xs); }
+  .basket-empty { border-radius: 0; }
+  .basket-compare-panel {
+    padding: 0 var(--space-3) var(--space-3);
+    margin-top: var(--space-4);
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .basket-compare-panel .basket-settings { margin: 0; border-top: 0; }
+  .basket-settings-summary > span {
+    display: block;
+    margin: var(--space-05) 0 0;
+    font-size: var(--text-sm);
+  }
+  .basket-context-controls { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .basket-compare-panel :global(.nearby-panel) { margin-top: 0; }
+  .basket-compare-action { margin: var(--space-3) 0 0; }
+  .basket-compare-action > .button { width: 100%; min-width: 0; border-radius: var(--radius-xs); }
+  .basket-compare-action > p { margin-top: var(--space-2); }
+
+  .basket-results {
+    min-width: 0;
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    container: basket-results / inline-size;
+  }
+  .basket-results-context { font-size: var(--text-sm); }
+  .basket-result-section { margin-top: var(--space-5); }
+  .basket-result-section > h3 { font-size: var(--text-xl); }
+  .basket-results-complete > h3 {
+    padding-bottom: var(--space-1);
+    border-bottom: 2px solid var(--brand-yellow);
+  }
+  .basket-result-section > p { font-size: var(--text-sm); line-height: 1.55; }
+  .basket-result-section > .basket-no-coverage { padding: var(--space-3) 0 0; }
+  .basket-store { margin-top: var(--space-2); border-radius: 0; }
+  #basket-content .basket-branded-summary {
+    grid-template-columns: minmax(0, 1fr) var(--tap-target);
+    grid-template-areas: 'name brand' 'meta meta' 'photos photos' 'total disclosure';
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+  .basket-branded-summary::-webkit-details-marker { display: none; }
+  .basket-branded-summary > .basket-store-heading { align-self: start; }
+  #basket-content .basket-store-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-05) var(--space-2);
+    min-width: 0;
+    padding: var(--space-2);
+    background: var(--canvas);
+    font-size: var(--text-xl);
+    text-align: start;
+  }
+  #basket-content .basket-estimate-known {
+    color: var(--brand-green);
+    background: var(--brand-yellow);
+    font-size: var(--text-2xl);
+  }
+  .basket-store-total > small { color: inherit; margin: 0; }
+  .basket-store-amount { min-width: 0; overflow-wrap: anywhere; }
+  .basket-store-disclosure, .basket-missing-badge { border-radius: 0; }
+  .basket-store[open] .basket-store-details {
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-3);
+  }
+  .basket-missing { border-radius: 0; }
+
+  @container basket-entry (min-width: 33rem) {
+    .basket-lines > li { grid-template-columns: minmax(0, 1fr) minmax(15rem, 42%); align-items: center; }
+    .basket-context-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+    .basket-context-controls > .button { grid-column: 1 / -1; width: fit-content; }
+  }
+  @container basket-results (min-width: 31rem) {
+    #basket-content .basket-branded-summary {
+      grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(6rem, 25%) var(--tap-target);
+      grid-template-areas: 'name photos total brand' 'meta photos total disclosure';
+      align-items: start;
+    }
+    #basket-content .basket-store-total {
+      align-self: stretch;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+  }
+  @container basket (min-width: 62rem) {
+    .basket-heading h1 { font-size: var(--text-5xl); }
+    .basket-workspace.has-results {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: var(--space-8);
+      align-items: start;
+    }
+    .has-results .basket-results { margin-top: 0; }
+  }
   .basket-store-disclosure :global(.disclosure-minus),
   .basket-store[open] .basket-store-disclosure :global(.disclosure-plus) { display: none; }
   .basket-store[open] .basket-store-disclosure :global(.disclosure-minus) { display: block; }

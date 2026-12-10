@@ -15,33 +15,62 @@ test('home lists exact items and units, with source categories in the filters', 
   await expect(eggs).toContainText('per 30 biji');
 });
 
-test('catalogue photos reach the Add button and desktop fits three cards across', async ({ browser }, testInfo) => {
-  const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 320, height: 844 } });
+test('category sections keep item boxes, quotes and actions readable across viewports', async ({ browser }, testInfo) => {
+  const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 320, height: 568 } });
   const page = await context.newPage();
-  await page.goto('/');
+  await page.goto('/?q=ayam&district=pilot-district-1&as_of=2026-11-12');
   const cards = page.locator('.catalogue-list > li');
+  await expect(cards).toHaveCount(2);
+  await expect(page.locator('.catalogue-group').getByRole('heading', { level: 3 })).toHaveText(['Chicken', 'Eggs']);
+  await expect(cards.getByRole('heading', { level: 4 })).toHaveText(['Standard chicken', 'Grade B chicken eggs']);
   await expect(cards.first().getByRole('button')).toBeEnabled();
+  await expect(cards.first().locator('.add-basket-label')).toHaveText('Add');
   await page.evaluate(() => document.fonts.ready);
 
   for (const width of [320, 360, 390, 430, 844, 1024, 1440]) {
-    await page.setViewportSize({ width, height: width === 844 ? 390 : 844 });
-    const positions = await cards.evaluateAll((rows) => rows.slice(0, 4).map((row) => {
+    const height = width === 320 ? 568 : width === 844 ? 390 : 844;
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const positions = await cards.evaluateAll((rows) => rows.map((row) => {
       const card = row.getBoundingClientRect();
-      const photo = row.querySelector('.item-photo-frame')!.getBoundingClientRect();
+      const identity = row.querySelector('.catalogue-item-identity')!.getBoundingClientRect();
+      const quote = row.querySelector('.catalogue-unit-price')!.getBoundingClientRect();
+      const unit = row.querySelector('.catalogue-quote-unit')!.getBoundingClientRect();
+      const view = row.querySelector('.catalogue-view-prices')!.getBoundingClientRect();
       const add = row.querySelector('button')!.getBoundingClientRect();
-      return { top: card.top, photoBottom: photo.bottom, addBottom: add.bottom };
+      return { cardTop: card.top, cardBottom: card.bottom, cardRight: card.right, identityRight: identity.right,
+        quoteLeft: quote.left, quoteBottom: quote.bottom, unitBottom: unit.bottom,
+        quoteRight: quote.right, viewLeft: view.left, viewRight: view.right, viewTop: view.top, viewHeight: view.height,
+        addLeft: add.left, addRight: add.right, addTop: add.top, addHeight: add.height, addWidth: add.width };
     }));
-    for (const position of positions) expect(position.photoBottom).toBeCloseTo(position.addBottom, 0);
-    if (width >= 1024) {
-      expect(positions[1].top).toBe(positions[0].top);
-      expect(positions[2].top).toBe(positions[0].top);
-      expect(positions[2].addBottom).toBe(positions[0].addBottom);
-      expect(positions[3].top).toBeGreaterThan(positions[0].top);
+    for (const position of positions) {
+      expect(position.quoteLeft).toBeGreaterThanOrEqual(position.identityRight);
+      if (width >= 851) {
+        expect(position.viewLeft).toBeGreaterThanOrEqual(position.quoteRight);
+        expect(position.addLeft).toBeGreaterThanOrEqual(position.viewRight);
+      } else {
+        expect(position.viewTop).toBeGreaterThanOrEqual(position.quoteBottom);
+        expect(position.addTop).toBeGreaterThanOrEqual(position.viewTop);
+      }
+      expect(position.addRight).toBeLessThanOrEqual(position.cardRight);
+      expect(position.viewHeight).toBeGreaterThanOrEqual(44);
+      expect(position.addWidth).toBeGreaterThanOrEqual(44);
+      expect(position.addHeight).toBeGreaterThanOrEqual(44);
     }
+    expect(positions[1].cardTop).toBeGreaterThan(positions[0].cardBottom);
+    expect(positions[1].quoteLeft).toBeCloseTo(positions[0].quoteLeft);
+    if (width === 320) expect(positions[0].unitBottom).toBeLessThanOrEqual(height);
+    if (width === 390) expect(positions[1].unitBottom).toBeLessThanOrEqual(height);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if ([320, 390, 1440].includes(width)) {
-      await cards.first().scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => [...document.querySelectorAll<HTMLImageElement>('.catalogue-list img')]
+        .filter((image) => image.getBoundingClientRect().bottom > 0 && image.getBoundingClientRect().top < innerHeight)
+        .every((image) => image.complete && image.naturalWidth > 0));
       await page.screenshot({ path: testInfo.outputPath(`${width}-browse.png`) });
+      if (width === 320 || width === 390) {
+        await cards.last().evaluate((card) => card.scrollIntoView({ block: 'center' }));
+        await page.screenshot({ path: testInfo.outputPath(`${width}-browse-scrolled.png`) });
+      }
     }
   }
 
@@ -49,6 +78,45 @@ test('catalogue photos reach the Add button and desktop fits three cards across'
   await page.evaluate(() => { document.documentElement.style.zoom = '2'; });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await context.close();
+});
+
+test('clipped item titles show their full text on hover and keyboard focus', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await page.context().addCookies([{ name: 'bakul-language', value: 'ms', url: 'http://127.0.0.1:4174' }]);
+  await page.goto('/');
+  const fullName = 'UDANG PUTIH/VANNAMEI (TERNAK) (ANTARA 41 HINGGA 60 EKOR SEKILOGRAM)';
+  const heading = page.getByRole('heading', { name: fullName, exact: true });
+  const card = page.getByTestId('catalogue-item').filter({ has: heading });
+  const title = card.locator('.catalogue-title');
+  const tooltip = title.locator('.catalogue-title-tooltip');
+
+  await title.evaluate((element) => { element.style.maxInlineSize = '14rem'; });
+  await expect(title).toHaveAttribute('data-truncated', '');
+  await expect(heading).toHaveCSS('-webkit-line-clamp', '2');
+  await expect(tooltip).toBeHidden();
+  await heading.hover();
+  await expect(tooltip).toBeVisible();
+  await expect(tooltip).toHaveText(fullName);
+  await page.screenshot({ path: testInfo.outputPath('1024-title-tooltip.png') });
+  await tooltip.hover();
+  await expect(tooltip).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(tooltip).toBeHidden();
+  await card.locator('.catalogue-price').hover();
+  await heading.hover();
+  await expect(tooltip).toBeVisible();
+
+  await page.mouse.move(0, 0);
+  await card.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(card).toBeFocused();
+  await expect(tooltip).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(tooltip).toBeHidden();
+
+  const shortHeading = page.getByRole('heading', { name: 'TOMATO', exact: true });
+  await shortHeading.hover();
+  await expect(page.getByTestId('catalogue-item').filter({ has: shortHeading }).locator('.catalogue-title-tooltip')).toBeHidden();
 });
 
 test('search, category and district persist into exact item comparison and return', async ({ page }) => {

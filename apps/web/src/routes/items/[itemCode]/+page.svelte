@@ -55,7 +55,7 @@
       <div class="product-copy">
         <h1 id="item-heading" class={{ 'long-source-title': title.length > 26 }}>{title}</h1>
         {#if item && !lowest}<p class="unit-tag">{item.unit}</p>{/if}
-        <p class="product-description"><strong>{district?.district ?? t('Selected area', 'Kawasan dipilih')}</strong> · {t('As of', 'Setakat')} {date(data.asOf, true)}</p>
+        <p class="product-description"><strong>{district?.district ?? t('Selected area', 'Kawasan dipilih')}</strong> · {t('As of', 'Setakat')} <time datetime={data.asOf}>{date(data.asOf, true)}</time></p>
       </div>
       {#if item}<div class="detail-item-photo"><ItemPhoto media={item.image} itemName={title} size="detail" /></div>{/if}
 
@@ -63,16 +63,27 @@
         <aside class="price-label" aria-label={t('Lowest eligible recorded price', 'Harga terendah yang layak dibandingkan')}>
           <span class="price-label-title">{t('Lowest recorded price', 'Rekod harga terendah')}</span>
           <div class="hero-unit-price"><strong class="hero-price">{formatMoney(lowest.price)}</strong><span class="price-unit">{t('per', 'bagi')} {data.prices.item.unit}</span></div>
-          <div class="quote-observation"><p class="label-store">{lowest.premise}</p><p class="label-date">{t('Recorded', 'Direkod pada')} {date(lowest.observed_on, true)}</p></div>
+          <div class="quote-observation">
+            <p class="label-store">{lowest.premise}</p>
+            <p class="label-date">{t('Recorded', 'Direkod pada')} <time datetime={lowest.observed_on}>{date(lowest.observed_on, true)}</time></p>
+          </div>
         </aside>
       {:else}
-        <aside class="price-label unavailable-label"><span class="price-label-title">{t('Recorded price comparison', 'Perbandingan rekod harga')}</span><h2>{data.problems.prices ? t('Prices could not be loaded', 'Harga tidak dapat dimuatkan') : t('No fresh price available', 'Tiada harga terkini')}</h2><p>{message(data.problems.prices) ?? t('No eligible store observation is available within three days of this comparison date.', 'Tiada rekod harga kedai yang layak dalam tempoh tiga hari dari tarikh perbandingan ini.')}</p><a href="#price-history">{t('Explore recorded history', 'Lihat sejarah harga')}</a></aside>
+        <aside class={['price-label unavailable-label', { 'price-load-error': Boolean(data.problems.prices) }]}>
+          <span class="price-label-title">{t('Recorded price comparison', 'Perbandingan rekod harga')}</span>
+          <h2>{data.problems.prices ? t('Prices could not be loaded', 'Harga tidak dapat dimuatkan') : t('No fresh price available', 'Tiada harga terkini')}</h2>
+          <p>{message(data.problems.prices) ?? t('No eligible store observation is available within three days of this comparison date.', 'Tiada rekod harga kedai yang layak dalam tempoh tiga hari dari tarikh perbandingan ini.')}</p>
+          <a href="#price-history">{t('Explore recorded history', 'Lihat sejarah harga')}</a>
+        </aside>
       {/if}
       {#if item}
         <div class="item-quick-actions">
           <div class="detail-basket-action"><AddToBasket {item} /></div>
           {#if lowest && data.prices}
-            <a class="text-link" href="#store-prices">{t('Compare', 'Bandingkan')} {data.prices.total} {t(data.prices.total === 1 ? 'store' : 'stores', 'kedai')}<Icon name="arrow-down" /></a>
+            <a class="button primary store-compare-action" href="#store-prices">
+              {t('Compare', 'Bandingkan')} {data.prices.total} {t(data.prices.total === 1 ? 'store' : 'stores', 'kedai')}
+              <Icon name="arrow-down" />
+            </a>
           {/if}
         </div>
       {/if}
@@ -138,3 +149,83 @@
 </main>
 
 <ShopFooter />
+
+<style>
+  .product-overview {
+    gap: 0;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .product-overview-with-photo {
+    --item-photo-size: 80px;
+    grid-template-columns: calc(var(--item-photo-size) + var(--space-5)) minmax(0, 1fr);
+  }
+  .product-copy { min-width: 0; padding: var(--space-3); }
+  .product-overview-with-photo .product-copy { padding-inline-start: 0; }
+  .product-copy h1 { font-size: var(--text-3xl); font-weight: var(--weight-strong); }
+  .product-copy h1.long-source-title { font-size: var(--text-2xl); }
+  .product-description { margin-top: var(--space-1); }
+  .product-description time { white-space: nowrap; }
+  .detail-item-photo {
+    align-self: start;
+    margin: var(--space-3) var(--space-2) var(--space-3) var(--space-3);
+    min-height: var(--item-photo-size);
+  }
+  .detail-item-photo :global(.item-photo-frame) { border-radius: 0; }
+
+  .price-label {
+    border-radius: 0;
+    border-block: 1px solid var(--line);
+    padding: var(--space-3);
+  }
+  .price-label::after { content: none; }
+  .hero-price { font-size: var(--text-4xl); }
+  .price-unit { min-width: 0; overflow-wrap: anywhere; }
+  .label-date { font-size: var(--text-sm); }
+  .label-date time { white-space: nowrap; }
+  .unavailable-label p {
+    margin-top: var(--space-1);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .price-label.price-load-error { background: var(--error-surface); border-color: var(--error-ink); color: var(--error-ink); }
+
+  .item-quick-actions {
+    align-items: stretch;
+    padding: var(--space-2) var(--space-3);
+    gap: var(--space-2);
+    text-align: center;
+  }
+  .item-quick-actions > * { flex: 1; min-width: 0; }
+  .detail-basket-action :global(.button), .item-quick-actions > .store-compare-action {
+    min-height: var(--tap-target);
+    padding: var(--space-2);
+    font-size: var(--text-base);
+  }
+  .detail-basket-action :global(.button) { width: 100%; }
+  .store-compare-action :global(svg) { flex-shrink: 0; }
+
+  @media (max-width: 650px) {
+    .detail-basket-action :global(.add-basket-control) { display: flex; flex-direction: column; height: 100%; }
+    .detail-basket-action :global(.button) { flex: 1; }
+  }
+
+  .content-section { border-radius: 0; }
+  .range-controls, .range-controls a { border-radius: 0; }
+
+  @media (min-width: 651px) {
+    .product-overview {
+      padding: var(--space-4);
+      gap: var(--space-3) var(--space-4);
+    }
+    .product-overview-with-photo { grid-template-columns: var(--detail-photo-column) minmax(0, 1fr); }
+    .product-copy { padding: 0; }
+    .product-copy h1, .product-copy h1.long-source-title { font-size: var(--text-5xl); }
+    .detail-item-photo { align-self: stretch; margin: 0; min-height: var(--detail-photo-column); }
+    .price-label { border: 1px solid var(--line); }
+    .hero-price { font-size: var(--text-5xl); }
+    .item-quick-actions { padding: 0; }
+    .item-quick-actions > .store-compare-action { padding-inline: var(--space-4); }
+  }
+</style>

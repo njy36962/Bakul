@@ -57,20 +57,19 @@
     display: flex;
     justify-self: end;
     border: 1px solid var(--control-border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-xs);
   }
   .language-switch button {
     min-width: var(--tap-target);
     min-height: var(--tap-target);
     padding-inline: var(--space-2);
-    border-radius: var(--radius-sm);
     font-size: var(--text-sm);
     font-weight: var(--weight-strong);
     color: var(--brand-green);
     cursor: pointer;
   }
   .language-switch button[aria-pressed='true'] {
-    background: var(--surface-selected);
+    background: var(--brand-yellow);
     text-decoration: underline;
     text-underline-offset: var(--space-05);
     cursor: default;

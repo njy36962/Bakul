@@ -30,6 +30,18 @@
   const districts = $derived(comparisonAreas(data.locations ?? data.status));
   const district = $derived(districts.find((place) => place.district_id === data.districtId));
   const categories = $derived(data.catalogue?.categories ?? []);
+  const itemGroups = $derived.by(() => {
+    const groups: { category: string; firstCode: number; items: CatalogueItem[] }[] = [];
+    for (const item of data.catalogue?.items ?? []) {
+      const previous = groups.at(-1);
+      if (previous?.category === item.item_category) {
+        previous.items.push(item);
+      } else {
+        groups.push({ category: item.item_category, firstCode: item.item_code, items: [item] });
+      }
+    }
+    return groups;
+  });
   const photoCredits = $derived((data.catalogue?.items ?? [])
     .flatMap((item) => item.image ? [item.image] : [])
     .filter((asset, index, assets) => assets.findIndex((candidate) => candidate.asset_id === asset.asset_id) === index));
@@ -43,6 +55,35 @@
     district: data.districtId, as_of: data.asOf, q: data.q, category: data.category,
     cursor: data.catalogue.next_cursor, release_id: data.catalogue.release_id,
   }) : null);
+
+  function watchTitle(heading: HTMLHeadingElement) {
+    const title = heading.parentElement;
+    if (!title) return;
+    title.removeAttribute('data-dismissed');
+    const measure = () => title.toggleAttribute('data-truncated', heading.scrollHeight > heading.clientHeight + 1);
+    const observer = new ResizeObserver(measure);
+    observer.observe(heading);
+    document.fonts.addEventListener('loadingdone', measure);
+    return () => {
+      observer.disconnect();
+      document.fonts.removeEventListener('loadingdone', measure);
+    };
+  }
+
+  function restoreTitleTooltip(event: PointerEvent): void {
+    if (!(event.target instanceof Element)) return;
+    const title = event.target.closest('.catalogue-title[data-dismissed]');
+    if (title && !(event.relatedTarget instanceof Node && title.contains(event.relatedTarget))) {
+      title.removeAttribute('data-dismissed');
+    }
+  }
+
+  function dismissTitleTooltip(event: KeyboardEvent): void {
+    if (event.key !== 'Escape') return;
+    for (const title of document.querySelectorAll('.catalogue-title[data-truncated]:hover, .catalogue-item:focus-visible .catalogue-title[data-truncated]')) {
+      title.setAttribute('data-dismissed', '');
+    }
+  }
 
   function readFilters(form: HTMLFormElement): FilterDraft {
     const fields = new FormData(form);
@@ -120,13 +161,14 @@
   <meta name="description" content={t('Find a PriceCatcher grocery item and compare recorded store prices by state or district.', 'Cari barang dapur daripada PriceCatcher dan bandingkan rekod harga mengikut negeri atau daerah.')} />
 </svelte:head>
 
+<svelte:window onkeydown={dismissTitleTooltip} />
+
 <a href="#catalogue-results" class="skip-link">{t('Skip to items', 'Langkau ke senarai barang')}</a>
 <AppHeader onhome={cancelSearchIntent} />
 
 <main class="page-shell catalogue-shell" aria-busy={loading}>
-  <div class="catalogue-heading"><h1>{t('Find an item', 'Cari barang dapur')}</h1></div>
-
-  <form method="GET" action="/" class="catalogue-search-panel" data-enhanced={enhanced} onsubmit={submitSearch}>
+  <form method="GET" action="/" class="catalogue-search-panel" aria-labelledby="catalogue-title" data-enhanced={enhanced} onsubmit={submitSearch}>
+    <div class="catalogue-heading"><h1 id="catalogue-title">{t('Find an item', 'Cari barang dapur')}</h1></div>
     <div class="catalogue-search-controls">
       <div class="catalogue-search-row">
         <div class="catalogue-search-field"><label for="item-search">{t('Item name or code', 'Nama atau kod barang')}</label>
@@ -136,8 +178,11 @@
         </div>
         <button type="submit" class="button primary catalogue-search-button">{t('Search items', 'Cari barang')}</button>
       </div>
-      <div><label for="catalogue-district">{t('Compare in', 'Kawasan perbandingan')}</label>
-        <DistrictSelect id="catalogue-district" {districts} value={displayedFilters.district} onchange={filterChanged} />
+      <div class="catalogue-scope">
+        <div><label for="catalogue-district">{t('Compare in', 'Kawasan perbandingan')}</label>
+          <DistrictSelect id="catalogue-district" {districts} value={displayedFilters.district} onchange={filterChanged} />
+        </div>
+        <p class="catalogue-as-of"><span>{t('As of', 'Setakat')}</span><time datetime={data.asOf}>{date(data.asOf, true)}</time></p>
       </div>
     </div>
     <details class="shop-settings catalogue-settings">
@@ -168,35 +213,57 @@
     {/if}
 
     <section id="catalogue-results" class="catalogue-results-section" aria-labelledby="catalogue-results-heading">
-      <div class="catalogue-results-heading"><div><h2 id="catalogue-results-heading">{data.catalogue.total} {t(`exact ${data.catalogue.total === 1 ? 'item' : 'items'}${data.q || data.category ? ' found' : ' in the pilot'}`, data.q || data.category ? 'barang sepadan ditemui' : 'barang dalam katalog')}</h2>
-        <p>{t('Lowest recorded prices in', 'Rekod harga terendah di')} {district?.district ?? data.catalogue.district.district} {t('as of', 'setakat')} <strong>{date(data.asOf, true)}</strong>.</p></div>
-        {#if data.q || data.category}<a class="text-link" href={clearUrl}>{t('Clear search and category', 'Kosongkan carian dan kategori')}</a>{/if}
+      <div class="catalogue-results-heading">
+        <h2 id="catalogue-results-heading">{data.catalogue.total} {t(`exact ${data.catalogue.total === 1 ? 'item' : 'items'}${data.q || data.category ? ' found' : ' in the pilot'}`, data.q || data.category ? 'barang sepadan ditemui' : 'barang dalam katalog')}</h2>
+        <p>{t('Lowest recorded prices in', 'Rekod harga terendah di')} {district?.district ?? data.catalogue.district.district} {t('as of', 'setakat')} <time datetime={data.asOf}>{date(data.asOf, true)}</time>.</p>
       </div>
       {#if data.catalogue.items.length === 0}
         <div class="content-section empty-state catalogue-empty"><h3>{t('No exact items match these filters', 'Tiada barang sepadan dengan penapis ini')}</h3><p>{t('Try a source name such as ayam or tomato, enter an item code, or choose another category.', 'Cuba nama barang seperti ayam atau tomato, masukkan kod barang, atau pilih kategori lain.')}</p><a class="button secondary" href={clearUrl}>{t('Show all pilot items', 'Tunjukkan semua barang')}</a></div>
       {:else}
-        <ul class="catalogue-list" aria-label={t('Exact catalogue items', 'Barang dalam katalog')}>
-          {#each data.catalogue.items as item (item.item_code)}
-            {@const label = name(item)}
-            <li><a class="catalogue-item" href={detailUrl(item)} data-testid="catalogue-item">
-              <ItemPhoto media={item.image} itemName={label} />
-              <div class="catalogue-item-comparison">
-                <h3>{label}</h3>
-                {#if item.status === 'available' && item.lowest_price !== null}
-                  <span class="catalogue-unit-price"><strong class="catalogue-price">{formatMoney(item.lowest_price)}</strong><span class="catalogue-quote-unit">{t('per', 'bagi')} {item.unit}</span></span>
-                {:else}
-                  <strong class="catalogue-unavailable">{t('No recent price', 'Tiada harga terkini')} <span class="catalogue-quote-unit">{t('per', 'bagi')} {item.unit}</span></strong>
-                {/if}
-                <span class="catalogue-observation">
-                  {#if item.status === 'available'}<span>{item.fresh_premise_count} {t(item.fresh_premise_count === 1 ? 'store' : 'stores', 'kedai')}</span>{/if}
-                  {#if item.last_observed_on}<span>{t('Latest', 'Terkini')} {date(item.last_observed_on)}</span>{/if}
-                </span>
-              </div>
-            </a><div class="catalogue-basket-action"><AddToBasket {item} /></div></li>
-          {/each}
-        </ul>
+        {#each itemGroups as group (group.firstCode)}
+          <div class="catalogue-group">
+            <h3 class="catalogue-category" id={`category-${group.firstCode}`}><span>{categoryName(group.category)}</span></h3>
+            <ul class="catalogue-list" aria-labelledby={`category-${group.firstCode}`}>
+              {#each group.items as item (item.item_code)}
+                {@const label = name(item)}
+                <li>
+                  <a class="catalogue-item" href={detailUrl(item)} data-testid="catalogue-item" onpointerover={restoreTitleTooltip}
+                    onfocus={(event) => event.currentTarget.querySelector('.catalogue-title')?.removeAttribute('data-dismissed')}>
+                    <div class="catalogue-item-identity">
+                      <ItemPhoto media={item.image} itemName={label} />
+                      <div class="catalogue-item-comparison">
+                        <div class="catalogue-title">
+                          {#key label}
+                            <h4 {@attach watchTitle}>{label}</h4>
+                            <span class="catalogue-title-tooltip" aria-hidden="true">{label}</span>
+                          {/key}
+                        </div>
+                        <span class="catalogue-observation">
+                          {#if item.last_observed_on}<time datetime={item.last_observed_on}>{t('Latest record', 'Rekod terkini')} {date(item.last_observed_on)}</time>{/if}
+                          {#if item.status === 'available'}<span>{item.fresh_premise_count} {t(item.fresh_premise_count === 1 ? 'store' : 'stores', 'kedai')}</span>{/if}
+                        </span>
+                      </div>
+                    </div>
+                    <span class={['catalogue-unit-price', { 'catalogue-quote-available': item.lowest_price !== null }]}>
+                      {#if item.status === 'available' && item.lowest_price !== null}
+                        {@const [currency, amount] = formatMoney(item.lowest_price).split(' ')}
+                        <strong class="catalogue-price"><span>{currency}</span> {amount}</strong>
+                      {:else}
+                        <strong class="catalogue-unavailable">{t('No recent price', 'Tiada harga terkini')}</strong>
+                      {/if}
+                      <span class="catalogue-quote-unit">{t('per', 'bagi')} {item.unit}</span>
+                    </span>
+                    <span class="catalogue-view-prices">{t('View prices', 'Lihat harga')}</span>
+                  </a>
+                  <div class="catalogue-basket-action"><AddToBasket {item} compact /></div>
+                </li>
+              {/each}
+            </ul>
+          </div>
+        {/each}
         <div class="catalogue-result-notes">
           <p>{t(`Prices use observations up to ${data.catalogue.max_age_days} calendar days old.`, `Harga menggunakan rekod dalam tempoh ${data.catalogue.max_age_days} hari kalendar.`)}</p>
+          {#if data.q || data.category}<a class="text-link" href={clearUrl}>{t('Clear search and category', 'Kosongkan carian dan kategori')}</a>{/if}
         </div>
         {#if data.backUrl || nextUrl}
           <nav class="catalogue-pagination" aria-label={t('Item pages', 'Halaman barang')}>
