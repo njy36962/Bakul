@@ -1,0 +1,48 @@
+version: 1
+corpus_id: bakul-bijak-public-v1
+approved_roots:
+  - docs/DATA_COVERAGE_REPORT.md
+  - configs/rag/corpus
+documents:
+  - doc_id: methodology-summary-en
+    language: en
+    title: Data methodology overview
+    file_path: docs/DATA_COVERAGE_REPORT.md
+    public_url: /about-data#comparison-heading
+    sha256: 491b7f88f4d2b4f2d1ca166164aa29d88a9138f3757de6ac2fb3206962c8b3b4
+  - doc_id: price-comparisons-en
+    language: en
+    title: Price comparisons and history
+    file_path: configs/rag/corpus/price-comparisons-en.md
+    public_url: /about-data#comparison-heading
+    sha256: 0cb0101be4e8fcb7e7713ae8d0c38b1e83d941dc4e43c4576a4c0be61cdecbff
+  - doc_id: price-comparisons-ms
+    language: ms
+    title: Perbandingan harga dan sejarah harga
+    file_path: configs/rag/corpus/price-comparisons-ms.md
+    public_url: /about-data#comparison-heading
+    sha256: d5c9159612f68e8dab401c583ec0febaca7abc080d14b1823af561f4a183d20a
+  - doc_id: baskets-and-nearby-en
+    language: en
+    title: Shopping baskets and nearby stores
+    file_path: configs/rag/corpus/baskets-and-nearby-en.md
+    public_url: /basket
+    sha256: 358306967021825fe5a18f10499f80fa9631a41621cdf4032bc16a65ce99af9f
+  - doc_id: baskets-and-nearby-ms
+    language: ms
+    title: Bakul belian dan kedai berdekatan
+    file_path: configs/rag/corpus/baskets-and-nearby-ms.md
+    public_url: /basket
+    sha256: af148ad5ca4641030f014e825abb6e73093bdf2aab3dff934481a553bc553479
+  - doc_id: sources-media-and-scope-en
+    language: en
+    title: Data sources, reference media, privacy and scope
+    file_path: configs/rag/corpus/sources-media-and-scope-en.md
+    public_url: /about-data#source-heading
+    sha256: f828c385341d875a467b49097c76a7a3537df5004fcfd314a9827699c34e2fc0
+  - doc_id: sources-media-and-scope-ms
+    language: ms
+    title: Sumber data, media rujukan, privasi dan skop
+    file_path: configs/rag/corpus/sources-media-and-scope-ms.md
+    public_url: /about-data#source-heading
+    sha256: feca902438d0b035352b84344d299b533a8d74c01a346ab2125efc2a61e65b82
