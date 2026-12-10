@@ -26,7 +26,7 @@ def test_checked_in_corpus_and_eval_set_are_valid_and_locked():
         REPO_ROOT / "configs/rag/corpus.yaml", REPO_ROOT
     )
     assert manifest.corpus_id == "bakul-bijak-public-v1"
-    assert len(manifest.documents) == 7
+    assert len(manifest.documents) == 9
     assert {doc.language for doc in manifest.documents} == {"en", "ms"}
     assert len(sections) >= 35
 

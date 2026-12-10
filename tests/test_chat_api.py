@@ -593,3 +593,16 @@ def test_short_data_queries_and_multi_citation_normalization() -> None:
             json={"message": "What is the capital of France?"},
         ).json()
         assert oos["kind"] == "out_of_scope"
+
+        # Product/how-to queries ("what is bakul bijak about?", "how to add to cart?")
+        about_app = client.post(
+            "/api/v1/chat",
+            json={"message": "what is bakul bijak about?"},
+        ).json()
+        assert about_app["kind"] == "cited_answer"
+
+        how_cart = client.post(
+            "/api/v1/chat",
+            json={"message": "how do I add something to the cart?"},
+        ).json()
+        assert how_cart["kind"] == "cited_answer"

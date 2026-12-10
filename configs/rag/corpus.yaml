@@ -46,3 +46,15 @@ documents:
     file_path: configs/rag/corpus/sources-media-and-scope-ms.md
     public_url: /about-data#source-heading
     sha256: feca902438d0b035352b84344d299b533a8d74c01a346ab2125efc2a61e65b82
+  - doc_id: using-bakul-bijak-en
+    language: en
+    title: About Bakul Bijak and how to use the app
+    file_path: configs/rag/corpus/using-bakul-bijak-en.md
+    public_url: /
+    sha256: fa20266ad1fb7eb760222c0806824e8abf6704bbd7cff40e7da5de92a5bc7838
+  - doc_id: using-bakul-bijak-ms
+    language: ms
+    title: Mengenai Bakul Bijak dan cara menggunakan aplikasi
+    file_path: configs/rag/corpus/using-bakul-bijak-ms.md
+    public_url: /
+    sha256: 26bf768b37d818c326cf4f80ae547ccd206aaece06e1569a0d8f6ba56208b4bb

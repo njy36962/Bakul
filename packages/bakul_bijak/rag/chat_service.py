@@ -96,19 +96,22 @@ _GREETING_RE = re.compile(
 
 _DATA_ABOUT_CUES = re.compile(
     r"\b(data|dataset|source|sources|sumber|pricecatcher|kpdn|dosm|bakul|fresh|freshness|"
-    r"methodology|metodologi|coverage|liputan|updated|kemas\s+kini)\b",
+    r"methodology|metodologi|coverage|liputan|updated|kemas\s+kini|"
+    r"cart|troli|basket|browse|cari\s+barang|add\s+to|tambah|language|bahasa|app|aplikasi)\b",
     re.IGNORECASE,
 )
 
 _METHODOLOGY_CUES = re.compile(
     r"\b("
-    r"why|how\s+does|how\s+do|how\s+is|how\s+old|how\s+many|what\s+happens|what\s+is\s+the\s+item|"
+    r"why|how\s+does|how\s+do|how\s+to|how\s+is|how\s+old|how\s+many|what\s+happens|"
+    r"what\s+is\s+the\s+item|what\s+is\s+bakul|apa\s+itu\s+bakul|macam\s+mana|cara|"
     r"explain|rule|rules|freshness|stale|partial|complete|gap|gaps|nearby|distance|"
     r"straight[- ]line|directions|verified|estimated|photo|photos|logo|logos|license|licence|"
     r"attribution|cc\s*by|privacy|browser|storage|quarantine|release|retired|retire|ditamatkan|"
     r"kenapa|mengapa|bagaimana|terangkan|maksud|peraturan|sejarah|jarak|gambar|privasi|lesen|"
     r"substitute|substitutes|ganti|interpolation|interpolasi|rounding|sen|theoretical\s+minimum|"
-    r"ask\s+bakul|tanya\s+bakul|live\s+supermarket|live\s+shelf|inflation\s+index"
+    r"ask\s+bakul|tanya\s+bakul|live\s+supermarket|live\s+shelf|inflation\s+index|"
+    r"cart|troli|add\s+to\s+basket|tambah\s+ke\s+bakul"
     r")\b",
     re.IGNORECASE,
 )
