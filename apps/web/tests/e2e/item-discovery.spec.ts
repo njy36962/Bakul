@@ -27,7 +27,7 @@ test('category sections keep item boxes, quotes and actions readable across view
   await expect(cards.first().locator('.add-basket-label')).toHaveText('Add');
   await page.evaluate(() => document.fonts.ready);
 
-  for (const width of [320, 360, 390, 430, 844, 1024, 1440]) {
+  for (const width of [320, 360, 390, 430, 844, 860, 1024, 1440]) {
     const height = width === 320 ? 568 : width === 844 ? 390 : 844;
     await page.setViewportSize({ width, height });
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -80,43 +80,46 @@ test('category sections keep item boxes, quotes and actions readable across view
   await context.close();
 });
 
-test('clipped item titles show their full text on hover and keyboard focus', async ({ page }, testInfo) => {
-  await page.setViewportSize({ width: 1024, height: 900 });
+test('wide catalogue keeps category headings with their boxes and wraps long source titles', async ({ page }, testInfo) => {
   await page.context().addCookies([{ name: 'bakul-language', value: 'ms', url: 'http://127.0.0.1:4174' }]);
   await page.goto('/');
   const fullName = 'UDANG PUTIH/VANNAMEI (TERNAK) (ANTARA 41 HINGGA 60 EKOR SEKILOGRAM)';
   const heading = page.getByRole('heading', { name: fullName, exact: true });
   const card = page.getByTestId('catalogue-item').filter({ has: heading });
-  const title = card.locator('.catalogue-title');
-  const tooltip = title.locator('.catalogue-title-tooltip');
+  const multiItemGroup = page.locator('.catalogue-group:has(.catalogue-list > li:nth-child(2))').first();
+  const boxes = multiItemGroup.locator('.catalogue-list > li');
+  await expect(boxes.nth(1)).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
 
-  await title.evaluate((element) => { element.style.maxInlineSize = '14rem'; });
-  await expect(title).toHaveAttribute('data-truncated', '');
-  await expect(heading).toHaveCSS('-webkit-line-clamp', '2');
-  await expect(tooltip).toBeHidden();
-  await heading.hover();
-  await expect(tooltip).toBeVisible();
-  await expect(tooltip).toHaveText(fullName);
-  await page.screenshot({ path: testInfo.outputPath('1024-title-tooltip.png') });
-  await tooltip.hover();
-  await expect(tooltip).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(tooltip).toBeHidden();
-  await card.locator('.catalogue-price').hover();
-  await heading.hover();
-  await expect(tooltip).toBeVisible();
+  for (const width of [390, 844, 860, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(heading).toBeVisible();
+    const hasFullName = await heading.evaluate((title) =>
+      title.scrollHeight <= title.clientHeight + 1 && title.scrollWidth <= title.clientWidth + 1);
+    expect(hasFullName).toBe(true);
+    const category = (await multiItemGroup.getByRole('heading', { level: 3 }).boundingBox())!;
+    const first = (await boxes.first().boundingBox())!;
+    const second = (await boxes.nth(1).boundingBox())!;
+    expect(first.y).toBeGreaterThanOrEqual(category.y + category.height);
+    expect(first.x).toBeCloseTo(category.x);
+    if (width >= 851) {
+      expect(first.y).toBeCloseTo(second.y);
+      expect(first.x + first.width).toBeLessThan(second.x);
+      const firstAction = (await boxes.first().locator('.catalogue-view-prices').boundingBox())!;
+      const secondAction = (await boxes.nth(1).locator('.catalogue-view-prices').boundingBox())!;
+      expect(firstAction.y).toBeCloseTo(secondAction.y);
+    } else {
+      expect(first.y + first.height).toBeLessThan(second.y);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    if (width === 860 || width === 1440) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({ path: testInfo.outputPath(`${width}-wide-catalogue.png`) });
+    }
+  }
 
-  await page.mouse.move(0, 0);
-  await card.press('Tab');
-  await page.keyboard.press('Shift+Tab');
+  await card.focus();
   await expect(card).toBeFocused();
-  await expect(tooltip).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(tooltip).toBeHidden();
-
-  const shortHeading = page.getByRole('heading', { name: 'TOMATO', exact: true });
-  await shortHeading.hover();
-  await expect(page.getByTestId('catalogue-item').filter({ has: shortHeading }).locator('.catalogue-title-tooltip')).toBeHidden();
 });
 
 test('search, category and district persist into exact item comparison and return', async ({ page }) => {
@@ -133,7 +136,7 @@ test('search, category and district persist into exact item comparison and retur
   await page.getByTestId('catalogue-item').click();
   await expect(page).toHaveURL(/\/items\/1110\?.*release_id=/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Grade B chicken eggs');
-  await expect(page.locator('.price-unit, .unit-tag')).toContainText('30 biji');
+  await expect(page.locator('.price-label .price-unit')).toContainText('30 biji');
   await expect(page.locator('.product-description')).toContainText('Kinta');
   await page.getByRole('link', { name: '7 days', exact: true }).click();
   await expect(page).toHaveURL(/q=AYAM/);
@@ -163,7 +166,7 @@ test('empty search is actionable and clear restores the catalogue', async ({ pag
   await page.goto('/?q=does-not-exist&category=TELUR');
   await expect(page.getByRole('heading', { name: 'No exact items match these filters' })).toBeVisible();
   await expect(page.getByTestId('catalogue-item')).toHaveCount(0);
-  await page.getByRole('link', { name: 'Show all pilot items' }).click();
+  await page.getByRole('link', { name: 'Show all items' }).click();
   await expect(page.getByTestId('catalogue-item')).toHaveCount(25);
 });
 

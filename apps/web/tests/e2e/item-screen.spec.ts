@@ -101,8 +101,9 @@ test('a prices-only failure keeps valid history and explains the unknown state',
   await request.post(`${mockOrigin}/test-state`, { data: { mode: 'partial' } });
   await page.goto('/items/1');
   await expect(page.locator('.price-chart svg')).toBeVisible();
-  await expect(page.locator('.unavailable-label')).toContainText('Prices could not be loaded');
+  await expect(page.locator('.unavailable-label')).toContainText('Store prices could not be loaded');
   await expect(page.getByRole('heading', { name: 'Store prices could not be loaded' })).toBeVisible();
+  await expect(page.locator('#store-prices').getByRole('link', { name: 'Try again' })).toBeVisible();
   await expect(page.locator('.hero-price')).toHaveCount(0);
 });
 
@@ -110,7 +111,7 @@ test('an empty covered range stays unknown and never displays RM0', async ({ pag
   await request.post(`${mockOrigin}/test-state`, { data: { mode: 'empty' } });
   await page.goto('/items/1');
   await expect(page.getByRole('heading', { name: 'No recorded prices for these dates' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'No eligible store prices for this date' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'No fresh price available' })).toBeVisible();
   await expect(page.locator('.hero-price')).toHaveCount(0);
 });
 
@@ -135,38 +136,50 @@ test('mobile layout fits, and keyboard users can reach the comparison', async ({
   await expect(page.locator('.hero-price')).toContainText('6.79');
 });
 
-test('item details stay anchored and store quotes align at phone and desktop widths', async ({ browser, request }, testInfo) => {
+test('store comparison shares the desktop viewport and follows the item profile on phones', async ({ browser, request }, testInfo) => {
   await request.post(`${mockOrigin}/test-state`, { data: { mode: 'brands' } });
   const context = await browser.newContext({ isMobile: true, hasTouch: true, viewport: { width: 320, height: 844 } });
   const page = await context.newPage();
-  for (const width of [320, 360, 390, 430, 844, 1440]) {
+  for (const width of [320, 360, 390, 430, 844, 959, 960, 1440]) {
     await page.setViewportSize({ width, height: width === 844 ? 390 : 844 });
     await page.goto(width === 390 ? '/items/1' : '/items/47');
     await expect(page.getByRole('button', { name: /Add .* to basket/ })).toBeEnabled();
     await page.evaluate(() => document.fonts.ready);
     const takeScreenshot = [320, 390, 1440].includes(width);
     const overview = page.locator('.product-overview');
+    const storePanel = page.locator('#store-prices');
+    const compare = overview.getByRole('link', { name: 'Compare 39 stores' });
+    const add = overview.getByRole('button', { name: /Add .* to basket/ });
+    const profileBox = (await page.locator('.item-profile').boundingBox())!;
+    const storeBox = (await storePanel.boundingBox())!;
+    const photo = (await overview.locator('.item-photo-frame').boundingBox())!;
+    expect(photo.width).toBeCloseTo(photo.height, 0);
+    await expect(overview.locator('.unit-tag')).toContainText('1kg');
+    for (const control of [compare, add]) {
+      const box = (await control.boundingBox())!;
+      expect(box.width).toBeGreaterThanOrEqual(44);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+    }
+    if (width >= 960) {
+      expect(storeBox.x).toBeGreaterThan(profileBox.x + profileBox.width);
+      expect(storeBox.y).toBeCloseTo(profileBox.y, 0);
+      await expect(storePanel.getByTestId('store-price-row').first()).toBeInViewport();
+    } else {
+      expect(storeBox.y).toBeGreaterThan(profileBox.y + profileBox.height);
+    }
+    if (takeScreenshot) await expect(storePanel.locator('.hero-price')).toBeInViewport();
     const position = () => overview.evaluate((node) => {
       const { left, top, width, height } = node.getBoundingClientRect();
       return { left: left + scrollX, top: top + scrollY, width, height };
     });
     const bounds = await position();
-    if (width > 650) {
-      const photo = (await overview.locator('.item-photo-frame').boundingBox())!;
-      const add = (await overview.getByRole('button', { name: /Add .* to basket/ }).boundingBox())!;
-      const compare = (await overview.getByRole('link', { name: 'Compare 39 stores' }).boundingBox())!;
-      const rowGap = await overview.evaluate((node) => Number.parseFloat(getComputedStyle(node).rowGap));
-      expect(add.x).toBeCloseTo(photo.x, 0);
-      expect(add.y - photo.y - photo.height).toBeCloseTo(rowGap, 0);
-      expect(compare.y).toBeCloseTo(add.y, 0);
-    }
-    if (takeScreenshot) await overview.screenshot({ path: testInfo.outputPath(`${width}-item.png`) });
+    if (takeScreenshot) await page.screenshot({ path: testInfo.outputPath(`${width}-item.png`) });
     await page.getByText('Item details', { exact: true }).tap();
     await expect(page.locator('.item-photo-credit')).toBeVisible();
     expect(await position()).toEqual(bounds);
     if (takeScreenshot) await page.locator('.item-shell').screenshot({ path: testInfo.outputPath(`${width}-item-open.png`) });
     await expect(page.locator('.price-label a[href="#store-prices"]')).toHaveCount(0);
-    await page.getByRole('link', { name: 'Compare 39 stores' }).tap();
+    await compare.tap();
     await expect(page).toHaveURL(/#store-prices$/);
     const firstRow = page.getByTestId('store-price-row').first();
     const address = firstRow.locator('.store-address');

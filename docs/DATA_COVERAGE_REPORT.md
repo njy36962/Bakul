@@ -12,9 +12,9 @@ price retains its source item code, quoted unit and observation date.
   Partial estimates identify missing items and are shown separately.
 - **Store coverage** reflects locations represented in the selected release.
   Nearby results depend on available coordinates and use straight-line distance.
-- **Forecast evaluation** compares models on fixed item and store panels.
-  Numerical forecasts remain offline while eligibility, accuracy and uncertainty
-  are evaluated.
+- **Forecasting** was evaluated offline on fixed item and store panels and
+  retired from the application after validation did not meet the promotion
+  threshold. Recorded price history and comparisons remain available.
 
 Observations with invalid prices, unresolved identities or conflicting keys are
 quarantined during ingestion. The API’s data status reports the active release,

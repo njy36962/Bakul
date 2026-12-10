@@ -18,7 +18,7 @@ test('switches both ways with exact item names, filters and basket quantities', 
     await expect(page.locator('html')).toHaveAttribute('lang', 'ms-MY');
     await expect(page.getByRole('heading', { name: 'Cari barang dapur' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'TELUR AYAM GRED B', exact: true })).toBeVisible();
-    await expect(page.getByLabel('Daerah perbandingan')).toHaveValue('pilot-district-2');
+    await expect(page.getByLabel('Kawasan perbandingan')).toHaveValue('pilot-district-2');
 
     for (const width of [320, 360, 390, 430, 844, 1440]) {
       await page.setViewportSize({ width, height: width === 844 ? 390 : 844 });

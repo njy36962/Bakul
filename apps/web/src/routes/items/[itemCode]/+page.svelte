@@ -7,16 +7,14 @@
   import AddToBasket from '#lib/components/AddToBasket.svelte';
   import PriceHistory from '#lib/components/PriceHistory.svelte';
   import StorePrices from '#lib/components/StorePrices.svelte';
-  import ForecastPanel from '#lib/components/ForecastPanel.svelte';
   import DistrictSelect from '#lib/components/DistrictSelect.svelte';
-  import Icon from '#lib/components/Icon.svelte';
   import type { ItemScreenData } from '#lib/contracts.ts';
   import { formatMoney, itemUrl } from '#lib/format.ts';
   import { useLanguage } from '#lib/language.ts';
   const { t, name, date, message } = useLanguage();
 
   let { data }: { data: ItemScreenData } = $props();
-  const item = $derived(data.prices?.item ?? data.history?.item ?? data.forecast?.item);
+  const item = $derived(data.prices?.item ?? data.history?.item);
   const title = $derived(item ? name(item) : t('Catalogue item', 'Barang dalam katalog'));
   const district = $derived(data.districts.find((place) => place.district_id === data.districtId));
   const lowest = $derived(data.prices?.prices[0]);
@@ -35,78 +33,7 @@
   <meta name="description" content={t('Compare recorded grocery prices and see price history in your area.', 'Bandingkan rekod harga barang dapur dan lihat sejarah harga di kawasan anda.')} />
 </svelte:head>
 
-<a href="#main-content" class="skip-link">{t('Skip to prices', 'Langkau ke harga')}</a>
-<AppHeader />
-
-<main id="main-content" class="page-shell item-shell" aria-busy={loading}>
-  {#if loading}<div class="loading-indicator" role="status">{t('Updating recorded prices…', 'Mengemas kini rekod harga…')}</div>{/if}
-  <a class="catalogue-back" href={data.catalogueUrl ?? '/'}>{t('Back to items', 'Kembali ke senarai barang')}</a>
-
-  {#if data.invalidQuery}
-    <div class="notice error-notice" role="alert"><h1>{t('Check your comparison', 'Semak perbandingan anda')}</h1><p>{message(data.invalidQuery)}</p><a class="text-link" href="/items/1">{t('Return to standard chicken', 'Kembali ke ayam bersih standard')}</a></div>
-  {:else if data.problems.status}
-    <div class="notice error-notice" role="alert"><h1>{t('Recorded prices are temporarily unavailable', 'Rekod harga tidak tersedia buat sementara')}</h1><p>{message(data.problems.status)}</p><a class="button primary" href={retryUrl} data-sveltekit-reload>{t('Try again', 'Cuba lagi')}</a></div>
-  {:else}
-    {#if data.status?.status === 'stale'}
-      <div class="notice freshness-notice" role="status"><strong>{t('The source observations are older than three days.', 'Rekod sumber melebihi tiga hari.')}</strong><p>{t('Last recorded', 'Rekod terakhir pada')} {date(data.status.max_observed_on, true)}. {t('See earlier prices in the history.', 'Lihat harga terdahulu dalam sejarah harga.')}</p></div>
-    {/if}
-
-    <section class={['product-overview', item && 'product-overview-with-photo']} aria-labelledby="item-heading">
-      <div class="product-copy">
-        <h1 id="item-heading" class={{ 'long-source-title': title.length > 26 }}>{title}</h1>
-        {#if item && !lowest}<p class="unit-tag">{item.unit}</p>{/if}
-        <p class="product-description"><strong>{district?.district ?? t('Selected area', 'Kawasan dipilih')}</strong> · {t('As of', 'Setakat')} <time datetime={data.asOf}>{date(data.asOf, true)}</time></p>
-      </div>
-      {#if item}<div class="detail-item-photo"><ItemPhoto media={item.image} itemName={title} size="detail" /></div>{/if}
-
-      {#if lowest && data.prices}
-        <aside class="price-label" aria-label={t('Lowest eligible recorded price', 'Harga terendah yang layak dibandingkan')}>
-          <span class="price-label-title">{t('Lowest recorded price', 'Rekod harga terendah')}</span>
-          <div class="hero-unit-price"><strong class="hero-price">{formatMoney(lowest.price)}</strong><span class="price-unit">{t('per', 'bagi')} {data.prices.item.unit}</span></div>
-          <div class="quote-observation">
-            <p class="label-store">{lowest.premise}</p>
-            <p class="label-date">{t('Recorded', 'Direkod pada')} <time datetime={lowest.observed_on}>{date(lowest.observed_on, true)}</time></p>
-          </div>
-        </aside>
-      {:else}
-        <aside class={['price-label unavailable-label', { 'price-load-error': Boolean(data.problems.prices) }]}>
-          <span class="price-label-title">{t('Recorded price comparison', 'Perbandingan rekod harga')}</span>
-          <h2>{data.problems.prices ? t('Prices could not be loaded', 'Harga tidak dapat dimuatkan') : t('No fresh price available', 'Tiada harga terkini')}</h2>
-          <p>{message(data.problems.prices) ?? t('No eligible store observation is available within three days of this comparison date.', 'Tiada rekod harga kedai yang layak dalam tempoh tiga hari dari tarikh perbandingan ini.')}</p>
-          <a href="#price-history">{t('Explore recorded history', 'Lihat sejarah harga')}</a>
-        </aside>
-      {/if}
-      {#if item}
-        <div class="item-quick-actions">
-          <div class="detail-basket-action"><AddToBasket {item} /></div>
-          {#if lowest && data.prices}
-            <a class="button primary store-compare-action" href="#store-prices">
-              {t('Compare', 'Bandingkan')} {data.prices.total} {t(data.prices.total === 1 ? 'store' : 'stores', 'kedai')}
-              <Icon name="arrow-down" />
-            </a>
-          {/if}
-        </div>
-      {/if}
-    </section>
-    {#if item}
-        <details class="shop-settings item-source-details">
-          <summary>{t('Item details', 'Butiran barang')}</summary>
-          {#if item.item !== title}<p lang="ms-MY">{item.item}</p>{/if}
-          <p>{t('PriceCatcher item code', 'Kod barang PriceCatcher')} {item.item_code}</p>
-          {#if item.image}
-            {#if item.image.kind === 'illustrative_photo'}
-              <p class="item-photo-note">{t('Illustrative photo. Origin, variety, grade, size and pack count are not verified by the image.', 'Foto ilustrasi. Foto ini tidak mengesahkan asal, varieti, gred, saiz atau bilangan dalam pek.')}</p>
-            {/if}
-            <p class="item-photo-credit">“{item.image.title}” {t('by', 'oleh')} {item.image.author}.
-              <a href={item.image.source_url} target="_blank" rel="noreferrer">{t('Photo source', 'Sumber foto')}<span class="sr-only"> {t('(opens in a new tab)', '(dibuka dalam tab baharu)')}</span></a>.
-              <a href={item.image.license_url} target="_blank" rel="noreferrer">{item.image.license_name}<span class="sr-only"> {t('(opens in a new tab)', '(dibuka dalam tab baharu)')}</span></a>.
-              {item.image.changes}
-            </p>
-          {/if}
-        </details>
-    {/if}
-  {/if}
-
+{#snippet comparisonSettings()}
   <details class="shop-settings item-settings" open={Boolean(data.invalidQuery)}>
     <summary>{t('Comparison settings', 'Tetapan perbandingan')}</summary>
     <form method="GET" class="comparison-controls">
@@ -121,18 +48,98 @@
       <button class="button secondary" type="submit">{t('Update comparison', 'Kemas kini perbandingan')}</button>
     </form>
   </details>
+{/snippet}
 
-  {#if !data.invalidQuery && !data.problems.status}
-    <section id="store-prices" class="content-section" aria-labelledby="stores-heading">
-      <div class="section-heading store-section-heading"><h2 id="stores-heading">{t('Recorded store prices', 'Rekod harga kedai')}</h2><span class="eligibility-note"><span aria-hidden="true"></span>{t('Within three calendar days', 'Dalam tempoh tiga hari kalendar')}</span></div>
-      {#if data.prices && data.prices.prices.length > 0}
-        {#key `${data.districtId}-${data.asOf}`}<StorePrices prices={data.prices} />{/key}
-      {:else}<div class="empty-state"><h3>{data.problems.prices ? t('Store prices could not be loaded', 'Harga kedai tidak dapat dimuatkan') : t('No eligible store prices for this date', 'Tiada harga kedai yang layak bagi tarikh ini')}</h3><p>{message(data.problems.prices) ?? t('Choose another area or date, or check the price history below.', 'Pilih kawasan atau tarikh lain, atau lihat sejarah harga di bawah.')}</p>{#if data.problems.prices}<a class="button secondary" href={retryUrl} data-sveltekit-reload>{t('Try again', 'Cuba lagi')}</a>{/if}</div>{/if}
-      <p class="store-caveat">{t('Prices, stock and promotions at the store may differ from the recorded observations.', 'Harga, stok dan promosi di kedai mungkin berbeza daripada maklumat dalam rekod.')}</p>
-    </section>
+<a href="#main-content" class="skip-link">{t('Skip to prices', 'Langkau ke harga')}</a>
+<AppHeader />
+
+<main id="main-content" class="page-shell item-shell" aria-busy={loading}>
+  {#if loading}<div class="loading-indicator" role="status">{t('Updating recorded prices…', 'Mengemas kini rekod harga…')}</div>{/if}
+  <a class="catalogue-back" href={data.catalogueUrl ?? '/'}>{t('Back to items', 'Kembali ke senarai barang')}</a>
+
+  {#if data.invalidQuery}
+    <div class="notice error-notice" role="alert"><h1>{t('Check your comparison', 'Semak perbandingan anda')}</h1><p>{message(data.invalidQuery)}</p><a class="text-link" href="/items/1">{t('Return to standard chicken', 'Kembali ke ayam bersih standard')}</a></div>
+    {@render comparisonSettings()}
+  {:else if data.problems.status}
+    <div class="notice error-notice" role="alert"><h1>{t('Recorded prices are temporarily unavailable', 'Rekod harga tidak tersedia buat sementara')}</h1><p>{message(data.problems.status)}</p><a class="button primary" href={retryUrl} data-sveltekit-reload>{t('Try again', 'Cuba lagi')}</a></div>
+    {@render comparisonSettings()}
+  {:else}
+    {#if data.status?.status === 'stale'}
+      <div class="notice freshness-notice" role="status"><strong>{t('The source observations are older than three days.', 'Rekod sumber melebihi tiga hari.')}</strong><p>{t('Last recorded', 'Rekod terakhir pada')} {date(data.status.max_observed_on, true)}. {t('See earlier prices in the history.', 'Lihat harga terdahulu dalam sejarah harga.')}</p></div>
+    {/if}
+
+    <div class="item-workspace">
+      <div class="item-profile">
+        <section class={['product-overview', item && 'product-overview-with-photo']} aria-labelledby="item-heading">
+          <div class="product-copy">
+            <h1 id="item-heading" class={{ 'long-source-title': title.length > 26 }}>{title}</h1>
+            {#if item}<p class="item-unit"><span>{t('Quoted unit', 'Unit harga')}</span> <strong class="unit-tag">{item.unit}</strong></p>{/if}
+            <p class="product-description"><strong>{district?.district ?? t('Selected area', 'Kawasan dipilih')}</strong>
+              <span>{t('As of', 'Setakat')} <time datetime={data.asOf}>{date(data.asOf, true)}</time></span>
+            </p>
+          </div>
+          {#if item}
+            <div class="detail-item-photo"><ItemPhoto media={item.image} itemName={title} size="detail" /></div>
+            <div class="item-quick-actions">
+              {#if lowest && data.prices}
+                <a class="button primary store-compare-action" href="#store-prices">
+                  {t('Compare', 'Bandingkan')} {data.prices.total} {t(data.prices.total === 1 ? 'store' : 'stores', 'kedai')}
+                </a>
+              {/if}
+              <div class="detail-basket-action"><AddToBasket {item} compact /></div>
+            </div>
+          {/if}
+        </section>
+        {#if item}
+          <details class="shop-settings item-source-details">
+            <summary>{t('Item details', 'Butiran barang')}</summary>
+            {#if item.item !== title}<p lang="ms-MY">{item.item}</p>{/if}
+            <p>{t('PriceCatcher item code', 'Kod barang PriceCatcher')} {item.item_code}</p>
+            {#if item.image}
+              {#if item.image.kind === 'illustrative_photo'}
+                <p class="item-photo-note">{t('Illustrative photo. Origin, variety, grade, size and pack count are not verified by the image.', 'Foto ilustrasi. Foto ini tidak mengesahkan asal, varieti, gred, saiz atau bilangan dalam pek.')}</p>
+              {/if}
+              <p class="item-photo-credit">“{item.image.title}” {t('by', 'oleh')} {item.image.author}.
+                <a href={item.image.source_url} target="_blank" rel="noreferrer">{t('Photo source', 'Sumber foto')}<span class="sr-only"> {t('(opens in a new tab)', '(dibuka dalam tab baharu)')}</span></a>.
+                <a href={item.image.license_url} target="_blank" rel="noreferrer">{item.image.license_name}<span class="sr-only"> {t('(opens in a new tab)', '(dibuka dalam tab baharu)')}</span></a>.
+                {item.image.changes}
+              </p>
+            {/if}
+          </details>
+        {/if}
+      </div>
+
+      <section id="store-prices" class="content-section" aria-labelledby="stores-heading">
+        <div class="section-heading store-section-heading"><h2 id="stores-heading">{t('Recorded store prices', 'Rekod harga kedai')}</h2><span class="eligibility-note"><span aria-hidden="true"></span>{t('Within three calendar days', 'Dalam tempoh tiga hari kalendar')}</span></div>
+        {#if lowest && data.prices}
+          <div class="price-label">
+            <div class="quote-observation">
+              <h3 class="price-label-title">{t('Lowest recorded price', 'Rekod harga terendah')}</h3>
+              <p class="label-store">{lowest.premise}</p>
+              <p class="label-date">{t('Recorded', 'Direkod pada')} <time datetime={lowest.observed_on}>{date(lowest.observed_on, true)}</time></p>
+            </div>
+            <div class="hero-unit-price"><strong class="hero-price">{formatMoney(lowest.price)}</strong><span class="price-unit">{t('per', 'bagi')} {data.prices.item.unit}</span></div>
+          </div>
+        {:else}
+          <div class={['price-label unavailable-label', { 'price-load-error': Boolean(data.problems.prices) }]}>
+            <h3>{data.problems.prices ? t('Store prices could not be loaded', 'Harga kedai tidak dapat dimuatkan') : t('No fresh price available', 'Tiada harga terkini')}</h3>
+            <p>{message(data.problems.prices) ?? t('No eligible store observation is available within three days of this comparison date.', 'Tiada rekod harga kedai yang layak dalam tempoh tiga hari dari tarikh perbandingan ini.')}</p>
+            <div class="quote-recovery">
+              {#if data.problems.prices}<a class="text-link" href={retryUrl} data-sveltekit-reload>{t('Try again', 'Cuba lagi')}</a>{/if}
+              <a class="text-link" href="#price-history">{t('Explore recorded history', 'Lihat sejarah harga')}</a>
+            </div>
+          </div>
+        {/if}
+        {@render comparisonSettings()}
+        {#if lowest && data.prices}
+          {#key `${data.districtId}-${data.asOf}`}<StorePrices prices={data.prices} />{/key}
+        {/if}
+        <p class="store-caveat">{t('Prices, stock and promotions at the store may differ from the recorded observations.', 'Harga, stok dan promosi di kedai mungkin berbeza daripada maklumat dalam rekod.')}</p>
+      </section>
+    </div>
 
     <section id="price-history" class="content-section history-section" aria-labelledby="history-heading">
-      <div class="section-heading"><div><h2 id="history-heading">{t('Price history', 'Sejarah harga')}</h2><p>{t('Daily recorded medians in', 'Median harga harian di')} {district?.district}.</p></div>
+      <div class="section-heading"><div><h2 id="history-heading">{t('Price history', 'Sejarah harga')}</h2><p>{t('Daily recorded medians in', 'Median harga harian di')} {district?.district ?? data.history?.district.district ?? t('your area', 'kawasan anda')}.</p></div>
         <nav class="range-controls" aria-label={t('History window', 'Tempoh sejarah harga')}>
           {#each [7, 30] as days (days)}<a href={itemUrl(data.itemCode, data.districtId, days, data.asOf, browseState) + '#price-history'} aria-current={data.days === days ? 'true' : undefined}>{days} {t('days', 'hari')}</a>{/each}
         </nav>
@@ -141,8 +148,6 @@
         {#key `${data.districtId}-${data.asOf}-${data.days}`}<PriceHistory history={data.history} />{/key}
       {:else}<div class="empty-state" role="status"><h3>{t('History is temporarily unavailable', 'Sejarah harga tidak tersedia buat sementara')}</h3><p>{message(data.problems.history)}</p><a class="button secondary" href={retryUrl} data-sveltekit-reload>{t('Try again', 'Cuba lagi')}</a></div>{/if}
     </section>
-
-    <ForecastPanel forecast={data.forecast} problem={data.problems.forecast} {loading} {retryUrl} />
   {/if}
 
   <AboutPrices />
@@ -151,38 +156,81 @@
 <ShopFooter />
 
 <style>
+  .item-shell { max-width: 1184px; }
+  .item-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+    margin: var(--space-2) 0 var(--section-gap);
+  }
   .product-overview {
-    gap: 0;
-    border: 1px solid var(--line);
-    background: var(--paper);
+    --item-photo-size: 4rem;
+    gap: var(--space-3);
+    margin: 0;
   }
-  .product-overview-with-photo {
-    --item-photo-size: 80px;
-    grid-template-columns: calc(var(--item-photo-size) + var(--space-5)) minmax(0, 1fr);
-  }
-  .product-copy { min-width: 0; padding: var(--space-3); }
-  .product-overview-with-photo .product-copy { padding-inline-start: 0; }
+  .product-overview-with-photo { grid-template-columns: var(--item-photo-size) minmax(0, 1fr); }
+  .product-copy { min-width: 0; }
   .product-copy h1 { font-size: var(--text-3xl); font-weight: var(--weight-strong); }
   .product-copy h1.long-source-title { font-size: var(--text-2xl); }
-  .product-description { margin-top: var(--space-1); }
-  .product-description time { white-space: nowrap; }
-  .detail-item-photo {
-    align-self: start;
-    margin: var(--space-3) var(--space-2) var(--space-3) var(--space-3);
-    min-height: var(--item-photo-size);
+  .item-unit { margin-top: var(--space-1); font-size: var(--text-sm); }
+  .item-unit > span { color: var(--muted); font-weight: var(--weight-medium); }
+  .product-description {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-05) var(--space-2);
+    margin-top: var(--space-1);
+    overflow-wrap: anywhere;
   }
+  .detail-item-photo { grid-area: 1 / 1; width: var(--item-photo-size); min-height: 0; aspect-ratio: 1; align-self: start; }
   .detail-item-photo :global(.item-photo-frame) { border-radius: 0; }
-
-  .price-label {
-    border-radius: 0;
-    border-block: 1px solid var(--line);
-    padding: var(--space-3);
+  .detail-item-photo :global(.item-photo-frame img) { object-fit: contain; }
+  .product-overview > .item-quick-actions { display: flex; align-items: start; gap: var(--space-2); }
+  .item-quick-actions > .store-compare-action { flex: 1 1 9rem; text-align: center; }
+  .detail-basket-action { max-width: 100%; }
+  .detail-basket-action :global(.button), .item-quick-actions > .store-compare-action {
+    min-height: var(--tap-target);
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-base);
   }
-  .price-label::after { content: none; }
-  .hero-price { font-size: var(--text-4xl); }
-  .price-unit { min-width: 0; overflow-wrap: anywhere; }
-  .label-date { font-size: var(--text-sm); }
+  .item-source-details { margin: var(--space-2) 0 0; border-bottom: 1px solid var(--line); }
+  .item-source-details :global(a) { overflow-wrap: anywhere; }
+
+  #store-prices { min-width: 0; margin: 0; padding: var(--section-padding); }
+  .store-section-heading { margin-bottom: var(--space-3); }
+  .eligibility-note { white-space: normal; }
+  .price-label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--paper);
+  }
+  .quote-observation {
+    display: grid;
+    align-content: center;
+    gap: var(--space-05);
+    padding: var(--space-3);
+    min-width: 0;
+  }
+  .price-label-title { margin: 0; color: var(--muted); }
+  .label-store { color: var(--ink); }
+  .label-date { color: var(--muted); }
   .label-date time { white-space: nowrap; }
+  .hero-unit-price {
+    display: grid;
+    align-content: center;
+    gap: var(--space-05);
+    min-width: 0;
+    margin: 0;
+    padding: var(--space-3);
+    background: var(--brand-yellow);
+  }
+  .hero-price { font-size: var(--text-xl); }
+  .price-unit { min-width: 0; overflow-wrap: anywhere; }
+  .unavailable-label { display: block; padding: var(--space-3); background: var(--surface-selected); }
+  .unavailable-label h3 { font-weight: var(--weight-strong); }
   .unavailable-label p {
     margin-top: var(--space-1);
     font-size: var(--text-sm);
@@ -190,42 +238,35 @@
     color: var(--ink);
   }
   .price-label.price-load-error { background: var(--error-surface); border-color: var(--error-ink); color: var(--error-ink); }
+  .quote-recovery { display: flex; gap: 0 var(--space-3); flex-wrap: wrap; }
 
-  .item-quick-actions {
-    align-items: stretch;
-    padding: var(--space-2) var(--space-3);
-    gap: var(--space-2);
-    text-align: center;
+  .item-settings { margin: var(--space-2) 0 0; }
+  .item-settings .comparison-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: end;
   }
-  .item-quick-actions > * { flex: 1; min-width: 0; }
-  .detail-basket-action :global(.button), .item-quick-actions > .store-compare-action {
-    min-height: var(--tap-target);
-    padding: var(--space-2);
-    font-size: var(--text-base);
+  .item-settings .comparison-controls > :is(div, button) { width: 100%; min-width: 0; }
+  @container item-settings (min-width: 380px) {
+    .item-settings .comparison-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .item-settings .comparison-controls > div:first-child { grid-column: 1 / -1; }
   }
-  .detail-basket-action :global(.button) { width: 100%; }
-  .store-compare-action :global(svg) { flex-shrink: 0; }
-
-  @media (max-width: 650px) {
-    .detail-basket-action :global(.add-basket-control) { display: flex; flex-direction: column; height: 100%; }
-    .detail-basket-action :global(.button) { flex: 1; }
+  @container item-settings (min-width: 620px) {
+    .item-settings .comparison-controls { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; }
+    .item-settings .comparison-controls > div:first-child { grid-column: auto; }
   }
-
-  .content-section { border-radius: 0; }
-  .range-controls, .range-controls a { border-radius: 0; }
 
   @media (min-width: 651px) {
-    .product-overview {
-      padding: var(--space-4);
-      gap: var(--space-3) var(--space-4);
-    }
-    .product-overview-with-photo { grid-template-columns: var(--detail-photo-column) minmax(0, 1fr); }
-    .product-copy { padding: 0; }
-    .product-copy h1, .product-copy h1.long-source-title { font-size: var(--text-5xl); }
-    .detail-item-photo { align-self: stretch; margin: 0; min-height: var(--detail-photo-column); }
-    .price-label { border: 1px solid var(--line); }
-    .hero-price { font-size: var(--text-5xl); }
-    .item-quick-actions { padding: 0; }
-    .item-quick-actions > .store-compare-action { padding-inline: var(--space-4); }
+    .product-overview { --item-photo-size: 5rem; }
+    .product-copy h1, .product-copy h1.long-source-title { font-size: var(--text-4xl); }
+    .price-label { grid-template-columns: minmax(0, 1fr) minmax(9rem, 28%); }
+    .hero-price { font-size: var(--text-3xl); }
+  }
+  @media (min-width: 960px) {
+    .item-workspace { grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.75fr); gap: var(--space-7); }
+    .product-overview { --item-photo-size: 8rem; }
+    .product-overview-with-photo { grid-template-columns: minmax(0, 1fr); }
+    .product-overview-with-photo > .product-copy { grid-column: 1; }
   }
 </style>

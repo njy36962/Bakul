@@ -35,7 +35,7 @@
       <label for="store-search">{t("Find a store", "Cari kedai")}</label>
       <div class="search-input">
         <Icon name="search" size={18} />
-        <input id="store-search" type="search" bind:value={search} placeholder={t('Store name or address', 'Nama atau alamat kedai')} autocomplete="off" />
+        <input id="store-search" type="search" bind:value={search} placeholder={t('Store name or address', 'Nama atau alamat kedai')} autocomplete="off" enterkeyhint="search" />
       </div>
     </div>
     <div class="sort-field"><label for="store-sort">{t("Sort by", "Susun mengikut")}</label>
@@ -93,7 +93,3 @@
 {/if}
 
 <StoreLogoCredits chains={visible.map((store) => store.chain)} />
-
-<style>
-  .store-table thead th:first-child, .store-table thead th:last-child { border-radius: 0; }
-</style>

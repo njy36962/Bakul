@@ -19,18 +19,12 @@ from bakul_bijak.database import make_engine
 from bakul_bijak.logging_config import configure_logging
 from bakul_bijak.price_service import PriceService, ReadError
 from bakul_bijak.repository import PriceRepository
-from services.api.model_performance import (
-    PerformanceResponse,
-    PerformanceSettings,
-    read_performance,
-)
 from services.api.schemas import (
     BasketItemsResponse,
     BasketRequest,
     BasketResponse,
     CatalogueResponse,
     ErrorResponse,
-    ForecastResponse,
     HistoryResponse,
     ItemDetailsResponse,
     LocationsResponse,
@@ -66,7 +60,7 @@ ItemCode = Annotated[int, Path(gt=0)]
 BasketItemCode = Annotated[int, Field(gt=0, le=9007199254740991)]
 
 
-def create_app(settings=None, *, engine=None, today=malaysia_today, performance_settings=None):
+def create_app(settings=None, *, engine=None, today=malaysia_today):
     configure_logging()
     settings = settings or Settings()
     owned_engine = engine is None
@@ -86,7 +80,6 @@ def create_app(settings=None, *, engine=None, today=malaysia_today, performance_
         "Independent transformations; prices do not guarantee stock or live quotes.",
     )
     app.state.engine, app.state.settings, app.state.today = engine, settings, today
-    performance_settings = performance_settings or PerformanceSettings()
 
     @app.middleware("http")
     async def request_context(request, call_next):
@@ -144,25 +137,6 @@ def create_app(settings=None, *, engine=None, today=malaysia_today, performance_
         422: {"model": ErrorResponse},
         503: {"model": ErrorResponse},
     }
-
-    @app.get("/api/v1/model-performance", response_model=PerformanceResponse, responses=errors)
-    def model_performance(
-        request: Request,
-        district: Annotated[
-            str | None, Query(min_length=1, max_length=80, pattern=r"^[a-zA-Z0-9-]+$")
-        ] = None,
-        item_code: Annotated[int | None, Query(gt=0)] = None,
-    ):
-        if any(key not in {"district", "item_code"} for key in request.query_params) or any(
-            len(request.query_params.getlist(key)) != 1 for key in request.query_params
-        ):
-            raise ReadError("invalid_performance_query", "Unsupported performance query", 422)
-        return read_performance(
-            performance_settings.model_performance_path,
-            today(),
-            district=district,
-            item_code=item_code,
-        )
 
     @app.get("/api/v1/basket/items", response_model=BasketItemsResponse, responses=errors)
     def basket_items(
@@ -229,28 +203,6 @@ def create_app(settings=None, *, engine=None, today=malaysia_today, performance_
         release_id: UUID | None = None,
     ):
         return service.item_details(
-            item_code,
-            district,
-            as_of=as_of,
-            release_id=str(release_id) if release_id else None,
-        )
-
-    @app.get(
-        "/api/v1/items/{item_code}/forecast", response_model=ForecastResponse, responses=errors
-    )
-    def item_forecast(
-        request: Request,
-        item_code: ItemCode,
-        district: DistrictQuery,
-        service: Service,
-        as_of: date | None = None,
-        release_id: UUID | None = None,
-    ):
-        if any(key not in {"district", "as_of", "release_id"} for key in request.query_params):
-            raise ReadError("invalid_forecast_query", "Unsupported forecast query parameter", 422)
-        if any(len(request.query_params.getlist(key)) != 1 for key in request.query_params):
-            raise ReadError("invalid_forecast_query", "Repeated forecast query parameter", 422)
-        return service.forecast(
             item_code,
             district,
             as_of=as_of,

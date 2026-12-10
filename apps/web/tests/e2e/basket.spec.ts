@@ -138,7 +138,7 @@ test('blocked browser storage still allows an in-memory basket',async({page})=>{
 
 test('saved unit drift blocks comparison until the item is removed', async ({page}) => {
   await seed(page,[{...saved[0],unit:'5kg'}]); await page.goto('/basket');
-  await expect(page.getByText('Resolve the saved item identities above before comparing.')).toBeVisible();
+  await expect(page.getByText('Resolve the saved item identities before comparing.')).toBeVisible();
   await expect(page.getByRole('button',{name:'Compare recorded prices',exact:true})).toBeDisabled();
   await page.getByRole('button',{name:'Remove AYAM BERSIH - STANDARD',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Your basket is empty'})).toBeVisible();
@@ -158,7 +158,7 @@ test('checks only saved codes outside the first page and compares after retry', 
   });
   await page.goto('/basket');
   await expect(page.getByText('Saved items could not be checked.')).toBeVisible();
-  await expect(page.getByText('Resolve the saved item identities above before comparing.')).toHaveCount(0);
+  await expect(page.getByText('Resolve the saved item identities before comparing.')).toHaveCount(0);
   await expect(page.getByRole('button', {name:'Compare recorded prices', exact:true})).toBeDisabled();
 
   await setMode('paged');
@@ -214,7 +214,13 @@ test('browse and basket navigation retain district, date and release context',as
 });
 
 test('one Compare action applies valid settings and focuses the current result without dropping request focus',async({page})=>{
+  await page.setViewportSize({width:1024,height:900});
   await seed(page); await page.goto('/basket'); await ready(page);
+  const editor=page.getByRole('region',{name:'Shopping list'});
+  const controls=page.getByRole('region',{name:'Compare stores'});
+  const editorBefore=(await editor.boundingBox())!;
+  const controlsBefore=(await controls.boundingBox())!;
+  expect(controlsBefore.x - editorBefore.x - editorBefore.width).toBeGreaterThanOrEqual(24);
   await expect(page.locator('.basket-settings')).not.toHaveAttribute('open','');
   await expect(page.getByRole('button',{name:'Update comparison',exact:true})).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Compare recorded prices',exact:true})).toHaveCount(1);
@@ -239,6 +245,14 @@ test('one Compare action applies valid settings and focuses the current result w
   await expect(heading).toBeFocused();
   expect(await heading.evaluate(node=>{const bounds=node.getBoundingClientRect();return bounds.top>=0&&bounds.bottom<=innerHeight;})).toBe(true);
   await expect(page.locator('.basket-results-context').first()).toContainText('Kinta');
+  const editorAfter=(await editor.boundingBox())!;
+  const controlsAfter=(await controls.boundingBox())!;
+  const estimates=(await page.getByRole('region',{name:'Recorded basket estimates'}).boundingBox())!;
+  expect(editorAfter.x).toBeCloseTo(editorBefore.x);
+  expect(editorAfter.width).toBeCloseTo(editorBefore.width);
+  expect(controlsAfter.x).toBeCloseTo(controlsBefore.x);
+  expect(estimates.x).toBeCloseTo(controlsAfter.x);
+  expect(estimates.y).toBeGreaterThanOrEqual(controlsAfter.y+controlsAfter.height);
 });
 
 test('malformed date URLs keep settings recovery available',async({page})=>{
@@ -287,8 +301,12 @@ test('mobile touch journey wraps long identities and store details at all suppor
     expect(removeBox!.y).toBe(inputBox!.y);
     expect(columnGap).toBeGreaterThanOrEqual(8);
     expect(removeBox!.x - inputBox!.x - inputBox!.width).toBeCloseTo(columnGap);
-    await page.locator('.basket-store summary').first().tap();
-    await expect(page.locator('.basket-store').first()).toHaveAttribute('open','');
+    const store=page.locator('.basket-store').first();
+    const total=(await store.locator('.basket-store-total').boundingBox())!;
+    const coverage=(await store.locator('.basket-store-meta').boundingBox())!;
+    expect(total.y+total.height).toBeLessThanOrEqual(coverage.y);
+    await store.locator('summary').tap();
+    await expect(store).toHaveAttribute('open','');
     await noOverflow(page);
     for(const control of await page.locator('.basket-shell button,.basket-shell input,.basket-shell select,.basket-navigation a').all()) {
       if(!(await control.isVisible()))continue;

@@ -79,33 +79,6 @@ class PriceService:
             for row in records
         ]
 
-    def forecast(self, item_code, district_id, *, as_of=None, release_id=None):
-        """Expose the closed public gate, never private model/shadow predictions.
-
-        No public forecast artifact has passed the evaluation/calibration gates.
-        Approval and artifact publication require a separate reviewed milestone.
-        """
-        release, item, district, _ = self.context(item_code, district_id, release_id)
-        as_of = as_of or self.current_day
-        if as_of > self.current_day:
-            raise ReadError("future_forecast_date", "Forecast date cannot be in the future", 422)
-        active = self.repository.release()
-        reason = "evaluation_in_progress"
-        if as_of != self.current_day:
-            reason = "historical_comparison"
-        elif active is None or active["id"] != release["id"]:
-            reason = "release_not_current"
-        return {
-            **self.common(release, as_of),
-            "item": dict(item),
-            "district": dict(district),
-            "status": "unavailable",
-            "reason": reason,
-            "forecast_enabled": False,
-            "series_kind": "fixed_store_panel_median",
-            "forecast": None,
-        }
-
     def store_locations(self, district_id, *, release_id=None):
         release = self.release(release_id)
         district, district_ids = self.comparison_area(release["id"], district_id)

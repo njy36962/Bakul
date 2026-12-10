@@ -8,6 +8,7 @@ import yaml
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
+from bakul_bijak.price_service import ReadError
 from pipelines.baselines import write_csv
 from pipelines.download import digest
 from pipelines.forecast_io import complete, write_json
@@ -17,10 +18,10 @@ from services.api.app import create_app
 from services.api.model_performance import (
     MAX_BYTES,
     Group,
-    PerformanceSettings,
     PreparedReport,
     Snapshot,
     aggregate,
+    read_performance,
     report_digest,
 )
 
@@ -87,16 +88,6 @@ class NoDatabase:
         raise AssertionError("Performance must not open PostgreSQL")
 
 
-def client(path):
-    return TestClient(
-        create_app(
-            engine=NoDatabase(),
-            today=lambda: date(2026, 11, 18),
-            performance_settings=PerformanceSettings(model_performance_path=path),
-        )
-    )
-
-
 def test_macro_is_equal_group_weighted_with_exact_filters_and_no_private_prices(tmp_path):
     path = tmp_path / "active.json"
     publish(
@@ -118,9 +109,9 @@ def test_macro_is_equal_group_weighted_with_exact_filters_and_no_private_prices(
         ),
         path,
     )
-    response = client(path).get("/api/v1/model-performance")
-    assert response.status_code == 200 and response.headers["Cache-Control"] == "no-store"
-    report = response.json()["report"]
+    response = read_performance(path, date(2026, 11, 18))
+    dumped = json.dumps(response.model_dump(mode="json"))
+    report = response.model_dump(mode="json")["report"]
     assert report["overall"]["lightgbm_macro_mae"] == "5"  # Not task-weighted 4.
     assert report["overall"]["persistence_macro_mae"] == "2"
     assert report["overall"]["relative_mae_improvement_pct"] == "-150.0"
@@ -128,12 +119,18 @@ def test_macro_is_equal_group_weighted_with_exact_filters_and_no_private_prices(
     assert report["overall"]["mase_supported_groups"] == 1
     assert report["by_horizon"][0]["days_ahead_at_issuance"] == 1
     for forbidden in ("prediction", "actual", "premise_code", "source_path", "groups"):
-        assert f'"{forbidden}"' not in response.text
-    filtered = client(path).get("/api/v1/model-performance?item_code=2&district=pilot").json()
+        assert f'"{forbidden}"' not in dumped
+    filtered = read_performance(path, date(2026, 11, 18), district="pilot", item_code=2).model_dump(
+        mode="json"
+    )
     assert filtered["report"]["overall"]["lightgbm_macro_mae"] == "8"
     assert filtered["report"]["scope"] == {"item_code": 2, "district_id": "pilot"}
     assert filtered["report"]["by_item"][0]["unit"] == "5kg"
     assert filtered["forecast_enabled"] is False
+    assert (
+        TestClient(create_app(engine=NoDatabase())).get("/api/v1/model-performance").status_code
+        == 404
+    )
 
 
 def test_unsupported_metrics_and_zero_baseline_stay_null():
@@ -183,13 +180,13 @@ def test_identity_conflicts_and_naive_dates_rejected():
 
 def test_missing_publication_and_query_validation(tmp_path):
     path = tmp_path / "missing.json"
-    response = client(path).get("/api/v1/model-performance")
-    assert response.status_code == 200 and response.json()["reason"] == "not_published"
+    response = read_performance(path, date(2026, 11, 18))
+    assert response.status == "unavailable" and response.reason == "not_published"
     publish(snapshot(), path)
-    for query in ("file=secret", "item_code=1&item_code=2", "district=x&district=y", "item_code=0"):
-        assert client(path).get("/api/v1/model-performance?" + query).status_code == 422
-    for query in ("item_code=999", "district=unknown"):
-        assert client(path).get("/api/v1/model-performance?" + query).status_code == 404
+    for kwargs in ({"item_code": 999}, {"district": "unknown"}):
+        with pytest.raises(ReadError) as exc:
+            read_performance(path, date(2026, 11, 18), **kwargs)
+        assert exc.value.status_code == 404
 
 
 @pytest.mark.parametrize("damage", ["hash", "private", "future", "oversized", "json"])
@@ -212,9 +209,9 @@ def test_bad_snapshot_fails_closed_without_paths(tmp_path, damage):
         else json.dumps(value),
         encoding="utf-8",
     )
-    response = client(path).get("/api/v1/model-performance")
-    assert response.status_code == 503 and "private-path" not in response.text
-    assert response.headers["Cache-Control"] == "no-store"
+    with pytest.raises(ReadError) as exc:
+        read_performance(path, date(2026, 11, 18))
+    assert exc.value.status_code == 503 and "private-path" not in exc.value.message
 
 
 def test_atomic_idempotent_publication_retains_old_active_on_failure(tmp_path, monkeypatch):

@@ -67,6 +67,22 @@
     font-weight: var(--weight-strong);
     color: var(--brand-green);
     cursor: pointer;
+    transition: background-color var(--feedback-duration) ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .language-switch button:not(:disabled):hover {
+      background: var(--surface-selected);
+    }
+  }
+  .language-switch button:not(:disabled):active {
+    background: var(--surface-selected);
+    transform: scale(0.97);
+    transition: transform 100ms var(--ease-out), background-color 100ms ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .language-switch button:not(:disabled):active {
+      transform: none;
+    }
   }
   .language-switch button[aria-pressed='true'] {
     background: var(--brand-yellow);

@@ -126,14 +126,6 @@ export type History = z.infer<typeof historySchema>;
 export type HistoryPoint = z.infer<typeof historyPointSchema>;
 export type DataStatus = z.infer<typeof dataStatusSchema>;
 
-export const forecastSchema = context.extend({
-  item: itemSchema.strict(), district: districtSchema.strict(),
-  status: z.literal('unavailable'),
-  reason: z.enum(['evaluation_in_progress', 'historical_comparison', 'release_not_current']),
-  forecast_enabled: z.literal(false), series_kind: z.literal('fixed_store_panel_median'), forecast: z.null(),
-}).strict();
-export type Forecast = z.infer<typeof forecastSchema>;
-
 export type ItemScreenData = {
   catalogueUrl?: string;
   releaseId?: string | null;
@@ -146,8 +138,7 @@ export type ItemScreenData = {
   status: DataStatus | null;
   prices: Prices | null;
   history: History | null;
-  forecast: Forecast | null;
-  problems: { status: string | null; prices: string | null; history: string | null; forecast: string | null };
+  problems: { status: string | null; prices: string | null; history: string | null };
   invalidQuery: string | null;
 };
 

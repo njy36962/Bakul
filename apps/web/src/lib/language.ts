@@ -46,7 +46,7 @@ const malayMessages: Readonly<Record<string, string>> = {
   'The forecast status could not be loaded or verified. Recorded prices and history remain separate.': 'Status ramalan tidak dapat dimuatkan atau disahkan. Rekod dan sejarah harga dipaparkan secara berasingan.',
   'Choose a valid area, comparison date and release.': 'Pilih kawasan, tarikh perbandingan dan keluaran yang sah.',
   'Evaluation results could not be loaded or verified. Recorded-price services are separate.': 'Keputusan penilaian tidak dapat dimuatkan atau disahkan. Perkhidmatan rekod harga adalah berasingan.',
-  'Source freshness and coverage are temporarily unavailable. The evaluation report remains independent.': 'Maklumat tarikh dan liputan sumber tidak tersedia buat sementara. Laporan penilaian disediakan secara berasingan.',
+  'Source freshness and coverage are temporarily unavailable.': 'Maklumat tarikh dan liputan sumber tidak tersedia buat sementara.',
   'Choose a state or district and today or an earlier comparison date.': 'Pilih negeri atau daerah dan tarikh perbandingan hari ini atau lebih awal.',
   'Item coverage could not be verified for this release and date.': 'Liputan barang tidak dapat disahkan untuk keluaran dan tarikh ini.',
   'Reviewed-location coverage could not be verified for this release.': 'Liputan lokasi yang disemak tidak dapat disahkan untuk keluaran ini.',

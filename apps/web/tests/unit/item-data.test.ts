@@ -33,12 +33,7 @@ function transport(transform?: Transform) {
     const url = new URL(String(input));
     let value: unknown = url.pathname.endsWith('data-status') ? structuredClone(statusFixture) :
       url.pathname.endsWith('/prices') ? { ...structuredClone(pricesFixture),
-        district: { ...pricesFixture.district, district_id: url.searchParams.get('district')! } } :
-      url.pathname.endsWith('/forecast') ? {release_id: statusFixture.release_id, as_of: url.searchParams.get('as_of'),
-        rules_version: statusFixture.rules_version, item: pricesFixture.item,
-        district: {...pricesFixture.district, district_id: url.searchParams.get('district')!},
-        status: 'unavailable', forecast_enabled: false, series_kind: 'fixed_store_panel_median', forecast: null,
-        reason: url.searchParams.get('as_of')! < statusFixture.as_of ? 'historical_comparison' : 'evaluation_in_progress'} : makeHistory(url);
+        district: { ...pricesFixture.district, district_id: url.searchParams.get('district')! } } : makeHistory(url);
     if (transform) value = transform(value, url.pathname, url);
     if (value instanceof Response) return value;
     return Response.json(value);
@@ -80,7 +75,7 @@ describe('recorded API contract', () => {
 });
 
 describe('release-coherent item loading', () => {
-  it('loads status first and pins that release for concurrent observed and forecast requests', async () => {
+  it('loads status first and pins that release for concurrent observed requests', async () => {
     const fetcher = transport();
     const data = await loadItemScreen(fetcher, origin, pageUrl('days=7'), '1');
     expect(fetcher.mock.calls[0][0].toString()).toBe(`${origin}/api/v1/data-status`);

@@ -27,7 +27,7 @@ test('catalogue photos have responsive variants, captions and per-page credits',
   await expect(page.getByTestId('catalogue-item')).toHaveCount(1);
   await expect(page.locator('#image-credits li')).toHaveCount(1);
   await page.getByTestId('catalogue-item').click();
-  await expect(page.locator('.price-unit, .unit-tag')).toContainText('30 biji');
+  await expect(page.locator('.price-label .price-unit')).toContainText('30 biji');
   await expect(page.locator('.item-source-details')).toContainText('pack count are not verified');
   await expect(page.locator('.item-photo-credit')).toContainText('KPDN permission for Bakul');
   await expect(page.locator('.storefront-mark').first()).toBeVisible();
@@ -72,7 +72,7 @@ test('absent media uses a labelled fallback and mobile photos do not overflow', 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByTestId('catalogue-item').click();
   await expect(page.getByTestId('item-photo')).toBeVisible();
-  await expect(page.locator('.price-unit, .unit-tag')).toContainText('30 biji');
+  await expect(page.locator('.price-label .price-unit')).toContainText('30 biji');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

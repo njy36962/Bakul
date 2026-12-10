@@ -9,7 +9,6 @@ def test_checked_in_contract_matches_routes_and_money_response_types():
     assert schema == json.loads(Path("docs/api/openapi.json").read_text(encoding="utf-8"))
     assert set(schema["paths"]) == {
         "/api/v1/data-status",
-        "/api/v1/model-performance",
         "/api/v1/locations",
         "/api/v1/store-locations",
         "/api/v1/basket/items",
@@ -17,7 +16,6 @@ def test_checked_in_contract_matches_routes_and_money_response_types():
         "/api/v1/items",
         "/api/v1/items/{item_code}",
         "/api/v1/items/{item_code}/history",
-        "/api/v1/items/{item_code}/forecast",
         "/api/v1/items/{item_code}/prices",
         "/api/v1/health/live",
         "/api/v1/health/ready",

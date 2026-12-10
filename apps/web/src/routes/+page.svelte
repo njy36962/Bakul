@@ -56,35 +56,6 @@
     cursor: data.catalogue.next_cursor, release_id: data.catalogue.release_id,
   }) : null);
 
-  function watchTitle(heading: HTMLHeadingElement) {
-    const title = heading.parentElement;
-    if (!title) return;
-    title.removeAttribute('data-dismissed');
-    const measure = () => title.toggleAttribute('data-truncated', heading.scrollHeight > heading.clientHeight + 1);
-    const observer = new ResizeObserver(measure);
-    observer.observe(heading);
-    document.fonts.addEventListener('loadingdone', measure);
-    return () => {
-      observer.disconnect();
-      document.fonts.removeEventListener('loadingdone', measure);
-    };
-  }
-
-  function restoreTitleTooltip(event: PointerEvent): void {
-    if (!(event.target instanceof Element)) return;
-    const title = event.target.closest('.catalogue-title[data-dismissed]');
-    if (title && !(event.relatedTarget instanceof Node && title.contains(event.relatedTarget))) {
-      title.removeAttribute('data-dismissed');
-    }
-  }
-
-  function dismissTitleTooltip(event: KeyboardEvent): void {
-    if (event.key !== 'Escape') return;
-    for (const title of document.querySelectorAll('.catalogue-title[data-truncated]:hover, .catalogue-item:focus-visible .catalogue-title[data-truncated]')) {
-      title.setAttribute('data-dismissed', '');
-    }
-  }
-
   function readFilters(form: HTMLFormElement): FilterDraft {
     const fields = new FormData(form);
     return {
@@ -161,8 +132,6 @@
   <meta name="description" content={t('Find a PriceCatcher grocery item and compare recorded store prices by state or district.', 'Cari barang dapur daripada PriceCatcher dan bandingkan rekod harga mengikut negeri atau daerah.')} />
 </svelte:head>
 
-<svelte:window onkeydown={dismissTitleTooltip} />
-
 <a href="#catalogue-results" class="skip-link">{t('Skip to items', 'Langkau ke senarai barang')}</a>
 <AppHeader onhome={cancelSearchIntent} />
 
@@ -173,7 +142,7 @@
       <div class="catalogue-search-row">
         <div class="catalogue-search-field"><label for="item-search">{t('Item name or code', 'Nama atau kod barang')}</label>
           <div class="catalogue-search-input"><Icon name="search" size={18} />
-            <input id="item-search" name="q" type="search" value={displayedFilters.q} oninput={searchChanged} placeholder={t('e.g. tomato', 'cth. ayam')} maxlength="120" autocomplete="off" />
+            <input id="item-search" name="q" type="search" value={displayedFilters.q} oninput={searchChanged} placeholder={t('e.g. tomato', 'cth. ayam')} maxlength="120" autocomplete="off" enterkeyhint="search" />
           </div>
         </div>
         <button type="submit" class="button primary catalogue-search-button">{t('Search items', 'Cari barang')}</button>
@@ -214,11 +183,11 @@
 
     <section id="catalogue-results" class="catalogue-results-section" aria-labelledby="catalogue-results-heading">
       <div class="catalogue-results-heading">
-        <h2 id="catalogue-results-heading">{data.catalogue.total} {t(`exact ${data.catalogue.total === 1 ? 'item' : 'items'}${data.q || data.category ? ' found' : ' in the pilot'}`, data.q || data.category ? 'barang sepadan ditemui' : 'barang dalam katalog')}</h2>
+        <h2 id="catalogue-results-heading">{data.catalogue.total} {t(`exact ${data.catalogue.total === 1 ? 'item' : 'items'}${data.q || data.category ? ' found' : ' in the catalogue'}`, data.q || data.category ? 'barang sepadan ditemui' : 'barang dalam katalog')}</h2>
         <p>{t('Lowest recorded prices in', 'Rekod harga terendah di')} {district?.district ?? data.catalogue.district.district} {t('as of', 'setakat')} <time datetime={data.asOf}>{date(data.asOf, true)}</time>.</p>
       </div>
       {#if data.catalogue.items.length === 0}
-        <div class="content-section empty-state catalogue-empty"><h3>{t('No exact items match these filters', 'Tiada barang sepadan dengan penapis ini')}</h3><p>{t('Try a source name such as ayam or tomato, enter an item code, or choose another category.', 'Cuba nama barang seperti ayam atau tomato, masukkan kod barang, atau pilih kategori lain.')}</p><a class="button secondary" href={clearUrl}>{t('Show all pilot items', 'Tunjukkan semua barang')}</a></div>
+        <div class="content-section empty-state catalogue-empty"><h3>{t('No exact items match these filters', 'Tiada barang sepadan dengan penapis ini')}</h3><p>{t('Try a source name such as ayam or tomato, enter an item code, or choose another category.', 'Cuba nama barang seperti ayam atau tomato, masukkan kod barang, atau pilih kategori lain.')}</p><a class="button secondary" href={clearUrl}>{t('Show all items', 'Tunjukkan semua barang')}</a></div>
       {:else}
         {#each itemGroups as group (group.firstCode)}
           <div class="catalogue-group">
@@ -227,17 +196,11 @@
               {#each group.items as item (item.item_code)}
                 {@const label = name(item)}
                 <li>
-                  <a class="catalogue-item" href={detailUrl(item)} data-testid="catalogue-item" onpointerover={restoreTitleTooltip}
-                    onfocus={(event) => event.currentTarget.querySelector('.catalogue-title')?.removeAttribute('data-dismissed')}>
+                  <a class="catalogue-item" href={detailUrl(item)} data-testid="catalogue-item">
                     <div class="catalogue-item-identity">
                       <ItemPhoto media={item.image} itemName={label} />
                       <div class="catalogue-item-comparison">
-                        <div class="catalogue-title">
-                          {#key label}
-                            <h4 {@attach watchTitle}>{label}</h4>
-                            <span class="catalogue-title-tooltip" aria-hidden="true">{label}</span>
-                          {/key}
-                        </div>
+                        <h4>{label}</h4>
                         <span class="catalogue-observation">
                           {#if item.last_observed_on}<time datetime={item.last_observed_on}>{t('Latest record', 'Rekod terkini')} {date(item.last_observed_on)}</time>{/if}
                           {#if item.status === 'available'}<span>{item.fresh_premise_count} {t(item.fresh_premise_count === 1 ? 'store' : 'stores', 'kedai')}</span>{/if}

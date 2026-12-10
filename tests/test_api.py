@@ -508,7 +508,8 @@ def test_state_comparison_uses_stores_across_the_state_and_exact_history_median(
     ).json()
     assert nearby["nearby"]["district_store_count"] == 4
     assert nearby["nearby"]["excluded_location_count"] == 4
-    assert client.get("/api/v1/items/1/forecast", params=scope).json()["forecast_enabled"] is False
+    assert client.get("/api/v1/items/1/forecast", params=scope).status_code == 404
+    assert client.get("/api/v1/model-performance").status_code == 404
     assert client.get("/api/v1/items", params={"district": "state-unknown"}).status_code == 404
 
 

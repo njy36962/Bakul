@@ -13,8 +13,8 @@ test('mobile grouped filters preserve exact selections and do not overflow', asy
 
     const district = page.getByLabel('Compare in', { exact: true });
     const category = page.getByLabel('Category', { exact: true });
-    await expect(district.locator('optgroup[label="Johor"] option')).toHaveText('Johor Bahru, Johor');
-    await expect(district.locator('optgroup[label="Perak"] option')).toHaveText('Kinta, Perak');
+    await expect(district.locator('optgroup[label="Johor"] option')).toHaveText(['All of Johor', 'Johor Bahru, Johor']);
+    await expect(district.locator('optgroup[label="Perak"] option')).toHaveText(['All of Perak', 'Kinta, Perak']);
     await page.locator('.catalogue-settings summary').tap();
     await expect(category.locator('optgroup[label="Fresh food and produce"] option[value="TELUR"]')).toHaveCount(1);
     await expect(category.locator('optgroup[label="Dry goods"] option[value="BAWANG"]')).toHaveCount(1);
