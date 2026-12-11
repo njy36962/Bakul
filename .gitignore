@@ -11,6 +11,8 @@ data/
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 node_modules/
 .svelte-kit/
 dist/
@@ -22,7 +24,9 @@ playwright-report/
 /AGENTS.md
 /.agents/
 /.codex/
-/.impeccable/
+.impeccable/
+/apps/web/PRODUCT.md
+/apps/web/DESIGN.md
 /design/
 /docs/*
 !/docs/DATA_COVERAGE_REPORT.md

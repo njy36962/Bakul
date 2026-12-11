@@ -1,0 +1,56 @@
+name: Release checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:18.1
+        env:
+          POSTGRES_USER: bakul
+          POSTGRES_PASSWORD: bakul_fixture
+          POSTGRES_DB: bakul
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U bakul -d bakul"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      BAKUL_TEST_DATABASE_URL: postgresql+psycopg://bakul:bakul_fixture@127.0.0.1:5432/bakul
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked --group forecasting
+      - run: uv run --locked --no-sync ruff check .
+      - run: uv run --locked --no-sync ruff format --check .
+      - run: uv run --locked --no-sync pytest -q
+
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm --filter @bakul-bijak/web exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: web-test-results
+          path: |
+            apps/web/playwright-report/
+            apps/web/test-results/
+          if-no-files-found: ignore

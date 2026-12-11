@@ -7,8 +7,10 @@ locked gold evaluation set for Ask Bakul.
 
 - `corpus.yaml` — Versioned manifest pinning every approved document path,
   language (`en` or `ms`), public in-app link (`public_url`), and SHA-256 hash.
-- `corpus/*.md` — Bilingual (English and Bahasa Melayu) methodology, basket,
-  nearby-filter, attribution, privacy, and scope documentation.
+- `corpus/*.md` — Bilingual (English and Bahasa Melayu) product guide,
+  methodology, basket, nearby-filter, attribution, privacy, and scope
+  documentation.
+- `retrieval.yaml` — Embedding model, chunking, and hybrid retrieval settings.
 - `eval_set.json` — Frozen 72-query gold evaluation dataset (`bakul-rag-gold-v1`)
   authored before retrieval tuning or prompt optimization:
   - **30 methodology Q&A** (English, Bahasa Melayu, and mixed-language)

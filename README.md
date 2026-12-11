@@ -4,11 +4,14 @@ Bakul Bijak is a Malaysian grocery price comparison app built on KPDN and DOSMâ€
 PriceCatcher data. Browse products in Bahasa Melayu or English, compare recorded
 prices by district or state, and estimate a shopping basket before you go.
 
-- **Compare prices** using the exact product, pack size and observation date.
+- **Compare prices** using the exact product, pack size and observation date
+  (up to seven calendar days old by default).
 - **Build a basket** and see which stores cover every item. Partial estimates
   show the missing items. Nearby comparisons use available store coordinates.
 - **Explore price history** with daily medians and store coverage. Forecasting
   is evaluated offline, and the app shows evaluation status and results.
+- **Ask Bakul** in Bahasa Melayu or English for recorded item prices, state and
+  district comparisons, or how Bakul Bijak handles freshness, baskets and data.
 
 ## How it works
 
