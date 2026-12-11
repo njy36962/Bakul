@@ -78,7 +78,7 @@ describe('release-coherent item loading', () => {
   it('loads status first and pins that release for concurrent observed requests', async () => {
     const fetcher = transport();
     const data = await loadItemScreen(fetcher, origin, pageUrl('days=7'), '1');
-    expect(fetcher.mock.calls[0][0].toString()).toBe(`${origin}/api/v1/data-status`);
+    expect(fetcher.mock.calls[0][0].toString()).toBe(`${origin}/api/v1/data-status?include_daily=false`);
     expect(data.prices?.total).toBe(39);
     expect(data.history?.points).toHaveLength(7);
     expect(data.asOf).toBe('2026-11-12');
@@ -149,7 +149,7 @@ describe('release-coherent item loading', () => {
       const data = await loadItemScreen(fetcher, origin, pageUrl(query), '1');
       expect(data.invalidQuery).not.toBeNull();
       expect(data.prices).toBeNull();
-      expect(fetcher.mock.calls.every(([input]) => String(input).endsWith('data-status'))).toBe(true);
+      expect(fetcher.mock.calls.every(([input]) => new URL(String(input)).pathname.endsWith('data-status'))).toBe(true);
     },
   );
 });

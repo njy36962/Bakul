@@ -80,7 +80,7 @@ test('device location has no radius stores, partial prices stay separate, and hi
   await expect(page.locator('.nearby-result-coverage')).toContainText("Directions are available only for today's comparison");
   await page.locator('.basket-partial summary').first().click(); await expect(page.locator('.store-directions')).toHaveCount(0);
   await request.post('http://127.0.0.1:18181/test-state', {data: {mode: 'nearby-stale'}}); await page.goto('/basket'); await ready(page);
-  await expect(page.getByText('Source observations are older than three days.')).toBeVisible(); await enable(page); await manual(page); await compare(page);
+  await expect(page.getByText('Source observations are older than seven days.')).toBeVisible(); await enable(page); await manual(page); await compare(page);
   await expect(page.locator('.basket-theory')).toContainText('total is unknown');
 });
 

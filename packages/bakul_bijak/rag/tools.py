@@ -559,7 +559,7 @@ class AreaComparisonEngine:
 
         rows: list[AreaComparisonRow] = []
         card_item: PriceCardItem | None = None
-        max_age_days = 3
+        max_age_days = 7
 
         for area in target_areas:
             try:

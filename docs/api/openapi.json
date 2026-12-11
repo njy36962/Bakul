@@ -242,6 +242,16 @@
               ],
               "title": "Release Id"
             }
+          },
+          {
+            "name": "include_daily",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Include Daily"
+            }
           }
         ],
         "responses": {
@@ -828,7 +838,7 @@
               "anyOf": [
                 {
                   "type": "integer",
-                  "maximum": 3,
+                  "maximum": 7,
                   "minimum": 0
                 },
                 {
@@ -1330,7 +1340,7 @@
             "anyOf": [
               {
                 "type": "integer",
-                "maximum": 3.0,
+                "maximum": 7.0,
                 "minimum": 0.0
               },
               {
@@ -3360,7 +3370,7 @@
             "anyOf": [
               {
                 "type": "integer",
-                "maximum": 3.0,
+                "maximum": 7.0,
                 "minimum": 0.0
               },
               {
@@ -4447,7 +4457,7 @@
           },
           "age_days": {
             "type": "integer",
-            "maximum": 3.0,
+            "maximum": 7.0,
             "minimum": 0.0,
             "title": "Age Days"
           },

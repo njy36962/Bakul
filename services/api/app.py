@@ -188,8 +188,12 @@ def create_app(settings=None, *, engine=None, today=malaysia_today, chat_service
         return service.store_locations(district, release_id=str(release_id) if release_id else None)
 
     @app.get("/api/v1/data-status", response_model=StatusResponse, responses=errors)
-    def data_status(service: Service, release_id: UUID | None = None):
-        return service.status(str(release_id) if release_id else None)
+    def data_status(
+        service: Service,
+        release_id: UUID | None = None,
+        include_daily: bool = True,
+    ):
+        return service.status(str(release_id) if release_id else None, include_daily=include_daily)
 
     @app.get("/api/v1/locations", response_model=LocationsResponse, responses=errors)
     def locations(
@@ -260,7 +264,7 @@ def create_app(settings=None, *, engine=None, today=malaysia_today, chat_service
         district: DistrictQuery,
         service: Service,
         as_of: date | None = None,
-        max_age_days: Annotated[int | None, Query(ge=0, le=3)] = None,
+        max_age_days: Annotated[int | None, Query(ge=0, le=7)] = None,
         limit: Annotated[int, Query(ge=1, le=100)] = 25,
         offset: Annotated[int, Query(ge=0, le=10000)] = 0,
         release_id: UUID | None = None,

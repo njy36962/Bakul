@@ -53,8 +53,10 @@ export async function loadItemScreen(
     return data;
   }
   try {
+    const statusParams = new URLSearchParams({ include_daily: 'false' });
+    if (data.releaseId) statusParams.set('release_id', data.releaseId);
     data.status = await request(fetcher, origin,
-      `/api/v1/data-status${data.releaseId ? `?release_id=${data.releaseId}` : ''}`, dataStatusSchema);
+      `/api/v1/data-status?${statusParams}`, dataStatusSchema);
     if (data.releaseId && data.status.release_id !== data.releaseId) throw new Error('Release mismatch');
     data.today = data.status.as_of;
     data.asOf = requestedDate || data.today;

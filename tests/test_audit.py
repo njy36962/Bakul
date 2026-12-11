@@ -104,16 +104,19 @@ def test_missing_calendar_days_and_exact_units_remain_visible(connection):
     )
 
 
-def test_freshness_is_inclusive_three_days_and_never_counts_store_twice(connection):
+def test_freshness_is_inclusive_seven_days_and_never_counts_store_twice(connection):
     connection.execute("""
         INSERT INTO pricecatcher VALUES
             ('2026-10-10',1,1,10), ('2026-10-11',1,1,11),
-            ('2026-10-16',1,1,12);
+            ('2026-10-20',1,1,12);
     """)
     audit(connection)
     measure(connection)
     result = connection.execute("SELECT date, stores FROM fresh_daily ORDER BY date").fetchall()
-    assert result == [(date(2026, 10, d), 1) for d in [10, 11, 12, 13, 14, 16, 17, 18, 19]]
+    assert result == [
+        (date(2026, 10, d), 1)
+        for d in [10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27]
+    ]
     assert connection.execute("SELECT min(date) FROM fresh_daily").fetchone()[0] == date(
         2026, 10, 10
     )

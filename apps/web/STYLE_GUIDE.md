@@ -26,7 +26,9 @@ Give statuses and selections an accompanying label or shape. For example, a part
 
 Use self-hosted Work Sans Variable with system sans-serif fallbacks. Use 550 for page titles, 600 for section headings and actions, 400 for body copy, and about 650 for prices. Use tabular numerals for amounts and comparison dates. Keep main body and form text at a readable 16 px and supporting text at 12 px or above. [Work Sans licence](static/brand/Work-Sans-OFL.txt)
 
-Build from a 4 px rhythm and reserve larger gaps for changes in task. The mobile header places brand and language above navigation. Start browse with search, location and comparison date. Use short category rules followed by square item boxes. Keep the exact name and latest record with the photo, the amount and quoted unit inside the same pane, and the actions below on phones. Align quotes and actions as columns on wide screens. On item detail, give store quotes their actual record date. Primary controls and navigation need a 44 px touch target. [Shared stylesheet](src/app.css)
+Build from a 4 px rhythm and reserve larger gaps for changes in task. The mobile header places brand and language above navigation. Start browse with search, location and comparison date. Put each category heading above its square item boxes, and pair boxes where there is room for two. Keep exact names wrapping at every width and group the price with its quoted unit. Single item boxes can align their quote and actions in one row on desktop. Primary controls and navigation need a 44 px touch target. [Shared stylesheet](src/app.css)
+
+On item detail, keep the identity and reference photo together and let the store comparison lead with the actual quote date and store. On the basket page, use dividing rules for the saved list, keep comparison controls next to their results, and give complete estimates and partial subtotals separate sections. Keep the same reading order when the desktop columns stack on a phone.
 
 ## Icons and motion
 

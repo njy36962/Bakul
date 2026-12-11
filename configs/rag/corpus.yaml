@@ -9,19 +9,19 @@ documents:
     title: Data methodology overview
     file_path: docs/DATA_COVERAGE_REPORT.md
     public_url: /about-data#comparison-heading
-    sha256: 491b7f88f4d2b4f2d1ca166164aa29d88a9138f3757de6ac2fb3206962c8b3b4
+    sha256: ce8a37b54480e44a0686f13810a3804ecfd026781cac4c56eac44301c2b32f9b
   - doc_id: price-comparisons-en
     language: en
     title: Price comparisons and history
     file_path: configs/rag/corpus/price-comparisons-en.md
     public_url: /about-data#comparison-heading
-    sha256: 0cb0101be4e8fcb7e7713ae8d0c38b1e83d941dc4e43c4576a4c0be61cdecbff
+    sha256: a7a818895dff4ca449f55fc655a1d7992e58e34532a2a003236b2f7f201539c3
   - doc_id: price-comparisons-ms
     language: ms
     title: Perbandingan harga dan sejarah harga
     file_path: configs/rag/corpus/price-comparisons-ms.md
     public_url: /about-data#comparison-heading
-    sha256: d5c9159612f68e8dab401c583ec0febaca7abc080d14b1823af561f4a183d20a
+    sha256: 1738000afa92208db2e6688627cf15a44a19b450338507d12095d1c0c58a8ff1
   - doc_id: baskets-and-nearby-en
     language: en
     title: Shopping baskets and nearby stores
@@ -45,7 +45,7 @@ documents:
     title: Sumber data, media rujukan, privasi dan skop
     file_path: configs/rag/corpus/sources-media-and-scope-ms.md
     public_url: /about-data#source-heading
-    sha256: feca902438d0b035352b84344d299b533a8d74c01a346ab2125efc2a61e65b82
+    sha256: e574574e138089650c48acc07536057e1a32fb02f773a7c0cb2f2895dd9bfa7d
   - doc_id: using-bakul-bijak-en
     language: en
     title: About Bakul Bijak and how to use the app

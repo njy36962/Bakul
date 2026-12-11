@@ -17,7 +17,7 @@ def api(postgres_engine, release_fixture):
     settings, bundle = release_fixture
     path = build_release([bundle(revised_price=11)], settings, as_of=date(2026, 11, 12))
     publish_release(postgres_engine, path, settings)
-    app = create_app(settings, engine=postgres_engine, today=lambda: date(2026, 10, 12))
+    app = create_app(settings, engine=postgres_engine, today=lambda: date(2026, 10, 16))
     with TestClient(app) as client:
         yield client, path, settings, postgres_engine
 
@@ -59,14 +59,14 @@ def test_basket_api_latest_freshness_release_and_input_boundaries(api):
     assert data["release_id"] == path.name and data["as_of"] == "2026-10-02"
     assert data["complete_stores"][0]["total"] == "22.00"
     assert data["complete_stores"][0]["lines"][0]["observed_on"] == "2026-10-02"
-    # Latest on Oct 8 is usable through Oct 11; Oct 12 is unknown, not zero.
-    inclusive = client.post("/api/v1/basket/compare", json={**body, "as_of": "2026-10-11"}).json()
-    assert inclusive["complete_stores"][0]["lines"][0]["age_days"] == 3
-    stale = client.post("/api/v1/basket/compare", json={**body, "as_of": "2026-10-12"}).json()
+    # Latest on Oct 8 is usable through Oct 15; Oct 16 is unknown, not zero.
+    inclusive = client.post("/api/v1/basket/compare", json={**body, "as_of": "2026-10-15"}).json()
+    assert inclusive["complete_stores"][0]["lines"][0]["age_days"] == 7
+    stale = client.post("/api/v1/basket/compare", json={**body, "as_of": "2026-10-16"}).json()
     assert stale["status"] == "unavailable" and stale["multi_store"]["total"] is None
     assert stale["unavailable_count"] == 1
     for patch in [
-        {"as_of": "2026-10-13"},
+        {"as_of": "2026-10-17"},
         {"items": []},
         {"items": [{"item_code": 1, "quantity": 2}]},
         {"items": [{"item_code": True, "quantity": "1"}]},
@@ -180,7 +180,7 @@ def test_basket_api_complete_partial_multi_and_future_rows_share_snapshot(api):
                     (1, 4, 8, "8.00"),
                     (2, 4, 8, "8.00"),
                     (1, 5, 12, "0.01"),
-                    (2, 5, 7, "0.01"),
+                    (2, 5, 3, "0.01"),
                     (2, 2, 8, "0.01"),  # Different district cannot enter this basket.
                 ]
             ],
@@ -205,10 +205,10 @@ def test_basket_api_complete_partial_multi_and_future_rows_share_snapshot(api):
 def test_freshness_boundary_and_default_today_do_not_make_stale_data_recent(api):
     client, _, _, _ = api
     base = {"district": "pilot-district-2"}
-    inclusive = client.get("/api/v1/items/1/prices", params={**base, "as_of": "2026-10-11"}).json()
-    assert inclusive["prices"][0]["age_days"] == 3
+    inclusive = client.get("/api/v1/items/1/prices", params={**base, "as_of": "2026-10-15"}).json()
+    assert inclusive["prices"][0]["age_days"] == 7
     stale = client.get("/api/v1/items/1/prices", params=base).json()
-    assert stale["as_of"] == "2026-10-12"
+    assert stale["as_of"] == "2026-10-16"
     assert stale["status"] == "unavailable"
     assert stale["reason"] == "no_fresh_observations"
     assert stale["prices"] == [] and stale["total"] == 0
@@ -246,13 +246,13 @@ def test_valid_history_with_no_observations_is_typed_unavailable(api):
 @pytest.mark.parametrize(
     "endpoint,params",
     [
-        ("prices", {"as_of": "2026-10-13"}),
-        ("prices", {"max_age_days": 4}),
+        ("prices", {"as_of": "2026-10-17"}),
+        ("prices", {"max_age_days": 8}),
         ("prices", {"limit": 101}),
         ("prices", {"offset": -1}),
         ("history", {"start": "2026-10-12", "end": "2026-10-01"}),
         ("history", {"start": "2024-01-01", "end": "2026-10-01"}),
-        ("history", {"end": "2026-10-13"}),
+        ("history", {"end": "2026-10-17"}),
         ("history", {"series_kind": "panel_median"}),
     ],
 )
@@ -320,11 +320,17 @@ def test_database_failure_returns_safe_503_and_liveness_stays_available():
 def test_status_keeps_source_freshness_separate_from_job_time(api):
     client, path, _, _ = api
     result = client.get("/api/v1/data-status").json()
-    assert result["status"] == "stale" and result["source_age_days"] == 4
+    assert result["status"] == "stale" and result["source_age_days"] == 8
     assert result["max_observed_on"] == "2026-10-08"
     assert result["forecast_enabled"] is False
     assert result["last_attempt"]["status"] == "succeeded"
     assert all("storage_path" not in source for source in result["sources"])
+    slim = client.get("/api/v1/data-status", params={"include_daily": "false"}).json()
+    assert slim["release_id"] == result["release_id"]
+    assert slim["status"] == result["status"]
+    assert slim["max_observed_on"] == result["max_observed_on"]
+    assert len(slim["districts"]) == len(result["districts"])
+    assert all(d["daily_coverage"] == [] and d["missing_dates"] == [] for d in slim["districts"])
     assert client.get("/api/v1/health/ready").json()["release_id"] == path.name
 
 
@@ -407,12 +413,12 @@ def discovery(api):
                     "snapshot_id": snapshot,
                 }
                 for day, premise, code, price in [
-                    ("2026-10-10", 1, 2, "1.00"),
-                    ("2026-10-11", 1, 2, "5.00"),
-                    ("2026-10-09", 3, 2, "4.00"),
-                    ("2026-10-13", 3, 2, "0.50"),
+                    ("2026-10-14", 1, 2, "1.00"),
+                    ("2026-10-15", 1, 2, "5.00"),
+                    ("2026-10-13", 3, 2, "4.00"),
+                    ("2026-10-17", 3, 2, "0.50"),
                     ("2026-10-08", 2, 2, "2.00"),
-                    ("2026-10-11", 2, 3, "12.00"),
+                    ("2026-10-15", 2, 3, "12.00"),
                 ]
             ],
         )
@@ -559,7 +565,7 @@ def test_english_search_matches_exact_source_identity_and_retains_malay_response
 def test_discovery_uses_latest_fresh_per_store_and_retains_items_without_prices(discovery):
     client, path = discovery
     result = client.get("/api/v1/items", params={"district": "pilot-district-1"}).json()
-    assert result["release_id"] == path.name and result["as_of"] == "2026-10-12"
+    assert result["release_id"] == path.name and result["as_of"] == "2026-10-16"
     assert result["total"] == 4 and len(result["categories"]) == 3
     categories = {entry["category"]: entry for entry in result["categories"]}
     assert categories["TELUR"] == {"category": "TELUR", "total": 1, "item_group": "Fresh"}
@@ -570,7 +576,7 @@ def test_discovery_uses_latest_fresh_per_store_and_retains_items_without_prices(
     }
     chicken, tomato, eggs, never_observed = result["items"]
     assert tomato["lowest_price"] == "4.00"  # not old promo 1.00 or future 0.50
-    assert tomato["fresh_premise_count"] == 2 and tomato["last_observed_on"] == "2026-10-11"
+    assert tomato["fresh_premise_count"] == 2 and tomato["last_observed_on"] == "2026-10-15"
     assert chicken["status"] == "unavailable" and chicken["lowest_price"] is None
     assert chicken["last_observed_on"] == "2026-10-08"
     assert eggs["unit"] == "30 biji" and eggs["fresh_premise_count"] == 0
@@ -659,7 +665,7 @@ def test_exact_metadata_distinguishes_units_and_district_coverage(discovery):
     "params,status",
     [
         ({"district": "unknown"}, 404),
-        ({"as_of": "2026-10-13"}, 422),
+        ({"as_of": "2026-10-17"}, 422),
         ({"limit": 0}, 422),
         ({"limit": 101}, 422),
         ({"q": "x" * 121}, 422),

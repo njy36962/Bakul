@@ -571,6 +571,7 @@ def verify_citations(
 
     cleaned = normalized_text
     if invalid_nums:
+
         def _strip_invalid(match: re.Match[str]) -> str:
             num = int(match.group(1))
             return match.group(0) if num in valid_map else ""
@@ -1532,9 +1533,7 @@ class ChatService:
         # cross-encoder than long specific questions. Use a softer floor when the LLM planner
         # or explicit Bakul/data cues already confirmed methodology intent.
         has_data_cue = bool(_DATA_ABOUT_CUES.search(message))
-        effective_min_top1 = (
-            0.005 if (planned_by_llm or has_data_cue) else self.min_top1_score
-        )
+        effective_min_top1 = 0.005 if (planned_by_llm or has_data_cue) else self.min_top1_score
         if not hits or (
             self.retrieval_method == "hybrid_rerank" and hits[0].score < effective_min_top1
         ):

@@ -206,7 +206,7 @@ createServer(async (req, res) => {
         excluded_location_count: mode === 'nearby-no-locations' ? 3 : 0, within_radius_count: eligible.length,
         outside_radius_count: mode === 'nearby-no-locations' ? 0 : 3 - eligible.length,
         distance_method: 'great_circle', navigation_available: body.as_of === today()} : null,
-      basket_rules_version: 'basket-v1-fixture', district: base.district, max_age_days: 3,
+      basket_rules_version: 'basket-v1-fixture', district: base.district, max_age_days: 7,
       status: complete.length ? 'available' : partial.length ? 'partial' : 'unavailable', items,
       complete_stores: complete, partial_stores: partial, complete_count: complete.length,
       partial_count: partial.length, unavailable_count: stores.length - complete.length - partial.length,
@@ -257,11 +257,11 @@ createServer(async (req, res) => {
           {
             id: 'S1',
             doc_id: 'price-comparisons-en',
-            section_id: 'price-comparisons-en#three-day-freshness-rule',
+            section_id: 'price-comparisons-en#seven-day-freshness-rule',
             title: 'Price comparisons and history',
-            heading: 'Three-day freshness rule',
+            heading: 'Seven-day freshness rule',
             public_url: '/about-data#comparison-heading',
-            excerpt: 'Only validated store observations recorded within three calendar days inclusive enter fresh comparisons.',
+            excerpt: 'Only validated store observations recorded within seven calendar days inclusive enter fresh comparisons.',
             score: 12.4,
           },
         ],
@@ -307,7 +307,7 @@ createServer(async (req, res) => {
           district: { ...dist, is_state_area: false },
           release_id: status.release_id,
           as_of: status.as_of,
-          max_age_days: 3,
+          max_age_days: 7,
           used_default_area: false,
           sort_mode: 'lowest',
           total_items: catItems.length,
@@ -359,7 +359,7 @@ createServer(async (req, res) => {
           scope_label: `${jb.district} vs ${kinta.district}`,
           release_id: status.release_id,
           as_of: status.as_of,
-          max_age_days: 3,
+          max_age_days: 7,
           best_district_id: kinta.district_id,
           rows: [
             {
@@ -428,7 +428,7 @@ createServer(async (req, res) => {
           sort_mode: 'highest',
           release_id: status.release_id,
           as_of: status.as_of,
-          max_age_days: 3,
+          max_age_days: 7,
           used_default_area: false,
           item: {
             item_code: chicken.item_code,
@@ -483,14 +483,14 @@ createServer(async (req, res) => {
         kind: 'price_result',
         reason: null,
         answer: lang === 'ms'
-          ? `Tiada rekod harga terkini dalam tempoh 3 hari bagi ${chicken.item} (${chicken.unit}) di ${dist.district}.`
-          : `No recent recorded price within 3 days for Standard chicken (${chicken.unit}) in ${dist.district}.`,
+          ? `Tiada rekod harga terkini dalam tempoh 7 hari bagi ${chicken.item} (${chicken.unit}) di ${dist.district}.`
+          : `No recent recorded price within 7 days for Standard chicken (${chicken.unit}) in ${dist.district}.`,
         citations: [],
         price_card: {
           status: 'no_fresh_price',
           release_id: status.release_id,
           as_of: status.as_of,
-          max_age_days: 3,
+          max_age_days: 7,
           used_default_area: false,
           item: {
             item_code: chicken.item_code,
@@ -537,7 +537,7 @@ createServer(async (req, res) => {
           status: 'available',
           release_id: status.release_id,
           as_of: status.as_of,
-          max_age_days: 3,
+          max_age_days: 7,
           used_default_area: !msg.includes('johor') && !msg.includes('kinta') && !sel?.district_id && Boolean(body.district_id),
           item: {
             item_code: chicken.item_code,
@@ -607,17 +607,17 @@ createServer(async (req, res) => {
       kind: 'cited_answer',
       reason: null,
       answer: lang === 'ms'
-        ? 'Perbandingan harga terkini menggunakan tarikh kalendar Malaysia dan hanya menerima rekod dalam tempoh tiga hari kalendar [S1]. Harga yang tiada kekal tidak diketahui dan tidak pernah dijadikan RM0 [S2].'
-        : 'Current comparisons use the Malaysian calendar date and include observations within three calendar days inclusive [S1]. Missing store prices remain unknown and never become RM0 [S2].',
+        ? 'Perbandingan harga terkini menggunakan tarikh kalendar Malaysia dan hanya menerima rekod dalam tempoh tujuh hari kalendar [S1]. Harga yang tiada kekal tidak diketahui dan tidak pernah dijadikan RM0 [S2].'
+        : 'Current comparisons use the Malaysian calendar date and include observations within seven calendar days inclusive [S1]. Missing store prices remain unknown and never become RM0 [S2].',
       citations: [
         {
           id: 'S1',
           doc_id: 'price-comparisons-en',
-          section_id: 'price-comparisons-en#three-day-freshness-rule',
+          section_id: 'price-comparisons-en#seven-day-freshness-rule',
           title: 'Price comparisons and history',
-          heading: 'Three-day freshness rule',
+          heading: 'Seven-day freshness rule',
           public_url: '/about-data#comparison-heading',
-          excerpt: 'Only validated store observations recorded within three calendar days inclusive enter fresh comparisons.',
+          excerpt: 'Only validated store observations recorded within seven calendar days inclusive enter fresh comparisons.',
           score: 0.991,
         },
         {

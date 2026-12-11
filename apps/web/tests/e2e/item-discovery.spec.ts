@@ -173,7 +173,7 @@ test('empty search is actionable and clear restores the catalogue', async ({ pag
 test('stale and absent observations never become zero-price comparisons', async ({ page, request }) => {
   await request.post('http://127.0.0.1:18181/test-state', { data: { mode: 'stale' } });
   await page.goto('/');
-  await expect(page.getByText('The source observations are older than three days.', { exact: true })).toBeVisible();
+  await expect(page.getByText('The source observations are older than seven days.', { exact: true })).toBeVisible();
   await expect(page.getByTestId('catalogue-item')).toHaveCount(25);
   await expect(page.locator('.catalogue-price')).toHaveCount(0);
   await expect(page.locator('.catalogue-unavailable')).toHaveCount(25);

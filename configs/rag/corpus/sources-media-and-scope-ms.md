@@ -23,7 +23,7 @@ Bakul Bijak sebelum ini menilai model ramalan harga jangka pendek di luar talian
 ## Skop soalan Tanya Bakul
 
 Tanya Bakul menyokong dua tugas utama dalam Bahasa Melayu dan Bahasa Inggeris:
-1. Menerangkan cara Bakul Bijak berfungsi (had masa tiga hari, harga tidak diketahui, bakul lengkap berbanding separa, sejarah harga, jarak kedai berdekatan, sumber data, kredit media, dan penamatan ramalan) dengan petikan sumber yang disahkan.
+1. Menerangkan cara Bakul Bijak berfungsi (had masa tujuh hari, harga tidak diketahui, bakul lengkap berbanding separa, sejarah harga, jarak kedai berdekatan, sumber data, kredit media, dan penamatan ramalan) dengan petikan sumber yang disahkan.
 2. Mencari rekod harga terendah yang layak bagi **satu barang tepat dalam katalog** di daerah atau negeri yang disokong, serta meminta pengesahan apabila gred, saiz pek, atau lokasi tidak jelas.
 
 Tanya Bakul **tidak** meramal harga masa hadapan, mengesahkan stok semasa atau promosi tanpa rekod, mengira perbandingan bakul berbilang barang (gunakan halaman Bakul), atau membuat carian web umum.

@@ -219,9 +219,9 @@ def test_location_list_coverage_empty_radius_stale_and_district_scope(nearby_api
     other = client.get("/api/v1/store-locations", params=dict(district="pilot-district-2")).json()
     assert other["total_stores"] == 1 and not other["locations"]
     with TestClient(
-        create_app(nearby_api[3], engine=nearby_api[2], today=lambda: date(2026, 10, 12))
+        create_app(nearby_api[3], engine=nearby_api[2], today=lambda: date(2026, 10, 16))
     ) as later:
-        stale = later.post("/api/v1/basket/compare", json=request(as_of="2026-10-12")).json()
+        stale = later.post("/api/v1/basket/compare", json=request(as_of="2026-10-16")).json()
         assert stale["unavailable_count"] == 2 and stale["complete_count"] == 0
         assert stale["multi_store"]["total"] is None
     assert client.get("/api/v1/store-locations", params=dict(district="unknown")).status_code == 404

@@ -5,7 +5,7 @@ observations and the associated item and premise catalogues. Every displayed
 price retains its source item code, quoted unit and observation date.
 
 - **Current comparison** uses the latest observation on or before the selected
-  Malaysian calendar date. The default freshness limit is three calendar days.
+  Malaysian calendar date. The default freshness limit is seven calendar days.
 - **Price history** shows the daily median across observed stores and the
   supporting count. A day with no observations remains a gap.
 - **Basket comparison** ranks complete baskets by their recorded estimate.

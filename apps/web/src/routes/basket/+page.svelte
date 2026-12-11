@@ -285,7 +285,7 @@
         <h2 id="basket-compare-heading">{t('Compare stores', 'Bandingkan kedai')}</h2>
         {#if data.invalidQuery}<div class="notice error-notice" role="alert"><h3>{t('Check the comparison filters', 'Semak penapis perbandingan')}</h3><p>{message(data.invalidQuery)}</p><a class="button secondary" href="/basket">{t('Reset filters', 'Tetapkan semula penapis')}</a></div>
         {:else if data.problem}<div class="notice error-notice" role="alert"><h3>{t('Item data is temporarily unavailable', 'Maklumat barang tidak tersedia buat sementara')}</h3><p>{message(data.problem)}</p><a class="button secondary" href={retryUrl} data-sveltekit-reload>{t('Try again', 'Cuba lagi')}</a></div>{/if}
-        {#if data.status?.status === 'stale'}<div class="notice freshness-notice" role="status"><strong>{t('Source observations are older than three days.', 'Rekod sumber melebihi tiga hari.')}</strong><p>{t('Latest recorded date', 'Tarikh rekod terkini')}: {date(data.status.max_observed_on, true)}. {t('Nearby locations do not make stale prices eligible; missing basket prices remain unknown.', 'Harga lama tidak layak walaupun kedainya berdekatan. Harga barang tanpa rekod tidak diketahui.')}</p></div>{/if}
+        {#if data.status?.status === 'stale'}<div class="notice freshness-notice" role="status"><strong>{t('Source observations are older than seven days.', 'Rekod sumber melebihi tujuh hari.')}</strong><p>{t('Latest recorded date', 'Tarikh rekod terkini')}: {date(data.status.max_observed_on, true)}. {t('Nearby locations do not make stale prices eligible; missing basket prices remain unknown.', 'Harga lama tidak layak walaupun kedainya berdekatan. Harga barang tanpa rekod tidak diketahui.')}</p></div>{/if}
         <div class="basket-compare-panel">
           {@render comparisonSettings()}
           {#if basket.ready && basket.lines.length > 0}
@@ -298,7 +298,7 @@
                   {pending ? t('Checking complete and partial store coverage…', 'Menyemak liputan harga di kedai…') : t('Applying comparison settings…', 'Menggunakan tetapan perbandingan…')}
                 </p>
               {:else if checkingItems}<p class="basket-comparison-feedback" role="status">{t('Checking saved items…', 'Menyemak barang yang disimpan…')}</p>{/if}
-              <p>{t("Uses observations up to three calendar days old.", "Menggunakan rekod dalam tempoh tiga hari kalendar.")}</p>
+              <p>{t("Uses observations up to seven calendar days old.", "Menggunakan rekod dalam tempoh tujuh hari kalendar.")}</p>
             </div>
             {#if checkedItems === null}
               <div class="notice error-notice" role="alert"><p>{t('Saved items could not be checked.', 'Barang yang disimpan tidak dapat disemak.')}</p><button class="button secondary" type="button" onclick={() => lookupAttempt++}>{t('Try item check again', 'Cuba semak barang semula')}</button></div>

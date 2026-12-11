@@ -24,7 +24,7 @@ test('real reviewed locations preserve stale today prices and historical navigat
     for (const historical of [false, true]) {
       await page.goto(`/basket?district=${district}&release_id=${status.release_id}${historical ? '&as_of=2026-11-11' : ''}`);
       await expect(page.locator('.basket-context-controls')).toHaveAttribute('data-enhanced', 'true');
-      await expect(page.getByText('Source observations are older than three days.')).toBeVisible();
+      await expect(page.getByText('Source observations are older than seven days.')).toBeVisible();
       await page.getByRole('checkbox', {name: 'Nearby stores Optional'}).check();
       await expect(page.getByLabel('Or choose a starting store')).toBeEnabled();
       await page.getByLabel('Or choose a starting store').selectOption(start);

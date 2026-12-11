@@ -439,9 +439,7 @@ class BilingualItemIndex:
         return corrected if changed else None
 
     @classmethod
-    def from_translations_file(
-        cls, path: Path = DEFAULT_TRANSLATIONS_PATH
-    ) -> BilingualItemIndex:
+    def from_translations_file(cls, path: Path = DEFAULT_TRANSLATIONS_PATH) -> BilingualItemIndex:
         """Build an index directly from configs/item_translations.json (useful for unit tests)."""
         translations = load_item_translations(path)
         choices = [
@@ -620,9 +618,7 @@ class BilingualItemIndex:
         # 3) Prefer contiguous phrase match in BM/EN base name if a subset has it.
         if len(query_tokens) >= 2:
             phrase_matches = [
-                m
-                for m in pool
-                if query_norm in m.bm_base_norm or query_norm in m.en_base_norm
+                m for m in pool if query_norm in m.bm_base_norm or query_norm in m.en_base_norm
             ]
             if phrase_matches:
                 pool = phrase_matches

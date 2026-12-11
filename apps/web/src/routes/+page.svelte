@@ -178,7 +178,7 @@
     <section id="catalogue-results" class="notice error-notice" role="alert" aria-labelledby="catalogue-error-heading"><h2 id="catalogue-error-heading">{t('Items are temporarily unavailable', 'Senarai barang tidak tersedia buat sementara')}</h2><p>{message(data.problem)}</p><a class="button primary" href={retryUrl} data-sveltekit-reload>{t('Try again', 'Cuba lagi')}</a></section>
   {:else if data.catalogue}
     {#if data.status?.status === 'stale'}
-      <div class="notice freshness-notice" role="status"><strong>{t('The source observations are older than three days.', 'Rekod sumber melebihi tiga hari.')}</strong><p>{t('Latest recorded date', 'Tarikh rekod terkini')}: {date(data.status.max_observed_on, true)}. {t('Items remain available to explore, but stale prices do not enter fresh comparisons.', 'Anda masih boleh menyemak barang. Harga lama tidak dimasukkan dalam perbandingan terkini.')}</p></div>
+      <div class="notice freshness-notice" role="status"><strong>{t('The source observations are older than seven days.', 'Rekod sumber melebihi tujuh hari.')}</strong><p>{t('Latest recorded date', 'Tarikh rekod terkini')}: {date(data.status.max_observed_on, true)}. {t('Items remain available to explore, but stale prices do not enter fresh comparisons.', 'Anda masih boleh menyemak barang. Harga lama tidak dimasukkan dalam perbandingan terkini.')}</p></div>
     {/if}
 
     <section id="catalogue-results" class="catalogue-results-section" aria-labelledby="catalogue-results-heading">

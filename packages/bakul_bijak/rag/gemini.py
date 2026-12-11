@@ -112,7 +112,7 @@ _PLANNER_SYSTEM_PROMPT = (
     '3. "compare_areas": comparing ONE item across 2+ districts/states (put both in '
     "area_queries), asking which district in a state is cheapest/most expensive for an item "
     "(put the state name in scope_state and ONLY the item name in item_query), OR comparing "
-    'one item across ALL Malaysian states / every state / nationwide / semua negeri (set '
+    "one item across ALL Malaysian states / every state / nationwide / semua negeri (set "
     'scope_state="ALL_STATES" and put ONLY the item name in item_query, e.g. "compare eggs '
     'prices for every state" -> intent="compare_areas", item_query="eggs", '
     'scope_state="ALL_STATES"). Always prefer "compare_areas" over "browse_category" when the '
@@ -120,7 +120,7 @@ _PLANNER_SYSTEM_PROMPT = (
     '4. "answer_methodology": asking what Bakul Bijak is, how to use the app (Browse, Basket/'
     "cart, adding/editing/removing items in the basket, comparing stores, nearby filtering, "
     "switching BM/EN language, Ask Bakul), or how Bakul Bijak's data works (data sources, "
-    "KPDN/DOSM PriceCatcher, coverage, 3-day freshness rule, missing prices unknown/never RM0, "
+    "KPDN/DOSM PriceCatcher, coverage, 7-day freshness rule, missing prices unknown/never RM0, "
     "complete vs partial baskets, item-by-item minimum, daily medians/chart gaps, nearby "
     "distance, photos/logos, CC BY 4.0 license, privacy, retired forecasting). Set "
     "corrected_query to a clear Bakul Bijak search phrase that expands short questions (e.g. "

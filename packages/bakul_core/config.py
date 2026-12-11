@@ -54,7 +54,7 @@ class Settings(BaseSettings):
     max_quarantine_fraction: float = Field(default=0.05, ge=0, le=1)
     minimum_retained_fraction: float = Field(default=0.8, gt=0, le=1)
     max_history_days: int = Field(default=366, ge=1, le=3660)
-    freshness_days: int = Field(default=3, ge=0, le=3)
+    freshness_days: int = Field(default=7, ge=0, le=7)
     quantity_rules_path: Path = Path("configs/basket_quantities.json")
     media_base_url: str = "/media/"
 

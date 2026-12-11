@@ -11,11 +11,11 @@
       "query": "How old can a price observation be to count as fresh in a current comparison?",
       "expected_intent": "methodology",
       "expected_sections": [
-        "price-comparisons-en#three-day-freshness-rule-and-malaysian-comparison-date",
+        "price-comparisons-en#seven-day-freshness-rule-and-malaysian-comparison-date",
         "methodology-summary-en#overview"
       ],
-      "required_facts": ["3 calendar days", "Malaysia calendar date"],
-      "forbidden_claims": ["7 days", "live shelf price"]
+      "required_facts": ["7 calendar days", "Malaysia calendar date"],
+      "forbidden_claims": ["30 days", "live shelf price"]
     },
     {
       "id": "m-en-02",
@@ -173,10 +173,10 @@
       "query": "Berapa harikah had masa rekod harga untuk dimasukkan dalam perbandingan terkini?",
       "expected_intent": "methodology",
       "expected_sections": [
-        "price-comparisons-ms#had-masa-tiga-hari-dan-tarikh-malaysia"
+        "price-comparisons-ms#had-masa-tujuh-hari-dan-tarikh-malaysia"
       ],
-      "required_facts": ["tiga hari kalendar", "tarikh kalendar Malaysia"],
-      "forbidden_claims": ["tujuh hari"]
+      "required_facts": ["tujuh hari kalendar", "tarikh kalendar Malaysia"],
+      "forbidden_claims": ["30 hari"]
     },
     {
       "id": "m-ms-02",

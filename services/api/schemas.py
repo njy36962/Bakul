@@ -136,7 +136,7 @@ class StorePrice(BaseModel):
     premise_type: str | None
     price: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
     observed_on: date
-    age_days: int = Field(ge=0, le=3)
+    age_days: int = Field(ge=0, le=7)
     chain: RetailChain | None = None
 
 
@@ -262,7 +262,7 @@ class BasketPriceLine(BaseModel):
     unit_price: Decimal | None
     line_total: Decimal | None
     observed_on: date | None
-    age_days: int | None = Field(ge=0, le=3)
+    age_days: int | None = Field(ge=0, le=7)
 
 
 class BasketSummary(BaseModel):

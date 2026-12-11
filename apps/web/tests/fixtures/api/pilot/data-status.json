@@ -6,7 +6,7 @@
   "min_observed_on": "2026-10-10",
   "max_observed_on": "2026-11-11",
   "source_age_days": 1,
-  "max_age_days": 3,
+  "max_age_days": 7,
   "published_at": "2026-11-12T17:22:17.269669+08:00",
   "coverage_start": "2026-10-01",
   "coverage_end": "2026-11-11",

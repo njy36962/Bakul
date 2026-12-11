@@ -30,7 +30,9 @@ export async function loadMethodology(fetcher: typeof fetch, origin: string, url
   }
   let source: DataStatus;
   try {
-    source = await request(`/api/v1/data-status${release ? `?release_id=${release}` : ''}`, dataStatusSchema);
+    const statusParams = new URLSearchParams({ include_daily: 'false' });
+    if (release) statusParams.set('release_id', release);
+    source = await request(`/api/v1/data-status?${statusParams}`, dataStatusSchema);
     if (release && source.release_id !== release) throw new Error('Release mismatch');
   } catch {
     data.problems.source = 'Source freshness and coverage are temporarily unavailable.';

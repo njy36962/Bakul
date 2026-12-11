@@ -8,7 +8,7 @@
                      "state":  "Johor",
                      "district":  "Johor Bahru"
                  },
-    "max_age_days":  3,
+    "max_age_days":  7,
     "status":  "available",
     "items":  [
                   {

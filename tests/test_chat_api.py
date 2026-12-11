@@ -69,7 +69,7 @@ class _FakeReranker:
         for doc in documents:
             d_tokens = set(tokenize_bilingual(doc))
             overlap = len(q_tokens & d_tokens) / max(len(q_tokens), 1)
-            bonus = 0.5 if "three calendar days" in doc.lower() else 0.0
+            bonus = 0.5 if "seven calendar days" in doc.lower() else 0.0
             out.append(min(1.0, overlap + bonus))
         return out
 
@@ -78,7 +78,7 @@ class _FakeChatClient:
     def __init__(
         self,
         *,
-        reply: str = "Fresh comparisons allow up to 3 calendar days [S1].",
+        reply: str = "Fresh comparisons allow up to 7 calendar days [S1].",
         fail: bool = False,
         reachable: bool = True,
     ) -> None:
@@ -179,7 +179,7 @@ class _FakePriceService:
             "district": district,
             "status": "available",
             "reason": None,
-            "max_age_days": 3,
+            "max_age_days": 7,
             "total": len(offers),
             "limit": limit,
             "offset": 0,
@@ -213,7 +213,7 @@ class _FakePriceService:
             "as_of": as_of or self.today,
             "rules_version": "v1",
             "district": district,
-            "max_age_days": 3,
+            "max_age_days": 7,
             "total": len(matched),
             "items": items_out,
         }
@@ -268,7 +268,7 @@ def test_chat_methodology_cited_answer_and_status_endpoint() -> None:
         resp = client.post(
             "/api/v1/chat",
             json={
-                "message": "How old can a price observation be under the three-day freshness rule?",
+                "message": "How old can a price observation be under the seven-day freshness rule?",
                 "language": "en",
             },
         )
@@ -290,17 +290,15 @@ def test_citation_verifier_rejects_unretrieved_ids_and_zero_citation_replies() -
         chunks=chunks,
         embedder=_FakeEmbedder(),
     )
-    hits = RagRetriever(index).retrieve("three calendar days", method="bm25", top_k=2)
+    hits = RagRetriever(index).retrieve("seven calendar days", method="bm25", top_k=2)
 
-    cleaned, cits, had_invalid = verify_citations("Freshness is 3 days [S1] and [S99].", hits)
+    cleaned, cits, had_invalid = verify_citations("Freshness is 7 days [S1] and [S99].", hits)
     assert had_invalid is True
     assert "[S99]" not in cleaned
     assert [c.id for c in cits] == ["S1"]
 
     # If the LLM emits ONLY fabricated citation IDs, ChatService abstains cleanly.
-    with _make_test_client(
-        chat_client=_FakeChatClient(reply="Invented claim [S99].")
-    ) as client:
+    with _make_test_client(chat_client=_FakeChatClient(reply="Invented claim [S99].")) as client:
         resp = client.post(
             "/api/v1/chat",
             json={"message": "How old can a price observation be under freshness rules?"},
@@ -443,7 +441,7 @@ class _FakeGeminiClient:
         if self._fail:
             raise GeminiUnavailableError("Gemini API rate limit exceeded (429)")
         return ChatGeneration(
-            content="Fresh comparisons allow up to 3 calendar days [S1].",
+            content="Fresh comparisons allow up to 7 calendar days [S1].",
             model=self.model,
         )
 

@@ -54,7 +54,7 @@ def review(release="00000000-0000-4000-8000-000000000001", **changes):
         dict(latitude="1.1234567"),
         dict(longitude=None),
         dict(reviewed_by=None),
-        dict(reviewed_on=str(malaysia_today() + timedelta(days=1))),
+        dict(reviewed_on=date.max.isoformat()),
         dict(precision="postcode"),
         dict(source_url="javascript:alert(1)"),
         dict(source_url="https://user:password@example.test"),

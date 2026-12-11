@@ -175,7 +175,7 @@ class _FakePriceService:
             "district": district,
             "status": "available" if self._fresh_prices else "unavailable",
             "reason": None if self._fresh_prices else "no_fresh_observations",
-            "max_age_days": 3,
+            "max_age_days": 7,
             "total": len(self._fresh_prices),
             "limit": limit,
             "offset": 0,
@@ -273,10 +273,8 @@ def test_price_lookup_engine_postgres_integration(postgres_engine, release_fixtu
     path = build_release([bundle(revised_price=11)], settings, as_of=date(2026, 11, 12))
     publish_release(postgres_engine, path, settings)
 
-    with postgres_engine.connect().execution_options(
-        isolation_level="REPEATABLE READ"
-    ) as conn:
-        service = PriceService(PriceRepository(conn), settings, today=lambda: date(2026, 10, 12))
+    with postgres_engine.connect().execution_options(isolation_level="REPEATABLE READ") as conn:
+        service = PriceService(PriceRepository(conn), settings, today=lambda: date(2026, 10, 16))
         engine = PriceLookupEngine(service)
 
         # Fresh lookup on 2026-10-02 (revised price = 11.00).
@@ -292,11 +290,11 @@ def test_price_lookup_engine_postgres_integration(postgres_engine, release_fixtu
         assert fresh.price_card.observed_on == date(2026, 10, 2)
         assert fresh.price_card.age_days == 0
 
-        # Stale date 2026-10-12 (last obs 2026-10-08 -> 4 days > 3-day freshness limit).
+        # Stale date 2026-10-16 (last obs 2026-10-08 -> 8 days > 7-day freshness limit).
         stale = engine.lookup(
             "price for item code 1",
             selected_district_id="pilot-district-1",
-            as_of=date(2026, 10, 12),
+            as_of=date(2026, 10, 16),
         )
         assert stale.status == "price_result" and stale.price_card is not None
         assert stale.price_card.status == "no_fresh_price"

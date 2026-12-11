@@ -5,7 +5,9 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+from collections import OrderedDict
 from datetime import date, timedelta
+from threading import Lock
 
 from bakul_bijak.basket import compare, load_quantity_rules, normalize_lines, quantity_rule
 from bakul_bijak.brands import read_chains
@@ -30,6 +32,11 @@ def state_areas(districts):
         }
         for state in sorted({district["state"] for district in districts})
     ]
+
+
+_COVERAGE_CACHE: OrderedDict[tuple, list[dict]] = OrderedDict()
+_COVERAGE_CACHE_LOCK = Lock()
+_COVERAGE_CACHE_MAX = 4
 
 
 class PriceService:
@@ -475,30 +482,69 @@ class PriceService:
             "missing_days": len(points) - len(records),
         }
 
-    def status(self, release_id=None):
+    def status(self, release_id=None, *, include_daily=True):
         release = self.release(release_id)
         today = self.current_day
         manifest = release["manifest"]
         coverage_start = date.fromisoformat(
             min(s["month"] for s in manifest["sources"] if s["dataset"] == "pricecatcher") + "-01"
         )
-        coverage = []
-        for district in self.repository.district_list(release["id"]):
-            records = self.repository.coverage(release["id"], district["district_id"])
-            observed = {r["date"] for r in records}
-            missing = [
-                coverage_start + timedelta(days=i)
-                for i in range((release["max_observed_on"] - coverage_start).days + 1)
-                if coverage_start + timedelta(days=i) not in observed
-            ]
-            coverage.append(
+        if not include_daily:
+            coverage = [
                 {
                     **dict(district),
-                    "observed_days": len(observed),
-                    "missing_dates": missing,
-                    "daily_coverage": [dict(r) for r in records],
+                    "observed_days": 0,
+                    "missing_dates": [],
+                    "daily_coverage": [],
                 }
+                for district in self.repository.district_list(release["id"])
+            ]
+        else:
+            cache_key = (
+                str(release["id"]),
+                int(release["row_count"]),
+                release["published_at"].isoformat(),
+                coverage_start.isoformat(),
+                release["max_observed_on"].isoformat(),
             )
+            with _COVERAGE_CACHE_LOCK:
+                cached = _COVERAGE_CACHE.get(cache_key)
+                if cached is not None:
+                    _COVERAGE_CACHE.move_to_end(cache_key)
+            if cached is not None:
+                coverage = cached
+            else:
+                by_district: dict[str, list[dict]] = {}
+                for row in self.repository.coverage_all(release["id"]):
+                    by_district.setdefault(row["district_id"], []).append(
+                        {
+                            "date": row["date"],
+                            "items": row["items"],
+                            "observations": row["observations"],
+                        }
+                    )
+                all_dates = [
+                    coverage_start + timedelta(days=i)
+                    for i in range((release["max_observed_on"] - coverage_start).days + 1)
+                ]
+                coverage = []
+                for district in self.repository.district_list(release["id"]):
+                    records = by_district.get(district["district_id"], [])
+                    observed = {r["date"] for r in records}
+                    missing = [d for d in all_dates if d not in observed]
+                    coverage.append(
+                        {
+                            **dict(district),
+                            "observed_days": len(observed),
+                            "missing_dates": missing,
+                            "daily_coverage": records,
+                        }
+                    )
+                with _COVERAGE_CACHE_LOCK:
+                    _COVERAGE_CACHE[cache_key] = coverage
+                    _COVERAGE_CACHE.move_to_end(cache_key)
+                    while len(_COVERAGE_CACHE) > _COVERAGE_CACHE_MAX:
+                        _COVERAGE_CACHE.popitem(last=False)
         last = self.repository.last_job()
         successful = self.repository.last_job("succeeded")
         age = (today - release["max_observed_on"]).days

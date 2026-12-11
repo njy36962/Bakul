@@ -80,7 +80,7 @@ test('the accessible daily table retains missing dates and zero contributor coun
 test('stale data does not become a current bargain', async ({ page, request }) => {
   await request.post(`${mockOrigin}/test-state`, { data: { mode: 'stale' } });
   await page.goto('/items/1');
-  await expect(page.locator('.freshness-notice')).toContainText('older than three days');
+  await expect(page.locator('.freshness-notice')).toContainText('older than seven days');
   await expect(page.getByRole('heading', { name: 'No fresh price available' })).toBeVisible();
   await expect(page.locator('.hero-price')).toHaveCount(0);
   await expect(page.locator('.product-description')).toContainText('20 Nov 2026');

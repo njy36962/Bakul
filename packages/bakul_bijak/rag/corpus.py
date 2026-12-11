@@ -208,8 +208,7 @@ def load_eval_set(
     eval_set = EvalSet.model_validate(json.loads(eval_path.read_text(encoding="utf-8")))
     section_ids = {section.section_id for section in sections}
     item_codes = {
-        entry["item_code"]
-        for entry in json.loads(translations_path.read_text(encoding="utf-8"))
+        entry["item_code"] for entry in json.loads(translations_path.read_text(encoding="utf-8"))
     }
 
     seen_ids: set[str] = set()

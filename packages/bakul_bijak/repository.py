@@ -118,12 +118,10 @@ class PriceRepository:
         return self.connection.execute(query.order_by("date")).mappings().all()
 
     def basket_prices(self, release_id, district_ids, as_of, max_age_days, codes):
-        eligible = self.eligible_prices(release_id, district_ids, as_of, max_age_days).subquery()
-        rows = (
-            self.connection.execute(select(eligible).where(eligible.c.item_code.in_(codes)))
-            .mappings()
-            .all()
-        )
+        eligible = self.eligible_prices(
+            release_id, district_ids, as_of, max_age_days, item_codes=codes
+        ).subquery()
+        rows = self.connection.execute(select(eligible)).mappings().all()
         count = self.connection.execute(
             select(func.count())
             .select_from(premises)
@@ -173,50 +171,45 @@ class PriceRepository:
             )
         ).scalar_one_or_none()
 
-    def eligible_prices(self, release_id, district_ids, as_of, max_age_days, item_code=None):
+    def eligible_prices(
+        self, release_id, district_ids, as_of, max_age_days, item_code=None, item_codes=None
+    ):
         """One latest eligible observation per exact item/premise, shared by discovery."""
         earliest = date.fromordinal(max(1, as_of.toordinal() - max_age_days))
-        latest = select(
-            observations.c.item_code,
-            observations.c.premise_code,
-            observations.c.date.label("observed_on"),
-            observations.c.price,
-            func.row_number()
-            .over(
-                partition_by=[observations.c.item_code, observations.c.premise_code],
-                order_by=observations.c.date.desc(),
-            )
-            .label("position"),
-        ).where(
-            observations.c.release_id == release_id,
-            observations.c.date.between(earliest, as_of),
-        )
-        if item_code is not None:
-            latest = latest.where(observations.c.item_code == item_code)
-        latest = latest.subquery()
-        return (
+        query = (
             select(
-                latest.c.item_code,
-                latest.c.premise_code,
-                latest.c.observed_on,
-                latest.c.price,
+                observations.c.item_code,
+                observations.c.premise_code,
+                observations.c.date.label("observed_on"),
+                observations.c.price,
                 premises.c.premise,
                 premises.c.address,
                 premises.c.premise_type,
             )
+            .distinct(observations.c.item_code, observations.c.premise_code)
             .join(
                 premises,
                 and_(
-                    premises.c.release_id == release_id,
-                    premises.c.premise_code == latest.c.premise_code,
+                    premises.c.release_id == observations.c.release_id,
+                    premises.c.premise_code == observations.c.premise_code,
                 ),
             )
             .where(
-                latest.c.position == 1,
-                latest.c.observed_on >= earliest,
+                observations.c.release_id == release_id,
+                observations.c.date.between(earliest, as_of),
                 premises.c.district_id.in_(district_ids),
             )
+            .order_by(
+                observations.c.item_code,
+                observations.c.premise_code,
+                observations.c.date.desc(),
+            )
         )
+        if item_code is not None:
+            query = query.where(observations.c.item_code == item_code)
+        if item_codes is not None:
+            query = query.where(observations.c.item_code.in_(item_codes))
+        return query
 
     def catalogue(
         self,
@@ -231,35 +224,6 @@ class PriceRepository:
         *,
         item_code=None,
     ):
-        eligible = self.eligible_prices(release_id, district_ids, as_of, max_age_days).subquery()
-        fresh = (
-            select(
-                eligible.c.item_code,
-                func.min(eligible.c.price).label("lowest_price"),
-                func.count().label("fresh_premise_count"),
-            )
-            .group_by(eligible.c.item_code)
-            .subquery()
-        )
-        last = (
-            select(
-                observations.c.item_code, func.max(observations.c.date).label("last_observed_on")
-            )
-            .join(
-                premises,
-                and_(
-                    premises.c.release_id == observations.c.release_id,
-                    premises.c.premise_code == observations.c.premise_code,
-                ),
-            )
-            .where(
-                observations.c.release_id == release_id,
-                observations.c.date <= as_of,
-                premises.c.district_id.in_(district_ids),
-            )
-            .group_by(observations.c.item_code)
-            .subquery()
-        )
         categories = (
             self.connection.execute(
                 select(
@@ -279,17 +243,7 @@ class PriceRepository:
             .mappings()
             .all()
         )
-        query = (
-            select(
-                items,
-                fresh.c.lowest_price,
-                func.coalesce(fresh.c.fresh_premise_count, 0).label("fresh_premise_count"),
-                last.c.last_observed_on,
-            )
-            .outerjoin(fresh, fresh.c.item_code == items.c.item_code)
-            .outerjoin(last, last.c.item_code == items.c.item_code)
-            .where(items.c.release_id == release_id)
-        )
+        filtered_items = select(items).where(items.c.release_id == release_id)
         if q:
             english_matches = [
                 (entry["item_code"], entry["item"], entry["unit"])
@@ -304,21 +258,86 @@ class PriceRepository:
                 matches.append(
                     tuple_(items.c.item_code, items.c.item, items.c.unit).in_(english_matches)
                 )
-            query = query.where(or_(*matches))
+            filtered_items = filtered_items.where(or_(*matches))
         if category:
-            query = query.where(items.c.item_category == category)
+            filtered_items = filtered_items.where(items.c.item_category == category)
         if item_code is not None:
-            query = query.where(items.c.item_code == item_code)
+            filtered_items = filtered_items.where(items.c.item_code == item_code)
         total = self.connection.execute(
-            select(func.count()).select_from(query.subquery())
+            select(func.count()).select_from(filtered_items.subquery())
         ).scalar_one()
-        rows = (
+        page_items = (
             self.connection.execute(
-                query.where(items.c.item_code > after).order_by(items.c.item_code).limit(limit + 1)
+                filtered_items.where(items.c.item_code > after)
+                .order_by(items.c.item_code)
+                .limit(limit + 1)
             )
             .mappings()
             .all()
         )
+        if not page_items:
+            return [], total, categories
+
+        page_codes = [row["item_code"] for row in page_items]
+        eligible = self.eligible_prices(
+            release_id, district_ids, as_of, max_age_days, item_codes=page_codes
+        ).subquery()
+        fresh_rows = (
+            self.connection.execute(
+                select(
+                    eligible.c.item_code,
+                    func.min(eligible.c.price).label("lowest_price"),
+                    func.count().label("fresh_premise_count"),
+                    func.max(eligible.c.observed_on).label("last_observed_on"),
+                ).group_by(eligible.c.item_code)
+            )
+            .mappings()
+            .all()
+        )
+        fresh_map = {row["item_code"]: row for row in fresh_rows}
+        missing_codes = [code for code in page_codes if code not in fresh_map]
+        last_map = {}
+        if missing_codes:
+            last_rows = (
+                self.connection.execute(
+                    select(
+                        observations.c.item_code,
+                        func.max(observations.c.date).label("last_observed_on"),
+                    )
+                    .join(
+                        premises,
+                        and_(
+                            premises.c.release_id == observations.c.release_id,
+                            premises.c.premise_code == observations.c.premise_code,
+                        ),
+                    )
+                    .where(
+                        observations.c.release_id == release_id,
+                        observations.c.date <= as_of,
+                        observations.c.item_code.in_(missing_codes),
+                        premises.c.district_id.in_(district_ids),
+                    )
+                    .group_by(observations.c.item_code)
+                )
+                .mappings()
+                .all()
+            )
+            last_map = {row["item_code"]: row["last_observed_on"] for row in last_rows}
+
+        rows = []
+        for item in page_items:
+            code = item["item_code"]
+            fresh_row = fresh_map.get(code)
+            rows.append(
+                {
+                    **dict(item),
+                    "lowest_price": fresh_row["lowest_price"] if fresh_row else None,
+                    "fresh_premise_count": fresh_row["fresh_premise_count"] if fresh_row else 0,
+                    "last_observed_on": (
+                        fresh_row["last_observed_on"] if fresh_row else last_map.get(code)
+                    ),
+                }
+            )
         return rows, total, categories
 
     def last_job(self, status=None):
@@ -336,7 +355,7 @@ class PriceRepository:
             self.connection.execute(
                 select(
                     daily_summaries.c.date,
-                    func.count(func.distinct(daily_summaries.c.item_code)).label("items"),
+                    func.count().label("items"),
                     func.sum(daily_summaries.c.premise_count).label("observations"),
                 )
                 .where(
@@ -350,3 +369,20 @@ class PriceRepository:
             .all()
         )
         return result
+
+    def coverage_all(self, release_id):
+        return (
+            self.connection.execute(
+                select(
+                    daily_summaries.c.district_id,
+                    daily_summaries.c.date,
+                    func.count().label("items"),
+                    func.sum(daily_summaries.c.premise_count).label("observations"),
+                )
+                .where(daily_summaries.c.release_id == release_id)
+                .group_by(daily_summaries.c.district_id, daily_summaries.c.date)
+                .order_by(daily_summaries.c.district_id, daily_summaries.c.date)
+            )
+            .mappings()
+            .all()
+        )

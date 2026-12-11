@@ -111,7 +111,7 @@ test('handles unavailable state results and keeps the district choices', async (
 
   await request.post(api, {data: {mode: 'stale'}});
   await page.goto(`/?district=${stateId}&q=ayam`);
-  await expect(page.getByRole('status').filter({hasText: 'The source observations are older than three days.'})).toBeVisible();
+  await expect(page.getByRole('status').filter({hasText: 'The source observations are older than seven days.'})).toBeVisible();
   await expect(page.getByTestId('catalogue-item').first()).toContainText('No recent price');
   await verifyLayout(page);
 

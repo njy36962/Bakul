@@ -58,7 +58,7 @@ def main():
             for row in prices["prices"]:
                 observed = date.fromisoformat(row["observed_on"])
                 age = (date.fromisoformat(prices["as_of"]) - observed).days
-                assert 0 <= age <= 3 and age == row["age_days"]
+                assert 0 <= age <= 7 and age == row["age_days"]
                 source = next(
                     s
                     for s in manifest["sources"]

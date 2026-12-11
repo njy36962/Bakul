@@ -32,7 +32,7 @@ test('navigates to Ask Bakul, cites methodology sources, resolves clarification 
   await page.getByRole('button', { name: /How old can a price observation be/i }).click();
   const citedReply = page.getByTestId('ask-reply').first();
   await expect(citedReply).toHaveAttribute('data-kind', 'cited_answer');
-  await expect(citedReply).toContainText('three calendar days');
+  await expect(citedReply).toContainText('seven calendar days');
   await expect(citedReply).not.toContainText('[S1]');
   await expect(citedReply.getByTestId('ask-sources')).toHaveCount(0);
 

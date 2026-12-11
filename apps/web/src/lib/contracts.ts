@@ -65,12 +65,12 @@ const itemContext = context.extend({
 export const storePriceSchema = z.object({
   premise_code: z.number().int().positive(), premise: z.string().min(1),
   address: z.string().nullable(), premise_type: z.string().nullable(),
-  price: money(2), observed_on: isoDate, age_days: z.number().int().min(0).max(3),
+  price: money(2), observed_on: isoDate, age_days: z.number().int().min(0).max(7),
   chain: retailChainSchema.nullable().optional().catch(null),
 });
 
 export const pricesSchema = itemContext.extend({
-  max_age_days: z.number().int().min(0).max(3), total: z.number().int().min(0),
+  max_age_days: z.number().int().min(0).max(7), total: z.number().int().min(0),
   limit: z.number().int().min(1).max(100), offset: z.number().int().min(0),
   prices: z.array(storePriceSchema),
 }).superRefine((value, ctx) => {
@@ -110,7 +110,7 @@ export const historySchema = itemContext.extend({
 
 export const dataStatusSchema = context.extend({
   status: z.enum(['available', 'stale']), min_observed_on: isoDate, max_observed_on: isoDate,
-  source_age_days: z.number().int().min(0), max_age_days: z.number().int().min(0).max(3),
+  source_age_days: z.number().int().min(0), max_age_days: z.number().int().min(0).max(7),
   published_at: z.string(), row_count: z.number().int().positive(),
   last_successful_job_at: z.iso.datetime({offset: true}).nullable().optional(),
   pilot_quarantined: z.number().int().min(0), unresolved_item_rows: z.number().int().min(0),
@@ -158,7 +158,7 @@ export const catalogueItemSchema = itemSchema.extend({
 }).refine((item) => (item.fresh_premise_count > 0) === (item.lowest_price !== null) &&
   (item.status === 'available') === (item.fresh_premise_count > 0), 'Inconsistent item availability');
 export const catalogueSchema = context.extend({
-  district: districtSchema, max_age_days: z.number().int().min(0).max(3),
+  district: districtSchema, max_age_days: z.number().int().min(0).max(7),
   q: z.string().max(120), category: z.string().nullable(),
   total: z.number().int().nonnegative(), limit: z.number().int().min(1).max(100),
   next_cursor: z.string().max(1024).nullable(),
@@ -194,7 +194,7 @@ export type CatalogueScreenData = {
 const basketPriceLine = z.object({
   item_code: z.number().int().positive(), unit_price: money(2).nullable(),
   line_total: z.string().regex(/^\d+\.\d{2}$/).nullable(), observed_on: isoDate.nullable(),
-  age_days: z.number().int().min(0).max(3).nullable(),
+  age_days: z.number().int().min(0).max(7).nullable(),
 });
 const latitude = z.number().finite().min(-90).max(90);
 const longitude = z.number().finite().min(-180).max(180);
@@ -282,7 +282,7 @@ export const basketRequestSchema = z.object({
 export const basketComparisonSchema = context.extend({
   nearby: nearbyCoverageSchema.nullable().optional().default(null),
   basket_rules_version: z.string().min(1), district: districtSchema,
-  max_age_days: z.number().int().min(0).max(3), status: z.enum(['available', 'partial', 'unavailable']),
+  max_age_days: z.number().int().min(0).max(7), status: z.enum(['available', 'partial', 'unavailable']),
   items: z.array(z.object({item: itemSchema, quantity: z.string()})).min(1).max(50),
   complete_stores: z.array(basketStore).max(100), partial_stores: z.array(basketStore).max(100),
   complete_count: z.number().int().nonnegative(), partial_count: z.number().int().nonnegative(),

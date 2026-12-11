@@ -4,13 +4,13 @@
 
 Every product in Bakul Bijak is identified by its official PriceCatcher item code, source description, and quoted unit (such as `1kg`, `30 biji`, or `1 biji`). Bakul Bijak never silently substitutes one brand, grade, variety, or pack size for another. For example, standard chicken (`1kg`), super-grade chicken (`1kg`), Grade B eggs (`10 biji`), and Grade B eggs (`30 biji`) are tracked and compared separately.
 
-## Three-day freshness rule and Malaysian comparison date
+## Seven-day freshness rule and Malaysian comparison date
 
-Current price comparisons use the actual Malaysian calendar date (`Asia/Kuala_Lumpur`). Only validated store observations recorded on or before the selected comparison date and within **three calendar days** inclusive enter fresh comparisons and store rankings. Observations older than three calendar days are treated as stale and excluded from current comparisons. A successful data refresh job does not guarantee newer observations exist; the recorded observation date always governs freshness.
+Current price comparisons use the actual Malaysian calendar date (`Asia/Kuala_Lumpur`). Only validated store observations recorded on or before the selected comparison date and within **seven calendar days** inclusive enter fresh comparisons and store rankings. Observations older than seven calendar days are treated as stale and excluded from current comparisons. A successful data refresh job does not guarantee newer observations exist; the recorded observation date always governs freshness.
 
 ## Missing prices and stale observations
 
-If a store has no eligible observation within the three-day freshness window for an item, its price remains **unknown**. Bakul Bijak never replaces a missing or invalid price with `RM0`. When an entire area or release has observations older than three days, Bakul Bijak displays a stale-data notice and shows `"No recent price"` while keeping items discoverable so shoppers can inspect earlier price history.
+If a store has no eligible observation within the seven-day freshness window for an item, its price remains **unknown**. Bakul Bijak never replaces a missing or invalid price with `RM0`. When an entire area or release has observations older than seven days, Bakul Bijak displays a stale-data notice and shows `"No recent price"` while keeping items discoverable so shoppers can inspect earlier price history.
 
 ## Recorded observations versus live shelf prices
 

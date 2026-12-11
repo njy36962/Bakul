@@ -150,7 +150,7 @@ def measure(connection: duckdb.DuckDBPyConnection) -> None:
         FROM observations GROUP BY ALL;
         CREATE TABLE fresh_daily AS
         SELECT state, district, item_code, cal.date, count(DISTINCT premise_code) stores
-        FROM observations o JOIN calendar cal ON cal.date BETWEEN o.date AND o.date + 3
+        FROM observations o JOIN calendar cal ON cal.date BETWEEN o.date AND o.date + 7
         GROUP BY ALL;
         CREATE TABLE item_district AS
         WITH identities AS (

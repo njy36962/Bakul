@@ -65,7 +65,7 @@
     {@render comparisonSettings()}
   {:else}
     {#if data.status?.status === 'stale'}
-      <div class="notice freshness-notice" role="status"><strong>{t('The source observations are older than three days.', 'Rekod sumber melebihi tiga hari.')}</strong><p>{t('Last recorded', 'Rekod terakhir pada')} {date(data.status.max_observed_on, true)}. {t('See earlier prices in the history.', 'Lihat harga terdahulu dalam sejarah harga.')}</p></div>
+      <div class="notice freshness-notice" role="status"><strong>{t('The source observations are older than seven days.', 'Rekod sumber melebihi tujuh hari.')}</strong><p>{t('Last recorded', 'Rekod terakhir pada')} {date(data.status.max_observed_on, true)}. {t('See earlier prices in the history.', 'Lihat harga terdahulu dalam sejarah harga.')}</p></div>
     {/if}
 
     <div class="item-workspace">
@@ -110,7 +110,7 @@
       </div>
 
       <section id="store-prices" class="content-section" aria-labelledby="stores-heading">
-        <div class="section-heading store-section-heading"><h2 id="stores-heading">{t('Recorded store prices', 'Rekod harga kedai')}</h2><span class="eligibility-note"><span aria-hidden="true"></span>{t('Within three calendar days', 'Dalam tempoh tiga hari kalendar')}</span></div>
+        <div class="section-heading store-section-heading"><h2 id="stores-heading">{t('Recorded store prices', 'Rekod harga kedai')}</h2><span class="eligibility-note"><span aria-hidden="true"></span>{t('Within seven calendar days', 'Dalam tempoh tujuh hari kalendar')}</span></div>
         {#if lowest && data.prices}
           <div class="price-label">
             <div class="quote-observation">
@@ -123,7 +123,7 @@
         {:else}
           <div class={['price-label unavailable-label', { 'price-load-error': Boolean(data.problems.prices) }]}>
             <h3>{data.problems.prices ? t('Store prices could not be loaded', 'Harga kedai tidak dapat dimuatkan') : t('No fresh price available', 'Tiada harga terkini')}</h3>
-            <p>{message(data.problems.prices) ?? t('No eligible store observation is available within three days of this comparison date.', 'Tiada rekod harga kedai yang layak dalam tempoh tiga hari dari tarikh perbandingan ini.')}</p>
+            <p>{message(data.problems.prices) ?? t('No eligible store observation is available within seven days of this comparison date.', 'Tiada rekod harga kedai yang layak dalam tempoh tujuh hari dari tarikh perbandingan ini.')}</p>
             <div class="quote-recovery">
               {#if data.problems.prices}<a class="text-link" href={retryUrl} data-sveltekit-reload>{t('Try again', 'Cuba lagi')}</a>{/if}
               <a class="text-link" href="#price-history">{t('Explore recorded history', 'Lihat sejarah harga')}</a>

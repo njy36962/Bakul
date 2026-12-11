@@ -11,7 +11,7 @@ const item = { item_code: 1110, item: 'TELUR AYAM GRED B', unit: '30 biji', item
   item_category: 'TELUR', lowest_price: '12.00', fresh_premise_count: 4,
   last_observed_on: '2026-11-11', status: 'available' };
 const catalogue = { release_id: status.release_id, as_of: status.as_of, rules_version: status.rules_version,
-  district: status.districts[0], max_age_days: 3, q: '', category: null, total: 1, limit: 25,
+  district: status.districts[0], max_age_days: 7, q: '', category: null, total: 1, limit: 25,
   next_cursor: null, categories: [{ category: 'TELUR', total: 1 }], items: [item] };
 const origin = 'http://private-api.test';
 type Transform = (value: any, url: URL) => unknown;

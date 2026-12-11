@@ -46,7 +46,7 @@ class Settings(_FrozenSettings, BakulBijakSettings):
     max_history_days: int = Field(
         366, ge=1, le=3660, validation_alias=env_names("MAX_HISTORY_DAYS")
     )
-    freshness_days: int = Field(3, ge=0, le=3, validation_alias=env_names("FRESHNESS_DAYS"))
+    freshness_days: int = Field(7, ge=0, le=7, validation_alias=env_names("FRESHNESS_DAYS"))
     quantity_rules_path: Path = Field(
         Path("configs/basket_quantities.json"), validation_alias=env_names("QUANTITY_RULES_PATH")
     )
@@ -65,9 +65,7 @@ class Settings(_FrozenSettings, BakulBijakSettings):
     rag_index_root: Path = Field(
         Path("data/rag/index"), validation_alias=env_names("RAG_INDEX_ROOT")
     )
-    rag_cache_dir: Path = Field(
-        Path(".cache/hf"), validation_alias=env_names("RAG_CACHE_DIR")
-    )
+    rag_cache_dir: Path = Field(Path(".cache/hf"), validation_alias=env_names("RAG_CACHE_DIR"))
     gemini_api_key: str | None = Field(
         default=None, repr=False, validation_alias=env_names("GEMINI_API_KEY")
     )

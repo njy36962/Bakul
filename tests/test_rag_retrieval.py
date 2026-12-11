@@ -25,7 +25,7 @@ class _FakeEmbedder:
     """Deterministic keyword-based embedder for fast offline unit tests."""
 
     model = "fake-embed-v1"
-    _VOCAB = ("fresh", "three", "rm0", "unknown", "basket", "partial", "nearby", "km", "forecast")
+    _VOCAB = ("fresh", "seven", "rm0", "unknown", "basket", "partial", "nearby", "km", "forecast")
 
     def embed(self, texts: list[str]) -> np.ndarray:
         rows = []
@@ -44,7 +44,7 @@ class _FakeEmbedder:
 
 
 class _FakeReranker:
-    """Deterministic reranker boosting chunks that mention 'three calendar days'."""
+    """Deterministic reranker boosting chunks that mention 'seven calendar days'."""
 
     model_name = "fake-reranker-v1"
 
@@ -54,7 +54,7 @@ class _FakeReranker:
         for doc in documents:
             d_tokens = set(tokenize_bilingual(doc))
             overlap = len(q_tokens & d_tokens) / max(len(q_tokens), 1)
-            bonus = 0.25 if "three calendar days" in doc.lower() else 0.0
+            bonus = 0.25 if "seven calendar days" in doc.lower() else 0.0
             scores.append(min(1.0, overlap + bonus))
         return scores
 
@@ -107,16 +107,14 @@ def test_four_tier_retrieval_methods_return_ranked_hits() -> None:
         embedder=embedder,
     )
     retriever = RagRetriever(index, embedder=embedder, reranker=reranker, rrf_k=60)
-    query = "How many calendar days does the three-day freshness rule allow?"
+    query = "How many calendar days does the seven-day freshness rule allow?"
 
     for method in ("bm25", "dense", "hybrid_rrf", "hybrid_rerank"):
         hits = retriever.retrieve(query, method=method, top_k=5)
         assert len(hits) == 5
         assert [h.rank for h in hits] == [1, 2, 3, 4, 5]
         assert all(hits[i].score >= hits[i + 1].score for i in range(4))
-        expected_sid = (
-            "price-comparisons-en#three-day-freshness-rule-and-malaysian-comparison-date"
-        )
+        expected_sid = "price-comparisons-en#seven-day-freshness-rule-and-malaysian-comparison-date"
         assert any(h.chunk.section_id == expected_sid for h in hits)
 
 
@@ -139,9 +137,9 @@ def test_bm25_empty_and_benchmark_metrics() -> None:
         embedder=_FakeEmbedder(),
     )
     retriever = RagRetriever(index, embedder=_FakeEmbedder())
-    hits = retriever.retrieve("three calendar days freshness", method="bm25", top_k=5)
+    hits = retriever.retrieve("seven calendar days freshness", method="bm25", top_k=5)
     metrics = compute_query_metrics(
-        hits, ["price-comparisons-en#three-day-freshness-rule-and-malaysian-comparison-date"]
+        hits, ["price-comparisons-en#seven-day-freshness-rule-and-malaysian-comparison-date"]
     )
     assert metrics["recall_at_5"] == 1.0
     assert 0.0 < metrics["mrr_at_5"] <= 1.0

@@ -16,7 +16,7 @@
   },
   "status": "available",
   "reason": null,
-  "max_age_days": 3,
+  "max_age_days": 7,
   "total": 20,
   "limit": 100,
   "offset": 0,
