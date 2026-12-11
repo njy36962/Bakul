@@ -13,6 +13,12 @@ prices by district or state, and estimate a shopping basket before you go.
 - **Ask Bakul** in Bahasa Melayu or English for recorded item prices, state and
   district comparisons, or how Bakul Bijak handles freshness, baskets and data.
 
+## Screenshots
+
+| Browse & compare | Shopping basket | Ask Bakul |
+| :---: | :---: | :---: |
+| ![Bakul Bijak Browse section](.github/assets/browse.png) | ![Bakul Bijak Basket comparison](.github/assets/basket.png) | ![Bakul Bijak Ask Bakul chat](.github/assets/ask-bakul.png) |
+
 ## How it works
 
 The Python pipelines download and validate PriceCatcher snapshots, then publish
