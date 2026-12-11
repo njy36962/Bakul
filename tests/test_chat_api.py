@@ -661,3 +661,34 @@ def test_all_states_comparison_and_conversational_item_lookup() -> None:
         ).json()
         assert res["kind"] == "clarification"
         assert res["clarification"]["kind"] == "clarify_item"
+
+
+def test_ollama_embeddings_offline_still_uses_bm25_and_gemini() -> None:
+    """When local Ollama is offline, configured Gemini still answers methodology via BM25."""
+    gemini_ok = _FakeGeminiClient(
+        plan=RoutePlan(
+            intent="answer_methodology",
+            reply_language="en",
+            corrected_query="freshness limit calendar days recorded prices",
+        )
+    )
+    with _make_test_client(
+        chat_client=_FakeChatClient(fail=True, reachable=False),
+        embed_fail=True,
+        gemini_client=gemini_ok,
+    ) as client:
+        st = client.get("/api/v1/chat/status").json()
+        assert st["ready"] is True
+        assert st["active_provider"] == "gemini"
+        assert st["ollama_reachable"] is False
+
+        resp = client.post(
+            "/api/v1/chat",
+            json={"message": "How fresh are the recorded prices in Bakul Bijak?", "language": "en"},
+        )
+        assert resp.status_code == 200
+        body = resp.json()
+        assert body["kind"] == "cited_answer"
+        assert body["meta"]["retrieval_method"] == "bm25_fallback"
+        assert body["meta"]["model"] == "gemini-2.5-flash-lite"
+        assert len(body["citations"]) >= 1

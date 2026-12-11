@@ -1509,33 +1509,39 @@ class ChatService:
             )
         except (httpx.HTTPError, RuntimeError):
             bm25_hits = self.retriever.retrieve(search_query, method="bm25", top_k=3)
-            fallback_citations = [_to_citation(i, h) for i, h in enumerate(bm25_hits, start=1)]
-            return ChatOutcome(
-                kind="unavailable",
-                reply_language=language,
-                reason="model_unavailable",
-                answer=_copy(
-                    language,
-                    "The local Ask Bakul language model is currently offline. Here are the closest "
-                    "verified sections from Bakul Bijak's public documentation:",
-                    "Model bahasa tempatan Tanya Bakul sedang luar talian. Berikut ialah bahagian "
-                    "dokumentasi awam Bakul Bijak yang paling berkaitan:",
-                ),
-                citations=fallback_citations,
-                meta=ChatMeta(
-                    retrieval_method="bm25_fallback",
-                    model=self.chat_client.model if self.chat_client else None,
-                    latency_ms=round((time.perf_counter() - started) * 1000.0, 2),
-                ),
-            )
+            used_method = "bm25_fallback"
+            if self.gemini_client is not None and self.gemini_client.is_configured():
+                hits = bm25_hits
+            else:
+                fallback_citations = [_to_citation(i, h) for i, h in enumerate(bm25_hits, start=1)]
+                return ChatOutcome(
+                    kind="unavailable",
+                    reply_language=language,
+                    reason="model_unavailable",
+                    answer=_copy(
+                        language,
+                        "The local Ask Bakul language model is currently offline. Here are the "
+                        "closest verified sections from Bakul Bijak's public documentation:",
+                        "Model bahasa tempatan Tanya Bakul sedang luar talian. Berikut ialah "
+                        "bahagian dokumentasi awam Bakul Bijak yang paling berkaitan:",
+                    ),
+                    citations=fallback_citations,
+                    meta=ChatMeta(
+                        retrieval_method="bm25_fallback",
+                        model=self.chat_client.model if self.chat_client else None,
+                        latency_ms=round((time.perf_counter() - started) * 1000.0, 2),
+                    ),
+                )
 
         # Short conversational data questions ("tell me about the data") score lower on the
         # cross-encoder than long specific questions. Use a softer floor when the LLM planner
         # or explicit Bakul/data cues already confirmed methodology intent.
         has_data_cue = bool(_DATA_ABOUT_CUES.search(message))
         effective_min_top1 = 0.005 if (planned_by_llm or has_data_cue) else self.min_top1_score
-        if not hits or (
-            self.retrieval_method == "hybrid_rerank" and hits[0].score < effective_min_top1
+        if (
+            not hits
+            or (used_method == "hybrid_rerank" and hits[0].score < effective_min_top1)
+            or (used_method == "bm25_fallback" and hits[0].score <= 0)
         ):
             return self._out_of_scope(
                 reason="insufficient_evidence",
@@ -1553,7 +1559,7 @@ class ChatService:
                 retrieval_method=used_method,
             )
 
-        if self.retrieval_method == "hybrid_rerank":
+        if used_method == "hybrid_rerank":
             if hits[0].score >= self.min_context_score:
                 kept = [h for h in hits[1:] if h.score >= self.min_context_score]
                 context_hits = [hits[0], *kept]
